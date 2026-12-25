@@ -78,9 +78,7 @@
   var showAllButton = document.getElementById('all');
   var pageSizeButtons = document.querySelectorAll('#pills button[data-n]');
 
-  /* Default result count: 10 on narrow (phone) viewports, 20 on
-     desktop (design review 2026-12-20, P0); the pills below can
-     still change it. */
+  /* Default result count: 10 on narrow viewports, 20 on desktop. */
   var pageSize = (window.innerWidth && window.innerWidth <= NARROW_VIEWPORT_WIDTH)
     ? DEFAULT_PAGE_SIZE_NARROW
     : DEFAULT_PAGE_SIZE_WIDE;
@@ -204,12 +202,8 @@
     var page = hit[1];
     var matchedEntries = hit[2];
 
-    /* Fixed card format (design review 2026-12-20, P0): title,
-       one meta line (category / source book / extra heading hits),
-       and a snippet of at most ~2 lines with the query terms
-       highlighted.  The old format listed up to a dozen matched
-       headings and a 220-character snippet, which made results
-       five or six lines tall each. */
+    /* Result card format: title, one meta line (category / source /
+       extra heading hits), and a short highlighted snippet. */
     var firstTerm = query.terms[0] || query.phrases[0] || '';
     var hitPos = firstTerm ? page.x.toLowerCase().indexOf(firstTerm) : -1;
     var rawSnippet = hitPos < 0
@@ -219,12 +213,8 @@
     var suffix = (hitPos >= 0 && hitPos + SNIPPET_TAIL < page.x.length) ? '…' : '';
     var snippet = prefix + rawSnippet.replace(/\s+/g, ' ') + suffix;
 
-    /* Search-term hand-off (design review round 8, 2026-12-23,
-       課題3 alternative): the result link carries the searched
-       terms as ?q=, before any fragment, so the landing page can
-       highlight the matches in its body (see common.js).  Only
-       terms and phrases are handed over — section / category
-       operators have nothing to highlight. */
+    /* Carry searched terms/phrases as ?q= before any fragment so the
+       landing page can highlight matches (see common.js). */
     var handoffTerms = (query.terms || []).concat(query.phrases || []).join(' ');
     var queryString = handoffTerms ? ('?q=' + encodeURIComponent(handoffTerms)) : '';
     var link = page.u + queryString;

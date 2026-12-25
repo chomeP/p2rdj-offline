@@ -198,18 +198,11 @@
     }
   }
 
-  // Search-term hand-off (design review round 8, 2026-12-23,
-  // 課題3 alternative to the single-file edition mage asked for):
-  // result links on the search page carry the searched terms as
-  // ?q=<terms>.  On arrival, matches in the page body are wrapped
-  // in <mark> and — only when the URL has no fragment of its own —
-  // the first match is scrolled into view.  A fragment always
-  // wins: when one is present the browser's own jump is left
-  // completely alone (the marks are still applied).  The query is
-  // untrusted input: it is only ever compared against text nodes
-  // and copied into created text nodes, never parsed as HTML.
-  // The search page itself (it has the #q box) is not a landing
-  // page and is skipped, as is any page without a <main>.
+  // Search-term hand-off: result links carry ?q=<terms>. On arrival,
+  // matches in <main> are wrapped in <mark> and, only when the URL has
+  // no fragment, the first match is scrolled into view. The query is
+  // untrusted and only matched/inserted via text nodes. The search page
+  // (#q) and pages without <main> are skipped.
   function highlightSearchTerms() {
     var queryParam = null;
     try {
@@ -309,13 +302,8 @@
     }
   }
 
-  // Anchor marks on content headings (the chain-link mark shown beside
-  // section headings in the PRD edition), injected at runtime so the
-  // generated body markup is untouched.  At h4/h5 the mark goes only
-  // on entry headings (class entry-h, stamped by the converter's
-  // entry rendering): in-prose subheads at those levels (解説 /
-  // 作成要件 inside an item's text) get none (design review
-  // 2026-12-21, 課題5).
+  // Anchor marks on content headings. At h4/h5, only entry headings
+  // (.entry-h) receive anchors; in-prose subheads are excluded.
   function injectHeadingAnchors() {
     var selector = '.content h2[id],.content h3[id],.content h4[id].entry-h,.content h5[id].entry-h';
     document.querySelectorAll(selector).forEach(function(heading) {
@@ -405,11 +393,8 @@
       if (!entry) {
         return;
       }
-      /* Tooltip data is {t: excerpt, e: English name}; the English name
-         leads as a small muted line (the heading convention), and the
-         line is omitted entirely when the target has none (design
-         review 2026-12-21, 課題6).  Plain strings are still accepted
-         so an older cached tooltips.js cannot break the popover. */
+      /* Tooltip data is {t: excerpt, e: English name}; plain strings are
+         still accepted for compatibility with cached tooltips.js. */
       var text = (typeof entry === 'string') ? entry : (entry.t || '');
       var englishName = (typeof entry === 'string') ? '' : (entry.e || '');
       if (!text && !englishName) {

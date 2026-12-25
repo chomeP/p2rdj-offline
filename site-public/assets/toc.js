@@ -30,14 +30,10 @@
       return currentPath.endsWith('/' + relPath);
     }
 
-    // Book order is a pure function of state (mage 2026-12-21):
-    // the open book — the one being browsed — sits at the head, and
-    // every other book always keeps its load-time (release) order,
-    // so closing a book returns it to its own slot instead of
-    // leaving the order permuted by browsing history.  The reorder
-    // changes node order only: it never touches a class, attribute
-    // or style, and no toc rule is order-dependent, so gaps and the
-    // colour bars cannot drift as the order changes.
+    // Book order is a pure function of state: the open book sits at
+    // the head, and all other books keep their load-time order.
+    // Only DOM node order changes; classes, attributes, and styles
+    // are untouched.
     function restoreOrder() {
       var list = host.querySelector(':scope > ul');
       if (!list) {
@@ -99,10 +95,7 @@
         restoreOrder();
       }
 
-      // Section-level exclusivity (design review 2026-12-20, P1):
-      // within one book, opening a section closes the other open
-      // sections, so a long book (Monster Core above all) never turns
-      // into one endless list.
+      // Within one book, opening a section closes other open sections.
       if (isOpen && item.classList.contains('lvl1')) {
         var siblings = item.parentNode ? item.parentNode.children : [];
         for (var i = 0; i < siblings.length; i++) {
@@ -153,18 +146,9 @@
           nameEl.title = dir[0];
           row.appendChild(nameEl);
 
-          // Every branch carries the … chip and starts closed, at every
-          // level and whatever its child count (design review 2026-12-21,
-          // 課題3-R3): the initial state is one rule — only the path to
-          // the current page opens (see findPath below).  The earlier
-          // exception (lists of three or fewer children shown in full
-          // with no toggle, "toc-fixed") read as a bug — sections the
-          // reader never opened standing open — and was the root of the
-          // Treasure Vault stuck-open failures, so it is gone entirely.
-          // Lazy rendering (design review 2026-12-20, P1): a closed
-          // branch's children are not built at all until the branch is
-          // first opened; the tree's job is to show where the reader
-          // is, and movement belongs to heading search and the indexes.
+          // Every branch starts closed with a toggle chip; only the path
+          // to the current page opens automatically (see findPath).
+          // Children are built lazily on first open.
           item._kidsData = branchData;
           item._kidsLevel = level + 1;
           item._kidsBuilt = false;

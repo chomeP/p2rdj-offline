@@ -107,13 +107,7 @@ body {
   font: 16px/1.75 -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
 }
 
-/* The document itself never scrolls sideways: if any element
-   still manages to stick out past the viewport, the view must
-   not be able to rest at a shifted horizontal offset with the
-   content's left edge clipped (the top page's lead paragraph
-   arrived cut off on a real device, 2026-12-21).  clip — not
-   hidden — so the sticky sidebar keeps working; browsers
-   without overflow:clip support simply drop the declaration. */
+/* Prevent horizontal scroll without breaking sticky sidebar positioning. */
 html,
 body {
   overflow-x: clip;
@@ -143,13 +137,7 @@ button {
   padding: 4px 12px;
 }
 
-/* utility row (thin, replaces the former dark header bar).
-   The right padding keeps the row's right-hand controls (the
-   明暗 theme button last among them) clear of the fixed TOC
-   tab at the viewport's top-right corner (mage 2026-12-21:
-   the tab and the 明暗 button overlap): the tab is 2rem wide,
-   so the bar reserves that width plus a few px, the measure
-   mage himself gave. */
+/* Utility bar: reserve right padding for the fixed 2rem TOC tab. */
 .utility-bar {
   display: flex;
   align-items: center;
@@ -204,41 +192,8 @@ button {
   font-weight: 600;
 }
 
-/* layout grid: fluid full width — the sidebar keeps its fixed
-   column and the content column takes all remaining viewport
-   width (trial feedback: prefer full-size over a centred fixed
-   measure).  Breadcrumbs, the title band and the footer live
-   inside .content, so they follow the content width
-   automatically.  The margins were first tightened against the
-   PRD edition's measured layout in design review 2026-12-21-b
-   (課題2), then re-based on the PRD outright in design review
-   2026-12-21-c (課題2): the trial reader's complaint was that
-   the remaining space sat OUTSIDE the regions, in three stacked
-   layers — layout padding, the column gap and the sticky
-   float — where the PRD keeps no margin at all, its only space
-   living inside the structures themselves.  The three outer
-   layers are now folded away: no layout padding on the left or
-   top, no gap between the columns (the sidebar drops its right
-   border, so the seam reads as the content frame's single 1px
-   line), the sidebar takes the PRD's own 200px measure and
-   sticks to the viewport top, and the content's right padding
-   is the PRD's 8px.  The one outer inset that remains is
-   deliberate: a lane on the layout's right for the fixed TOC
-   tab, exactly as wide as the tab itself — 2rem, the PRD's
-   own pairing (its body margin is 2rem and its tab is 2rem;
-   mage 2026-12-21: the tab's width and the margin behind it
-   must agree).  Two measures have since been re-based on the
-   trial reader's evidence (mage 2026-12-21): the sidebar is
-   220px, not the PRD's 200px, because this edition's book
-   names are English and the longest of them (Impossible
-   Magic, ~136px at the book rows' 1.02rem bold) did not fit
-   the 200px measure next to the toggle chip and was cut with
-   an ellipsis — the width is now secured so book names are
-   not truncated.  The content column's 34px left padding
-   is the heading anchors' gutter and stays, as does the
-   round-4 column frame — with the gap gone the frame corners
-   go square, since rounded corners cannot sit flush at a
-   zero-gap seam. */
+/* Layout grid: fixed 230px sidebar flush with fluid content column;
+   right padding (2rem) reserves space for the fixed TOC tab. */
 .layout {
   display: grid;
   grid-template-columns: 230px minmax(0, 1fr);
@@ -264,15 +219,7 @@ button {
   padding: 8px 4px 8px 2px;
 }
 
-/* Themed scrollbars for the two navigation columns (mage
-   2026-12-21: the stock scrollbar glares in dark mode).  The
-   colours are theme variables, so every explicit-theme /
-   OS-theme combination resolves like the rest of the chrome —
-   no fixed dark values to mismatch an explicit light theme —
-   and color-scheme:dark in the OS-dark variable block above
-   keeps the native bars in step when the theme comes from the
-   OS alone.  The standard properties cover Firefox and newer
-   Chromium; the ::-webkit-scrollbar rules cover the rest. */
+/* Themed scrollbars for navigation columns (Firefox + WebKit). */
 .sidebar,
 .outline-panel {
   scrollbar-width: thin;
@@ -426,9 +373,7 @@ button {
   padding-left: 8px;
 }
 
-/* A book's direct children sit almost flush with the book
-   heading (design review 2026-12-20-c, A): the top level needs
-   no indent of its own; deeper levels keep theirs. */
+/* Keep a book's direct children flush with the book heading. */
 #toc-tree .toc-top>ul.toc-kids {
   padding-left: 0;
 }
@@ -444,11 +389,7 @@ button {
   padding: 0;
 }
 
-/* Menu labels never wrap (mage 2026-12-21: 改行は悪 — a wrapped
-   label breaks the menu's scan rhythm): branch names and leaf
-   links alike stay on one line, and a label longer than the
-   sidebar measure is cut with an ellipsis (the full label
-   is on the element's title, set by toc.js). */
+/* Keep menu labels on a single line with ellipsis; full label is on title. */
 .toc-name {
   flex: 1;
   min-width: 0;
@@ -474,27 +415,8 @@ a.toc-name.current {
   font-weight: 600;
 }
 
-/* Branch and leaf markers share one fixed slot so that, at any
-   level, a branch name and a leaf name start on the same line
-   (mage 2026-12-21: toc-branch と toc-leaf がずれる).  The branch
-   marker is an inline-block of 12px inside the row (row padding
-   4px + slot 12px = text at 16px); the leaf marker occupies the
-   same [4px,16px) slot absolutely, and the leaf text starts at
-   the same 16px (leaf padding 12px + link padding 4px).  The
-   slot width used to be the marker glyph's natural width, which
-   differs between • and ◦ and from the leaf's geometry, so
-   siblings drifted by a few px per level.
-   The slot alone did not finish the job (mage 2026-12-21,
-   second report: the rows still LOOKED misaligned): the branch
-   glyph rendered at the row's full font size, left-aligned in
-   its slot, while the leaf glyph was .68rem and centred, and
-   the leaf text was regular weight against the branch names'
-   600.  The two markers now carry identical metrics — same
-   font size (.68rem), same line height (2), same 12px slot,
-   glyph centred — and leaf links take the branch names'
-   weight (600; the current page stays 700 on both shapes).
-   Only the glyph colour may differ, which mage explicitly
-   allowed.  tests/toc-align-check.py asserts all of it. */
+/* Branch and leaf markers share a 12px slot and matching font metrics
+   so sibling labels align vertically at every depth. */
 .toc-branch.lvl1>.toc-row .toc-name::before {
   content: "•";
   display: inline-flex;
@@ -613,14 +535,7 @@ a.toc-name.current {
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14'%3E%3Cpath d='M6 0l5 2v5c0 3.2-2.1 5.6-5 7C3.1 12.6 1 10.2 1 7V2z' fill='%232f6daa'/%3E%3C/svg%3E") no-repeat center/contain;
 }
 
-/* content: the two layout columns carry a thin frame each so the
-   sidebar / content boundary reads as a system division even where
-   the theme backgrounds nearly coincide (design review 2026-12-21,
-   課題4; the PRD edition frames its side containers the same way).
-   Since design review 2026-12-21-c (課題2) the columns sit flush
-   (gap 0), so the frames are square — rounded corners cannot meet
-   cleanly at the seam — and the sidebar's right border is dropped,
-   leaving this frame's left border as the seam's single line. */
+/* Content frame: sits flush with sidebar (sidebar drops right border). */
 .content {
   min-width: 0;
   background: var(--content-bg);
@@ -675,42 +590,8 @@ a.toc-name.current {
   border-radius: 0;
 }
 
-/* h4 / h5 (design review 2026-12-20-b, E1): until now these had
-   no rules at all and fell back to the browser default — bold
-   text with large default margins that did not read as headings
-   (item subsections such as 解説 / 作成要件 sit at this level).
-   h4 follows the PRD 1e manner: a subordinate of h3, no band,
-   just bold navy with a hairline under it.  h5 is plainer still.
-   Their margins are fixed here too, which also tightens the
-   heading -> trait row gap the trial feedback flagged (F2).
-   The step from h4 to h5 was then re-cut in design review
-   2026-12-21-b (課題3) along the PRD's own lines, where the
-   levels are told apart by the AMOUNT of decoration (band >
-   pale band > rules > colour alone), not by size: h4 gains the
-   top rule as well, so it reads as a heading held between two
-   hairlines, and h5 takes the heading family's navy — at body
-   size, bold and unruled it was indistinguishable from bold
-   body text, and ~900 entry headings sit at this level.  The
-   gap under h4 (margin-bottom and bottom padding) is unchanged,
-   so the heading -> trait row spacing of F2 does not move.
-   Design review 2026-12-21-c (課題1) then re-based the pair on
-   the PRD's own step design, after that round's colour change
-   measured too weak on both levels: --navy sits in the same
-   near-black range as the body text, so h5's colour signal
-   barely registered, and h4's --line rules (1.45:1 on white)
-   were far paler than the PRD's, whose rules are drawn in the
-   heading colour itself (5.07:1).  Both levels now take
-   --title — the mid-blue closest to the PRD's heading blue,
-   6.18:1 on white and 7.73:1 on the dark content ground — h4's
-   two rules are drawn in that colour, and h5 gains one pale
-   rule under it.  The step down from h4 to h5 is carried by
-   three signals at once (rule count 2 vs 1, rule strength
-   --title vs --line, size 1.05 vs 1.00rem), so h5 can never
-   read stronger than h4; a background for h5 was considered
-   and rejected (it would compete with h3's pale band by area,
-   and the PRD gives its body h5 none).  h4's margins and
-   padding are unchanged once more, so F2's spacing still does
-   not move. */
+/* h4 / h5: differentiated from body text and each other via --title color,
+   rule count/strength, and size (no background band). */
 .content h4 {
   font-size: 1.05rem;
   line-height: 1.45;
@@ -736,16 +617,8 @@ a.toc-name.current {
   padding-left: 4px;
 }
 
-/* heading anchor marks sit fully outside the heading box, in the
-   content column's left padding, so they never indent or overlap
-   the heading text; they stay faintly visible at all times (an
-   earlier hover-only h3 anchor could vanish entirely) and come to
-   full strength on hover/focus.  The padding is sized for them:
-   .content gives 34px on the left (28px on phones) against the
-   anchor's -26px (-21px) offset and 15px width, so the mark
-   clears both the heading text and the column's outer edge —
-   with the old 20px/12px padding it straddled the edge and read
-   as eating into the text column (trial feedback 2026-12-20). */
+/* Heading anchors sit in .content left padding (34px desktop / 28px mobile)
+   so they never overlap heading text. */
 .h-anchor {
   position: absolute;
   left: -26px;
@@ -857,10 +730,7 @@ input[type=search] {
   font-size: .92rem;
 }
 
-/* search results are fixed-format cards (design review
-   2026-12-20, P0): title, one meta line, and a snippet clamped
-   to two lines (three on wide screens) with the matched terms
-   highlighted. */
+/* Search result cards: title, meta line, and clamped snippet. */
 .result .r-meta {
   color: var(--muted);
   font-size: .82rem;
@@ -893,14 +763,7 @@ input[type=search] {
   color: #ffe9a8;
 }
 
-/* Dark-value component rules under prefers-color-scheme are
-   guarded with :root:not([data-theme=light]): the theme toggle
-   stores an explicit data-theme, and an explicit light choice
-   must win over a dark OS preference for components too, not
-   just for the variables above — unguarded, a dark OS + light
-   site showed dark bands carrying the light theme's dark text
-   (the top page's note box, 2026-12-21).  Every dark component
-   rule below follows this pattern. */
+/* Guard dark media-query component overrides so explicit data-theme=light wins. */
 @media(prefers-color-scheme: dark) {
   :root:not([data-theme=light]) .result mark {
     background: #7a5c00;
@@ -908,8 +771,7 @@ input[type=search] {
   }
 }
 
-/* search help sits directly under the search box as a collapsible
-   section (the sidebar's "？" tab is gone). */
+/* Collapsible search help directly under the search input. */
 .search-help {
   margin: 10px 0;
   border: 1px solid var(--line);
@@ -931,12 +793,7 @@ input[type=search] {
   white-space: normal;
 }
 
-/* English names in body headings (design review 2026-12-20-b,
-   E3): no parentheses and a small muted face, the p2rdj manner —
-   the Japanese name leads, the original is an annotation.  Index
-   rows keep the parenthesised bilingual label (they are data
-   rows, read for lookup).  On the h2 band the colour stays the
-   band's own (see the h2 rule above). */
+/* English annotations in body headings (muted; inherits color on h2 band). */
 .en-name {
   font-weight: 600;
   font-style: normal;
@@ -950,10 +807,7 @@ input[type=search] {
   font-size: .85em;
 }
 
-/* Entry headings carry their level notation at the row's right
-   end, stat-block style (design review 2026-12-20-c, H): the meta
-   and the AoN symbol travel together in one floated group, the
-   symbol staying after the meta. */
+/* Right-aligned level metadata and AoN icon on entry headings. */
 .entry-right {
   float: right;
   margin-left: .8em;
@@ -1007,15 +861,7 @@ a.tchip:focus-visible {
   text-underline-offset: 2px;
 }
 
-/* Archives of Nethys link on entry headings: Mage's eye symbol
-   (trial feedback, 2026-12-20) in place of the old bronze text
-   badge — a small icon set apart from the English name by its
-   left margin, plainer than the badge was but weightier than the
-   heading anchor mark.  Both theme variants are inlined in the
-   link; the light-theme glyph shows by default and the rules
-   below swap to the dark-theme glyph under data-theme=dark or a
-   dark OS preference (an explicit data-theme=light wins over the
-   OS, mirroring the theme variables at the top of this sheet). */
+/* Archives of Nethys icon link: swaps light/dark SVG variants by theme. */
 a.aon {
   display: inline-block;
   margin-left: .6em;
@@ -1088,9 +934,7 @@ a.aon:active svg {
   line-height: 1.75;
 }
 
-/* a rule between an entry's data block and its prose (design
-   review 2026-12-20-b, F1; the honke p2rdj draws the same line):
-   "this far is data, from here is the description". */
+/* Divider between an entry's data block and its description prose. */
 .atwiki_plugin_divclass.datablock {
   border-bottom: 1px solid var(--line);
   padding-bottom: .15em;
@@ -1166,12 +1010,7 @@ a.aon:active svg {
   margin: 16px 0;
 }
 
-/* right-edge TOC tab and the in-page outline panel it opens.
-   The tab's width is declared, not left to its content: 2rem,
-   the PRD edition's own tab width, and the layout's right lane
-   is the same 2rem, so the tab sits exactly in the margin kept
-   for it (mage 2026-12-21: the TOC's width and the width of
-   the margin behind it must agree, per the PRD edition). */
+/* Right-edge TOC tab (2rem wide, matching .layout right padding) and outline panel. */
 #toc-tab {
   position: fixed;
   right: 0;
@@ -1321,10 +1160,7 @@ a.aon:active svg {
   font-size: .85rem;
 }
 
-/* The full table of contents carries entry labels whose text
-   includes unbroken AoN URLs; let them wrap anywhere so the
-   tree can never push the top page wider than the viewport
-   (the overflow half of the 2026-12-21 top-page report). */
+/* Allow long AoN URLs inside full-toc labels to wrap without overflow. */
 .full-toc a,
 .full-toc summary {
   overflow-wrap: anywhere;
@@ -1472,10 +1308,7 @@ a.aon:active svg {
   }
 }
 
-/* filter panels (design review 2026-12-20, P1): the controls
-   live in a collapsible panel; the bar above it is always
-   visible and carries the result count, one removable chip per
-   applied filter, and a clear-all button. */
+/* Collapsible filter panel with always-visible active-filter bar. */
 .filters-box {
   margin: 10px 0;
 }
@@ -1594,14 +1427,7 @@ a.aon:active svg {
   max-width: 100%;
 }
 
-/* checkbox comboboxes (design review 2026-12-20-b, B): the
-   multi-value facets that used single-value selects — 出典,
-   weapon group, the trait filters, the spell deity filter — are
-   one component: a compact button in the filter line that opens
-   a checkbox panel.  Keeps the space-saving of a select while
-   allowing several values; the panel lists every value with
-   its row count, and the button reads "value" / "first ほかN件"
-   so the current selection is visible at a glance. */
+/* Multi-select checkbox comboboxes for filter facets. */
 .combo {
   position: relative;
   display: inline-block;
@@ -1675,12 +1501,7 @@ a.aon:active svg {
   font-size: .8em;
 }
 
-/* single-select combobox (design review 2026-12-21-c, 課題3):
-   the archetype facet's variant of the same component — the
-   panel rows are buttons, not checkboxes, a click chooses and
-   closes, and a filter input at the panel's top narrows the
-   73 candidates by name.  The chosen row carries .on in the
-   tab buttons' colours. */
+/* Single-select combobox variant (archetype filter). */
 .combo-search {
   display: block;
   margin-bottom: 4px;
@@ -1722,9 +1543,7 @@ a.aon:active svg {
   }
 }
 
-/* one visible keyboard-focus style everywhere (design review
-   2026-12-20, P1: the edition had no unified :focus-visible
-   policy). */
+/* Unified visible keyboard-focus ring. */
 :focus-visible {
   outline: 2px solid var(--link);
   outline-offset: 2px;
@@ -1815,23 +1634,8 @@ a.aon:active svg {
   font-weight: 700;
 }
 
-/* subject-index columns (desktop only; the phone card layout
-   below re-flows the same cells and is untouched).  The column
-   set, order and widths of every index table come from the
-   converter's one INDEX_COLUMNS definition (design review
-   2026-12-21-b, 課題4): the renderer emits them as the table's
-   <colgroup>, and every index table is fixed-layout, so the
-   percentages are the real column widths in every section.
-   Until this pass only the feat table was fixed-layout (a
-   round-2 bug fix applied to that one section), so the width
-   rules of the other four sections were absorbed by the
-   content-driven anonymous table box and never took effect —
-   the "wasted width" the trial feedback pointed at.  The old
-   per-section nth-child width rules are gone; rebalancing a
-   column is now a one-line change in the definition.  Short
-   value columns (level / rank / price) keep their no-wrap
-   treatment via .c-meta, as the PRD edition keeps such values
-   on one line. */
+/* Subject-index tables (desktop): fixed layout using <colgroup> widths
+   generated from INDEX_COLUMNS; short meta values stay on one line. */
 @media(min-width: 861px) {
   .idx-table {
     width: 100%;
@@ -1873,14 +1677,8 @@ a.aon:active svg {
   }
 }
 
-/* Optional columns (design review 2026-12-21-b, 課題1) start
-   hidden — the col, the header cell and every body cell of the
-   column carry .col-off together — and subject.js lifts the
-   class column-wide when the reader enables the column in the
-   列 menu.  A hidden <col> drops out of the fixed layout; the
-   visible columns' widths are recomputed by subject.js from
-   the same INDEX_COLUMNS definition, so the row always sums
-   to 100%. */
+/* Optional columns start hidden (.col-off); subject.js toggles visibility
+   and recalculates visible column widths from window.IDXCOLS. */
 .idx-table .col-off {
   display: none;
 }
@@ -1963,12 +1761,7 @@ a.aon:active svg {
   display: block;
 }
 
-/* Subject-index name cells (design review 2026-12-20-c, D/E/F):
-   the English name is its own column on desktop and a sub-row
-   under the name on phones; a row's affiliation / location (feat
-   kind, family or chapter name) is a small sub-row under the
-   name.  The sub-rows stay inside the row, so the index text
-   search (which reads the whole row) still hits them. */
+/* Name cell sub-rows stay inside the row so text search matches them. */
 .idx-table .c-sub {
   display: block;
   font-size: .8em;
@@ -1986,13 +1779,7 @@ a.aon:active svg {
   display: none;
 }
 
-/* 出典 column (mage 2026-12-21): permanent rightmost column of
-   every subject-index table — the value the section's 出典
-   filter works on, shown in the table itself.  Muted like the
-   原語 column.  Its width is part of the INDEX_COLUMNS
-   definitions like every other column's (2026-12-21-b, 課題4),
-   and it is never an optional column: the 列 menu's candidates
-   are the facets that are NOT permanent columns. */
+/* Source (出典) column: permanent rightmost column in subject-index tables. */
 .idx-table .c-src {
   color: var(--muted);
   font-size: .88em;
@@ -2005,7 +1792,7 @@ a.aon:active svg {
   font-size: .88em;
 }
 
-/* monster index (design review 2026-12-20-c, B) */
+/* Monster index */
 .mi-family {
   font-weight: 700;
   margin: .9em 0 .15em;
@@ -2067,10 +1854,7 @@ a.aon:active svg {
   .content {
     padding: 4px 8px 20px 28px;
   }
-  /* the PRD-basis margins of design review 2026-12-21-c (課題2)
-   hold on phones too: no layout margin at all (the PRD's
-   full-bleed mobile measure), and the content right padding
-   is the same 8px as on desktop. */
+  /* Mobile layout: full width with matching 8px right padding. */
   /* on phones the heading anchor tucks a little closer; the
    content column's left padding grows to 28px so the anchor
    still lives inside the padding instead of straddling the
@@ -2153,13 +1937,7 @@ a.aon:active svg {
   .toc-leaf a {
     padding: 6px 4px;
   }
-  /* the leaf marker is absolutely positioned from the row's top,
-   so the taller mobile row (7px row padding + 6px link padding)
-   moves the text line down without moving the marker: re-centre
-   both marker shapes on the mobile text line (mage 2026-12-21:
-   branch/leaf appearance alignment, all levels). */
-  /* .toc-leaf::before{top:12px}
-.toc-leaf.toc-current::before{top:16px} */
+
   .subj-tabs button,
   .feat-tabs button,
   .creature-sort button,
@@ -2275,9 +2053,7 @@ a.aon:active svg {
   .idx-table .c-meta {
     font-size: .86rem;
   }
-  /* an enabled optional column joins the card's meta flow at the
-   same small size (design review 2026-12-21-b, 課題1) instead
-   of taking a line of its own */
+  /* Enabled optional columns join the card meta row on mobile. */
   .idx-table .c-opt {
     font-size: .86rem;
   }
@@ -2354,7 +2130,6 @@ a.xref:hover {
   line-height: 2;
 }
 
-/* まげ追加 */
 sup {
   font-size: .75em;
   line-height: 0;
