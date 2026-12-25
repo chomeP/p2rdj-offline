@@ -15,7 +15,6 @@
 | `site-public/assets/headings.js` | `window.P2RDJ_HEADINGS`（サイドバー見出し検索用） | `assets/common.js` から遅延読込 |
 | `site-public/assets/tooltips.js` | `window.P2RDJ_TIPS`（特性・状態ホバー解説辞書） | `assets/common.js` から遅延読込 |
 | `site-public/assets/glossary-data.js` | `window.P2RDJ_GLOSSARY`（対訳表データ） | `assets/glossary.js` から遅延読込 |
-| `site-public/assets/toc-data.js` | `window.P2RDJ_TOC_TREE`（目次ツリーのJSON構造） | `assets/toc.js` から動的読込 |
 
 ---
 
@@ -63,7 +62,7 @@
 | `site-public/assets/subject.js` | 目的別索引・呪文リストのフィルタ、コンボボックス、列表示、ソート、URLハッシュ管理 |
 | `site-public/assets/common.js` | テーマ切替、目次/アウトライン開閉、見出し検索、検索語ハイライト、見出しアンカー注入、ツールチップ |
 | `site-public/assets/search.js` | 全文検索のクエリ解析・スコアリング・結果描画 |
-| `site-public/assets/toc.js` | 目次ツリーDOMの遅延構築・開閉アコーディオン制御 |
+| `site-public/assets/toc.js` | 目次ツリーDOMの構築・開閉アコーディオン制御（先頭行は同期描画用の `window.P2RDJ_TOC_TREE` データ塊） |
 | `site-public/assets/glossary.js` | 対訳表の絞り込み・描画・ハッシュ復元 |
 
 ### 4-2. CSS

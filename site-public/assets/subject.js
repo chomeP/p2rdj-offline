@@ -1,5 +1,6 @@
 (function() {
   var COLS_STORAGE_KEY = 'p2rdj-idx-cols';
+  var SEARCH_DEBOUNCE_MS = 150;
   var PRICE_IN_GP = { pp: 10, gp: 1, sp: 0.1, cp: 0.01 };
   var RARITY_LABELS = {
     common: '通常',
@@ -1704,6 +1705,15 @@
     });
   }
 
+  // Lazily cache lowercased row text so repeated filtering avoids
+  // rebuilding temporary strings from DOM textContent on every call.
+  function getRowSearchText(tr) {
+    if (tr._searchText === undefined) {
+      tr._searchText = tr.textContent.toLowerCase();
+    }
+    return tr._searchText;
+  }
+
   // Apply all active filters to rows
   function apply() {
     var textQuery = searchInput ? searchInput.value.trim().toLowerCase() : '';
@@ -1714,7 +1724,7 @@
         return;
       }
       var visible =
-        (!textQuery || tr.textContent.toLowerCase().indexOf(textQuery) >= 0) &&
+        (!textQuery || getRowSearchText(tr).indexOf(textQuery) >= 0) &&
         (!onlyEn || tr.dataset.en === '1') &&
         matchesFeat(tr) &&
         matchesSpell(tr) &&
@@ -2019,7 +2029,7 @@
   }
 
   if (searchInput) {
-    searchInput.addEventListener('input', apply);
+    searchInput.addEventListener('input', debounce(apply, SEARCH_DEBOUNCE_MS));
   }
   if (enCheckbox) {
     enCheckbox.addEventListener('change', apply);

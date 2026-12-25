@@ -20,7 +20,7 @@ trim_trailing_whitespace = false
 # ------------------------------------------------------------------
 
 # 1. Pure JS data blobs
-[site-public/assets/{search-index,headings,tooltips,glossary-data,toc-data}.js]
+[site-public/assets/{search-index,headings,tooltips,glossary-data}.js]
 indent_style = unset
 indent_size = unset
 end_of_line = unset
