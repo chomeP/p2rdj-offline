@@ -175,11 +175,24 @@ try {
    git merge-base --is-ancestor "<commit>" master
    git merge-base --is-ancestor production "<commit>"
    ```
-3. `origin/production..<commit>` に含まれるコミット一覧と、`site-public/license.html` の `ビルド:` 値を確認する。
+3. 前回ビルドタグ（なければ初回コミット）から `<commit>` までのコミット一覧と、`site-public/license.html` の `ビルド:` 値を確認する。
    ```powershell
-   git log --oneline "origin/production..<commit>"
+   $prevTag = git tag --list "build-*" --sort=-v:refname | Select-Object -First 1
+   if ($prevTag) {
+     git log --oneline "${prevTag}..<commit>"
+   } else {
+     git log --oneline "<commit>"
+   }
    git show "<commit>:site-public/license.html" | Select-String "<li>ビルド:"
    ```
+
+#### リリースノート（`RELEASE_NOTES.md`）の更新
+- タグ付けを行うタイミングで、`RELEASE_NOTES.md` の先頭（既存ビルド見出しの直上）に新セクションを追加する。
+- **見出し形式**: `## build-<YYYY.MM.DD.NNN>（<YYYY-MM-DD>）`
+- **記載内容**:
+  - `比較対象:` 前回ビルドタグ（例: `` `build-2026.12.26.001` ～ `<commit>` ``）。初回ビルドは初回コミットからの差分とする。
+  - 前回ビルドからの変更点を簡潔な箇条書きでまとめる（利用者向けの機能・性能改善と、整理・保守・運用を必要に応じて分類）。
+- 原則として `production` へ反映・タグ付けする**前**に `master` で `RELEASE_NOTES.md` を更新・コミット・`push` し、そのコミットをリリース対象とする（既にタグを作成済みで、指定コミットへ後追いで追記する場合は、`production` の履歴や既存タグを書き換えず `master` 側で更新する）。
 
 #### 実行コマンド / 手順
 ```powershell
@@ -193,6 +206,11 @@ $tagName = "build-$buildNo"
 # 同名タグが既にある場合は中断して確認すること
 if (git tag -l $tagName) { throw "Tag already exists: $tagName" }
 
+# リリースノートに該当ビルドの見出しが記載されていることを確認する
+if (-not (git show "${target}:RELEASE_NOTES.md" | Select-String "^##\s+$([regex]::Escape($tagName))(\s|（|$)")) {
+  throw "Release notes entry not found for $tagName in ${target}:RELEASE_NOTES.md"
+}
+
 git checkout production
 if ($LASTEXITCODE -ne 0) { throw "checkout production failed" }
 git merge --ff-only $target
@@ -205,13 +223,14 @@ git push origin $tagName
 if ($LASTEXITCODE -ne 0) { throw "push tag failed" }
 git checkout master
 ```
-- **※ タグ付けの原則**: リリース時は必ず対象コミットの `ビルド:` 番号から注釈付きタグ `build-<YYYY.MM.DD.NNN>` を `production` に作成して `push` する。同名タグが既に存在する場合は（ビルド番号の更新漏れ等の可能性があるため）中断してユーザーに確認する。
+- **※ タグ付けの原則**: リリース時は必ず `RELEASE_NOTES.md` の更新を確認したうえで、対象コミットの `ビルド:` 番号から注釈付きタグ `build-<YYYY.MM.DD.NNN>` を `production` に作成して `push` する。同名タグが既に存在する場合は（ビルド番号の更新漏れ等の可能性があるため）中断してユーザーに確認する。
 
 #### 実行後チェック
 1. 現在のブランチが `master` に戻っていることを確認する。
 2. `git branch -vv` および `git log --oneline --decorate -n 5` で、`production` と `origin/production` が指定の `<commit>` を指していることを確認する。
 3. `git show --stat --no-patch "build-<YYYY.MM.DD.NNN>"` でタグが対象コミットに作成され、リモートへ `push` 済みであることを確認する。
-4. 完了後、反映したコミット・含まれる変更コミット一覧・ビルド番号・作成したタグ名を報告する。
+4. `RELEASE_NOTES.md` に該当ビルドのセクション（前回ビルドからの差分箇条書き）が記載されていることを確認する。
+5. 完了後、反映したコミット・含まれる変更コミット一覧・ビルド番号・作成したタグ名・リリースノート更新内容を報告する。
 
 ---
 
