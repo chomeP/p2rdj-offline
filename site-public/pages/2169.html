@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re/PC2/装備品/着用アイテム</title><link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/custom.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate icon" type="image/png" href="../assets/favicon.png">
+<script>window.P2RDJ_BASE="../";</script>
+<script src="../assets/common.js"></script>
+<script src="../assets/toc.js"></script></head><body>
+<header class="utility-bar"><a class="util-home" href="../index.html">p2rdj オフライン版</a>
+<nav><a href="../splash-index.html">見出し検索</a><a href="../search.html">全文検索</a>
+<a href="../subject-index.html">目的別索引</a><a href="../glossary.html">対訳表</a><a href="../index.html">総目次</a>
+<a href="../license.html">出典・ライセンス</a></nav>
+<span class="util-actions"><button id="toc-toggle" type="button">目次を開く</button>
+<button id="theme" type="button">明暗</button></span></header>
+<div class="layout">
+<aside class="sidebar"><form class="side-search" id="side-search-form" role="search"><input id="side-q" type="search" placeholder="見出し検索" autocomplete="off" aria-label="見出し検索"><div class="side-q-list" id="side-q-list"></div></form><div class="side-tabs"><a href="../search.html">全文検索</a><a href="../subject-index.html">目的別索引</a></div><p class="sidebar-title">目次</p><div id="toc-tree"><noscript><p class="muted">目次ツリーの表示にはJavaScriptが必要です。<a href="../index.html">総目次</a>をご覧ください。</p></noscript></div></aside>
+<div class="content"><nav class="breadcrumbs" aria-label="パンくず"><a href="../index.html">p2rdj オフライン版</a> — <a href="../index.html#toc-Re-PC2">Player Core 2</a> › <a href="../index.html#toc-Re-PC2-装備品">装備品</a> § <span aria-current="page">着用アイテム</span></nav><main><h1>Re/PC2/装備品/着用アイテム</h1><p class="meta">出典: <a class="external" href="https://w.atwiki.jp/p2rdj/pages/2169.html">https://w.atwiki.jp/p2rdj/pages/2169.html</a> ／ 更新: 2025年04月20日 09:01</p><div class="atwiki-contents" id="wikibody">
+                                <h2 id="id_7c21dd61" class="entry-h">着用アイテム <span class="en-name" lang="en">Worn Items</span></h2>
+<table>
+<thead><tr class="atwiki_tr_odd atwiki_tr_1">		<th>レベル</th>
+		<th>アイテム</th>
+		<th>市価</th></tr></thead>
+<tr class="atwiki_tr_even atwiki_tr_2">		<td>4</td>
+		<td><a href="#alchemist-goggles">アルケミスト・ゴーグルズ</a></td>
+		<td>100 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_3">		<td>9</td>
+		<td><a href="#guise-of-the-smirking-devil">ガイズ・オヴ・ザ・スマーキング・デヴィル</a></td>
+		<td>700 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_4">		<td>10</td>
+		<td><a href="#fire-jump-ring">ファイアージャンプ・リング</a></td>
+		<td>940 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_5">		<td>10</td>
+		<td><a href="#prognostic-veil">プログノスティック・ヴェイル</a></td>
+		<td>1,000 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_6">		<td>10</td>
+		<td><a href="#sanguine-pendant">サングィン・ペンダント</a></td>
+		<td>1,000 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_7">		<td>10</td>
+		<td><a href="#sash-of-prowess">サッシュ・オヴ・プロウエス</a></td>
+		<td>1,000 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_8">		<td>11</td>
+		<td><a href="#ring-of-maniacal-devices">リング・オヴ・マナイカル・デヴァイセズ</a></td>
+		<td>1,175 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_9">		<td>11</td>
+		<td><a href="#helm-of-zeal">ヘルム・オヴ・ジール</a></td>
+		<td>1,250 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_10">		<td>11</td>
+		<td><a href="#alchemical-goggles">グレーター・アルケミカル・ゴーグルズ</a></td>
+		<td>1,400 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_11">		<td>12</td>
+		<td><a href="#berserker-s-cloak">バーサーカーズ・クローク</a></td>
+		<td>2,000 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_12">		<td>17</td>
+		<td><a href="#sanguine-pendant">グレーター・サングィン・ペンダント</a></td>
+		<td>13,000 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_13">		<td>17</td>
+		<td><a href="#sash-of-prowess">グレーター・サッシュ・オヴ・プロウエス</a></td>
+		<td>13,000 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_14">		<td>17</td>
+		<td><a href="#alchemist-goggles">メジャー・アルケミスト・ゴーグルズ</a></td>
+		<td>15,000 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_15">		<td>18</td>
+		<td><a href="#helm-of-zeal">グレーター・ヘルム・オヴ・ジール</a></td>
+		<td>21,000 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_16">		<td>18</td>
+		<td><a href="#prognostic-veil">グレーター・プログノスティック・ヴェイル</a></td>
+		<td>21,000 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_17">		<td>18</td>
+		<td><a href="#ring-of-maniacal-devices">グレーター・リング・オヴ・マナイカル・デヴァイセズ</a></td>
+		<td>21,000 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_18">		<td>19</td>
+		<td><a href="#guise-of-the-smirking-devil">ガイズ・オヴ・スマーキング・デヴィル</a></td>
+		<td>35,000 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_19">		<td>19</td>
+		<td><a href="#berserker-s-cloak">グレーター・バーサーカーズ・クローク</a></td>
+		<td>40,000 gp</td></tr>
+</table>
+<h3 id="id_aee3bfc6" class="entry-h"><a id="alchemist-googles" class="anchor-alias"></a>アルケミスト・ゴーグルズ <span class="en-name" lang="en">Alchemist Goggles</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3431" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム4～</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1865.html#id_45e40ab0" data-tip="1865#id_45e40ab0">充填</a><a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 310ページ</i>
+<br>
+<b>使用方法</b> 対眼鏡の着用；<b>バルク</b> ―
+</div></div>
+
+<div>
+　この真鍮製の対眼鏡には炎の模様が刻まれており、レンズは厚く、重厚感がある。着用している間、使用者は錬金術アイテムを“作成”するための<a href="1877.html#crafting" title="Re/PC/技能 (683d)">〈製作〉</a>判定に＋1のアイテム・ボーナスを得る。錬金術爆弾を用いた攻撃では下級遮蔽を無視できる。使用者が錬金術爆弾による“打撃”に失敗した（が大失敗ではない）場合、使用者は“打撃”の目標に対する飛散ダメージに＋1のアイテム・ボーナスを得る。
+
+</div>
+<h4 id="id_1692c857" class="entry-h">アルケミスト・ゴーグルズ <span class="en-name" lang="en">Alchemist Goggles</span><span class="entry-right"><span class="entry-meta">アイテム4</span></span></h4>
+<div>
+<b>出典</b> <i>Player Core 2 310ページ</i>
+<br>
+<b>市価</b> 100 gp
+
+</div>
+<h4 id="id_94150a57" class="entry-h">グレーター・アルケミスト・ゴーグルズ <span class="en-name" lang="en">Alchemist Goggles (Greater)</span><span class="entry-right"><span class="entry-meta">アイテム11</span></span></h4>
+#divlcass
+<div>
+　アイテム・ボーナスは＋2に、外れた時の飛散ダメージへのアイテム・ボーナスも＋2に増加する。
+
+</div>
+<h4 id="id_a4bf0052" class="entry-h">メジャー・アルケミスト・ゴーグルズ <span class="en-name" lang="en">Alchemist Goggles (Major)</span><span class="entry-right"><span class="entry-meta">アイテム17</span></span></h4>
+#divlcass
+<div>
+　アイテム・ボーナスは＋3に、外れた時の飛散ダメージへのアイテム・ボーナスも＋3に増加する。
+
+</div>
+<h3 id="id_b02c8479" class="entry-h"><a id="guise-f-smirking-devil" class="anchor-alias"></a>ガイズ・オヴ・スマーキング・デヴィル <span class="en-name" lang="en">Mask of the Banshee</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3434" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム9～</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_0a1849a2" data-tip="1862#id_0a1849a2">聴覚</a><a class="tchip tchip-link" href="1865.html#id_45e40ab0" data-tip="1865#id_45e40ab0">充填</a><a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a><a class="tchip tchip-link" href="1862.html#id_6d37d758" data-tip="1862#id_6d37d758">虚無</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 310ページ</i>
+<br>
+<b>使用方法</b> 仮面の着用
+</div></div>
+
+<div>
+　この氷のように青い仮面は着用する人の口のみを覆う。使用者は<a href="1877.html#intimidate" title="Re/PC/技能 (683d)">〈威圧〉</a>判定に＋2のアイテム・ボーナスを得る。
+
+</div>
+<br>
+<div>
+　<b>起動―おぞましい呻き／Hideous Wail</b> <span class="pf-act" role="img" title="2アクション" aria-label="2アクション"><svg viewBox="0 0 1600 1024" aria-hidden="true" focusable="false"><path d="M183 329L366 512L183 695L0 512ZM1018 512L507 1L261 248L525 512L261 776L507 1023ZM1600 504L1152 56L935 272L1167 504L935 736L1152 953Z"/></svg><span class="pf-act-txt">◆◆</span></span>（<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a>、<a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a>）；<b>頻度</b> 1日1回；<b>効果</b> 仮面は魂を凍させる絶叫を放ち、20フィート放射内にいる全ての生きているクリーチャーに6d10の［<a class="xref trait-ref" href="1862.html#id_6d37d758" data-tip="1862#id_6d37d758">虚無</a>］ダメージを与える（DC25の基本頑健セーヴ）。
+
+</div>
+<h4 id="id_e7d7a3c2" class="entry-h">ガイズ・オヴ・スマーキング・デヴィル <span class="en-name" lang="en">Guise of Smirking Devil</span><span class="entry-right"><span class="entry-meta">アイテム9</span></span></h4>
+<div>
+<b>出典</b> <i>Player Core 2 310ページ</i>
+<br>
+<b>市価</b> 700 gp
+
+</div>
+<h4 id="id_a412d6a4" class="entry-h">グレーター・ガイズ・オヴ・スマーキング・デヴィル <span class="en-name" lang="en">Guise of Smirking Devil</span><span class="entry-right"><span class="entry-meta">アイテム19</span></span></h4>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 310ページ</i>
+<br>
+<b>市価</b> 35,000 gp
+</div></div>
+
+<div>
+　<a href="1877.html#intimidate" title="Re/PC/技能 (683d)">〈威圧〉</a>へのアイテム・ボーナスは＋3。<i>グレーター・ガイズ・オヴ・スマーキング・デヴィル</i>を起動すると、範囲内のすべての生きているクリーチャーに効果を及ぼす<i><a href="1999.html#wail-of-the-damned" title="Re/PC/呪文/呪文 (786d)">ウェイル・オヴ・ザ・ダムド</a></i>（DC41）を発動する。
+
+</div>
+<h3 id="id_16c4bef0" class="entry-h"><a id="sash-of-prowess" class="anchor-alias"></a>サッシュ・オヴ・プロウエス <span class="en-name" lang="en">Sash of Prowess</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3439" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム10～</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1865.html#id_7a29a9a5" data-tip="1865#id_7a29a9a5">焦点</a><a class="tchip tchip-link" href="1865.html#id_45e40ab0" data-tip="1865#id_45e40ab0">充填</a><a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 310ページ</i>
+<br>
+<b>使用方法</b> 着用；<b>バルク</b> ―
+</div></div>
+
+<div>
+　この控えめなたすきは、腰に巻いたり胸に巻いたりすることができる。<i>サッシュ・オヴ・プロウエス</i>には、多くの場合、訓練を受けた修道院を表す色や紋様が付いているが、イローリの開いた手などの宗教印を染めることもある。使用者は<a href="1877.html#athletics" title="Re/PC/技能 (683d)">〈運動〉</a>と<a href="1877.html#acrobatics" title="Re/PC/技能 (683d)">〈軽業〉</a>の技能判定に＋2のアイテム・ボーナスを得る。
+
+</div>
+<br>
+<div>
+　<b>起動―労せぬ達人／Effortless Mastery</b> <span class="pf-act" role="img" title="フリーアクション" aria-label="フリーアクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M516 0L1024 509L509 1024L0 518Z M297 387L406 496L297 605L188 496Z M875 501L516 142L392 266L637 512L386 763L499 876Z"/></svg><span class="pf-act-txt">◇</span></span>（<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a>）；<b>頻度</b> 1日1回；<b>トリガー</b> 使用者が<a href="1877.html#athletics" title="Re/PC/技能 (683d)">〈運動〉</a>あるいは<a href="1877.html#acrobatics" title="Re/PC/技能 (683d)">〈軽業〉</a>の技能判定に成功する；<b>効果</b> 使用者は代わりに大成功する。
+
+</div>
+<br>
+<div>
+　<b>起動―内力貯留／Reservers of Inner Strength</b> <span class="pf-act" role="img" title="フリーアクション" aria-label="フリーアクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M516 0L1024 509L509 1024L0 518Z M297 387L406 496L297 605L188 496Z M875 501L516 142L392 266L637 512L386 763L499 876Z"/></svg><span class="pf-act-txt">◇</span></span>（<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a>）；<b>頻度</b> 1日1回；<b>効果</b> 使用者は焦点化ポイントを1ポイント回復する。このポイントは練気呪文の発動にのみ使用できる。このターンの終了時までにこの焦点化ポイントを使用しない場合、今ポイントは失われる。
+
+</div>
+<br>
+<div>
+　<b>作成要件</b> 練気呪文を発動できる<a href="2088.html" title="Re/PC2/クラス/モンク (632d)">モンク</a>であること。
+
+</div>
+<h4 id="id_df9f37db" class="entry-h">サッシュ・オヴ・プロウエス <span class="en-name" lang="en">Sash of Prowess</span><span class="entry-right"><span class="entry-meta">アイテム10</span></span></h4>
+<div>
+<b>出典</b> <i>Player Core 2 310ページ</i>
+<br>
+<b>市価</b> 1,000 gp
+
+</div>
+<h4 id="id_0afc3941" class="entry-h">グレーター・サッシュ・オヴ・プロウエス <span class="en-name" lang="en">Sash of Prowess (Greater)</span><span class="entry-right"><span class="entry-meta">アイテム17</span></span></h4>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 310ページ</i>
+<br>
+<b>市価</b> 13,000 gp
+</div></div>
+
+<div>
+The item bonus to both skills is +3.
+
+</div>
+<h3 id="id_84258abb" class="entry-h"><a id="sanguine-pendant" class="anchor-alias"></a>サングィン・ペンダント <span class="en-name" lang="en">Sanguine Pendant</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3438" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム10～</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1865.html#id_7a29a9a5" data-tip="1865#id_7a29a9a5">焦点</a><a class="tchip tchip-link" href="1865.html#id_45e40ab0" data-tip="1865#id_45e40ab0">充填</a><a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 310ページ</i>
+<br>
+<b>使用方法</b> 着用；<b>バルク</b> ―
+</div></div>
+
+<div>
+　この透明な水晶のペンダントには、呪文を発動すると膨張および収縮するソーサラーの血の滴が含まれている。<i>サングィン・ペンダント</i>は特定のソーサラーの血脈に関連付けられており、その血脈のソーサラーのみがこのアイテムに充填できる。このアイテムは、その血脈の体系と一致する特性を得る。ペンダントは、両方の血脈技能に＋2のアイテム・ボーナスを与える。
+
+</div>
+<br>
+<div>
+　<b>起動―血の呼び声／Blood&#x27;s Call</b> <span class="pf-act" role="img" title="フリーアクション" aria-label="フリーアクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M516 0L1024 509L509 1024L0 518Z M297 387L406 496L297 605L188 496Z M875 501L516 142L392 266L637 512L386 763L499 876Z"/></svg><span class="pf-act-txt">◇</span></span>（<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a>）；<b>頻度</b> 1日1回；<b>効果</b> 使用者は焦点化ポイントを1ポイント得る。この焦点化ポイントは血脈呪文の発動にのみ使用できる。この焦点化ポイントをこのターンの終了時までに使用しないと、このポイントは失われる。
+
+</div>
+<br>
+<div>
+　<b>作成要件</b> 対応する血脈の<a href="2091.html" title="Re/PC2/クラス/ソーサラー (59d)">ソーサラー</a>であること。
+
+</div>
+<h4 id="id_9a0db6c9" class="entry-h">サングィン・ペンダント <span class="en-name" lang="en">Sanguine Pendant</span><span class="entry-right"><span class="entry-meta">アイテム10</span></span></h4>
+<div>
+<b>出典</b> <i>Player Core 2 310ページ</i>
+<br>
+<b>市価</b> 1,000 gp
+
+</div>
+<h4 id="id_5b901a59" class="entry-h">グレーター・サングィン・ペンダント <span class="en-name" lang="en">Sanguine Pendant (Greater)</span><span class="entry-right"><span class="entry-meta">アイテム17</span></span></h4>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 310ページ</i>
+<br>
+<b>市価</b> 13,000 gp
+</div></div>
+
+<div>
+　血脈技能へのアイテム・ボーナスは＋3。
+
+</div>
+<h3 id="id_da51798d" class="entry-h"><a id="berserker-s-cloak" class="anchor-alias"></a>バーサーカーズ・クローク <span class="en-name" lang="en">Berserker&#x27;s Cloak</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3432" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム12～</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1865.html#id_45e40ab0" data-tip="1865#id_45e40ab0">充填</a><a class="tchip tchip-link" href="1862.html#id_18618e99" data-tip="1862#id_18618e99">始原</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 310ページ</i>
+<br>
+<b>使用方法</b> 外套の着用；<b>バルク</b> 1
+</div></div>
+
+<div>
+　この熊の皮には、その強力なクリーチャーの頭部とむき出しの歯が含まれている。着用すると、このマントは使用者の頭と肩の周りに垂れ下がり、使用者に熊の獰猛さを吹き込む。“激怒”アクションを行うと、激怒している間、使用者に1d10の［刺突］ダメージを与える顎と1d6の［斬撃］ダメージを与え<a class="tchip tchip-link" href="1862.html#id_4a13f1ac" data-tip="1862#id_4a13f1ac">機敏</a>特性を持つ鉤爪が生える。
+
+</div>
+<br>
+<div>
+　この変形は<a class="tchip tchip-link" href="1862.html#id_81ba5e45" data-tip="1862#id_81ba5e45">部分変身</a>効果であり、顎と鉤爪はいずれも剛腕種の素手攻撃である。これらの攻撃に、使用者は<i><a href="2064.html#weapon-potency" title="Re/GMC/宝物庫/鎧と武装/武器のルーン (31d)">＋1ウェポン・ポテンシィ・ルーン</a></i>と<i><a href="2064.html#striking" title="Re/GMC/宝物庫/鎧と武装/武器のルーン (31d)">ストライキング・ルーン</a></i>の利益を得る（攻撃ロールに＋1のアイテム・ボーナスを得て、武器のダメージ・ダイスを1つ増やす）。
+
+</div>
+<br>
+<div>
+　動物の天性（バーバリアンを参照）と“獣の激怒”の天性能力を持つなら、これらの素手攻撃を得る代わりに、“獣の激怒”の天性能力による素手攻撃は<i><a href="2064.html#weapon-potency" title="Re/GMC/宝物庫/鎧と武装/武器のルーン (31d)">＋2ウェポン・ポテンシィ・ルーン</a></i>と<i><a href="2064.html#striking" title="Re/GMC/宝物庫/鎧と武装/武器のルーン (31d)">グレーター・ストライキング・ルーン</a></i>（攻撃ロールに＋2のアイテム・ボーナス、武器のダメージ・ダイスを2つ増す）の利益を得る。
+
+</div>
+<h4 id="id_85b0e7c2" class="entry-h">バーサーカーズ・クローク <span class="en-name" lang="en">Berserker&#x27;s Cloak</span><span class="entry-right"><span class="entry-meta">アイテム12</span></span></h4>
+<div>
+<b>出典</b> <i>Player Core 2 310ページ</i>
+<br>
+<b>市価</b> 2,000 gp
+<br>
+<b>バルク</b> 1
+
+</div>
+<h4 id="id_bd550b9e" class="entry-h">グレーター・バーサーカーズ・クローク <span class="en-name" lang="en">Berserker&#x27;s Cloak (Greater)</span><span class="entry-right"><span class="entry-meta">アイテム19</span></span></h4>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 310ページ</i>
+<br>
+<b>市価</b> 40,000 gp
+<br>
+<b>バルク</b> 1
+</div></div>
+
+<div>
+　使用者は<i><a href="2064.html#weapon-potency" title="Re/GMC/宝物庫/鎧と武装/武器のルーン (31d)">＋2ウェポン・ポテンシィ・ルーン</a></i>と<i><a href="2064.html#striking" title="Re/GMC/宝物庫/鎧と武装/武器のルーン (31d)">グレーター・ストライキング・ルーン</a></i>の利益を得る。使用者が動物の天性と“獣の激怒”の天性能力を持つなら、“獣の激怒”の本能能力による素手攻撃に<i><a href="2064.html#weapon-potency" title="Re/GMC/宝物庫/鎧と武装/武器のルーン (31d)">＋3ウェポン・ポテンシィ・ルーン</a></i>と<i><a href="2064.html#striking" title="Re/GMC/宝物庫/鎧と武装/武器のルーン (31d)">メジャー・ストライキング・ルーン</a></i>の利益を得る。
+
+</div>
+<h3 id="id_ebb883a2" class="entry-h"><a id="fire-jump-ring" class="anchor-alias"></a>ファイアージャンプ・リング <span class="en-name" lang="en">Fire-Jump Ring</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3433" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム10</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_cb78fc7d" data-tip="1862#id_cb78fc7d">火炎</a><a class="tchip tchip-link" href="1865.html#id_45e40ab0" data-tip="1865#id_45e40ab0">充填</a><a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a><a class="tchip tchip-link" href="1862.html#id_f8cd61f0" data-tip="1862#id_f8cd61f0">瞬間移動</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 310ページ</i>
+<br>
+<b>市価</b> 940 gp
+<br>
+<b>使用方法</b> 着用
+</div></div>
+
+<div>
+　この暗赤色の指輪は灰の紋章が彫られ、かすかに煙の臭いがする。
+
+</div>
+<br>
+<div>
+　<b>起動―火炎の跳躍／Fire Jump</b> <span class="pf-act" role="img" title="2アクション" aria-label="2アクション"><svg viewBox="0 0 1600 1024" aria-hidden="true" focusable="false"><path d="M183 329L366 512L183 695L0 512ZM1018 512L507 1L261 248L525 512L261 776L507 1023ZM1600 504L1152 56L935 272L1167 504L935 736L1152 953Z"/></svg><span class="pf-act-txt">◆◆</span></span>（<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a>、<a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a>、<a class="tchip tchip-link" href="1862.html#id_f8cd61f0" data-tip="1862#id_f8cd61f0">瞬間移動</a>）；<b>頻度</b> 1日1回；<b>効果</b> 使用者は自分を覆うだけの大きさの炎（魔法の炎でも良い）の中へと“歩行”（適切な移動速度があるなら“穴掘り”あるいは“飛行”でもよい）する。使用者は炎の中に消え、その炎からダメージを受けない。使用者は100フィート以内にある、自分を消すことのできるだけの大きさの炎を全て感知し、使用者はそれらの炎のいずれか、今いる炎の中、今いる炎に隣接したマスのいずれかから再登場する。炎の中で移動を終了すると、炎は通常通り使用者に効果を及ぼす。
+
+</div>
+<h3 id="id_a8e6c244" class="entry-h"><a id="prognostic-veil" class="anchor-alias"></a>プログノスティック・ヴェイル <span class="en-name" lang="en">Prognostic Veil</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3436" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム10～</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_45c0dea0" data-tip="1862#id_45c0dea0">信仰</a><a class="tchip tchip-link" href="1865.html#id_7a29a9a5" data-tip="1865#id_7a29a9a5">焦点</a><a class="tchip tchip-link" href="1865.html#id_45e40ab0" data-tip="1865#id_45e40ab0">充填</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 310ページ</i>
+<br>
+<b>使用方法</b> 仮面の着用；<b>バルク</b> ―
+</div></div>
+
+<div>
+　このガーゼのような紫色のベールには、神聖な意味合いの印が刺繍されている。使用者の呪いが悪化するにつれて、ベールは目に見えない風によって波打つ。使用者は<a href="1877.html#religion" title="Re/PC/技能 (683d)">〈宗教〉</a>判定に＋2のアイテム・ボーナスを得る。
+
+</div>
+<br>
+<div>
+　<b>起動―未来の追憶／Remember the Future</b> <span class="pf-act" role="img" title="フリーアクション" aria-label="フリーアクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M516 0L1024 509L509 1024L0 518Z M297 387L406 496L297 605L188 496Z M875 501L516 142L392 266L637 512L386 763L499 876Z"/></svg><span class="pf-act-txt">◇</span></span>（<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a>）；<b>頻度</b> 1日1回；<b>効果</b> 使用者は焦点化ポイントを1ポイント得る。この焦点化ポイントは啓示呪文の発動にのみ使用できる。この焦点化ポイントをこのターンの終了時までに使用しなかった場合、このポイントは失われる。
+
+</div>
+<br>
+<div>
+　<b>起動――運命の糸車／Twist the Skeins of Fate</b> <span class="pf-act" role="img" title="リアクション" aria-label="リアクション"><svg viewBox="0 0 1035 1024" aria-hidden="true" focusable="false"><path d="M1013 377Q990 306 931 249Q871 192 788 155Q704 118 603 105Q502 91 396 106Q321 117 256 141Q191 165 140 199Q89 233 53 276Q17 318 0 365Q21 339 50 317Q79 294 115 276Q150 258 191 245Q233 232 279 225Q364 213 445 224Q526 235 594 264Q661 294 709 340Q757 386 775 443Q793 501 777 556Q760 611 717 657Q673 702 605 735Q538 767 453 779Q425 783 398 784Q370 786 343 785Q406 799 475 802Q543 805 612 795Q718 780 802 739Q886 699 940 642Q994 586 1015 517Q1035 449 1013 377Z"/><path d="M152 823L641 926L532 777L588 562Z"/></svg><span class="pf-act-txt">↻</span></span>（<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a>）；<b>頻度</b> 1日1回；<b>トリガー</b> 30フィート以内にいる味方1体がセーヴィング・スローを試みようとする；<b>必要条件</b> 君は<a href="2089.html#cursebound" title="Re/PC2/クラス/オラクル (59d)">呪縛状態</a>である；<b>効果</b> 味方はこのセーヴィング・スローに、君の<a href="2089.html#cursebound" title="Re/PC2/クラス/オラクル (59d)">呪縛状態</a>値に等しい状態ボーナスを得る。
+
+</div>
+<br>
+<div>
+　<b>作成要件</b> <a href="2089.html" title="Re/PC2/クラス/オラクル (59d)">オラクル</a>であること。
+
+</div>
+<h4 id="id_867d87ba" class="entry-h">プログノスティック・ヴェイル <span class="en-name" lang="en">Prognostic Veil</span><span class="entry-right"><span class="entry-meta">アイテム10</span></span></h4>
+<div>
+<b>出典</b> <i>Player Core 2 310ページ</i>
+<br>
+<b>市価</b> 1,000 gp
+
+</div>
+<h4 id="id_f56fd7a0" class="entry-h">グレーター・プログノスティック・ヴェイル <span class="en-name" lang="en">Prognostic Veil (Greater)</span><span class="entry-right"><span class="entry-meta">アイテム18</span></span></h4>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 310ページ</i>
+<br>
+<b>市価</b> 21,000 gp
+</div></div>
+
+<div>
+　<a href="1877.html#religion" title="Re/PC/技能 (683d)">〈宗教〉</a>判定へのアイテム・ボーナスは＋3。君は“運命の糸車”を攻撃ロールあるいはセーヴィング・スローに使用できる。
+
+</div>
+<h3 id="id_1cf03ec3" class="entry-h"><a id="helm-of-zeal" class="anchor-alias"></a>ヘルム・オヴ・ジール <span class="en-name" lang="en">Helm of Zeal</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3435" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム11～</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_45c0dea0" data-tip="1862#id_45c0dea0">信仰</a><a class="tchip tchip-link" href="1865.html#id_7a29a9a5" data-tip="1865#id_7a29a9a5">焦点</a><a class="tchip tchip-link" href="1865.html#id_45e40ab0" data-tip="1865#id_45e40ab0">充填</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 310ページ</i>
+<br>
+<b>使用方法</b> 帽子の着用；<b>バルク</b> 軽
+</div></div>
+
+<div>
+　この精巧な兜には、兜が作られたときに選択した神格の宗教印が飾られている。使用者はその神格の信仰技能に＋2のアイテム・ボーナスを得る。
+
+</div>
+<br>
+<div>
+　<b>起動―大義への集結／Rally to the Cause</b> <span class="pf-act" role="img" title="フリーアクション" aria-label="フリーアクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M516 0L1024 509L509 1024L0 518Z M297 387L406 496L297 605L188 496Z M875 501L516 142L392 266L637 512L386 763L499 876Z"/></svg><span class="pf-act-txt">◇</span></span>（<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a>）；<b>頻度</b> 1日1回；<b>効果</b> 使用者は焦点化ポイントを1ポイント得る。この焦点化ポイントは祈祷呪文の発動にのみ使用できる。この焦点化ポイントをこのターンの終了時までに使用しなかった場合、このポイントは失われる。
+
+</div>
+<br>
+<div>
+　<b>起動―熱烈なる信仰／Divine Fervor</b> <span class="pf-act" role="img" title="リアクション" aria-label="リアクション"><svg viewBox="0 0 1035 1024" aria-hidden="true" focusable="false"><path d="M1013 377Q990 306 931 249Q871 192 788 155Q704 118 603 105Q502 91 396 106Q321 117 256 141Q191 165 140 199Q89 233 53 276Q17 318 0 365Q21 339 50 317Q79 294 115 276Q150 258 191 245Q233 232 279 225Q364 213 445 224Q526 235 594 264Q661 294 709 340Q757 386 775 443Q793 501 777 556Q760 611 717 657Q673 702 605 735Q538 767 453 779Q425 783 398 784Q370 786 343 785Q406 799 475 802Q543 805 612 795Q718 780 802 739Q886 699 940 642Q994 586 1015 517Q1035 449 1013 377Z"/><path d="M152 823L641 926L532 777L588 562Z"/></svg><span class="pf-act-txt">↻</span></span>（<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a>）；<b>頻度</b> 1日1回；<b>トリガー</b> 君が今まさにチャンピオンの即応を使用した；<b>効果</b> 使用者は、チャンピオンの即応にのみ使用できる追加のリアクションを1つ得る。次の君のターンの開始時までに使用しなかった場合、、このリアクションは失なわれる。
+
+</div>
+<br>
+<div>
+　<b>作成要件</b> この兜が表す神格の<a href="2084.html" title="Re/PC2/クラス/チャンピオン (227d)">チャンピオン</a>であること。
+
+</div>
+<h4 id="id_860fad36" class="entry-h">ヘルム・オヴ・ジール <span class="en-name" lang="en">Helm of Zeal</span><span class="entry-right"><span class="entry-meta">アイテム11</span></span></h4>
+<div>
+<b>出典</b> <i>Player Core 2 310ページ</i>
+<br>
+<b>市価</b> 1,250 gp
+<br>
+<b>バルク</b> 軽
+
+</div>
+<h4 id="id_b1856269" class="entry-h">グレーター・ヘルム・オヴ・ジール <span class="en-name" lang="en">Helm of Zeal (Greater)</span><span class="entry-right"><span class="entry-meta">アイテム18</span></span></h4>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 310ページ</i>
+<br>
+<b>市価</b> 21,000 gp
+<br>
+<b>バルク</b> 軽
+</div></div>
+
+<div>
+The item bonus to the deity&#x27;s Divine Skill is +3. You can activate Divine Fervor once per hour.
+
+</div>
+<h3 id="id_2e4be359" class="entry-h"><a id="ring-of-maniacal-devices" class="anchor-alias"></a>リング・オヴ・マナイカル・デヴァイセズ <span class="en-name" lang="en">Ring of Maniacal Devices</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3437" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム11～</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1865.html#id_45e40ab0" data-tip="1865#id_45e40ab0">充填</a><a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 310ページ</i>
+<br>
+<b>使用方法</b> 着用；<b>バルク</b> ―
+</div></div>
+
+<div>
+　この魔法の指輪は単なるくすんだ真鍮製だが、あらゆる種類の罠や装置に対する好奇心を高めてくれる。“扱う”アクションにより、使用者はこの指輪から盗賊道具を取り出すことができる。この道具は使用者の手の中に現れ、使用者の手から離れると指輪に収納される。それらの道具は使用者に、“装置無力化”と“解錠”のための<a href="1877.html#thievery" title="Re/PC/技能 (683d)">〈盗賊〉</a>判定に＋2のアイテム・ボーナスを与える。また、指輪の洞察力によって、使用者は罠や仕掛けの“作成”と“修理”のための<a href="1877.html#crafting" title="Re/PC/技能 (683d)">〈製作〉</a>判定に同じボーナスを得る。
+
+</div>
+<hr>
+<div>
+<b>起動―火球の罠／Fireball Trap</b> 10分（<a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a>）；<b>頻度</b> 1日1回；<b>効果</b> 使用者は<i><a href="1999.html#fireball" title="Re/PC/呪文/呪文 (786d)">ファイアーボール</a></i>を内包する<i><a href="1985.html#rune-trap" title="Re/PC/呪文/儀式/儀式 (820d)">ルーン・トラップ</a></i>儀式の効果を作り出す。複数の指輪を持っていても、<i>リング・オヴ・マナイカル・デヴァイセズ</i>による罠のルーンは一度に1つだけ有効にでき、指輪への充填を失うとルーンは消滅する。
+
+</div>
+<h4 id="id_0c00b470" class="entry-h">リング・オヴ・マナイカル・デヴァイセズ <span class="en-name" lang="en">Ring of Maniacal Devices</span><span class="entry-right"><span class="entry-meta">アイテム11</span></span></h4>
+<div>
+<b>出典</b> <i>Player Core 2 310ページ</i>
+<br>
+<b>市価</b> 1,175 gp
+
+</div>
+<h4 id="id_8c7c692d" class="entry-h">グレーター・リング・オヴ・マナイカル・デヴァイセズ <span class="en-name" lang="en">Ring of Maniacal Devices (Greater)</span><span class="entry-right"><span class="entry-meta">アイテム18</span></span></h4>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 310ページ</i>
+<br>
+<b>市価</b> 21,000 gp
+</div></div>
+
+<div>
+　指輪は＋3のボーナスを与える。起動すると、7ランクの<i><a href="1999.html#howling-blizzard" title="Re/PC/呪文/呪文 (786d)">ハウリング・ブリザード</a></i>もしくは7ランクの<i><a href="1999.html#fireball" title="Re/PC/呪文/呪文 (786d)">ファイアーボール</a></i>のいずれか1つ（使用者が選択する）が内包する<i><a href="1985.html#rune-trap" title="Re/PC/呪文/儀式/儀式 (820d)">ルーン・トラップ</a></i>儀式の効果を作り出す。
+</div>
+                                
+                            </div></main>
+<footer class="site-footer">p2rdj オフライン版／<a href="../license.html">出典・ライセンス</a>／データ取得日: 2026-12-18／版: p2rdj-offline-2026-12-18</footer>
+</div></div><button id="toc-tab" type="button" aria-expanded="false" aria-controls="outline-panel">TOC</button><nav class="outline-panel" id="outline-panel" aria-label="ページ内見出し"><div class="outline-head"><span class="outline-title">Re/PC2/装備品/着用アイテム</span><button id="outline-close" type="button" aria-label="ページ内見出しを閉じる">×</button></div><ul><li class="lvl2"><a href="#id_7c21dd61">着用アイテム（Worn Items）</a></li><li class="lvl3"><a href="#id_aee3bfc6">アルケミスト・ゴーグルズ（Alchemist Goggles）</a></li><li class="lvl4"><a href="#id_1692c857">アルケミスト・ゴーグルズ（Alchemist Goggles）</a></li><li class="lvl4"><a href="#id_94150a57">グレーター・アルケミスト・ゴーグルズ（Alchemist Goggles (Greater)）</a></li><li class="lvl4"><a href="#id_a4bf0052">メジャー・アルケミスト・ゴーグルズ（Alchemist Goggles (Major)）</a></li><li class="lvl3"><a href="#id_b02c8479">ガイズ・オヴ・スマーキング・デヴィル（Mask of the Banshee）</a></li><li class="lvl4"><a href="#id_e7d7a3c2">ガイズ・オヴ・スマーキング・デヴィル（Guise of Smirking Devil）</a></li><li class="lvl4"><a href="#id_a412d6a4">グレーター・ガイズ・オヴ・スマーキング・デヴィル（Guise of Smirking Devil）</a></li><li class="lvl3"><a href="#id_16c4bef0">サッシュ・オヴ・プロウエス（Sash of Prowess）</a></li><li class="lvl4"><a href="#id_df9f37db">サッシュ・オヴ・プロウエス（Sash of Prowess）</a></li><li class="lvl4"><a href="#id_0afc3941">グレーター・サッシュ・オヴ・プロウエス（Sash of Prowess (Greater)）</a></li><li class="lvl3"><a href="#id_84258abb">サングィン・ペンダント（Sanguine Pendant）</a></li><li class="lvl4"><a href="#id_9a0db6c9">サングィン・ペンダント（Sanguine Pendant）</a></li><li class="lvl4"><a href="#id_5b901a59">グレーター・サングィン・ペンダント（Sanguine Pendant (Greater)）</a></li><li class="lvl3"><a href="#id_da51798d">バーサーカーズ・クローク（Berserker&#x27;s Cloak）</a></li><li class="lvl4"><a href="#id_85b0e7c2">バーサーカーズ・クローク（Berserker&#x27;s Cloak）</a></li><li class="lvl4"><a href="#id_bd550b9e">グレーター・バーサーカーズ・クローク（Berserker&#x27;s Cloak (Greater)）</a></li><li class="lvl3"><a href="#id_ebb883a2">ファイアージャンプ・リング（Fire-Jump Ring）</a></li><li class="lvl3"><a href="#id_a8e6c244">プログノスティック・ヴェイル（Prognostic Veil）</a></li><li class="lvl4"><a href="#id_867d87ba">プログノスティック・ヴェイル（Prognostic Veil）</a></li><li class="lvl4"><a href="#id_f56fd7a0">グレーター・プログノスティック・ヴェイル（Prognostic Veil (Greater)）</a></li><li class="lvl3"><a href="#id_1cf03ec3">ヘルム・オヴ・ジール（Helm of Zeal）</a></li><li class="lvl4"><a href="#id_860fad36">ヘルム・オヴ・ジール（Helm of Zeal）</a></li><li class="lvl4"><a href="#id_b1856269">グレーター・ヘルム・オヴ・ジール（Helm of Zeal (Greater)）</a></li><li class="lvl3"><a href="#id_2e4be359">リング・オヴ・マナイカル・デヴァイセズ（Ring of Maniacal Devices）</a></li><li class="lvl4"><a href="#id_0c00b470">リング・オヴ・マナイカル・デヴァイセズ（Ring of Maniacal Devices）</a></li><li class="lvl4"><a href="#id_8c7c692d">グレーター・リング・オヴ・マナイカル・デヴァイセズ（Ring of Maniacal Devices (Greater)）</a></li></ul></nav></body></html>

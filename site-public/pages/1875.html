@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re/PC/相棒</title><link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/custom.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate icon" type="image/png" href="../assets/favicon.png">
+<script>window.P2RDJ_BASE="../";</script>
+<script src="../assets/common.js"></script>
+<script src="../assets/toc.js"></script></head><body>
+<header class="utility-bar"><a class="util-home" href="../index.html">p2rdj オフライン版</a>
+<nav><a href="../splash-index.html">見出し検索</a><a href="../search.html">全文検索</a>
+<a href="../subject-index.html">目的別索引</a><a href="../glossary.html">対訳表</a><a href="../index.html">総目次</a>
+<a href="../license.html">出典・ライセンス</a></nav>
+<span class="util-actions"><button id="toc-toggle" type="button">目次を開く</button>
+<button id="theme" type="button">明暗</button></span></header>
+<div class="layout">
+<aside class="sidebar"><form class="side-search" id="side-search-form" role="search"><input id="side-q" type="search" placeholder="見出し検索" autocomplete="off" aria-label="見出し検索"><div class="side-q-list" id="side-q-list"></div></form><div class="side-tabs"><a href="../search.html">全文検索</a><a href="../subject-index.html">目的別索引</a></div><p class="sidebar-title">目次</p><div id="toc-tree"><noscript><p class="muted">目次ツリーの表示にはJavaScriptが必要です。<a href="../index.html">総目次</a>をご覧ください。</p></noscript></div></aside>
+<div class="content"><nav class="breadcrumbs" aria-label="パンくず"><a href="../index.html">p2rdj オフライン版</a> — <a href="../index.html#toc-Re-PC">Player Core</a> § <span aria-current="page">相棒</span></nav><main><h1>Re/PC/相棒</h1><p class="meta">出典: <a class="external" href="https://w.atwiki.jp/p2rdj/pages/1875.html">https://w.atwiki.jp/p2rdj/pages/1875.html</a> ／ 更新: 2026年03月21日 21:51</p><div class="atwiki-contents" id="wikibody">
+                                <h2 id="id_ad89b9d4" class="entry-h"><a id="companions" class="anchor-alias"></a>相棒 <span class="en-name" lang="en">Companions</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2112" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 206ページ</i>
+<br>
+　冒険者の中には<a href="#animal-companions">動物の相棒</a>や<a href="#familiars">使い魔</a>として知られる忠実な仲間とともに旅をするものもいる。<a href="#animal-companions">動物の相棒</a>は<a href="#young-animal-companions">若年の動物</a>としてゲームを開始するが、君のレベル上昇に従い印象的な肉体能力を備えていく。<a href="#familiars">使い魔</a>は君と魔法的な絆を共有する。
+
+</div>
+<br>
+<div>
+　動物の相棒と使い魔は特定のクラスやクラス特技による特別な利益である。クラスにかかわらず単にペットが欲しい場合、<a href="1878.html#pet" title="Re/PC/特技 (952d)">《ペット》</a>特技（259ページ）を得ることで実現できる。君は使い魔あるいはペットのいずれかを持つことができるが、両方を持つことはできない。動物の相棒は幾分異なる形で機能するため、動物の相棒を持ちながら、使い魔あるいはペットのいずれかを持つことはできる。
+
+</div>
+<h3 id="id_30a3f105" class="entry-h"><a id="animal-companions" class="anchor-alias"></a>動物の相棒 <span class="en-name" lang="en">Animal Companions</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2113" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 206ページ</i>
+<br>
+　動物の相棒は、君の命令に従う忠実な仲間だ。動物の相棒は<a class="tchip tchip-link" href="1862.html#id_1bff2ddb" data-tip="1862#id_1bff2ddb">動物</a>と<a class="tchip tchip-link" href="1862.html#id_2fcf4b7a" data-tip="1862#id_2fcf4b7a">手下</a>の特性を持ち、君が“動物に命令する”アクションを使用して命令すると、君のターン中に2アクションを得る。通常の“動物に命令する”を置き換えるもので、このときに君は<a href="1877.html#nature" title="Re/PC/技能 (686d)">〈自然〉</a>判定を試みる必要はない。君の相棒が死亡すると、君は余暇を1週間費やすことで、コストを支払うことなく新しい相棒を得ることができる。同時に動物の相棒を得られるのは1体だけだ。
+
+</div>
+<h3 id="id_c3a4c894" class="entry-h"><a id="young-animal-companions" class="anchor-alias"></a>若年の動物の相棒 <span class="en-name" lang="en">Young Animal Companions</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2114" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 206ページ</i>
+<br>
+　以下に示すのは、若年の動物の相棒の基本データである。若年の動物の相棒はほとんどのキャラクターが得る最初の動物の相棒だ。君はこれらのデータを、選択した動物の種別に従って調整する。動物の相棒はその修正値とDCを君と同じように計算するが、異なる点が1つある。動物の相棒が利益を得られるアイテム・ボーナスは、移動速度とACに対するものだけだ（そしてACへの最大アイテム・ボーナスは＋3である）。211ページに記載のとおり、君がレベルを得るに従い、君は動物の相棒をより強力にするさらなる調整を行うかもしれない。
+
+</div>
+<br>
+<div>
+　動物の相棒の開始時のデータは以下の通り。
+<br>
+　<b>レベル</b>：動物の相棒のレベルは君のレベルに等しい。
+<br>
+　<b>習熟</b>：習熟ボーナスを計算する際、君の動物の相棒は君のレベルを使用する。動物の相棒は素手攻撃、鎧無し防御、バーディング（動物用の鎧の種別）、全てのセーヴィング・スロー、知覚、<a href="1877.html#athletics" title="Re/PC/技能 (686d)">〈運動〉</a>、<a href="1877.html#acrobatics" title="Re/PC/技能 (686d)">〈軽業〉</a>を修得にする。たとえ適切な技能の修得であったとしても、動物の相棒は高い【知力】を必要とする能力、例えば“強制”や“解読”のような能力を使用できない。ただし、それらを行えるようにする<a href="#specialized-animal-companions">専門化</a>がなされていれば行える。
+<br>
+　<b>能力修正値</b>：動物の相棒はそのデータに記載された能力修正値でゲームを開始する。
+<br>
+　<b>ヒット・ポイント</b>：動物の相棒はその種別から種族ヒット・ポイントを得る。加えて、君のレベル毎に6＋相棒の【耐久力】修正値に等しいヒット・ポイントを加算する。
+
+</div>
+<h3 id="id_a3c3a315" class="entry-h"><a id="companion-types" class="anchor-alias"></a>相棒種別 <span class="en-name" lang="en">Companion Types</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2115" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 206ページ</i>
+<br>
+　君が選択した動物種は相棒の種別と呼ばれる。各相棒種別には以下のような固有のデータがある。
+<br>
+　<b>サイズ</b> 相棒のサイズ
+<br>
+　<b>素手攻撃</b> 相棒の素手攻撃1つ以上と、それぞれの特性とダメージ
+<br>
+　<b>能力修正値</b> 開始時の能力修正値
+<br>
+　<b>ヒット・ポイント</b> 相棒の種族ヒット・ポイント
+<br>
+　<b>技能</b> 相棒が持つ追加の修得技能
+<br>
+　<b>感覚</b> 相棒が持つ特別な感覚
+<br>
+　<b>移動速度</b> 相棒の移動速度
+<br>
+　<b>特殊</b> 存在する場合、相棒が持つ特殊能力。乗騎として振る舞えるか、といったことが記載されている。
+<br>
+　<b>支援による利益</b> <a href="#support">“支援”</a>アクション（後述）を使用するように“動物に命令する”ことで得られる特別な利益
+<br>
+　<b>高度技</b> 相棒が<a href="#nimble-animal-companion">機敏な動物の相棒</a>あるいは<a href="#savage-animal-companion">獰猛な動物の相棒</a>になったときに使用方法を身につける相棒の強力な新アクション
+
+</div>
+
+
+
+<h3 id="id_66bef86f" class="entry-h"><a id="companion-advancement" class="anchor-alias"></a>相棒の成長 <span class="en-name" lang="en">Companion Advancement</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2116" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 211ページ</i>
+<br>
+　通常はクラス特技を選択することで、君は相棒を成長させることができる。通常、君は若年の動物の相棒を成体の動物の相棒に、成体の動物の相棒を機敏な動物の相棒あるいは獰猛な動物の相棒に、機敏な動物の相棒あるいは獰猛な動物の相棒を専門化した動物の相棒に成長させることができる。
+
+</div>
+<h4 id="id_6c1750f3" class="entry-h"><a id="mature-animal-companions" class="anchor-alias"></a>成体の動物の相棒 <span class="en-name" lang="en">Mature Animal Companions</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2117" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 211ページ</i>
+<br>
+　若年の動物の相棒が成体の動物の相棒に成長すると、
+
+</div>
+<ul><li> 相棒が中型あるいはそれより小さい場合、サイズ段階が1段階大きくなる。</li>
+<li> 【筋力】、【敏捷力】、【耐久力】、【判断力】修正値が1ずつ増加する。</li>
+<li> 知覚と全てのセーヴィング・スローの習熟ランクは熟練へと向上する。<a href="1877.html#intimidation" title="Re/PC/技能 (686d)">〈威圧〉</a>、<a href="1877.html#stealth" title="Re/PC/技能 (686d)">〈隠密〉</a>、<a href="1877.html#survival" title="Re/PC/技能 (686d)">〈生存〉</a>の習熟ランクは修得に向上する。その種別によってこれらの技能の1つが既に修得であったなら、その技能の習熟ランクを熟練に向上させる。</li>
+<li> 素手攻撃ダメージのダイス数を1つから2つに（例えば1d8から2d8に）増加する。</li></ul>
+<h4 id="id_d4ebfb4a" class="entry-h"><a id="nimble-animal-companions" class="anchor-alias"></a>俊敏な動物の相棒 <span class="en-name" lang="en">Nimble Animal Companions</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2118" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 211ページ</i>
+<br>
+　成体の動物の相棒が俊敏な動物の相棒に成長すると、
+
+</div>
+<ul><li> 【敏捷力】修正値が2、【筋力】、【耐久力】、【判断力】修正値が1ずつ増加する。</li>
+<li> <a href="1877.html#acrobatics" title="Re/PC/技能 (686d)">〈軽業〉</a>の習熟ランクを熟練へと向上させる。</li>
+<li> 素手攻撃で追加で2ダメージを与えるようになる。抵抗を無視する目的において、その攻撃は<a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a>となる。</li>
+<li> その種別に対応した高度技を身につける。</li></ul>
+<h4 id="id_4603463a" class="entry-h"><a id="savage-animal-companions" class="anchor-alias"></a>獰猛な動物の相棒 <span class="en-name" lang="en">Savage Animal Companions</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2119" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 211ページ</i>
+<br>
+　成体の動物の相棒が獰猛な動物の相棒に成長すると、
+
+</div>
+<ul><li> 相棒が中型あるいはそれより小さい場合、サイズ段階が1段階大きくなる。</li>
+<li> 【筋力】修正値が2、【敏捷力】、【耐久力】、【判断力】修正値が1ずつ増加する。</li>
+<li> <a href="1877.html#athletics" title="Re/PC/技能 (686d)">〈運動〉</a>の習熟ランクを熟練へと向上させる。</li>
+<li> 素手攻撃で追加で3ダメージを与えるようになる。抵抗を無視する目的において、その攻撃は<a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a>となる。</li>
+<li> その種別に対応した高度技を身につける。</li></ul>
+<h4 id="id_d9a60272" class="entry-h"><a id="specialized-animal-companions" class="anchor-alias"></a>専門化された動物の相棒 <span class="en-name" lang="en">Specialized Animal Companions</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2120" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 211ページ</i>
+<br>
+　専門化された動物の相棒はより高い知性を有し、通常より複雑な振る舞いを行うようになる。動物が専門化を初めて得た時、相棒は追加で以下の利益を得る。
+
+</div>
+<ul><li> 素手攻撃の習熟ランクを熟練へと向上させる。</li>
+<li> セーヴィング・スローと知覚における習熟ランクを達人へと向上させる。</li>
+<li> 【敏捷力】修正値を1、【知力】修正値を2だけ増加させる。</li>
+<li> 素手攻撃のダメージはダイス2つからダイス3つへと増加し、素手攻撃への追加ダメージは2から4、あるいは3から6へと増加する。</li>
+<li> 専門家に記載された追加の利益を得る。</li></ul>
+<div>
+　<a href="#ambusher" id="ambusher"></a><b>奇襲兵／Ambusher</b>：相棒の自然環境では、現在<a href="1922.html#observed" title="Re/PC/状態 (230d)">可視状態</a>であっても“忍び歩き”アクションを使用できる。相棒の<a href="1877.html#stealth" title="Re/PC/技能 (686d)">〈隠密〉</a>への習熟ランクは熟練へと向上し（既に種別によって熟練になっている場合、達人となり）、【敏捷力】修正値は1だけ増加する。相棒の鎧無し防御に対する習熟ランクは熟練になる。
+
+</div>
+<br>
+<div>
+　<a href="#bully" id="bully"></a><b>暴威／Bully</b>：君の相棒は支配力を誇示して敵を恐怖に陥れ、戦場でそれらを追いやる。相棒の<a href="1877.html#intimidation" title="Re/PC/技能 (686d)">〈威圧〉</a>と<a href="1877.html#athletics" title="Re/PC/技能 (686d)">〈運動〉</a>の習熟ランクは熟練（種別によって既に熟練である場合は達人）になり、【筋力】修正値は1だけ、【魅力】修正値は3だけ増加する。
+
+</div>
+<br>
+<div>
+　<a href="#daredevil" id="daredevil"></a><b>命知らず／Daredevil</b>：君の相棒は優雅な跳躍で飛び込んで戦いに参加する。相棒は隙隠しの能力を得る。これにより、相棒は<a href="1922.html#hidden" title="Re/PC/状態 (230d)">隠れた状態</a>、<a href="1922.html#undetected" title="Re/PC/状態 (230d)">未探知状態</a>、挟撃しているクリーチャーに対して<a href="1922.html#off-guard" title="Re/PC/状態 (230d)">立ちすくみ状態</a>にならない（ただし、それらのクリーチャーが君よりレベルが高い場合は<a href="1922.html#off-guard" title="Re/PC/状態 (230d)">立ちすくみ状態</a>になる）。相棒の<a href="1877.html#acrobatics" title="Re/PC/技能 (686d)">〈軽業〉</a>における習熟ランクは達人となり、【敏捷力】修正値は1だけ増加する。相棒の鎧無し防御に対する習熟ランクは熟練になる。
+
+</div>
+<br>
+<div>
+　<a href="#racer" id="racer"></a><b>速足／Racer</b>：君の相棒は足が速い。相棒は移動速度、水泳移動速度、飛行移動速度のいずれか1つ（君が選択する）に＋10フィートの状態ボーナスを得る。頑健セーヴの習熟ランクは伝説へと向上し、【耐久力】修正値は1だけ増加する。
+
+</div>
+<br>
+<div>
+　<a href="#tracker" id="tracker"></a><b>追跡者／Tracker</b>：君の相棒は驚異的な追跡能力を持つ。相棒は追跡中に通常の移動速度で移動できる。相棒の<a href="1877.html#survival" title="Re/PC/技能 (686d)">〈生存〉</a>における習熟ランクは熟練へと向上する（既に種別によって熟練であれば、達人となる）。加えて、相棒の【判断力】修正値は1だけ増加する。
+
+</div>
+<br>
+<div>
+　<a href="#wrecker" id="wrecker"></a><b>解体屋／Wrecker</b>：君の相棒は物を壊す。相棒のすで攻撃は物体の硬度を半分だけ無視する。相棒の<a href="1877.html#athletics" title="Re/PC/技能 (686d)">〈運動〉</a>における習熟ランクは達人へと向上し、その【筋力】修正値は1だけ増加する。
+
+</div>
+<h2 id="id_bb2a5a74" class="entry-h"><a id="animal-companion-list" class="anchor-alias"></a>動物の相棒の一覧 <span class="en-name" lang="en">Animal Companion List</span><a class="aon" href="https://2e.aonprd.com/AnimalCompanions.aspx" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+
+<div class="plugin_include"><h3 id="id_8f4949b9" class="entry-h"><a id="arboreal-sapling" class="anchor-alias"></a>アーボリアル・サップリング <span class="en-name" lang="en">Arboreal Sapling</span><a class="aon" href="https://2e.aonprd.com/AnimalCompanions.aspx?ID=67" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_099fc0ec" data-tip="1862#id_099fc0ec">植物</a>
+</div></div>
+
+<div>
+<b>出典</b> <i>Player Core 206ページ</i>
+<br>
+　君の相棒は歩く木であり、偉大なアーボリアル・ウォーデンやアーボリアル・リージェントのいとこである。アーボルアル・サップリングは<a class="tchip tchip-link" href="1862.html#id_1bff2ddb" data-tip="1862#id_1bff2ddb">動物</a>ではなく<a class="tchip tchip-link" href="1862.html#id_099fc0ec" data-tip="1862#id_099fc0ec">植物</a>の特性を持つが、それ以外の点では動物の相棒として通常通り機能する。彼らは通常、<a href="1953.html#leaf" title="Re/PC/クラス/ドルイド (68d)">葉の円環</a>の一員でもある<a href="1953.html#animal" title="Re/PC/クラス/ドルイド (68d)">動物の円環</a>のドルイドが選択する。
+<br>
+<b>使用権</b> 君が<a href="1953.html#leaf" title="Re/PC/クラス/ドルイド (68d)">葉の円環</a>の一員である。
+<br>
+<b>サイズ</b> 小型
+<br>
+<b>近接</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> 枝、<b>ダメージ</b> 1d8［殴打］
+<br>
+<b>【筋】</b>＋3、<b>【敏】</b>＋1、<b>【耐】</b>＋2、<b>【知】</b>－4、<b>【判】</b>＋2、<b>【魅】</b>±0
+<br>
+<b>ヒット・ポイント</b> 8
+<br>
+<b>技能</b> <a href="1877.html#stealth" title="Re/PC/技能 (691d)">〈隠密〉</a>
+<br>
+<b>感覚</b> 夜目
+<br>
+<b>移動速度</b> 25フィート
+<br>
+<b>支援の利益</b> アーボルアル・サップリングは敵の周囲に根を張り、敵の動きを妨げる。次の君のターンの開始時までに、君がアーボルアル・サップリングの間合い内にいるクリーチャーに攻撃を命中させてダメージを与えたなら、そのクリーチャーがダメージを受けた後に侵入する最初のマスは移動困難地形になる。
+<br>
+<b>高度技</b> <a href="#throw-rock">“岩投げ”</a>
+
+</div>
+<h4 id="id_1cac08f2" class="entry-h"><a id="throw-rock" class="anchor-alias"></a>“岩投げ” <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Throw Rock</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2272" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 206ページ</i>
+</div></div>
+
+<div>
+　アーボルアル・サップリングは間合い内にある岩を1つ拾い上げる、あるいは収納していた岩を1つ取り出すために“扱う”し、その後岩による遠隔“打撃”としてそれを投擲する。この“打撃”は射程単位30フィートを持ち、基本ダメージとして1d6の［殴打］ダメージを与える。このダメージはアーボリアル・サップリングが<a href="#mature-animal-companions">成体の動物の相棒</a>なら2d6、<a href="#specialized-animal-companions">専門化された動物の相棒</a>なら3d6になる。
+
+</div>
+<h3 id="id_7bbd61fb" class="entry-h"><a id="wolf" class="anchor-alias"></a>ウルフ <span class="en-name" lang="en">Wolf</span><a class="aon" href="https://2e.aonprd.com/AnimalCompanions.aspx?ID=83" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 210ページ</i>
+<br>
+　君の相棒はウルフ（狼）、あるいはドッグ（犬）のような他のイヌ科のクリーチャーである。
+<br>
+<b>サイズ</b> 小型
+<br>
+<b>近接</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> 顎（<a class="tchip tchip-link" href="1862.html#id_517d1f09" data-tip="1862#id_517d1f09">巧技</a>）；<b>ダメージ</b> 1d8［刺突］
+<br>
+<b>【筋】</b> ＋2、<b>【敏】</b> ＋3、<b>【耐】</b> ＋2、<b>【知】</b> －4、<b>【判】</b> ＋1、<b>【魅】</b> ＋0
+<br>
+<b>ヒット・ポイント</b> 6
+<br>
+<b>技能</b> <a href="1877.html#survival" title="Re/PC/技能 (691d)">〈生存〉</a>
+<br>
+<b>感覚</b> 夜目、鋭敏嗅覚（不明瞭、30フィート）
+<br>
+<b>移動速度</b> 40フィート
+<br>
+<b>支援の利益</b> ウルフは隙を見せるたびに腱を引き裂く。次の君のターンの開始時まで、ウルフに隣接している（threaten）クリーチャーに君が“打撃”でダメージを与えたなら、目標は1分の間、移動速度に－5フィート（大成功の場合は－10フィート）の状態ペナルティを受ける。
+<br>
+<b>高度技</b> <a href="#takedown">“転ばし”</a>
+
+</div>
+<h4 id="id_907b8c01" class="entry-h"><a id="takedown" class="anchor-alias"></a>“転ばし” <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Takedown</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2286" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 210ページ</i>
+<br>
+<b>必要条件</b> 動物の相棒の最後のアクションが顎による“打撃”であり、成功した。
+</div></div>
+
+<div>
+　ウルフは自動的に顎による“打撃”の目標を倒して<a href="1922.html#prone" title="Re/PC/状態 (236d)">伏せ状態</a>にする。
+
+</div>
+<h3 id="id_bbbdcbde" class="entry-h"><a id="ape" class="anchor-alias"></a>エイプ <span class="en-name" lang="en">Ape</span><a class="aon" href="https://2e.aonprd.com/AnimalCompanions.aspx?ID=66" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 206ページ</i>
+<br>
+　君の相棒はエイプ（猿）あるいは他の霊長類だ。
+<br>
+<b>サイズ</b> 小型
+<br>
+<b>近接</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> 拳、<b>ダメージ</b> 1d8［殴打］
+<br>
+<b>【筋】</b>＋3、<b>【敏】</b>＋1、<b>【耐】</b>＋2、<b>【知】</b>－4、<b>【判】</b>＋2、<b>【魅】</b>±0
+<br>
+<b>ヒット・ポイント</b> 8
+<br>
+<b>技能</b> <a href="1877.html#intimidation" title="Re/PC/技能 (691d)">〈威圧〉</a>
+<br>
+<b>感覚</b> 夜目
+<br>
+<b>移動速度</b> 25フィート、登攀25フィート
+<br>
+<b>支援の利益</b> エイプは恐ろしい唸り声で敵を威嚇する。次のターンの開始時まで、エイプの間合い内にいるクリーチャー1体に君が攻撃を命中させてダメージを与えたなら、そのクリーチャーは<a href="1922.html#frightened" title="Re/PC/状態 (236d)">恐れ状態</a>1になる。
+<br>
+<b>高度技</b> <a href="#frightening-display">“恐ろしい振る舞い”</a>
+
+</div>
+<h4 id="id_a57bd1f9" class="entry-h"><a id="frightening-display" class="anchor-alias"></a>“恐ろしい振る舞い” <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Frightening Display</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2271" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 206ページ</i>
+</div></div>
+
+<div>
+　エイプは大声を上げ、恐ろしい振る舞いをして敵の平衡感覚を崩す。エイプは目標のクリーチャーに対して“士気をくじく”を試みる。この振る舞いは<a class="tchip tchip-link" href="1862.html#id_99e73241" data-tip="1862#id_99e73241">視覚</a>特性を得、言語を必要としない。この能力で<a href="1922.html#frightened" title="Re/PC/状態 (236d)">恐れ状態</a>である間、クリーチャーはエイプに対して<a href="1922.html#off-guard" title="Re/PC/状態 (236d)">立ちすく状態</a>である。
+
+</div>
+<h3 id="id_d8ec60a9" class="entry-h"><a id="cat" class="anchor-alias"></a>キャット <span class="en-name" lang="en">Cat</span><a class="aon" href="https://2e.aonprd.com/AnimalCompanions.aspx?ID=73" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 208ページ</i>
+<br>
+　君の相棒はレパード（豹）やタイガー（虎）といった、大型のキャットである。
+<br>
+<b>サイズ</b> 小型
+<br>
+<b>近接</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> 顎（<a class="tchip tchip-link" href="1862.html#id_517d1f09" data-tip="1862#id_517d1f09">巧技</a>）、<b>ダメージ</b> 1d6［刺突］
+<br>
+<b>近接</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> 爪（<a class="tchip tchip-link" href="1862.html#id_4a13f1ac" data-tip="1862#id_4a13f1ac">機敏</a>、<a class="tchip tchip-link" href="1862.html#id_517d1f09" data-tip="1862#id_517d1f09">巧技</a>）、<b>ダメージ</b> 1d4［斬撃］
+<br>
+<b>【筋】</b> ＋2、<b>【敏】</b> ＋3、<b>【耐】</b> ＋1、<b>【知】</b> －4、<b>【判】</b> ＋2、<b>【魅】</b> ＋0
+<br>
+<b>ヒット・ポイント</b> 4
+<br>
+<b>技能</b> <a href="1877.html#stealth" title="Re/PC/技能 (691d)">〈隠密〉</a>
+<br>
+<b>感覚</b> 夜目、鋭敏嗅覚（不明瞭、30フィート）
+<br>
+<b>移動速度</b> 35フィート
+<br>
+<b>特殊</b> キャットは<a href="1922.html#off-guard" title="Re/PC/状態 (236d)">立ちすくみ状態</a>の目標に対して、追加で1d4の持続ダメージを与える。
+<br>
+<b>支援の利益</b> 君が隙を作るとキャットは敵のバランスを崩す。次の君のターンの開始時まで、君がキャットに隣接している（threaten）クリーチャーに対して行う“打撃”が目標にダメージを与えたなら、目標は次の君のターンの終了時まで<a href="1922.html#off-guard" title="Re/PC/状態 (236d)">立ちすくみ状態</a>になる。
+<br>
+<b>高度技</b> <a href="#cat-pounce">“キャットの飛びかかり”</a>
+
+</div>
+<h4 id="id_93fe94fb" class="entry-h"><a id="cat-pounce" class="anchor-alias"></a>“キャットの飛びかかり” <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Cat Pounce</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2278" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_d56e74c4" data-tip="1862#id_d56e74c4">卓越</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 208ページ</i>
+</div></div>
+
+<div>
+　キャットは“歩行”してその後に“打撃”する。“キャットの飛びかかり”の開始時で<a href="1922.html#undetected" title="Re/PC/状態 (236d)">未探知状態</a>だったなら、その攻撃の後までキャットは<a href="1922.html#undetected" title="Re/PC/状態 (236d)">未探知状態</a>である。
+
+</div>
+<h3 id="id_366543e9" class="entry-h"><a id="crocodile" class="anchor-alias"></a>クロコダイル <span class="en-name" lang="en">Crocodile</span><a class="aon" href="https://2e.aonprd.com/AnimalCompanions.aspx?ID=74" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 208ページ</i>
+<br>
+　君の相棒はクロコダイル、あるいはアリゲーターやカイマンといったワニ型の爬虫類である。
+<br>
+<b>サイズ</b> 小型
+<br>
+<b>近接</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> 顎、<b>ダメージ</b> 1d8［刺突］
+<br>
+<b>近接</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> 尾（<a class="tchip tchip-link" href="1862.html#id_517d1f09" data-tip="1862#id_517d1f09">巧技</a>）、<b>ダメージ</b> 1d6［殴打］
+<br>
+<b>【筋】</b>＋3、<b>【敏】</b>＋2、<b>【耐】</b>＋2、<b>【知】</b>－4、<b>【判】</b>＋1、<b>【魅】</b>±0
+<br>
+<b>ヒット・ポイント</b> 6
+<br>
+<b>技能</b> <a href="1877.html#stealth" title="Re/PC/技能 (691d)">〈隠密〉</a>
+<br>
+<b>感覚</b> 夜目
+<br>
+<b>移動速度</b> 20フィート、水泳25フィート
+<br>
+<b>特殊</b> クロコダイルは2時間の間息を止めていられる。
+<br>
+<b>支援の利益</b> クロコダイルは敵に顎を打ち付け、話そうとしない。次の君のターンの開始時まで、君の“打撃”がクロコダイルの間合い内にいるクリーチャーにダメージを与えたなら、クロコダイルはそのクリーチャーにかじりつくことができる。かじりついている間、次の君のターンの終了時まで、クロコダイルは目標が移動するとそれに合わせて一緒に移動することができる。クロコダイルはこの方法でクリーチャー1体のみにかじりつくことができ、顎による“打撃”を行うにはクリーチャーを離さなければならない。目標がクロコダイルより小さい場合、目標は移動速度に－10フィートの状況ペナルティを受け、クロコダイルがかじりついている間は“飛行”できない。
+<br>
+<b>高度技</b> <a href="#death-roll">“死の大回転”</a>
+
+</div>
+<h4 id="id_12681f82" class="entry-h"><a id="death-roll" class="anchor-alias"></a>“死の大回転” <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Death Roll</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2279" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 208ページ</i>
+<br>
+<b>必要条件</b> クロコダイルがクリーチャーを<a href="1922.html#grabbed" title="Re/PC/状態 (236d)">つかまれた状態</a>にしている。
+</div></div>
+
+<div>
+　クロコダイルは脚を引いて素早く回転し、被害者をねじ切る。クロコダイルは<a href="1922.html#grabbed" title="Re/PC/状態 (236d)">つかまれた状態</a>にしているクリーチャーに対して、攻撃ロールに＋2の状況ボーナスを得て顎による“打撃”を1回行う。命中したなら、クリーチャーは<a href="1922.html#prone" title="Re/PC/状態 (236d)">伏せ状態</a>になる。外れたなら、クリーチャーは解放される。
+
+</div>
+<h3 id="id_b456879d" class="entry-h"><a id="shark" class="anchor-alias"></a>シャーク <span class="en-name" lang="en">Shark</span><a class="aon" href="https://2e.aonprd.com/AnimalCompanions.aspx?ID=79" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 210ページ</i>
+<br>
+　君の相棒はハンマーヘッド、グレート・ホワイト、ジグゾー・シャークのような、いずれかの種の鮫である。
+<br>
+<b>サイズ</b> 小型
+<br>
+<b>近接</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> 顎、<b>ダメージ</b> 1d8［刺突］
+<br>
+<b>【筋】</b>＋3、<b>【敏】</b>＋2、<b>【耐】</b>＋2、<b>【知】</b>－4、<b>【判】</b>＋1、<b>【魅】</b>±0
+<br>
+<b>ヒット・ポイント</b> 6
+<br>
+<b>技能</b> <a href="1877.html#stealth" title="Re/PC/技能 (691d)">〈隠密〉</a>
+<br>
+<b>感覚</b> 血の嗅覚、鋭敏嗅覚（不明瞭、60フィート）
+<br>
+<b>移動速度</b> 水泳40フィート
+<br>
+<b>特殊</b> シャークは<a class="tchip tchip-link" href="1862.html#id_46c7e17d" data-tip="1862#id_46c7e17d">水棲</a>の特性を持つ。血の臭いを嗅ぎ取る際、シャークの血の嗅覚は水中で1マイル離れた場所まで嗅ぎ分けることができる。
+<br>
+<b>支援の利益</b> 血を嗅ぎ分けると、シャークは敵を引き裂く。次の君のターンの開始時まで、君のシャークの間合い内にいるクリーチャーに君の“打撃”が［斬撃］あるいは［刺突］ダメージを与えるたび、シャークは追加で2d8の［斬撃］ダメージを与える。シャークが俊敏な動物の相棒あるいは獰猛な動物の相棒のいずれかなら、この［斬撃］ダメージは3d8に増加する。
+<br>
+<b>高度技</b> <a href="#shred">“引き千切り”</a>
+
+</div>
+<h4 id="id_3f84b628" class="entry-h"><a id="shred" class="anchor-alias"></a>“引き千切り” <span class="en-name" lang="en">Shred</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2284" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 210ページ</i>
+<br>
+<b>必要条件</b> シャークがこのターンの直前のアクションで顎による“打撃”を命中させた。
+</div></div>
+
+<div>
+　シャークは傷を酷く引き裂く。シャークの“打撃”の目標は1d8（シャークが成体の動物の相棒なら2d8、専門化しているなら3d8）の［斬撃］ダメージを与える。
+
+</div>
+<h3 id="id_921380dc" class="entry-h"><a id="scorpion" class="anchor-alias"></a>スコーピオン <span class="en-name" lang="en">Scorpion</span><a class="aon" href="https://2e.aonprd.com/AnimalCompanions.aspx?ID=78" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 210ページ</i>
+<br>
+　君の相棒はジャイアント・スコーピオンの多様な種の1つだ。
+<br>
+<b>サイズ</b> 小型
+<br>
+<b>近接</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> 毒針、<b>ダメージ</b> 1d6［刺突］加えて毒
+<br>
+<b>近接</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> 鋏（<a class="tchip tchip-link" href="1862.html#id_4a13f1ac" data-tip="1862#id_4a13f1ac">機敏</a>） (<a class="tchip tchip-link" href="1862.html#id_4a13f1ac" data-tip="1862#id_4a13f1ac">機敏</a>)、<b>ダメージ</b> 1d6［斬撃］
+<br>
+<b>【筋】</b>＋3、<b>【敏】</b>＋3、<b>【耐】</b>＋1、<b>【知】</b>－4、<b>【判】</b>＋1、<b>【魅】</b>±0
+<br>
+<b>ヒット・ポイント</b> 6
+<br>
+<b>技能</b> <a href="1877.html#stealth" title="Re/PC/技能 (691d)">〈隠密〉</a>
+<br>
+<b>感覚</b> 暗視
+<br>
+<b>移動速度</b> 30フィート
+<br>
+<b>特殊</b> スコーピオンの毒針は追加で1d4の［<a class="xref trait-ref" href="1862.html#id_ea94640a" data-tip="1862#id_ea94640a">毒</a>］ダメージを与える。もしスコーピオンが専門化しているなら、2d4の［<a class="xref trait-ref" href="1862.html#id_ea94640a" data-tip="1862#id_ea94640a">毒</a>］ダメージを与える。
+<br>
+<b>支援の利益</b> 君のスコーピオンは君が隙を作り出すと毒針から毒を滴らせる。次の君のターンの開始時まで、君のスコーピオンの間合い内にいるクリーチャーにダメージを与える君の“打撃”は追加で1d6の持続［<a class="xref trait-ref" href="1862.html#id_ea94640a" data-tip="1862#id_ea94640a">毒</a>］ダメージを与える。スコーピオンが俊敏な動物の相棒あるいは獰猛な動物の相棒のいずれかなら、この持続［<a class="xref trait-ref" href="1862.html#id_ea94640a" data-tip="1862#id_ea94640a">毒</a>］ダメージは2d6に増加する。
+<br>
+<b>高度技</b> <a href="#grab-and-sting">“つかみ刺し”</a>
+
+</div>
+<h4 id="id_f71777a7" class="entry-h"><a id="grab-and-sting" class="anchor-alias"></a>“つかみ刺し” <span class="pf-act" role="img" title="2アクション" aria-label="2アクション"><svg viewBox="0 0 1600 1024" aria-hidden="true" focusable="false"><path d="M183 329L366 512L183 695L0 512ZM1018 512L507 1L261 248L525 512L261 776L507 1023ZM1600 504L1152 56L935 272L1167 504L935 736L1152 953Z"/></svg><span class="pf-act-txt">◆◆</span></span> <span class="en-name" lang="en">Grab and Sting</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2283" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 210ページ</i>
+</div></div>
+
+<div>
+　スコーピオンは毒針で刺すために敵を鋏で固定する。鋏による“打撃”を1回行う。この“打撃”が命中したなら、目標のクリーチャーは自動的にスコーピオンによって<a href="1922.html#grabbed" title="Re/PC/状態 (236d)">つかまれた状態</a>となり、その後スコーピオンは毒針による“打撃”を行う。この<a href="1922.html#grabbed" title="Re/PC/状態 (236d)">つかまれた状態</a>は君の次のターンの終了時まで持続する。
+
+</div>
+<h3 id="id_8bb92797" class="entry-h"><a id="snake" class="anchor-alias"></a>スネーク <span class="en-name" lang="en">Snake</span><a class="aon" href="https://2e.aonprd.com/AnimalCompanions.aspx?ID=80" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 210ページ</i>
+<br>
+　君の相棒はボアやパイソンといった、コンストリクター・スネーク（獲物を締めつけて殺す蛇）である。
+<br>
+<b>サイズ</b> 小型
+<br>
+<b>近接</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> 顎（<a class="tchip tchip-link" href="1862.html#id_517d1f09" data-tip="1862#id_517d1f09">巧技</a>）；<b>ダメージ</b> 1d8［刺突］
+<br>
+<b>【筋】</b> ＋3、<b>【敏】</b> ＋3、<b>【耐】</b> ＋1、<b>【知】</b> －4、<b>【判】</b> ＋1、<b>【魅】</b> ＋0
+<br>
+<b>ヒット・ポイント</b> 6
+<br>
+<b>技能</b> <a href="1877.html#stealth" title="Re/PC/技能 (691d)">〈隠密〉</a>
+<br>
+<b>感覚</b> 夜目、鋭敏嗅覚（不明瞭、30フィート）
+<br>
+<b>移動速度</b> 20フィート、登攀20フィート、水泳20フィート
+<br>
+<b>支援の利益</b> スネークはとぐろによって敵を拘束し、リアクションを妨害する。君の次のターンの開始時まで、スネークに隣接している（threaten）クリーチャーは、君よりもレベルが高くない限り、君のアクションをトリガーとするリアクションを使用できない。
+<br>
+<b>高度技</b> <a href="#constrict">“締めつけ”</a>
+
+</div>
+<h4 id="id_8ca5c633" class="entry-h"><a id="constrict" class="anchor-alias"></a>“締めつけ” <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Constrict</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2285" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 210ページ</i>
+<br>
+<b>必要条件</b> スネークが自分より小さいクリーチャーを<a href="1922.html#grabbed" title="Re/PC/状態 (236d)">つかまれた状態</a>にしている。
+</div></div>
+
+<div>
+　スネークは<a href="1922.html#grabbed" title="Re/PC/状態 (236d)">つかまれた状態</a>にしているクリーチャーに12の［殴打］ダメージを与える。クリーチャーは君のクラスDCに対する基本頑健セーヴを試みなければならない。スネークが<a href="#specialized-animal-companions">専門化された動物の相棒</a>なら、このダメージは20に増加する。
+
+</div>
+<h3 id="id_c85c7dce" class="entry-h"><a id="dromaeosaur" class="anchor-alias"></a>デオマエオサウルス <span class="en-name" lang="en">Dromaeosaur</span><a class="aon" href="https://2e.aonprd.com/AnimalCompanions.aspx?ID=75" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 209ページ</i>
+<br>
+　君の相棒はヴェロシラプトルやディノニュクスといった、デオマエオサウルス（ラプターとも呼ばれる）である。
+<br>
+<b>サイズ</b> 小型
+<br>
+<b>近接</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> 顎（<a class="tchip tchip-link" href="1862.html#id_517d1f09" data-tip="1862#id_517d1f09">巧技</a>）；<b>ダメージ</b> 1d8［刺突］
+<br>
+<b>近接</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> 鉤爪（<a class="tchip tchip-link" href="1862.html#id_4a13f1ac" data-tip="1862#id_4a13f1ac">機敏</a>、<a class="tchip tchip-link" href="1862.html#id_517d1f09" data-tip="1862#id_517d1f09">巧技</a>）；<b>ダメージ</b> 1d6［斬撃］
+<br>
+<b>【筋】</b> ＋2、<b>【敏】</b> ＋3、<b>【耐】</b> ＋2、<b>【知】</b> －4、<b>【判】</b> ＋1、<b>【魅】</b> ＋0
+<br>
+<b>ヒット・ポイント</b> 6
+<br>
+<b>技能</b> <a href="1877.html#stealth" title="Re/PC/技能 (691d)">〈隠密〉</a>
+<br>
+<b>感覚</b> 夜目、鋭敏嗅覚（不明瞭、30フィート）
+<br>
+<b>移動速度</b> 50フィート
+<br>
+<b>支援の利益</b> ラプターは常に挟撃できる位置へと飛び出す。次の君のターンの開始時まで、君と君の仲間が挟撃しているかどうかを決定する際、ラプターはその接敵面、もしくは君が選択した10フィート以内の何者にも占められていないマス1つのいずれかにいるものとして扱う。君は攻撃するたびに異なるマス1つを選択できる。
+<br>
+<b>高度技</b> <a href="#darting-attack">“矢状攻撃”</a>
+
+</div>
+<h4 id="id_5ca0e2b5" class="entry-h"><a id="darting-attack" class="anchor-alias"></a>“矢状攻撃” <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Darting Attack</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2280" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_d56e74c4" data-tip="1862#id_d56e74c4">卓越</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 209ページ</i>
+</div></div>
+
+<div>
+　ラプターは10フィートまで“ステップ”してその後で“打撃”するか、“打撃”した後で10フィートまで“ステップ”するかのいずれかを行う。
+
+</div>
+<h3 id="id_29cb1a37" class="entry-h"><a id="bird" class="anchor-alias"></a>バード <span class="en-name" lang="en">Bird</span><a class="aon" href="https://2e.aonprd.com/AnimalCompanions.aspx?ID=71" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 208ページ</i>
+<br>
+　君の相棒はイーグル（鷲）やホーク（鷹）、アウル（梟）といった肉食の鳥だ。
+<br>
+<b>サイズ</b> 小型
+<br>
+<b>近接</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> 顎（<a class="tchip tchip-link" href="1862.html#id_517d1f09" data-tip="1862#id_517d1f09">巧技</a>）、<b>ダメージ</b> 1d6［刺突］
+<br>
+<b>近接</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> 鉤爪（<a class="tchip tchip-link" href="1862.html#id_4a13f1ac" data-tip="1862#id_4a13f1ac">機敏</a>、<a class="tchip tchip-link" href="1862.html#id_517d1f09" data-tip="1862#id_517d1f09">巧技</a>）、<b>ダメージ</b> 1d4［斬撃］
+<br>
+<b>【筋】</b> ＋2、<b>【敏】</b> ＋3、<b>【耐】</b> ＋1、<b>【知】</b> －4、<b>【判】</b> ＋2、<b>【魅】</b> ＋0
+<br>
+<b>ヒット・ポイント</b> 4
+<br>
+<b>技能</b> <a href="1877.html#stealth" title="Re/PC/技能 (691d)">〈隠密〉</a>
+<br>
+<b>感覚</b> 夜目
+<br>
+<b>移動速度</b> 10フィート、飛行60フィート
+<br>
+<b>支援の利益</b> 君が隙を作るとバードは敵の目を突く。次の君のターンの開始時まで、君がバードの隣接している（threaten）クリーチャーに“打撃”を命中させるたび、そのクリーチャーはバードから1d4の持続［出血］ダメージを受け、この［出血］ダメージが取り除かれるまで、目標は<a href="1922.html#dazzled" title="Re/PC/状態 (236d)">目が眩んだ状態</a>になる。バードが<a href="#nimble-animal-companions">俊敏な動物の相棒</a>あるいは<a href="#savage-animal-companions">獰猛な動物の相棒</a>なら、この持続［出血］ダメージは2d4に増加する。
+<br>
+<b>高度技</b> <a href="#flyby-attack">“かすめ飛び攻撃”</a>
+
+</div>
+<h4 id="id_6cae4e3c" class="entry-h"><a id="flyby-attack" class="anchor-alias"></a>“かすめ飛び攻撃” <span class="pf-act" role="img" title="2アクション" aria-label="2アクション"><svg viewBox="0 0 1600 1024" aria-hidden="true" focusable="false"><path d="M183 329L366 512L183 695L0 512ZM1018 512L507 1L261 248L525 512L261 776L507 1023ZM1600 504L1152 56L935 272L1167 504L935 736L1152 953Z"/></svg><span class="pf-act-txt">◆◆</span></span> <span class="en-name" lang="en">Flyby Attack</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2276" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 208ページ</i>
+</div></div>
+
+<div>
+　バードは“飛行”し、その経路の任意の地点で鉤爪による“打撃”を1回行う。
+
+</div>
+<h3 id="id_f76ccc86" class="entry-h"><a id="badger" class="anchor-alias"></a>バジャー <span class="en-name" lang="en">Badger</span><a class="aon" href="https://2e.aonprd.com/AnimalCompanions.aspx?ID=68" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 207ページ</i>
+<br>
+　君の相棒はバジャー（アナグマ）、ウルヴァリン（クズリ）、その他の大型のイタチ科の動物だ。
+<br>
+<b>サイズ</b> 小型
+<br>
+<b>近接</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> 顎、<b>ダメージ</b> 1d8［刺突］
+<br>
+<b>近接</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> 爪（<a class="tchip tchip-link" href="1862.html#id_4a13f1ac" data-tip="1862#id_4a13f1ac">機敏</a>）、<b>ダメージ</b> 1d6［斬撃］
+<br>
+<b>【筋】</b> ＋2、<b>【敏】</b> ＋2、<b>【耐】</b> ＋2、<b>【知】</b> －4、<b>【判】</b> ＋2、<b>【魅】</b> ＋0
+<br>
+<b>ヒット・ポイント</b> 8
+<br>
+<b>技能</b> <a href="1877.html#survival" title="Re/PC/技能 (691d)">〈生存〉</a>
+<br>
+<b>感覚</b> 夜目、鋭敏嗅覚（不明瞭、30フィート）
+<br>
+<b>移動速度</b> 25フィート、穴掘り10フィート、登攀10フィート
+<br>
+<b>支援の利益</b> バジャーは敵の位置の周りを掘り、その足元を妨害する。次の君のターンの開始時まで、君の攻撃が命中してバジャーが隣接している（threaten）クリーチャーにダメージを与えたなら、目標は現在の位置から移動するまで“ステップ”を使用できない（ただし、移動困難地形で“ステップ”できる場合は使用できる）。
+<br>
+<b>高度技</b> <a href="#badger-rage">“バジャーの激怒”</a>
+
+</div>
+<h4 id="id_8632ec4b" class="entry-h"><a id="badger-rage" class="anchor-alias"></a>“バジャーの激怒” <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Badger Rage</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2273" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a><a class="tchip tchip-link" href="1862.html#id_571d093a" data-tip="1862#id_571d093a">感情</a><a class="tchip tchip-link" href="1862.html#id_81730f76" data-tip="1862#id_81730f76">精神</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 207ページ</i>
+<br>
+<b>必要条件</b> バジャーは<a href="1922.html#fatigued" title="Re/PC/状態 (236d)">疲労状態</a>でも激怒中でもない。
+</div></div>
+
+<div>
+　バジャーは純粋な激怒の状態に入る。これは1分が経過するか、知覚できる敵がいなくなるか、<a href="1922.html#unconscious" title="Re/PC/状態 (236d)">気絶状態</a>になるかのいずれかによって終了する。自発的に激怒を終了させることはできない。激怒中、バジャーは以下の効果を受ける。
+
+</div>
+<ul><li> 噛みつき攻撃（訳注：顎攻撃の誤記）で4の追加ダメージを、爪攻撃で2の追加ダメージを与える。</li>
+<li> ACに－1のペナルティを受ける。</li>
+<li> <a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a>特性を持つアクションを使用できない。動物の相棒は激怒中でも“捜す”アクションを行える。</li></ul>
+<div>
+　激怒が終了すると、バジャーは1分間“バジャーの激怒”を使用できない。
+
+</div>
+<h3 id="id_12696e1b" class="entry-h"><a id="bat" class="anchor-alias"></a>バット <span class="en-name" lang="en">Bat</span><a class="aon" href="https://2e.aonprd.com/AnimalCompanions.aspx?ID=69" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 207ページ</i>
+<br>
+　君の相棒はジャイアント・バットのような、例外的に大きなコウモリである。
+<br>
+<b>サイズ</b> 小型
+<br>
+<b>近接</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> 顎 (<a class="tchip tchip-link" href="1862.html#id_517d1f09" data-tip="1862#id_517d1f09">巧技</a>)、<b>ダメージ</b> 1d6［刺突］
+<br>
+<b>近接</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> 翼 (<a class="tchip tchip-link" href="1862.html#id_4a13f1ac" data-tip="1862#id_4a13f1ac">機敏</a>、<a class="tchip tchip-link" href="1862.html#id_517d1f09" data-tip="1862#id_517d1f09">巧技</a>)、<b>ダメージ</b> 1d4［斬撃］
+<br>
+<b>【筋】</b>＋2、<b>【敏】</b>＋3、<b>【耐】</b>＋2、<b>【知】</b>－4、<b>【判】</b>＋1、<b>【魅】</b>±0
+<br>
+<b>ヒット・ポイント</b> 6
+<br>
+<b>技能</b> <a href="1877.html#stealth" title="Re/PC/技能 (691d)">〈隠密〉</a>
+<br>
+<b>感覚</b> 反響定位20フィート（バットは聴覚を使って記載された距離の明瞭な感覚を持つ）、夜目
+<br>
+<b>移動速度</b> 15フィート、飛行30フィート
+<br>
+<b>支援の利益</b> 君のバットは敵の腕や顔にまとわりつき、攻撃を妨害する。次の君のターンの開始時まで、君が“打撃”でダメージを与えたバットの間合い内にいるクリーチャーは、攻撃ロールに－1の状況ペナルティを受ける。
+<br>
+<b>高度技</b> <a href="#wing-thrash" id="wing-thrash">“翼打ち”</a>
+
+</div>
+<h4 id="id_5d745147" class="entry-h">“翼打ち” <span class="pf-act" role="img" title="2アクション" aria-label="2アクション"><svg viewBox="0 0 1600 1024" aria-hidden="true" focusable="false"><path d="M183 329L366 512L183 695L0 512ZM1018 512L507 1L261 248L525 512L261 776L507 1023ZM1600 504L1152 56L935 272L1167 504L935 736L1152 953Z"/></svg><span class="pf-act-txt">◆◆</span></span> <span class="en-name" lang="en">Wing Thrash</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2274" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 207ページ</i>
+</div></div>
+
+<div>
+　バットは翼で激しく打ち付け、隣接する敵3体までに翼による“打撃”を行う。各攻撃はバットの複数回攻撃ペナルティで攻撃として数えるが、ペナルティはすべての攻撃が行われた後で増加する。
+
+</div>
+<h3 id="id_481ed516" class="entry-h"><a id="bear" class="anchor-alias"></a>ベア <span class="en-name" lang="en">Bear</span><a class="aon" href="https://2e.aonprd.com/AnimalCompanions.aspx?ID=70" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 207ページ</i>
+<br>
+　君の相棒はブラック・ベア、グリズリー・ベア、ポーラー・ベアあるいは別のベア（熊）である。
+<br>
+<b>サイズ</b> 小型
+<br>
+<b>近接</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> 顎、<b>ダメージ</b> 1d8［刺突］
+<br>
+<b>近接</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> 爪（<a class="tchip tchip-link" href="1862.html#id_4a13f1ac" data-tip="1862#id_4a13f1ac">機敏</a>）、<b>ダメージ</b> 1d6［斬撃］
+<br>
+<b>【筋】</b> ＋3、<b>【敏】</b> ＋2、<b>【耐】</b> ＋2、<b>【知】</b> －4、<b>【判】</b> ＋1、<b>【魅】</b> ＋0
+<br>
+<b>ヒット・ポイント</b> 8
+<br>
+<b>技能</b> <a href="1877.html#intimidation" title="Re/PC/技能 (691d)">〈威圧〉</a>
+<br>
+<b>感覚</b> 夜目、鋭敏嗅覚（不明瞭、30フィート）
+<br>
+<b>移動速度</b> 35フィート
+<br>
+<b>支援の利益</b> 君が隙を作るとベアは敵をなぎ倒す。次の君のターンの開始時まで、君がベアの間合い内にいるクリーチャーに“打撃”を命中させるたび、そのクリーチャーはベアから1d8の［斬撃］ダメージを受ける。ベアが<a href="#nimble-animal-companions">俊敏な動物の相棒</a>あるいは<a href="#savage-animal-companions">獰猛な動物の相棒</a>なら、この［斬撃］ダメージは2d8に増加する。
+<br>
+<b>高度技</b> <a href="#bear-hug">“ベアの抱き締め”</a>
+
+</div>
+<h4 id="id_efeb5d7f" class="entry-h"><a id="bear-hug" class="anchor-alias"></a>“ベアの抱き締め” <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Bear Hug</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2275" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 207ページ</i>
+<br>
+<b>必要条件</b> ベアの直前のアクションが爪による“打撃”であり、成功した。
+</div></div>
+
+<div>
+　ベアは同じ目標に対して、もう一度爪による“打撃”を行う。この“打撃”が命中したなら、目標は<a href="1922.html#grabbed" title="Re/PC/状態 (236d)">つかまれた状態</a>になる。これは、ベアが目標に対して“組みつき”を成功させたかのように扱う。
+
+</div>
+<h3 id="id_8803b717" class="entry-h"><a id="boar" class="anchor-alias"></a>ボア <span class="en-name" lang="en">Boar</span><a class="aon" href="https://2e.aonprd.com/AnimalCompanions.aspx?ID=72" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 208ページ</i>
+<br>
+　君の相棒はボア（猪）あるいはピッグ（豚）である。
+<br>
+<b>サイズ</b> 小型
+<br>
+<b>近接</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> 牙、<b>ダメージ</b> 1d8［刺突］
+<br>
+<b>【筋】</b>＋3、<b>【敏】</b>＋1、<b>【耐】</b>＋2、<b>【知】</b>－4、<b>【判】</b>＋12<b>【魅】</b>±0
+<br>
+<b>ヒット・ポイント</b> 8
+<br>
+<b>技能</b> <a href="1877.html#survival" title="Re/PC/技能 (691d)">〈生存〉</a>
+<br>
+<b>感覚</b> 夜目、鋭敏嗅覚（不明瞭）30フィート
+<br>
+<b>移動速度</b> 35フィート
+<br>
+<b>支援の利益</b> 君のボアは敵を突く。次の君のターンの開始時まで、ボアの間合い内にいるクリーチャーに対する君の“打撃”は、追加で1d6の持続［出血］ダメージを与える。ボアが<a href="#nimble-animal-companions">俊敏な動物の相棒</a>あるいは<a href="#savage-animal-companions">獰猛な動物の相棒</a>の場合、持続［出血］ダメージは2d6に増加する。
+<br>
+<b>高度技</b> <a href="#boar-charge" id="boar-charge">“ボアの突撃”</a>
+
+</div>
+<h4 id="id_5be49eac" class="entry-h">“ボアの突撃” <span class="pf-act" role="img" title="2アクション" aria-label="2アクション"><svg viewBox="0 0 1600 1024" aria-hidden="true" focusable="false"><path d="M183 329L366 512L183 695L0 512ZM1018 512L507 1L261 248L525 512L261 776L507 1023ZM1600 504L1152 56L935 272L1167 504L935 736L1152 953Z"/></svg><span class="pf-act-txt">◆◆</span></span> <span class="en-name" lang="en">Boar Charge</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2277" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 208ページ</i>
+</div></div>
+
+<div>
+　ボアはまっすぐ2回“歩行”し、その後牙による“打撃”を1回行う。この時にボアが20フィート以上移動したなら、この攻撃ロールに＋2の状況ボーナスを得る。
+
+</div>
+<h3 id="id_a95e2df2" class="entry-h"><a id="horse" class="anchor-alias"></a>ホース <span class="en-name" lang="en">Horse</span><a class="aon" href="https://2e.aonprd.com/AnimalCompanions.aspx?ID=76" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 209ページ</i>
+<br>
+　君の相棒はホース、ポニー、同種の馬類である。
+<br>
+<b>サイズ</b> 中型もしくは大型
+<br>
+<b>近接</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> 蹄（<a class="tchip tchip-link" href="1862.html#id_4a13f1ac" data-tip="1862#id_4a13f1ac">機敏</a>）、<b>ダメージ</b> 1d6［殴打］
+<br>
+<b>【筋】</b> ＋3、<b>【敏】</b> ＋2、<b>【耐】</b> ＋2、<b>【知】</b> －4、<b>【判】</b> ＋1、<b>【魅】</b> ＋0
+<br>
+<b>ヒット・ポイント</b> 8
+<br>
+<b>技能</b> <a href="1877.html#survival" title="Re/PC/技能 (691d)">〈生存〉</a>
+<br>
+<b>感覚</b> 夜目、鋭敏嗅覚（不明瞭、30フィート）
+<br>
+<b>移動速度</b> 40フィート
+<br>
+<b>特殊</b> 乗騎
+<br>
+<b>支援の利益</b> 次の君のターンの開始時までの間、君がホースに騎乗しており近接“打撃”を行う前のアクションで10フィート以上移動していたなら、その“打撃”のダメージに、武器のダメージ・ダイス数の2倍に等しい状況ボーナスを加える。既に武器が<a class="tchip tchip-link" href="1862.html#id_0159809a" data-tip="1862#id_0159809a">騎乗用</a>武器特性を有するなら、代わりに特性によるダメージへのボーナスがダイス毎に2に増加する。
+<br>
+<b>高度技</b> <a href="#gallop">“早駆け”</a>
+
+</div>
+<h4 id="id_7edf9c2b" class="entry-h"><a id="gallop" class="anchor-alias"></a>“早駆け” <span class="pf-act" role="img" title="2アクション" aria-label="2アクション"><svg viewBox="0 0 1600 1024" aria-hidden="true" focusable="false"><path d="M183 329L366 512L183 695L0 512ZM1018 512L507 1L261 248L525 512L261 776L507 1023ZM1600 504L1152 56L935 272L1167 504L935 736L1152 953Z"/></svg><span class="pf-act-txt">◆◆</span></span> <span class="en-name" lang="en">Gallop</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2281" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_898a31d6" data-tip="1862#id_898a31d6">移動</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 209ページ</i>
+</div></div>
+
+<div>
+　ホースは移動速度に＋10フィートの状況ボーナスを得て、“歩行”を2回行う。
+
+</div>
+<h3 id="id_12208c9d" class="entry-h"><a id="riding-drake" class="anchor-alias"></a>ライディング・ドレイク <span class="en-name" lang="en">Riding Drake</span><a class="aon" href="https://2e.aonprd.com/AnimalCompanions.aspx?ID=77" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_52335e03" data-tip="1862#id_52335e03">竜</a>
+</div></div>
+
+<div>
+<b>出典</b> <i>Player Core 209ページ</i>
+<br>
+　君の相棒は俊敏だが飛行できないドレイクだ。その知能は限られており、他のドレイクほど凶暴ではないが、君には強い忠誠を誓っている。ライディング・ドレイクは<a class="tchip tchip-link" href="1862.html#id_1bff2ddb" data-tip="1862#id_1bff2ddb">動物</a>ではなく<a class="tchip tchip-link" href="1862.html#id_52335e03" data-tip="1862#id_52335e03">竜</a>の特性を持つが、それ以外の点では動物の相棒として通常通り機能する。
+<br>
+<b>サイズ</b> 大型
+<br>
+<b>近接</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> 顎、<b>ダメージ</b> 1d8［刺突］
+<br>
+<b>近接</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> 尾、<b>ダメージ</b> 1d6［殴打］
+<br>
+<b>【筋】</b>＋2、<b>【敏】</b>＋1、<b>【耐】</b>＋2、<b>【知】</b>－4、<b>【判】</b>＋1、<b>【魅】</b>＋2
+<br>
+<b>ヒット・ポイント</b> 8
+<br>
+<b>技能</b> <a href="1877.html#intimidation" title="Re/PC/技能 (691d)">〈威圧〉</a>
+<br>
+<b>感覚</b> 暗視
+<br>
+<b>移動速度</b> 45フィート
+<br>
+<b>特殊</b> 乗騎
+<br>
+<b>支援の利益</b> ドレイクの息が敵の顔に放たれる。次の君のターンの開始時まで、君がドレイクに騎乗している間に君が“打撃”を行い、それがドレイクの間合い内のクリーチャーに命中したなら、そのクリーチャーは1d4の［<a class="xref trait-ref" href="1862.html#id_cb78fc7d" data-tip="1862#id_cb78fc7d">火炎</a>］ダメージをドレイクから受ける。ドレイクが俊敏な動物の相棒あるいは獰猛な動物の相棒のいずれかなら、この［<a class="xref trait-ref" href="1862.html#id_cb78fc7d" data-tip="1862#id_cb78fc7d">火炎</a>］ダメージは2d4に増加する。
+<br>
+<b>高度技</b> <a href="#fire-breath">“火炎のブレス”</a>
+
+</div>
+<h4 id="id_492952dc" class="entry-h"><a id="breath-weapon" class="anchor-alias"></a>“火炎のブレス” <span class="pf-act" role="img" title="2アクション" aria-label="2アクション"><svg viewBox="0 0 1600 1024" aria-hidden="true" focusable="false"><path d="M183 329L366 512L183 695L0 512ZM1018 512L507 1L261 248L525 512L261 776L507 1023ZM1600 504L1152 56L935 272L1167 504L935 736L1152 953Z"/></svg><span class="pf-act-txt">◆◆</span></span> <span class="en-name" lang="en">Fire Breath</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2282" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 209ページ</i>
+<br>
+<b>頻度</b> 1時間に1回
+</div></div>
+
+<div>
+　ライディング・ドレイクは30フィート円錐形に炎を吐き、範囲内にいるすべてのクリーチャーに、ドレイクの2レベル毎に1d6の［<a class="xref trait-ref" href="1862.html#id_cb78fc7d" data-tip="1862#id_cb78fc7d">火炎</a>］ダメージを与える（基本反応セーヴ）。これはドレイクの【耐久力】修正値を用いた修得DC（ドレイクが専門化しているなら熟練DC）を用いる。
+</div></div>
+
+<h2 id="id_f64ced7e" class="entry-h"><a id="familiars" class="anchor-alias"></a>使い魔 <span class="en-name" lang="en">Familiars</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2121" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 212ページ</i>
+<br>
+　使い魔は君の魔法と神秘的な結びつきを持つクリーチャーである。ほとんどの使い魔はもともと動物であったが、使い魔になる儀式によってそれ以上の何かになった。君は<a href="1878.html#pet" title="Re/PC/特技 (952d)">《ペット》</a>一般特技（259ページ）からペットを得ることもできるが、ペットは特殊能力を持つ。<a class="tchip tchip-link" href="1862.html#id_6b7d923c" data-tip="1862#id_6b7d923c">コモン</a>の使い魔の選択肢にはバット（コウモリ）、キャット（猫）、フォックス（狐）、レイヴン（カラス）、スネーク（蛇）が含まれる。使い魔の中には使い魔を与える能力に記載された他とは異なる点を持つ。例えば、<a href="1953.html" title="Re/PC/クラス/ドルイド (63d)">ドルイド</a>の《レーシーの使い魔》は<a class="tchip tchip-link" href="1862.html#id_1bff2ddb" data-tip="1862#id_1bff2ddb">動物</a>ではなく<a class="tchip tchip-link" href="1862.html#id_099fc0ec" data-tip="1862#id_099fc0ec">植物</a>あるいは<a class="tchip tchip-link" href="1862.html#id_db1898a6" data-tip="1862#id_db1898a6">菌類</a>の特性を持つ。<a href="1878.html#pet" title="Re/PC/特技 (952d)">《ペット》</a>特技に記載されている通り、君は使い魔を交換したり、新しい使い魔を獲得したりすることができる。使い魔は以下の点で基本のペットと異なる。
+
+</div>
+<h3 id="id_9f086d9b" class="entry-h"><a id="modifiers-and-ac" class="anchor-alias"></a>修正値とAC <span class="en-name" lang="en">Modifiers and AC</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2122" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 212ページ</i>
+<br>
+　知覚、<a href="1877.html#stealth" title="Re/PC/技能 (686d)">〈隠密〉</a>、<a href="1877.html#acrobatics" title="Re/PC/技能 (686d)">〈軽業〉</a>の修正値は、もし君のレベル＋君の呪文発動能力修正値の方方欠けらればそちらを用いてもよい。
+
+</div>
+<h3 id="id_8d139b53" class="entry-h"><a id="communication" class="anchor-alias"></a>意思疎通 <span class="en-name" lang="en">Communication</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2123" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 212ページ</i>
+<br>
+　使い魔は1マイル以内にいる限り感情を共有して、共感的な意思疎通を行える。通常は言語を理解したり会話したりすることはないが、使い魔能力で<a href="#speech" title="会話能力（Speech）">会話能力</a>を得られる。
+
+</div>
+<h3 id="id_35148789" class="entry-h"><a id="selecting-familiar-and-master-abilities" class="anchor-alias"></a>使い魔能力と主人能力の選択 <span class="en-name" lang="en">Selecting Familiar and Master Abilities</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2124" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 212ページ</i>
+<br>
+　通常のペットのように使い魔を得たときに能力を2つ選択する代わりに、君は日毎の準備の間に納涼を2つ選択できる。君は使い魔能力と主人能力から選択できる。君は特技から得られるペットの能力を使い魔能力として選択できる。使い魔の生得能力を入れ替えることはできない。例えば、レイヴンの使い魔が飛行能力を持たないことを選択できない。
+
+</div>
+<h3 id="id_212e10de" class="entry-h"><a id="familiar-abilities" class="anchor-alias"></a>使い魔能力 <span class="en-name" lang="en">Familiar Abilities</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2125" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 212ページ</i>
+<br>
+　使い魔能力は、主に使い魔自体に影響を及ぼす。使い魔はクリーチャーの特性を（<a class="tchip tchip-link" href="1862.html#id_1206d090" data-tip="1862#id_1206d090">人造</a>や<a class="tchip tchip-link" href="1862.html#id_099fc0ec" data-tip="1862#id_099fc0ec">植物</a>などに）変更する能力を1つしか持てない。君は使い魔能力1つとして水陸両生、掘穴、登攀、暗視、反響定位、高速移動、飛行、操作能力、鋭敏嗅覚、頑丈のペット能力（259ページの<a href="1878.html#pet" title="Re/PC/特技 (952d)">《ペット》</a>を参照）を1つ選択することができる。
+
+</div>
+<br>
+
+<div class="plugin_include"><div><h4 id="darkvision" class="entry-h">暗視 <span class="en-name" lang="en">Darkvision</span></h4>（<i>Player Core 259ページ</i>）：使い魔は暗視を得る。
+<h4 id="scent" class="entry-h">鋭敏嗅覚 <span class="en-name" lang="en">Scent</span></h4>（<i>Player Core 259ページ</i>）：使い魔は30フィート以内の不明瞭な感覚として鋭敏嗅覚を得る。
+<h4 id="elemental" class="entry-h">エレメンタル <span class="en-name" lang="en">Elemental</span></h4>（<i>Player Core 212ページ</i>）：使い魔は<a class="tchip tchip-link" href="1862.html#id_1bff2ddb" data-tip="1862#id_1bff2ddb">動物</a>特性の代わりに<a class="tchip tchip-link" href="1862.html#id_afad3095" data-tip="1862#id_afad3095">エレメンタル</a>特性を得る。<a class="tchip tchip-link" href="1862.html#id_cb78fc7d" data-tip="1862#id_cb78fc7d">火炎</a>、<a class="tchip tchip-link" href="1862.html#id_31cb8c63" data-tip="1862#id_31cb8c63">風</a>、<a class="tchip tchip-link" href="1862.html#id_42bcdc4d" data-tip="1862#id_42bcdc4d">木</a>、<a class="tchip tchip-link" href="1862.html#id_550feab8" data-tip="1862#id_550feab8">金属</a>、<a class="tchip tchip-link" href="1862.html#id_741840f0" data-tip="1862#id_741840f0">地</a>、<a class="tchip tchip-link" href="1862.html#id_f428f4f6" data-tip="1862#id_f428f4f6">水</a>から1つを選択すること。使い魔は選択した特性を得る。使い魔は［出血］、<a href="1922.html#paralized" title="Re/PC/状態 (230d)">麻痺状態</a>、<a class="tchip tchip-link" href="1862.html#id_ea94640a" data-tip="1862#id_ea94640a">毒</a>、<a class="tchip tchip-link" href="1862.html#id_f1bb2275" data-tip="1862#id_f1bb2275">睡眠</a>、特性に対応する元素に対する完全耐性を持つ。この能力を選択するには、使い魔は<a href="#resistance" title="抵抗（Resistance）">抵抗</a>使い魔能力を有していなければならない。
+<h4 id="speech" class="entry-h">会話能力 <span class="en-name" lang="en">Speech</span></h4>（<i>Player Core 213ページ</i>）：使い魔は主人が知っている言語を理解し、会話する。
+<h4 id="tough" class="entry-h">頑丈 <span class="en-name" lang="en">Tough</span></h4>（<i>Player Core 259ページ</i>）：使い魔の最大HPはレベル毎に2だけ増加する。
+<h4 id="valet" class="entry-h">近侍 <span class="en-name" lang="en">Valet</span></h4>（<i>Player Core 213ページ</i>）：君は使い魔にアイテムをより効率的に届けさせるよう命じることができる。使い魔は命令を受けてすぐに2アクションを使用しない。その代わりに、君のターンの終了時の前までに2回まで、君は使い魔に“扱う”を行わせて、軽バルクあるいは無視できるバルクの君が着用しているアイテム1つを取り出し、君の何者にも占められていない手に持たせることができる。使い魔はこの能力を使用して収納しているアイテムを取り出すことはできない。使い魔が異なる数のアクションを有しているなら、この方法で命じられるたびに、アクション毎にアイテム1つを取り出すことができる。
+<h4 id="fungus" class="entry-h">菌類 <span class="en-name" lang="en">Fungus</span></h4>（<i>Player Core 212ページ</i>）：使い魔は<a class="tchip tchip-link" href="1862.html#id_1bff2ddb" data-tip="1862#id_1bff2ddb">動物</a>特性の代わりに<a class="tchip tchip-link" href="1862.html#id_db1898a6" data-tip="1862#id_db1898a6">菌類</a>特性を得る。
+<h4 id="burrower" class="entry-h">掘穴 <span class="en-name" lang="en">Burrower</span></h4>（<i>Player Core 259ページ</i>）：使い魔は穴掘り速度5フィートを得て、超小型用の穴を掘ることができる。
+<h4 id="fast-movement" class="entry-h">高速移動 <span class="en-name" lang="en">Fast Movement</span></h4>（<i>Player Core 259ページ</i>）：使い魔の移動速度1つは25フィートから40フィートに増加する。
+<h4 id="skilled" class="entry-h">熟達 <span class="en-name" lang="en">Skilled</span></h4>（<i>Player Core 213ページ</i>）：<a href="1877.html#stealth" title="Re/PC/技能 (686d)">〈隠密〉</a>と<a href="1877.html#acrobatics" title="Re/PC/技能 (686d)">〈軽業〉</a>以外の技能を1つ選択する。使い魔のその技能の修正値は主人のレベルではなく、主人のレベル＋重要呪文発動能力修正値に等しい。主人はこの能力を複数回選択でき、そのたびに異なる技能1つを選択する。
+<h4 id="master-s-form" class="entry-h">主人形態 <span class="en-name" lang="en">Master&#x27;s Form</span></h4>（<i>Player Core 213ページ</i>）：使い魔は、猫の目や蛇の舌などその本性が持つ明らかに不自然な名残を常に保ってはいるものの、1アクションで形を変え、君と同じ年齢、性別、体型を持つ種族の人型生物に変身できる。この形態は、この能力を使用するたびに常に同じ姿になる。それ以外の場合は、<i><a href="1999.html#humanoid-form" title="Re/PC/呪文/呪文 (790d)">ヒューマノイド・フォーム</a></i>の効果を使用するが、この変化は純粋に表面的なものだ。使い魔は人型生物にしか見えず、新たな能力を獲得することはない。これを選択するには、使い魔が<a href="#speech" title="会話能力（Speech）">会話能力</a>と<a href="#manual-dexterity" title="操作能力（Manual Dexterity）">操作能力</a>の能力を有していなければならない。
+<h4 id="spellcasting" class="entry-h">呪文発動 <span class="en-name" lang="en">Spellcasting</span></h4>（<i>Player Core 213ページ</i>）：君のレパートリーもしくはその日に準備した呪文の内、君の最高ランクの呪文スロットより5ランク以上低い呪文を1つ選択する。使い魔は1日1回、君の魔法体系、呪文攻撃修正値、呪文DCを用いて、その呪文を“呪文発動”できる。呪文が術者に効果を及ぼす不利益がある場合、術者と使い魔の両方がその不利益を受ける。君がこの能力を選択するには、呪文スロットを用いて6ランク呪文を発動できなければならない。
+<h4 id="major-resistance" class="entry-h">上級抵抗 <span class="en-name" lang="en">Major Resistance</span></h4>（<i>Player Core 213ページ</i>）：使い魔は<a href="#resistance" title="抵抗（Resistance）">抵抗</a>使い魔能力から得た抵抗の値を主人のレベルに等しい値に増加させる。主人が8レベル以上でなければこの能力を選択できない。
+<h4 id="focused-rejuvenation" class="entry-h">焦点化による回復 <span class="en-name" lang="en">Focused Rejuvenation</span></h4>（<i>Player Core 212ページ</i>）：主人が“再焦点化”する際、主人は使い魔を癒やす魔法のエネルギーを生み出す。主人が“再焦点化”するたびに、使い魔はヒット・ポイントレベル毎に1だけ回復する。
+<h4 id="plant" class="entry-h">植物 <span class="en-name" lang="en">Plant</span></h4>（<i>Player Core 213ページ</i>）：使い魔は<a class="tchip tchip-link" href="1862.html#id_1bff2ddb" data-tip="1862#id_1bff2ddb">動物</a>特性の代わりに<a class="tchip tchip-link" href="1862.html#id_099fc0ec" data-tip="1862#id_099fc0ec">植物</a>特性を得る。
+<h4 id="plant-form" class="entry-h">植物形態 <span class="en-name" lang="en">Plant Form</span></h4>（<i>Player Core 213ページ</i>）：君の植物の相棒は1アクションで変身し、使い魔のおおよその性質を備えた種別の超小型の植物に変化することができる。その他の点についてはこれには<i><a href="1999.html#one-with-plants" title="Re/PC/呪文/呪文 (790d)">ワン・ウィズ・プランツ</a></i>の効果を用いる。この能力を選択するには、<a class="tchip tchip-link" href="1862.html#id_099fc0ec" data-tip="1862#id_099fc0ec">植物</a>の特性を持つ使い魔を有していなければならない。
+<h4 id="construct" class="entry-h">人造 <span class="en-name" lang="en">Construct</span></h4>（<i>Player Core 212ページ</i>）：使い魔は<a class="tchip tchip-link" href="1862.html#id_1bff2ddb" data-tip="1862#id_1bff2ddb">動物</a>の代わりに<a class="tchip tchip-link" href="1862.html#id_1206d090" data-tip="1862#id_1206d090">人造</a>特性を得る。使い魔は<a class="tchip tchip-link" href="1862.html#id_98f9e34d" data-tip="1862#id_98f9e34d">即死</a>効果、<a class="tchip tchip-link" href="1862.html#id_52025274" data-tip="1862#id_52025274">病気</a>、<a href="1922.html#doomed" title="Re/PC/状態 (230d)">凶兆状態</a>、<a href="1922.html#drained" title="Re/PC/状態 (230d)">吸精状態</a>、<a href="1922.html#fatigued" title="Re/PC/状態 (230d)">疲労状態</a>、<a class="tchip tchip-link" href="1862.html#id_67766018" data-tip="1862#id_67766018">治癒</a>、<a class="tchip tchip-link" href="1862.html#id_d894342a" data-tip="1862#id_d894342a">非致傷</a>攻撃、<a href="1922.html#paralyzed" title="Re/PC/状態 (230d)">麻痺状態</a>、<a class="tchip tchip-link" href="1862.html#id_ea94640a" data-tip="1862#id_ea94640a">毒</a>、<a href="1922.html#sickened" title="Re/PC/状態 (230d)">不調状態</a>、<a class="tchip tchip-link" href="1862.html#id_67841518" data-tip="1862#id_67841518">霊魂</a>、<a href="1922.html#unconscious" title="Re/PC/状態 (230d)">気絶状態</a>、<a class="tchip tchip-link" href="1862.html#id_5674ebc8" data-tip="1862#id_5674ebc8">活力</a>、<a class="tchip tchip-link" href="1862.html#id_6d37d758" data-tip="1862#id_6d37d758">虚無</a>に対する完全耐性を得る。この能力を選択するには、使い魔は<a href="#tough" title="頑丈（Tough）">頑丈</a>ペット能力を有していなければならない。
+<h4 id="amphibious" class="entry-h">水陸両生 <span class="en-name" lang="en">Amphibious</span></h4>（<i>Player Core 259ページ</i>）：使い魔は<a class="tchip tchip-link" href="1862.html#id_4582ba30" data-tip="1862#id_4582ba30">水陸両生</a>特性を得て、空気中と水中の両方で呼吸できるようになり、地上移動速度と飛行速度を得る（速度はいずれも、地上移動速度と飛行速度のいずれか高い方に等しい）。
+<h4 id="touch-telepathy" class="entry-h">接触テレパシー <span class="en-name" lang="en">Touch Telepathy</span></h4>（<i>Player Core 213ページ</i>）：使い魔は接触により主人とテレパシーで意思疎通を行える。使い魔が<a href="#speech" title="会話能力（Speech）">会話能力</a>能力も有しているならば、使い魔は同じ言語を有している限りいかなるクリーチャーとも接触によりテレパシーで意思疎通を行える。
+<h4 id="manual-dexterity" class="entry-h">操作能力 <span class="en-name" lang="en">Manual Dexterity</span></h4>（<i>Player Core 259ページ</i>）：使い魔は<a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a>アクションを行える手であるかのように四肢のうち2本までを使用できる。
+<h4 id="damage-avoidance" class="entry-h">ダメージ回避 <span class="en-name" lang="en">Damage Avoidance</span></h4>（<i>Player Core 212ページ</i>）：セーヴ種別を1つ選択する。使い魔はそのセーヴ種別に成功すると一切のダメージを受けない。これによってダメージ以外の効果を妨げることはない。
+<h4 id="absorb-familiar" class="entry-h">使い魔吸収 <span class="en-name" lang="en">Absorb Familiar</span></h4>（<i>Player Core 214ページ</i>）：相棒は君の肉体に刻まれた印に変化できる。その印はあざや刺青、宝石のように見えるが、本来の姿に大まかに似た形状をしている。変化している間、使い魔は使い魔に戻る以外の行動を行えない。範囲効果の影響も受けないし、効果を及ぼすにはそれがクリーチャーであることを知った上で個別に指定しなければならない。つまり、君と君の味方は、ほとんどの敵がその本質に気づかないまま、使い魔を癒やしたり助けたりすることができる。クリーチャーはそれが実際に使い魔であることに気づくために、DC20の“捜す”ための知覚判定を試みなければならない。依然として使い魔はその感情を共感として意思疎通を行える。使い魔がその形態を変化させるのは、<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a>特性を持つ1分の連続行動である。
+<h4 id="resistance" class="entry-h">抵抗 <span class="en-name" lang="en">Resistance</span></h4>（<i>Player Core 213ページ</i>）：［<a class="xref trait-ref" href="1862.html#id_d4938d1c" data-tip="1862#id_d4938d1c">音波</a>］、［<a class="xref trait-ref" href="1862.html#id_cb78fc7d" data-tip="1862#id_cb78fc7d">火炎</a>］、［<a class="xref trait-ref" href="1862.html#id_440d3d6d" data-tip="1862#id_440d3d6d">強酸</a>］、［<a class="xref trait-ref" href="1862.html#id_ea94640a" data-tip="1862#id_ea94640a">毒</a>］、［<a class="xref trait-ref" href="1862.html#id_1104dff9" data-tip="1862#id_1104dff9">氷雪</a>］、［<a class="xref trait-ref" href="1862.html#id_9946d572" data-tip="1862#id_9946d572">雷撃</a>］から2つを選択する。使い魔は主人のレベルの半分（最低1）に等しい、選択したダメージ種別に対する抵抗を得る。
+<h4 id="toolbearer" class="entry-h">道具運搬 <span class="en-name" lang="en">Toolbearer</span></h4>（<i>Player Core 213ページ</i>）：使い魔は軽バルクまでの道具一式を運搬できる。使い魔が君に隣接している限り、君は自分が着用しているかのように道具を使うアクションの一部として道具を取り出したり入れ替えたりすることができる。これを使用するには、使い魔は<a href="#manual-dexterity" title="操作能力（Manual Dexterity）">操作能力</a>を有していなければならない。
+<h4 id="kinspeech" class="entry-h">同族との会話 <span class="en-name" lang="en">Kinspeech</span></h4>（<i>Player Core 212ページ</i>）：使い魔は同種の動物の言葉を理解し会話できる。この能力を選択するには、使い魔は<a class="tchip tchip-link" href="1862.html#id_1bff2ddb" data-tip="1862#id_1bff2ddb">動物</a>でなければならず、<a href="#speech" title="会話能力（Speech）">会話能力</a>を有していなければならない。また、主人は6レベル以上でなければならない。
+<h4 id="climber" class="entry-h">登攀 <span class="en-name" lang="en">Climber</span></h4>（<i>Player Core 259ページ</i>）：使い魔は登攀速度25フィートを得る。
+<h4 id="independent" class="entry-h">独立 <span class="en-name" lang="en">Independent</span></h4>（<i>Player Core 212ページ</i>）：遭遇モードにおいて、君が使い魔に“命令する”を行わない場合でも使い魔は各ラウンド1アクションを得る。一般に、君がこのアクションをどう使うかを決定できるが、GMは君の推奨アクションを行うのではなく自分の戦術を選ぶことを決定するかもしれない。<a href="#valet" title="近侍（Valet）">近侍</a>やその他の命令を必要とする能力は機能しないし、使い魔に騎乗できる場合や同様の状況でもこの能力は有効に機能しない。
+<h4 id="echolocation" class="entry-h">反響定位 <span class="en-name" lang="en">Echolocation</span></h4>（<i>Player Core 259ページ</i>）：使い魔は20フィート内の明瞭な感覚として聴覚を使用できる。
+<h4 id="accompanist" class="entry-h">伴奏者 <span class="en-name" lang="en">Accompanist</span></h4>（<i>Player Core 212ページ</i>）：使い魔が芸を助けてくれる。主人が<a href="1877.html#performance" title="Re/PC/技能 (686d)">〈芸能〉</a>判定を試みる際、使い魔が近くにいて行動できるなら、鳴き声や拍手、小さな楽器の演奏で君に伴奏する。これにより、主人は＋1の状況ボーナス（主人が<a href="1877.html#performance" title="Re/PC/技能 (686d)">〈芸能〉</a>の達人なら＋2）を得る。
+<h4 id="partner-in-crime" class="entry-h">犯罪の片棒 Partner in <span class="en-name" lang="en">Crime</span></h4>（<i>Player Core 213ページ</i>）：使い魔は犯罪の片棒を担いでくれる。<a class="tchip tchip-link" href="1862.html#id_2fcf4b7a" data-tip="1862#id_2fcf4b7a">手下</a>であるにも関わらず、使い魔はターンの開始時に1リアクションを得る。使い魔はこのリアクションを、君の<a href="1877.html#deception" title="Re/PC/技能 (686d)">〈ペテン〉</a>もしくは<a href="1877.html#thievery" title="Re/PC/技能 (686d)">〈盗賊〉</a>技能判定の“援護”にのみ使用できる（通常通り、“援護”リアクションで主人を手伝う準備をする必要がある）。主人が行うこれらの技能に対する“援護”への使い魔の判定は自動的に成功し、主人が該当する技能の達人なら大成功する。
+<h4 id="flier" class="entry-h">飛行 <span class="en-name" lang="en">Flier</span></h4>（<i>Player Core 259ページ</i>）：使い魔は飛行速度25フィートを得る。
+<h4 id="dragon" class="entry-h">竜 <span class="en-name" lang="en">Dragon</span></h4>（<i>Player Core 212ページ</i>）：使い魔は<a class="tchip tchip-link" href="1862.html#id_1bff2ddb" data-tip="1862#id_1bff2ddb">動物</a>特性の代わりに<a class="tchip tchip-link" href="1862.html#id_52335e03" data-tip="1862#id_52335e03">竜</a>特性を得る。
+
+</div>
+
+
+
+</div>
+
+<h3 id="id_f8735621" class="entry-h"><a id="master-abilities" class="anchor-alias"></a>主人能力 <span class="en-name" lang="en">Master Abilities</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2126" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 214ページ</i>
+<br>
+　主人能力は主に主人、あるいは主人と使い魔の間に流れる魔法に作用する。
+
+</div>
+<br>
+
+<div class="plugin_include"><div>
+　（<i>Player Core 214ページ</i>）：10分毎に1回、主人は<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a>特性を持つ1アクションを使用することで、使い魔に主人の感覚を投射できる。そうするなら、主人は1分の間、自分の肉体からの感覚情報をすべて失い、使い魔の肉体からの感覚を得ることができる。主人はこの効果を“解除”できる。
+<h4 id="cantrip-connection" class="entry-h">キャントリップ接合 <span class="en-name" lang="en">Cantrip Connection</span></h4>（<i>Player Core 214ページ</i>）：主人は追加でキャントリップ1つを準備できる。主人がレパートリーを持つ場合、この能力を選択するたびにキャントリップ1つをレパートリーに追加する。主人はこのキャントリップを再訓練できるが、そうしない場合は変更できない。主人がこの能力を選択するには、キャントリップを準備できるかレパートリーに追加できるかのいずれかでなければならない。
+<h4 id="spell-battery" class="entry-h">呪文貯蓄 <span class="en-name" lang="en">Spell Battery</span></h4>（<i>Player Core 214ページ</i>）：主人は自分の最高ランクの呪文スロットより3ランク以上低い呪文スロットを追加で1つ得る。この主人能力を選択するには、主人は呪文スロットを使用して4ランク呪文を発動できなければならない。
+<h4 id="spell-delivery" class="entry-h">呪文伝達 <span class="en-name" lang="en">Spell Delivery</span></h4>（<i>Player Core 214ページ</i>）：使い魔が主人の接敵面にいるなら、主人は距離が接触の呪文1つを発動し、その力を使い魔に伝搬させ、使い魔に呪文伝達するよう命令できる。そうするなら、使い魔はそのラウンド中に2アクションを使用して、選択した目標まで移動して目標に接触する。使い魔がこのターンの内に接触する目標に到達できなかったなら、呪文は効果を失う。
+<h4 id="innate-surge" class="entry-h">生得の活性 <span class="en-name" lang="en">Innate Surge</span></h4>（<i>Player Core 214ページ</i>）：1日1回、主人は使い魔の生得魔法を用いて主人の魔力を補充できる。主人はこの日既に発動した、種族特技から得た生得呪文1つを発動できる。主人は“呪文発動”しなければならず、呪文の他の必要条件を満たしていなければならない。
+<h4 id="lifelink" class="entry-h">生命共有 <span class="en-name" lang="en">Lifelink</span></h4>（<i>Player Core 214ページ</i>）：ダメージによって使い魔のHPが0に減少したなら、<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a>特性を持つリアクションとして、主人はそのダメージを受けることができる。そうするなら、主人は全てのダメージを受け、使い魔は一切ダメージを受けない。しかし、命中してダメージを与えたときの特殊効果（蛇の毒など）は使い魔にそのまま適用される。
+<h4 id="recall-familiar" class="entry-h">使い魔帰還 <span class="en-name" lang="en">Recall Familiar</span></h4>（<i>Player Core 214ページ</i>）：1日1回、<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a>特性を持つ3アクションの連続行動として、主人は使い魔を主人の接敵面に瞬間移動させることができる。使い魔は1マイル以内にいなければならず、そうでない場合召喚の試みは失敗する。これは<a class="tchip tchip-link" href="1862.html#id_f8cd61f0" data-tip="1862#id_f8cd61f0">瞬間移動</a>効果である。
+<h4 id="restorative-familiar" class="entry-h">使い魔による回復 <span class="en-name" lang="en">Restorative Familiar</span></h4>（<i>Player Core 214ページ</i>）：1日1回、使い魔は<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a>特性を持つ2アクションの連続行動として、そのエネルギーのいくらかを諦めて主人を癒やすことができる。そうするには使い魔は主人の接敵面の中にいなければならない。主人は主人のレベルの半分毎に1d8（最低1d8）のヒット・ポイントを回復する。
+<h4 id="familiar-focus" class="entry-h">使い魔による焦点化 <span class="en-name" lang="en">Familiar Focus</span></h4>（<i>Player Core 214ページ</i>）：1日1回、使い魔は<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a>特性を持つ2アクションを使用することで、主人の焦点化ポイントを1ポイント回復することができる（最大値を超えることはない）。この能力を使用するには、主人は焦点化プールを有していなければならない。
+</div></div>
+
+                                
+                            </div></main>
+<footer class="site-footer">p2rdj オフライン版／<a href="../license.html">出典・ライセンス</a>／データ取得日: 2026-12-18／版: p2rdj-offline-2026-12-18</footer>
+</div></div><button id="toc-tab" type="button" aria-expanded="false" aria-controls="outline-panel">TOC</button><nav class="outline-panel" id="outline-panel" aria-label="ページ内見出し"><div class="outline-head"><span class="outline-title">Re/PC/相棒</span><button id="outline-close" type="button" aria-label="ページ内見出しを閉じる">×</button></div><ul><li class="lvl2"><a href="#id_ad89b9d4">相棒（Companions）</a></li><li class="lvl3"><a href="#id_30a3f105">動物の相棒（Animal Companions）</a></li><li class="lvl3"><a href="#id_c3a4c894">若年の動物の相棒（Young Animal Companions）</a></li><li class="lvl3"><a href="#id_a3c3a315">相棒種別（Companion Types）</a></li><li class="lvl3"><a href="#id_66bef86f">相棒の成長（Companion Advancement）</a></li><li class="lvl4"><a href="#id_6c1750f3">成体の動物の相棒（Mature Animal Companions）</a></li><li class="lvl4"><a href="#id_d4ebfb4a">俊敏な動物の相棒（Nimble Animal Companions）</a></li><li class="lvl4"><a href="#id_4603463a">獰猛な動物の相棒（Savage Animal Companions）</a></li><li class="lvl4"><a href="#id_d9a60272">専門化された動物の相棒（Specialized Animal Companions）</a></li><li class="lvl2"><a href="#id_bb2a5a74">動物の相棒の一覧（Animal Companion List）</a></li><li class="lvl3"><a href="#id_8f4949b9">アーボリアル・サップリング（Arboreal Sapling）</a></li><li class="lvl4"><a href="#id_1cac08f2">“岩投げ”（Throw Rock）</a></li><li class="lvl3"><a href="#id_7bbd61fb">ウルフ（Wolf）</a></li><li class="lvl4"><a href="#id_907b8c01">“転ばし”（Takedown）</a></li><li class="lvl3"><a href="#id_bbbdcbde">エイプ（Ape）</a></li><li class="lvl4"><a href="#id_a57bd1f9">“恐ろしい振る舞い”（Frightening Display）</a></li><li class="lvl3"><a href="#id_d8ec60a9">キャット（Cat）</a></li><li class="lvl4"><a href="#id_93fe94fb">“キャットの飛びかかり”（Cat Pounce）</a></li><li class="lvl3"><a href="#id_366543e9">クロコダイル（Crocodile）</a></li><li class="lvl4"><a href="#id_12681f82">“死の大回転”（Death Roll）</a></li><li class="lvl3"><a href="#id_b456879d">シャーク（Shark）</a></li><li class="lvl4"><a href="#id_3f84b628">“引き千切り”（Shred）</a></li><li class="lvl3"><a href="#id_921380dc">スコーピオン（Scorpion）</a></li><li class="lvl4"><a href="#id_f71777a7">“つかみ刺し”（Grab and Sting）</a></li><li class="lvl3"><a href="#id_8bb92797">スネーク（Snake）</a></li><li class="lvl4"><a href="#id_8ca5c633">“締めつけ”（Constrict）</a></li><li class="lvl3"><a href="#id_c85c7dce">デオマエオサウルス（Dromaeosaur）</a></li><li class="lvl4"><a href="#id_5ca0e2b5">“矢状攻撃”（Darting Attack）</a></li><li class="lvl3"><a href="#id_29cb1a37">バード（Bird）</a></li><li class="lvl4"><a href="#id_6cae4e3c">“かすめ飛び攻撃”（Flyby Attack）</a></li><li class="lvl3"><a href="#id_f76ccc86">バジャー（Badger）</a></li><li class="lvl4"><a href="#id_8632ec4b">“バジャーの激怒”（Badger Rage）</a></li><li class="lvl3"><a href="#id_12696e1b">バット（Bat）</a></li><li class="lvl4"><a href="#id_5d745147">“翼打ち”（Wing Thrash）</a></li><li class="lvl3"><a href="#id_481ed516">ベア（Bear）</a></li><li class="lvl4"><a href="#id_efeb5d7f">“ベアの抱き締め”（Bear Hug）</a></li><li class="lvl3"><a href="#id_8803b717">ボア（Boar）</a></li><li class="lvl4"><a href="#id_5be49eac">“ボアの突撃”（Boar Charge）</a></li><li class="lvl3"><a href="#id_a95e2df2">ホース（Horse）</a></li><li class="lvl4"><a href="#id_7edf9c2b">“早駆け”（Gallop）</a></li><li class="lvl3"><a href="#id_12208c9d">ライディング・ドレイク（Riding Drake）</a></li><li class="lvl4"><a href="#id_492952dc">“火炎のブレス”（Fire Breath）</a></li><li class="lvl2"><a href="#id_f64ced7e">使い魔（Familiars）</a></li><li class="lvl3"><a href="#id_9f086d9b">修正値とAC（Modifiers and AC）</a></li><li class="lvl3"><a href="#id_8d139b53">意思疎通（Communication）</a></li><li class="lvl3"><a href="#id_35148789">使い魔能力と主人能力の選択（Selecting Familiar and Master Abilities）</a></li><li class="lvl3"><a href="#id_212e10de">使い魔能力（Familiar Abilities）</a></li><li class="lvl4"><a href="#darkvision">暗視（Darkvision）</a></li><li class="lvl4"><a href="#scent">鋭敏嗅覚（Scent）</a></li><li class="lvl4"><a href="#elemental">エレメンタル（Elemental）</a></li><li class="lvl4"><a href="#speech">会話能力（Speech）</a></li><li class="lvl4"><a href="#tough">頑丈（Tough）</a></li><li class="lvl4"><a href="#valet">近侍（Valet）</a></li><li class="lvl4"><a href="#fungus">菌類（Fungus）</a></li><li class="lvl4"><a href="#burrower">掘穴（Burrower）</a></li><li class="lvl4"><a href="#fast-movement">高速移動（Fast Movement）</a></li><li class="lvl4"><a href="#skilled">熟達（Skilled）</a></li><li class="lvl4"><a href="#master-s-form">主人形態（Master&#x27;s Form）</a></li><li class="lvl4"><a href="#spellcasting">呪文発動（Spellcasting）</a></li><li class="lvl4"><a href="#major-resistance">上級抵抗（Major Resistance）</a></li><li class="lvl4"><a href="#focused-rejuvenation">焦点化による回復（Focused Rejuvenation）</a></li><li class="lvl4"><a href="#plant">植物（Plant）</a></li><li class="lvl4"><a href="#plant-form">植物形態（Plant Form）</a></li><li class="lvl4"><a href="#construct">人造（Construct）</a></li><li class="lvl4"><a href="#amphibious">水陸両生（Amphibious）</a></li><li class="lvl4"><a href="#touch-telepathy">接触テレパシー（Touch Telepathy）</a></li><li class="lvl4"><a href="#manual-dexterity">操作能力（Manual Dexterity）</a></li><li class="lvl4"><a href="#damage-avoidance">ダメージ回避（Damage Avoidance）</a></li><li class="lvl4"><a href="#absorb-familiar">使い魔吸収（Absorb Familiar）</a></li><li class="lvl4"><a href="#resistance">抵抗（Resistance）</a></li><li class="lvl4"><a href="#toolbearer">道具運搬（Toolbearer）</a></li><li class="lvl4"><a href="#kinspeech">同族との会話（Kinspeech）</a></li><li class="lvl4"><a href="#climber">登攀（Climber）</a></li><li class="lvl4"><a href="#independent">独立（Independent）</a></li><li class="lvl4"><a href="#echolocation">反響定位（Echolocation）</a></li><li class="lvl4"><a href="#accompanist">伴奏者（Accompanist）</a></li><li class="lvl4"><a href="#partner-in-crime">犯罪の片棒 Partner in（Crime）</a></li><li class="lvl4"><a href="#flier">飛行（Flier）</a></li><li class="lvl4"><a href="#dragon">竜（Dragon）</a></li><li class="lvl3"><a href="#id_f8735621">主人能力（Master Abilities）</a></li><li class="lvl4"><a href="#cantrip-connection">キャントリップ接合（Cantrip Connection）</a></li><li class="lvl4"><a href="#spell-battery">呪文貯蓄（Spell Battery）</a></li><li class="lvl4"><a href="#spell-delivery">呪文伝達（Spell Delivery）</a></li><li class="lvl4"><a href="#innate-surge">生得の活性（Innate Surge）</a></li><li class="lvl4"><a href="#lifelink">生命共有（Lifelink）</a></li><li class="lvl4"><a href="#recall-familiar">使い魔帰還（Recall Familiar）</a></li><li class="lvl4"><a href="#restorative-familiar">使い魔による回復（Restorative Familiar）</a></li><li class="lvl4"><a href="#familiar-focus">使い魔による焦点化（Familiar Focus）</a></li></ul></nav></body></html>

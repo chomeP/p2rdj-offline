@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re/PC/装備品/鎧</title><link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/custom.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate icon" type="image/png" href="../assets/favicon.png">
+<script>window.P2RDJ_BASE="../";</script>
+<script src="../assets/common.js"></script>
+<script src="../assets/toc.js"></script></head><body>
+<header class="utility-bar"><a class="util-home" href="../index.html">p2rdj オフライン版</a>
+<nav><a href="../splash-index.html">見出し検索</a><a href="../search.html">全文検索</a>
+<a href="../subject-index.html">目的別索引</a><a href="../glossary.html">対訳表</a><a href="../index.html">総目次</a>
+<a href="../license.html">出典・ライセンス</a></nav>
+<span class="util-actions"><button id="toc-toggle" type="button">目次を開く</button>
+<button id="theme" type="button">明暗</button></span></header>
+<div class="layout">
+<aside class="sidebar"><form class="side-search" id="side-search-form" role="search"><input id="side-q" type="search" placeholder="見出し検索" autocomplete="off" aria-label="見出し検索"><div class="side-q-list" id="side-q-list"></div></form><div class="side-tabs"><a href="../search.html">全文検索</a><a href="../subject-index.html">目的別索引</a></div><p class="sidebar-title">目次</p><div id="toc-tree"><noscript><p class="muted">目次ツリーの表示にはJavaScriptが必要です。<a href="../index.html">総目次</a>をご覧ください。</p></noscript></div></aside>
+<div class="content"><nav class="breadcrumbs" aria-label="パンくず"><a href="../index.html">p2rdj オフライン版</a> — <a href="../index.html#toc-Re-PC">Player Core</a> › <a href="../pages/1886.html">装備品</a> § <span aria-current="page">鎧</span></nav><main><h1>Re/PC/装備品/鎧</h1><p class="meta">出典: <a class="external" href="https://w.atwiki.jp/p2rdj/pages/1887.html">https://w.atwiki.jp/p2rdj/pages/1887.html</a> ／ 更新: 2026年03月08日 10:30</p><div class="atwiki-contents" id="wikibody">
+                                <h2 id="id_76eedd3e" class="entry-h"><a id="armor" class="anchor-alias"></a>鎧 <span class="en-name" lang="en">Armor</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2166" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 271ページ</i>
+<br>
+　鎧はキャラクターの防御力を高めるが、中装鎧や重装鎧の中には動作を妨げるものもある。キャラクターの防御力を鎧が提供するもの以上に高めたければ、盾を使うこともできる。鎧はキャラクターが着用している間だけキャラクターを保護する。
+
+</div>
+<h3 id="id_b7b82903" class="entry-h"><a id="armor-class" class="anchor-alias"></a>アーマー・クラス <span class="en-name" lang="en">Armor Class</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2167" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 271ページ</i>
+<br>
+　アーマー・クラス（AC）は、攻撃からどれくらい身を守れるかを示している。クリーチャーが攻撃する際、ACはその攻撃ロールにおけるDCとなる。
+
+</div>
+
+<div class="center_plugin"><div>
+<b>アーマー・クラス＝10＋【敏捷力】修正値（最大で鎧の【敏捷力】上限まで）＋習熟ボーナス＋ACに対する鎧のアイテム・ボーナス＋その他のボーナス＋ペナルティ</b>
+</div></div>
+
+<br>
+<div>
+　着用している鎧の区分（軽装鎧、中装鎧、重装鎧）もしくは特定の鎧種別に対応した習熟ボーナスを使用すること。鎧を着用していない場合は「鎧無し防御」の習熟ボーナスを使用すること。
+
+</div>
+<h2 id="id_0ef8bb1b" class="entry-h"><a id="donning-and-removing-armor" class="anchor-alias"></a>鎧の着脱 <span class="en-name" lang="en">Donning and Removing Armor</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2168" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 271ページ</i>
+<br>
+　鎧の着脱には時間がかかるため、必要なときに着用しておかねばならない！　鎧の着脱は、多くの“扱う”アクションを含む連続行動となる。鎧を身につける場合、軽装鎧なら1分、中装鎧と重装鎧なら5分かかり、鎧を脱ぐ場合、種類に関わらず1分かかる。
+
+</div>
+<h2 id="id_8f1b7eb3" class="entry-h"><a id="armor-statistics" class="anchor-alias"></a>鎧のデータ <span class="en-name" lang="en">Armor Statistics</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2169" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 271ページ</i>
+<br>
+　「表：鎧無し防御」（273ページ）は、鎧を着用していないときの様々な防御方法のデータを提供する。「表：鎧」（273ページ）は、購入し着用できる鎧のデータを区分別に整理している。両方の表の列には、以下のデータが掲載されている。
+
+</div>
+<h3 id="id_ee6a1a33" class="entry-h"><a id="category" class="anchor-alias"></a>区分 <span class="en-name" lang="en">Category</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2170" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 271ページ</i>
+<br>
+　鎧は鎧無し、軽装鎧、中装鎧、重装鎧に区分されている。区分により、鎧を着用したときにどの習熟ボーナスを適用すればいいかが決定される。
+
+</div>
+<h3 id="id_185fc1cd" class="entry-h"><a id="ac-bonus" class="anchor-alias"></a>ACボーナス <span class="en-name" lang="en">AC Bonus</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2171" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 271ページ</i>
+<br>
+　この数値はアーマー・クラスを決定する際に鎧が与えるアイテム・ボーナスを示す。
+
+</div>
+<h3 id="id_236dc08f" class="entry-h"><a id="dexterity-modifier-cap" class="anchor-alias"></a>【敏捷力】修正上限（【敏】上限） <span class="en-name" lang="en">Dexterity Modifier Cap (Dex Cap)</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2172" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 271ページ</i>
+<br>
+　この数値は、対応する鎧を着用しているときにACに適用できる【敏捷力】修正値の最大値である。例えば、君の【敏捷力】修正値が＋4でハーフ・プレートを着用している場合、その鎧を着用している間、【敏捷力】修正値から＋1のボーナスだけを君のACに適用する。
+
+</div>
+<h3 id="id_37b844e2" class="entry-h"><a id="check-penalty" class="anchor-alias"></a>判定ペナルティ <span class="en-name" lang="en">Check Penalty</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2173" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 271ページ</i>
+<br>
+　この鎧を着用している間、君は【筋力】もしくは【敏捷力】を基準とした技能判定にこのペナルティを受ける。ただし、そのアクションが<a class="tchip tchip-link" href="1862.html#id_75965604" data-tip="1862#id_75965604">攻撃</a>特性を持つ場合はこのペナルティを受けない。君の【筋力】がその鎧の【筋力】のしきい値（下記【筋力】の項を参照）以上なら、君はこのペナルティを受けない。
+
+</div>
+<h3 id="id_685181b4" class="entry-h"><a id="speed-penalty" class="anchor-alias"></a>移動速度ペナルティ <span class="en-name" lang="en">Speed Penalty</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2174" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 271ページ</i>
+<br>
+　この鎧を着用している間、君はこの項目に記載されているペナルティを移動速度に適用する。これには登攀速度や水泳速度などの他の移動種別も含まれる。また、これによって移動速度が5フィート未満になることはない。君の【筋力】がその鎧の【筋力】の境界値（下記参照）以上なら、このペナルティが5フィート軽減される。
+
+</div>
+<h3 id="id_96937dc8" class="entry-h"><a id="strength" class="anchor-alias"></a>【筋力】 <span class="en-name" lang="en">Strength</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2175" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 271ページ</i>
+<br>
+　この項は、君がこの鎧のペナルティをいくらか克服するのに必要な【筋力】を示している。【筋力】がこの値以上であればその鎧の防具による判定ペナルティを受けなくなり、移動速度へのペナルティを5フィート分軽減させる（ペナルティが－5フィートならペナルティなし、－10フィートなら－5フィートのペナルティとなる）。
+
+</div>
+<h3 id="id_94419067" class="entry-h"><a id="bulk-2" class="anchor-alias"></a>バルク <span class="en-name" lang="en">Bulk</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2176" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 271ページ</i>
+<br>
+　この項は、鎧を着用し、その重量を体全体に分散させた場合のバルクを示す。通常、運搬された鎧のバルクには、ここに記載されているよりも1大きい値を使用する（軽バルクの鎧の場合、合計1バルクとなる）。270ページのルールのとおり、鎧のバルクは小型もしくは中型サイズより大きければ重く、小さければ軽くなる。
+
+</div>
+<h3 id="id_82443b08" class="entry-h"><a id="group" class="anchor-alias"></a>鎧種 <span class="en-name" lang="en">Group</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2177" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 271ページ</i>
+<br>
+　衣服と鎧は、それぞれ鎧種に分類されている。それぞれの鎧種には類似の鎧がまとめられている。一部の能力は鎧種を参照し、特に272ページに示される鎧開眼効果を与える際に用いられる。
+
+</div>
+<h3 id="id_a2e5a68f" class="entry-h"><a id="armor-traits" class="anchor-alias"></a>鎧特性 <span class="en-name" lang="en">Armor Traits</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2178" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 271ページ</i>
+<br>
+　本書で登場する鎧それぞれの特性は本項に掲載される。
+
+</div>
+<br>
+<div>
+　<a class="tchip tchip-link" href="1862.html#id_c9f53c9b" data-tip="1862#id_c9f53c9b">快眠</a>／<a class="external" href="https://2e.aonprd.com/Traits.aspx?ID=556" title="対象外または外部リンク（出典サイト等へ）">comfort</a>：この鎧は非常に快適であり、着用したまま普通に休息できる。
+
+</div>
+<br>
+<div>
+　<a class="tchip tchip-link" href="1862.html#id_bb186322" data-tip="1862#id_bb186322">軽快</a>／<a class="external" href="https://2e.aonprd.com/Traits.aspx?ID=605" title="対象外または外部リンク（出典サイト等へ）">flexible</a>：この鎧には柔軟性があり、ほとんどの行動に支障はない。この鎧の判定ペナルティは<a href="1877.html#acrobatics" title="Re/PC/技能 (691d)">〈軽業〉</a>と<a href="1877.html#athletics" title="Re/PC/技能 (691d)">〈運動〉</a>の技能判定に適用されない。
+
+</div>
+<br>
+<div>
+　<a class="tchip tchip-link" href="1862.html#id_0496ffee" data-tip="1862#id_0496ffee">堅牢</a>／<a class="external" href="https://2e.aonprd.com/Traits.aspx?ID=549" title="対象外または外部リンク（出典サイト等へ）">bulwark</a>：この鎧は体をすっぽりと覆うため、いくつかのダメージを与える効果に対する利益を与える。<i><a href="1999.html#fireball" title="Re/PC/呪文/呪文 (794d)">ファイアーボール</a></i>呪文のようなダメージ効果を避けるための反応セーヴにおいて、【敏捷力】修正値ではなく＋3の修正値を加える。
+
+</div>
+<br>
+<div>
+　<a class="tchip tchip-link" href="1862.html#id_fe3c8356" data-tip="1862#id_fe3c8356">騒然</a>／<a class="external" href="https://2e.aonprd.com/Traits.aspx?ID=660" title="対象外または外部リンク（出典サイト等へ）">noisy</a>：鎧が引き起こす音は大きく、着用するものの存在を周囲に知らせてしまう可能性が高い。例え【筋力】修正値が記載されている値以上であったとしても、この鎧の判定ペナルティは<a href="1877.html#stealth" title="Re/PC/技能 (691d)">〈隠密〉</a>判定に適用される。
+
+</div>
+<h3 id="id_737d695c" class="entry-h"><a id="armor-specialization-effects" class="anchor-alias"></a>鎧開眼効果 <span class="en-name" lang="en">Armor Specialization Effects</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2179" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 272ページ</i>
+<br>
+　クラス特徴の中には、特定の鎧を着用することで追加の利益を与えるものがある。これを鎧開眼効果と呼ぶ。以下の一覧に示すように、その正確な効果は鎧がどの鎧種に属しているかによって異なる。
+
+</div>
+<br>
+<div>
+　<b>革種</b>：この鎧が与える分厚い第二の皮膚は思い力を分散させ、［殴打］ダメージを減少させる。中装鎧の場合は1＋アーマー・ポテンシィ・ルーンの値、重装鎧の場合は2＋アーマー・ポテンシィ・ルーンの値に等しい、［殴打］ダメージに対する抵抗を与える。
+
+</div>
+<br>
+<div>
+　<b>鎖種</b>：この鎧は非常に柔軟で、クリティカル・ヒットの際に曲がって衝撃の一部を吸収する。クリティカル・ヒットによるダメージを中装鎧の場合は4＋アーマー・ポテンシィ・ルーンの値だけ、重装鎧の場合は6＋アーマー・ポテンシィ・ルーンの値だけ減少させる。このダメージが、クリティカル・ヒット時に倍加される前の値（すなわち命中時のダメージ・ロールの結果）よりも小さくなることはない。
+
+</div>
+<br>
+<div>
+　<b>複合種</b>：鎧を構成する、重なり合った無数のパーツが貫く攻撃から身を守る。中装鎧の場合は1＋アーマー・ポテンシィ・ルーンの値、重装鎧の場合は2＋アーマー・ポテンシィ・ルーンの値に等しい、［刺突］ダメージに対する抵抗を与える。
+
+</div>
+<br>
+<div>
+　<b>板金種</b>：この頑丈な板金は切り裂く刃をものともしない。中装鎧の場合は1＋アーマー・ポテンシィ・ルーンの値、重装鎧の場合は2＋アーマー・ポテンシィ・ルーンの値に等しい、［斬撃］ダメージに対する抵抗を与える。
+
+</div>
+<br>
+<div>
+<a href="#armor-list" id="armor-list"></a>
+
+</div>
+<table>
+<thead><tr class="atwiki_tr_odd atwiki_tr_1">		<th>鎧なし</th>
+		<th>特性</th>
+		<th>AC</th>
+		<th>【敏】上限</th>
+		<th>判定ペナルティ</th>
+		<th>移動速度ペナルティ</th>
+		<th>必要【筋】</th>
+		<th>市価</th>
+		<th>バルク</th>
+		<th>鎧種</th>
+		<th>レベル</th></tr></thead>
+<tr class="atwiki_tr_even atwiki_tr_2">		<td>鎧なし</td>
+		<td>―</td>
+		<td>±0</td>
+		<td>―</td>
+		<td>―</td>
+		<td>―</td>
+		<td>―</td>
+		<td>―</td>
+		<td>―</td>
+		<td>―</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_3">		<td>探検家の服</td>
+		<td><a class="tchip tchip-link" href="1862.html#id_c9f53c9b" data-tip="1862#id_c9f53c9b">快眠</a></td>
+		<td>±0</td>
+		<td>＋5</td>
+		<td>―</td>
+		<td>―</td>
+		<td>―</td>
+		<td>1 sp</td>
+		<td>軽</td>
+		<td>布種</td>
+		<td>0</td></tr>
+<thead><tr class="atwiki_tr_even atwiki_tr_4">		<th>軽装鎧</th>
+		<th>特性</th>
+		<th>AC</th>
+		<th>【敏】上限</th>
+		<th>判定ペナルティ</th>
+		<th>移動速度ペナルティ</th>
+		<th>必要【筋】</th>
+		<th>市価</th>
+		<th>バルク</th>
+		<th>鎧種</th>
+		<th>レベル</th></tr></thead>
+<tr class="atwiki_tr_odd atwiki_tr_5">		<td>パデッド・アーマー</td>
+		<td><a class="tchip tchip-link" href="1862.html#id_c9f53c9b" data-tip="1862#id_c9f53c9b">快眠</a></td>
+		<td>＋1</td>
+		<td>＋3</td>
+		<td>―</td>
+		<td>―</td>
+		<td>±0</td>
+		<td>2 sp</td>
+		<td>軽</td>
+		<td>布種</td>
+		<td>0</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_6">		<td>レザー・アーマー</td>
+		<td>―</td>
+		<td>＋1</td>
+		<td>＋4</td>
+		<td>－1</td>
+		<td>―</td>
+		<td>±0</td>
+		<td>2 gp</td>
+		<td>1</td>
+		<td>革種</td>
+		<td>0</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_7">		<td>スタデッド・レザー・アーマー</td>
+		<td>―</td>
+		<td>＋2</td>
+		<td>＋3</td>
+		<td>－1</td>
+		<td>―</td>
+		<td>＋1</td>
+		<td>3 gp</td>
+		<td>1</td>
+		<td>革種</td>
+		<td>0</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_8">		<td>チェイン・シャツ</td>
+		<td><a class="tchip tchip-link" href="1862.html#id_bb186322" data-tip="1862#id_bb186322">軽快</a>、<a class="tchip tchip-link" href="1862.html#id_fe3c8356" data-tip="1862#id_fe3c8356">騒然</a></td>
+		<td>＋2</td>
+		<td>＋3</td>
+		<td>－1</td>
+		<td>―</td>
+		<td>＋1</td>
+		<td>5 gp</td>
+		<td>1</td>
+		<td>鎖種</td>
+		<td>0</td></tr>
+<thead><tr class="atwiki_tr_odd atwiki_tr_9">		<th>中装鎧</th>
+		<th>特性</th>
+		<th>AC</th>
+		<th>【敏】上限</th>
+		<th>判定ペナルティ</th>
+		<th>移動速度ペナルティ</th>
+		<th>必要【筋】</th>
+		<th>市価</th>
+		<th>バルク</th>
+		<th>鎧種</th>
+		<th>レベル</th></tr></thead>
+<tr class="atwiki_tr_even atwiki_tr_10">		<td>ハイド・アーマー</td>
+		<td>―</td>
+		<td>＋3</td>
+		<td>＋2</td>
+		<td>－2</td>
+		<td>－5フィート</td>
+		<td>＋2</td>
+		<td>2 gp</td>
+		<td>2</td>
+		<td>革種</td>
+		<td>0</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_11">		<td>スケイル・メイル</td>
+		<td>―</td>
+		<td>＋3</td>
+		<td>＋2</td>
+		<td>－2</td>
+		<td>－5フィート</td>
+		<td>＋2</td>
+		<td>4 gp</td>
+		<td>2</td>
+		<td>複合種</td>
+		<td>0</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_12">		<td>チェイン・メイル</td>
+		<td><a class="tchip tchip-link" href="1862.html#id_bb186322" data-tip="1862#id_bb186322">軽快</a>、<a class="tchip tchip-link" href="1862.html#id_fe3c8356" data-tip="1862#id_fe3c8356">騒然</a></td>
+		<td>＋4</td>
+		<td>＋1</td>
+		<td>－2</td>
+		<td>－5フィート</td>
+		<td>＋3</td>
+		<td>6 gp</td>
+		<td>2</td>
+		<td>鎖種</td>
+		<td>0</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_13">		<td>ブレストプレート</td>
+		<td>―</td>
+		<td>＋4</td>
+		<td>＋1</td>
+		<td>－2</td>
+		<td>－5フィート</td>
+		<td>＋3</td>
+		<td>8 gp</td>
+		<td>2</td>
+		<td>板金種</td>
+		<td>0</td></tr>
+<thead><tr class="atwiki_tr_even atwiki_tr_14">		<th>重装鎧</th>
+		<th>特性</th>
+		<th>AC</th>
+		<th>【敏】上限</th>
+		<th>判定ペナルティ</th>
+		<th>移動速度ペナルティ</th>
+		<th>必要【筋】</th>
+		<th>市価</th>
+		<th>バルク</th>
+		<th>鎧種</th>
+		<th>レベル</th></tr></thead>
+<tr class="atwiki_tr_odd atwiki_tr_15">		<td>スプリント・メイル</td>
+		<td>―</td>
+		<td>＋5</td>
+		<td>＋1</td>
+		<td>－3</td>
+		<td>－10フィート</td>
+		<td>＋3</td>
+		<td>13 gp</td>
+		<td>3</td>
+		<td>複合種</td>
+		<td>1</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_16">		<td>ハーフ・プレート</td>
+		<td>―</td>
+		<td>＋5</td>
+		<td>＋1</td>
+		<td>－3</td>
+		<td>－10フィート</td>
+		<td>＋3</td>
+		<td>18 gp</td>
+		<td>3</td>
+		<td>板金種</td>
+		<td>1</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_17">		<td>フル・プレート</td>
+		<td><a class="tchip tchip-link" href="1862.html#id_0496ffee" data-tip="1862#id_0496ffee">堅牢</a></td>
+		<td>＋6</td>
+		<td>±0</td>
+		<td>－3</td>
+		<td>－10フィート</td>
+		<td>＋4</td>
+		<td>30 gp</td>
+		<td>4</td>
+		<td>板金種</td>
+		<td>2</td></tr>
+</table>
+<br>
+<div id="gen-scale-mail">
+　<b>スケイル・メイル／Scale Mail</b>：スケイル・メイルは補強された革の裏地に多数の金属の鱗を縫い付けたもので、胴体、腕、足を保護する長いシャツの形を取ることが多い。
+
+</div>
+<br>
+<div id="gen-studded-leather-armor">
+　<b>スタデッド・レザー・アーマー／Studded Leather Armor</b>：この革鎧は、金属製の鋲や小さな金属板で補強されており、革鎧の柔軟性のほとんどを備えつつ、より強固な保護機能を備えている。
+
+</div>
+<br>
+<div id="gen-splint-mail">
+　<b>スプリント・メイル／Splint Mail</b>：この種別の鎧は、柔軟な金属板で補強されたチェイン・メイルで、通常、着用者の胴体、上腕、脚に連動する板金が装着される。この鎧には、パデッド・アーマーの鎧下（後述）とガントレットが付属している。この鎧一式は鎧下としてパデッド・アーマーと、ガントレット（後述）が付属している。
+
+</div>
+<br>
+<div id="gen-explorer-s-clothing">
+　<b>探検家の服／Explorer&#x27;s Clothing</b>：鎧を着ない探検家は、耐久性のある服を着て旅をする。これは鎧ではなく、鎧なし防御の習熟を使用するが、それでも【敏捷力】上限を持ち、<i>アーマー・ポテンシィ・ルーン</i>が刻まれていればACにアイテム・ボーナスを付与できる。
+
+</div>
+<br>
+<div id="gen-chain-shirt">
+　<b>チェイン・シャツ／Chain Shirt</b>：ハウバークと呼ばれることもある、チェイン・メイルと同じ金属の輪で構成された長いシャツである。しかし、チェイン・メイルよりはるかに軽く、着用者の胴体、上腕、上肢のみを保護する。
+
+</div>
+<br>
+<div id="gen-chain-mail">
+　<b>チェイン・メイル／Chain Mail</b>：チェイン・メイルは、小さな金属の輪を網目状につないだ鎧を何枚か組み合わせたものである。チェイン・シャツ、すね当て、腕甲、顔を守る頭巾が含まれ、身体の大部分を保護する。
+
+</div>
+<br>
+<div id="gen-half-plate">
+　<b>ハーフ・プレート／Half Plate</b>：ハーフ・プレートの上半身で使用される板金はフル・プレートとほとんど同じだが、腕と脚では軽量あるいはまばらな鋼鉄の板で保護されている。それにより、フル・プレートに匹敵する保護性能を持ちながら、より柔軟で素早い動きを行える。この鎧には、鎧下として用いるパデッド・アーマーとガントレットが付属している。
+
+</div>
+<br>
+<div id="gen-hide-armor">
+　<b>ハイド・アーマー／Hide Armor</b>：毛皮や丈夫な皮、時には型押しされた茹でた革を混ぜた鎧だ。革の層によって保護されるが、かさばるため着用が遅くなり、機動性が低下する。
+
+</div>
+<br>
+<div id="gen-padded-armor">
+　<b>パデッド・アーマー／Padded Armor</b>：この鎧は、重いキルト布を重ねただけのものだが、非常に安価なため、時々使われる。パデッド・アーマーは、他の種別の鎧よりもダメージを与えるのが容易で壊れやすい。重装鎧はその市価に含まれる鎧下として、パデッド・アーマーが付属している。しかし、重装鎧の下に身に着けている間は、<a class="tchip tchip-link" href="1862.html#id_c9f53c9b" data-tip="1862#id_c9f53c9b">快眠</a>の特徴を失う。君は寝るときや重装鎧が破壊されたとき、その他重装鎧を全て着用できない状況で、鎧下のパデッド・アーマーだけを身につけることができる。これにより、君は魔法の鎧に充填し続けることができ、対応する重装鎧のルーンの力全てから利益を得ることができる。しかしパデッド・アーマーの鎧下を身につけることなく重装鎧を身につけることはできない。
+
+</div>
+<br>
+<div id="gen-full-plate">
+　<b>フル・プレート／Full Plate</b>：フル・プレートはほぼ全身を鋼鉄の甲羅で包む、連結した板金で構成されている。高価で重いため、正しく着用するためにはしばしば手助けが必要であるが、鎧の持つ最高の防御力を発揮する。この鎧には鎧下として用いるパデッド・アーマーとガントレットが付属している。
+
+</div>
+<br>
+<div id="gen-breastplate">
+　<b>ブレストプレート／Breastplate</b>：ブレストプレート（胸当て）と呼ばれるが、この鎧には胴体、胸、首、時には腰や下肢を保護するプレート・アーマーまたはハーフ・プレート・アーマー（前述）がいくつも重なったものだ。よりよい柔軟性と速度を実現しながら、板金による戦術的な防護を一部与えてくれる。
+
+</div>
+<br>
+<div id="gen-leather">
+　<b>レザー・アーマー／Leather</b>：これは柔軟な茹でた革と成型された革の混合品で、ある程度の保護と最大限の柔軟性を備えた鎧だ。
+</div>
+                                
+                            </div></main>
+<footer class="site-footer">p2rdj オフライン版／<a href="../license.html">出典・ライセンス</a>／データ取得日: 2026-12-18／版: p2rdj-offline-2026-12-18</footer>
+</div></div><button id="toc-tab" type="button" aria-expanded="false" aria-controls="outline-panel">TOC</button><nav class="outline-panel" id="outline-panel" aria-label="ページ内見出し"><div class="outline-head"><span class="outline-title">Re/PC/装備品/鎧</span><button id="outline-close" type="button" aria-label="ページ内見出しを閉じる">×</button></div><ul><li class="lvl2"><a href="#id_76eedd3e">鎧（Armor）</a></li><li class="lvl3"><a href="#id_b7b82903">アーマー・クラス（Armor Class）</a></li><li class="lvl2"><a href="#id_0ef8bb1b">鎧の着脱（Donning and Removing Armor）</a></li><li class="lvl2"><a href="#id_8f1b7eb3">鎧のデータ（Armor Statistics）</a></li><li class="lvl3"><a href="#id_ee6a1a33">区分（Category）</a></li><li class="lvl3"><a href="#id_185fc1cd">ACボーナス（AC Bonus）</a></li><li class="lvl3"><a href="#id_236dc08f">【敏捷力】修正上限（【敏】上限）（Dexterity Modifier Cap (Dex Cap)）</a></li><li class="lvl3"><a href="#id_37b844e2">判定ペナルティ（Check Penalty）</a></li><li class="lvl3"><a href="#id_685181b4">移動速度ペナルティ（Speed Penalty）</a></li><li class="lvl3"><a href="#id_96937dc8">【筋力】（Strength）</a></li><li class="lvl3"><a href="#id_94419067">バルク（Bulk）</a></li><li class="lvl3"><a href="#id_82443b08">鎧種（Group）</a></li><li class="lvl3"><a href="#id_a2e5a68f">鎧特性（Armor Traits）</a></li><li class="lvl3"><a href="#id_737d695c">鎧開眼効果（Armor Specialization Effects）</a></li></ul></nav></body></html>

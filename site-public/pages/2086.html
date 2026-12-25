@@ -1,0 +1,1373 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re/PC2/クラス/インヴェスティゲーター</title><link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/custom.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate icon" type="image/png" href="../assets/favicon.png">
+<script>window.P2RDJ_BASE="../";</script>
+<script src="../assets/common.js"></script>
+<script src="../assets/toc.js"></script></head><body>
+<header class="utility-bar"><a class="util-home" href="../index.html">p2rdj オフライン版</a>
+<nav><a href="../splash-index.html">見出し検索</a><a href="../search.html">全文検索</a>
+<a href="../subject-index.html">目的別索引</a><a href="../glossary.html">対訳表</a><a href="../index.html">総目次</a>
+<a href="../license.html">出典・ライセンス</a></nav>
+<span class="util-actions"><button id="toc-toggle" type="button">目次を開く</button>
+<button id="theme" type="button">明暗</button></span></header>
+<div class="layout">
+<aside class="sidebar"><form class="side-search" id="side-search-form" role="search"><input id="side-q" type="search" placeholder="見出し検索" autocomplete="off" aria-label="見出し検索"><div class="side-q-list" id="side-q-list"></div></form><div class="side-tabs"><a href="../search.html">全文検索</a><a href="../subject-index.html">目的別索引</a></div><p class="sidebar-title">目次</p><div id="toc-tree"><noscript><p class="muted">目次ツリーの表示にはJavaScriptが必要です。<a href="../index.html">総目次</a>をご覧ください。</p></noscript></div></aside>
+<div class="content"><nav class="breadcrumbs" aria-label="パンくず"><a href="../index.html">p2rdj オフライン版</a> — <a href="../index.html#toc-Re-PC2">Player Core 2</a> › <a href="../index.html#toc-Re-PC2-クラス">クラス</a> § <span aria-current="page">インヴェスティゲーター</span></nav><main><h1>Re/PC2/クラス/インヴェスティゲーター</h1><p class="meta">出典: <a class="external" href="https://w.atwiki.jp/p2rdj/pages/2086.html">https://w.atwiki.jp/p2rdj/pages/2086.html</a> ／ 更新: 2026年10月30日 22:51</p><div class="atwiki-contents" id="wikibody">
+                                <h2 id="id_417fde86" class="entry-h">インヴェスティゲーター <span class="en-name" lang="en">Investigator</span><a class="aon" href="https://2e.aonprd.com/Classes.aspx?ID=59" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 2 100ページ</i>
+<br>
+　君は真実を明らかにしようとし、よこしまな悪人の陰謀を暴き、古代の秘密を発見し、その他の謎を解き明かするための手がかりを執拗に追い求める。君の分析心は、複雑な問題の解決策を素早く定式化し、研ぎ澄まされた感覚は、不明瞭な手がかりさえも特定する。知識を武器に、遭遇した生物や危険を研究し、その弱点を突く。
+
+</div>
+<h3 id="id_4f4bfdf5" class="entry-h">重要能力値：【知力】 Key Attribute: <span class="en-name" lang="en">INTELLIGENCE</span></h3>
+<div>
+　1レベルの時点で、君のクラスは君に【知力】の能力値増強を与える。
+
+</div>
+<h4 id="id_9a771eb5">ヒット・ポイント：8＋【耐久力】修正値 <small>Hit Points: 8 plus your Constitution modifier</small></h4>
+<div>
+　1レベルの時点と2レベル以降の各レベルで、君はこの値だけヒット・ポイントの最大値を増やす。
+
+</div>
+<h2 id="id_93d91c71" class="entry-h">インヴェスティゲーターのロールプレイ <span class="en-name" lang="en">Roleplaying the Investigator</span></h2>
+<h3 id="id_226c0c76">戦闘遭遇では…… <small>During combat encounters...</small></h3>
+<div>
+　君が持つ敵への鋭い洞察力は、その身体能力以上に危険なものになる。敵の調査に一瞬を費やした後、君はその知覚力で素早く行動でき、急所を突くことができる。君はしばしばパーティのより丈夫なメンバーを支援し、賢明に身を守りながら、重要な援助を提供する。
+
+</div>
+<h3 id="id_85d9e46f">社会遭遇では…… <small>During social encounters...</small></h3>
+<div>
+　君の観察眼に立ち向かえる人はほとんどいない。君は一番魅力的ではないかもしれないが、物事をありのままに見て、社会的状況の理解を急速に深める。結局のところ、会話はすべて調査であり、何が明らかになるかわからないのだから!
+
+</div>
+<h3 id="id_4c4c135a">探索では…… <small>While exploring...</small></h3>
+<div>
+　君は周囲から手がかりを探す。パーティの斥候を務めたり、パズルや不思議な現象の複雑さを分析したり、有益な情報を明らかにする手がかりを探したりして、自分が貴重な味方であることを証明することが多い。
+
+</div>
+<h3 id="id_469d0c71">余暇では…… <small>In downtime...</small></h3>
+<div>
+　君は新旧のテーマを勉強し、情報を共有できる新しい仲間を作り、活動的な心を満足させる趣味を追求する。私立探偵として働いたり、地元の警察と相談したりして、副業でちょっとした硬貨を稼ぐこともあるだろう。
+
+</div>
+<h3 id="id_0972bf20">君はおそらく…… <small>You might...</small></h3>
+<ul><li> 難問を提示された直後に、いくつかのかなり関連性の高い質問を含む質問を開始する。</li>
+<li> 出会うものすべての裏に隠された深い意味を明らかにし、裏で起こっている出来事を真に動かす社会的な策略を見極めるよう努める。</li>
+<li> 他のことなどささいなことだと無視するほど事件に没頭する。</li></ul>
+<h3 id="id_893b25cb">ひょっとしたら他人は君のことを…… <small>Others probably...</small></h3>
+<ul><li> 君が吐き出した情報の流れを見つけることは、完全に理解することが困難であっても、非常に役に立つ。</li>
+<li> 知ったかぶりをしていることに少し腹が立つ。</li>
+<li> 知的好奇心と推論を必要とする謎、パズル、その他の課題を解くために君に頼る。</li></ul>
+<h2 id="id_da1530ff" class="entry-h"><a id="initial-proficiencies" class="anchor-alias"></a>開始時の習熟 <span class="en-name" lang="en">Initial Proficiencies</span></h2>
+<div>
+　1レベルの時点で、君は以下のデータに示す習熟ランクを得る。別の手段でよりよい習熟ランクを得ていないなら、記載されていないすべてのものは未修得である。
+
+</div>
+<h3 id="id_e4144996" class="entry-h">知覚 <span class="en-name" lang="en">Perception</span></h3>
+<ul><li>熟練：知覚</li></ul>
+<h3 id="id_13b9e937" class="entry-h">セーヴィング・スロー <span class="en-name" lang="en">Saving Throws</span></h3>
+<ul><li>修得：頑健</li>
+<li>熟練：反応</li>
+<li>熟練：意志</li></ul>
+<h3 id="id_05c7893e" class="entry-h">技能 <span class="en-name" lang="en">Skills</span></h3>
+<ul><li>修得：〈社会〉</li>
+<li>修得：<a href="#methodology">方法論</a>によって決まる技能1つ以上</li>
+<li>修得：4＋【知力】修正値に等しい数の技能</li></ul>
+<h3 id="id_69d385a6" class="entry-h">攻撃 <span class="en-name" lang="en">Attacks</span></h3>
+<ul><li>修得：単純武器と軍用武器</li>
+<li>修得：素手攻撃</li></ul>
+<h3 id="id_c8d89e11" class="entry-h">防御 <span class="en-name" lang="en">Defenses</span></h3>
+<ul><li>修得：軽装鎧</li>
+<li>修得：鎧なし防御</li></ul>
+<h3 id="id_693ea933" class="entry-h">クラス <span class="en-name" lang="en">DC Class DC</span></h3>
+<ul><li>修得：インヴェスティゲーター・クラスDC</li></ul>
+<h2 id="id_31de74ff" class="entry-h"><a id="class-features" class="anchor-alias"></a>クラスの特徴 <span class="en-name" lang="en">Class Features</span></h2>
+<div>
+　君はインヴェスティゲーターとしてこれらの能力を得る。高いレベルで得た能力には、名前の横にレベルが併記されている。
+
+</div>
+<br>
+<table>
+<thead><tr class="atwiki_tr_odd atwiki_tr_1">		<th>レベル</th>
+		<th>クラス特徴</th></tr></thead>
+<tr class="atwiki_tr_even atwiki_tr_2">		<td>1</td>
+		<td><a href="#ancestry-and-background">種族と来歴</a>、<a href="#ability-boosts">能力値増強</a>、<a href="#initial-proficiencies-2">開始時の習熟</a>、<a href="#on-the-case">常在捜査</a>、<a href="#devise-a-stratagem">計画立案</a>、<a href="#methodology">方法論</a>、<a href="#investigator-feat">インヴェスティゲーター特技</a>、<a href="#strategic-strike">計画打撃</a>1d6</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_3">		<td>2</td>
+		<td><a href="#investigator-feat">インヴェスティゲーター特技</a>、<a href="#skill-feat">技能特技</a>、<a href="#skill-increase">技能増加</a></td></tr>
+<tr class="atwiki_tr_even atwiki_tr_4">		<td>3</td>
+		<td><a href="#general-feat">一般特技</a>、<a href="#keen-recollection">目端</a>、<a href="#skill-increase">技能増加</a>、<a href="#skillful-lesson">技能の教訓</a></td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_5">		<td>4</td>
+		<td><a href="#investigator-feat">インヴェスティゲーター特技</a>、<a href="#skill-feat">技能特技</a>、<a href="#skill-increase">技能増加</a></td></tr>
+<tr class="atwiki_tr_even atwiki_tr_6">		<td>5</td>
+		<td><a href="#ability-boosts">能力値増強</a>、<a href="#ancestry-feat">種族特技</a>、<a href="#skill-increase">技能増加</a>、<a href="#skillful-lesson">技能の教訓</a>、<a href="#strategic-strike">計画打撃</a>2d6、<a href="#weapon-expertise">武器熟練</a></td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_7">		<td>6</td>
+		<td><a href="#investigator-feat">インヴェスティゲーター特技</a>、<a href="#skill-feat">技能特技</a>、<a href="#skill-increase">技能増加</a></td></tr>
+<tr class="atwiki_tr_even atwiki_tr_8">		<td>7</td>
+		<td><a href="#general-feat">一般特技</a>、<a href="#skill-increase">技能増加</a>、<a href="#skillful-lesson">技能の教訓</a>、<a href="#vigilant-senses">警戒</a>、<a href="#weapon-specialization">武器開眼</a></td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_9">		<td>8</td>
+		<td><a href="#investigator-feat">インヴェスティゲーター特技</a>、<a href="#skill-feat">技能特技</a>、<a href="#skill-increase">技能増加</a></td></tr>
+<tr class="atwiki_tr_even atwiki_tr_10">		<td>9</td>
+		<td><a href="#ancestry-feat">種族特技</a>、<a href="#fortitude-expertise">頑健熟練</a>、<a href="#investigator-expertise">熟練のインヴェスティゲーター</a>、<a href="#skill-increase">技能増加</a>、<a href="#skillful-lesson">技能の教訓</a>、<a href="#strategic-strike">計画打撃</a>3d6</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_11">		<td>10</td>
+		<td><a href="#ability-boosts">能力値増強</a>、<a href="#investigator-feat">インヴェスティゲーター特技</a>、<a href="#skill-feat">技能特技</a>、<a href="#skill-increase">技能増加</a></td></tr>
+<tr class="atwiki_tr_even atwiki_tr_12">		<td>11</td>
+		<td><a href="#deductive-improvisation">演繹なる即興</a>、<a href="#general-feat">一般特技</a>、<a href="#dogged-will">根気</a>、<a href="#skill-increase">技能増加</a>、<a href="#skillful-lesson">技能の教訓</a></td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_13">		<td>12</td>
+		<td><a href="#investigator-feat">インヴェスティゲーター特技</a>、<a href="#skill-feat">技能特技</a>、<a href="#skill-increase">技能増加</a></td></tr>
+<tr class="atwiki_tr_even atwiki_tr_14">		<td>13</td>
+		<td><a href="#ancestry-feat">種族特技</a>、<a href="#incredible-senses">信じがたい感覚</a>、<a href="#light-armor-expertise">軽装鎧熟練</a>、<a href="#skill-increase">技能増加</a>、<a href="#skillful-lesson">技能の教訓</a>、<a href="#strategic-strike">計画打撃</a>4d6, <a href="#weapon-mastery">武器の達人</a></td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_15">		<td>14</td>
+		<td><a href="#investigator-feat">インヴェスティゲーター特技</a>、<a href="#skill-feat">技能特技</a>、<a href="#skill-increase">技能増加</a></td></tr>
+<tr class="atwiki_tr_even atwiki_tr_16">		<td>15</td>
+		<td><a href="#ability-boosts">能力値増強</a>、<a href="#savvy-reflexes">反応への理解</a>、<a href="#general-feat">一般特技</a>、<a href="#greater-weapon-specialization">上級武器開眼</a>、<a href="#skill-increase">技能増加</a>、<a href="#skillful-lesson">技能の教訓</a></td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_17">		<td>16</td>
+		<td><a href="#investigator-feat">インヴェスティゲーター特技</a>、<a href="#skill-feat">技能特技</a>、<a href="#skill-increase">技能増加</a></td></tr>
+<tr class="atwiki_tr_even atwiki_tr_18">		<td>17</td>
+		<td><a href="#ancestry-feat">種族特技</a>、<a href="#greater-dogged-will">上級根気</a>、<a href="#skill-increase">技能増加</a>、<a href="#skillful-lesson">技能の教訓</a>、<a href="#strategic-strike">計画打撃</a>5d6</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_19">		<td>18</td>
+		<td><a href="#investigator-feat">インヴェスティゲーター特技</a>、<a href="#skill-feat">技能特技</a>、<a href="#skill-increase">技能増加</a></td></tr>
+<tr class="atwiki_tr_even atwiki_tr_20">		<td>19</td>
+		<td><a href="#general-feat">一般特技</a>、<a href="#light-armor-mastery">軽装鎧の達人</a>、<a href="#master-detective">達人の探偵</a>、<a href="#skill-increase">技能増加</a>、<a href="#skillful-lesson">技能の教訓</a></td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_21">		<td>20</td>
+		<td><a href="#ability-boosts">能力値増強</a>、<a href="#investigator-feat">インヴェスティゲーター特技</a>、<a href="#skill-feat">技能特技</a>、<a href="#skill-increase">技能増加</a></td></tr>
+</table>
+<h3 id="id_2cd87ea6" class="entry-h"><a id="ancestry-and-background" class="anchor-alias"></a>種族と来歴 <span class="en-name" lang="en">Ancestry and Background</span></h3>
+<div>
+　1レベルの時点でクラスから得られる能力に加えて、君は選択した種族と来歴の利益を持つ。
+
+</div>
+<h3 id="id_a00c4f8a" class="entry-h"><a id="attribute-boosts" class="anchor-alias"></a>能力値増強 <span class="en-name" lang="en">Attribute Boosts</span></h3>
+<div>
+　1レベルの時点でクラスから得られるものに加えて、君は異なる能力修正値に任意増強を4つ得る。
+
+</div>
+<br>
+<div>
+　5レベルの時点と以降5レベル毎に、君は異なる能力修正値に任意増強を4つ得る。能力修正値が＋4以上の場合、その値を増やすには2回の増強が必要となる。このような能力修正値を増やすためには、君は部分増強を得て、後のレベルで再度その能力修正値を能力値増強しなければならない。
+
+</div>
+<h3 id="id_11be2a62" class="entry-h"><a id="Initial_Proficiencies-2" class="anchor-alias"></a>開始時の習熟 <span class="en-name" lang="en">Initial Proficiencies</span></h3>
+<div>
+　1レベルの時点で、君は基本的な修得を表す多くの習熟を得る。これらの習熟はこのクラスのはじめの部分に記載されている。
+
+</div>
+<h3 id="id_89873cf0" class="entry-h"><a id="on-the-case" class="anchor-alias"></a>常在捜査 <span class="en-name" lang="en">On the Case</span></h3>
+<div>
+　インヴェスティゲーターとして、君は自分の冒険を、解決を待つ事件と考えている。君は事件を捜査するために使用する“手がかり追跡”連続行動と“情報提供”リアクションを得る。
+
+</div>
+<h4 id="id_c388ae13" class="entry-h"><a id="pursue-a-lead" class="anchor-alias"></a>“手がかり追跡” <span class="en-name" lang="en">Pursue a Lead</span></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a><a class="tchip tchip-link" href="1862.html#id_5d3334e1" data-tip="1862#id_5d3334e1">探索</a><a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 102ページ</i>
+</div></div>
+
+<div>
+　君は、より大きな謎の一部であると思われる細部を1つ挙げ、それを1分間かけて調べる。その細部は通常、明白なものか、“知識の想起”、“真意看破”、“情報収集”、あるいは同様のアクションを使ってすでに発見したものである。1分経過すると、GMはより大きな謎があることを確認するか、あるいはこれ以上知るべきことはない（その詳細は取るに足らないか、あるいは君はすでにすべての情報を知っている）と告げる。実際に大きな謎が存在する場合、君は10分間再び“手がかり追跡”は行えないが、捜査を開始することはできる。そのためには、「ここに飾られるはずだった高価な美術品はどこに行ったのか？」とか、「誰が、何が、この司祭を殺したのか？」といった、謎の核心となる質問を定義する。必要であればGMと協力して質問を整理すること。また、調査内容を把握しやすくするために、調査内容に名前を付けることもできる（例えば、「いかさまゴブリン事件」や 「皮剥ぎ殺人」など）。
+
+</div>
+<br>
+<div>
+　<b>捜査ボーナス／Investigation Bonus</b> 君が有効な捜査の核心にあたる疑問の答えに近づくために知覚または技能判定を試みる際、君はその判定に＋1の状況ボーナスを得る。このボーナスが適用される正確な判定は捜査に使用するアクションによって異なり、GMによって決定される。調査するための判定は通常、知覚判定か、【知力】、【判断力】、【魅力】を使用する技能判定である。
+
+</div>
+<br>
+<div>
+　<b>有効な捜査／Active Investigations</b> 君は同時に有効な捜査を2つまで維持できる。その後、別の“手がかり追跡”をする場合、対象が現在の捜査のいずれとも異なる（ないし君がそのことに気付いていない）必要があり、選択した現在の捜査1つを断念する。一度追跡を諦めてしまうと、次に日毎の準備をするまで、同じ対象に対して再び“手がかり追跡”をすることはできない。
+
+</div>
+<br>
+<div>
+　<b>捜査の解決／Solving an Investigation</b> 君が捜査の核心となる質問に答えた場合、GMはそのことを君に伝える。ボーナスやその他の利益は、君が再び“手がかり追跡”を行うか、自主的に捜査を打ち切るかを選択するまで失われない。君が発見した謎がさらに大きな謎につながるものであった場合、君はGMと協力して、質問の内容や捜査名を新しい情報に合わせてもよい。
+
+</div>
+<h4 id="id_17dd395c" class="entry-h"><a id="clue-in" class="anchor-alias"></a>“情報提供” <span class="pf-act" role="img" title="リアクション" aria-label="リアクション"><svg viewBox="0 0 1035 1024" aria-hidden="true" focusable="false"><path d="M1013 377Q990 306 931 249Q871 192 788 155Q704 118 603 105Q502 91 396 106Q321 117 256 141Q191 165 140 199Q89 233 53 276Q17 318 0 365Q21 339 50 317Q79 294 115 276Q150 258 191 245Q233 232 279 225Q364 213 445 224Q526 235 594 264Q661 294 709 340Q757 386 775 443Q793 501 777 556Q760 611 717 657Q673 702 605 735Q538 767 453 779Q425 783 398 784Q370 786 343 785Q406 799 475 802Q543 805 612 795Q718 780 802 739Q886 699 940 642Q994 586 1015 517Q1035 449 1013 377Z"/><path d="M152 823L641 926L532 777L588 562Z"/></svg><span class="pf-act-txt">↻</span></span> <span class="en-name" lang="en">Clue In</span></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a><a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 102ページ</i>
+<br>
+<b>頻度</b> 10分に1回
+<br>
+<b>トリガー</b> 他のクリーチャーが君の有効な捜査の核心にあたる疑問の答えに近づくために判定を試みる。
+</div></div>
+
+<div>
+　君はトリガーとなったクリーチャーと情報を共有する。彼らは“手がかり追跡”から君が得る捜査ボーナスと同じ状況ボーナスをその判定に得る。GMは、状況に応じて、この反応に関連する特性を追加することができる。たとえば、口頭で情報を伝える場合は、<a class="tchip tchip-link" href="1862.html#id_0a1849a2" data-tip="1862#id_0a1849a2">聴覚</a>や<a class="tchip tchip-link" href="1862.html#id_8036bdf6" data-tip="1862#id_8036bdf6">言語</a>などである。
+
+</div>
+<h3 id="id_287a433c" class="entry-h"><a id="devise-a-stratagem" class="anchor-alias"></a>計画立案 <span class="en-name" lang="en">Devise a Stratagem</span></h3>
+<div>
+　君は頭の中で戦いを繰り広げ、腕力ではなく頭脳を使って攻撃を行える。
+
+</div>
+<h4 id="id_2e65cd7e" class="entry-h">“計画立案” <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Devise a Stratagem</span></h4>
+
+<div class="atwiki_plugin_divclass datablock">
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a><a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+<div>
+<b>出典</b> <i>Player Core 103ページ</i>
+<br>
+<b>頻度</b> ラウンド1回
+</div></div>
+
+<div>
+　君は敵の戦闘における弱点を評価し、それを使って敵に対する攻撃計画を立てる。自分が選んだクリーチャーが君の有効な捜査の核心にあたる疑問の答えに近づく手助けになると気付いているなら、君はこの能力をフリー・アクションとして使用できる。d20をロールし、攻撃計画あるいは技能計画のいずれを行うかを決定する。
+
+</div>
+<br>
+<div>
+　<b>攻撃計画／Attack Stratagem</b> 次の君のターンの開始時までに君が選択したクリーチャーに“打撃”する場合、攻撃は<a class="tchip tchip-link" href="1862.html#id_a8978e9a" data-tip="1862#id_a8978e9a">幸運</a>特性を得、君はダイスをロールするのではなく“計画立案”で行ったロールの結果を“打撃”の攻撃ロールに使用しなければならない。この代替は、このラウンドでクリーチャーに対して行った最初の“打撃”に対してのみ行い、それ以降の攻撃に対しては行わない。この置換を行う際、君は【筋力】あるいは【敏捷力】修正値の代わりに【知力】修正値を攻撃ロールに加えてもよい。近接武器による“打撃”の場合、置換による利益を得るには<a class="tchip tchip-link" href="1862.html#id_4a13f1ac" data-tip="1862#id_4a13f1ac">機敏</a>もしくは<a class="tchip tchip-link" href="1862.html#id_517d1f09" data-tip="1862#id_517d1f09">巧技</a>の特性を有していなければならない。
+
+</div>
+<br>
+<div>
+　<b>技能計画／Skill Stratagem</b> 君は次のターンの開始時まで、目標に対して“打撃”を試みられない。君は次のターンの開始時までに行う、目標を含む次の【知力】基準、【判断力】基準、【魅力】基準の技能判定あるいは知覚判定に＋1の状況ボーナスを得る。このような判定に君が“手がかり追跡”による捜査ボーナスを得られる場合、君が得られるボーナスは記載された＋1ではなく1だけ増加する。
+
+</div>
+<h3 id="id_5a97e4e8" class="entry-h"><a id="methodology" class="anchor-alias"></a>方法論 <span class="en-name" lang="en">Methodology</span></h3>
+<div>
+　君は勉強を通して広範な分野に精通するようになった。中でも君は特定の捜査の進め方に（執拗なほどに）強い興味を持った。君は方法論を1つ選択する。
+
+</div>
+<br>
+<div>
+　方法論は<a href="#methodologies">ここ</a>に掲載されている。
+
+</div>
+<h3 id="id_3571885a" class="entry-h"><a id="investigator-feats" class="anchor-alias"></a>インヴェスティゲーター特技 <span class="en-name" lang="en">Investigator Feats</span></h3>
+<div>
+　1レベルの時点と偶数レベルのたびに、君はインヴェスティゲーター・クラス特技を1つ得る。
+
+</div>
+<h3 id="id_b02e10ea" class="entry-h"><a id="strategic-strike" class="anchor-alias"></a>計画打撃 <span class="en-name" lang="en">Strategic Strike</span></h3>
+<div>
+　君が慎重に熟慮して攻撃すると、決定的な一振りを見舞う。君が“計画立案”によって攻撃ロールに【知力】修正値を加えた“打撃”を行う際、君は追加で1d6の［<a class="xref trait-ref" href="1959.html#id_f18efd9c" data-tip="1959#id_f18efd9c">精密</a>］ダメージを与える。君のインヴェスティゲーター・レベルが増加するに従い、君の“計画打撃”はより致命的になる。5レベル、9レベル、13レベル、17レベルの時点で、ダイス数が1つずつ増加する。
+
+</div>
+<h3 id="id_1a065036" class="entry-h"><a id="skill-feat" class="anchor-alias"></a>技能特技 <span class="en-name" lang="en">Skill Feats</span><span class="entry-right"><span class="entry-meta">レベル2</span></span></h3>
+<div>
+　2レベルの時点と以降2レベル毎に、君は技能特技を得る。技能特技を選択するためには、君は対応する技能の修得か、それ以上の習熟ランクでなければならない。
+
+</div>
+<h3 id="id_580a6599" class="entry-h"><a id="skill-increase" class="anchor-alias"></a>技能増加 <span class="en-name" lang="en">Skill Increase</span><span class="entry-right"><span class="entry-meta">レベル2</span></span></h3>
+<div>
+　君は他のクラスの一員よりも多くの技能増加を得る。2レベルの時点と以降の各レベルで、君は技能増加を1つ得る。君は技能増加を使用することで、未修得の技能1つを修得にするか、修得の技能1つを熟練に向上させるかすることができる。
+
+</div>
+<br>
+<div>
+　7レベルの時点で、君は技能増加を使用して熟練の技能1つの習熟ランクを達人に向上させることができるようになる。15レベルの時点で、君は達人の技能1つの習熟ランクを伝説に向上させることができるようになる。
+
+</div>
+<h3 id="id_0d49d510" class="entry-h"><a id="general-feat" class="anchor-alias"></a>一般特技 <span class="en-name" lang="en">General Feats</span><span class="entry-right"><span class="entry-meta">レベル3</span></span></h3>
+<div>
+　3レベルの時点と以降4レベル毎に、君は一般特技を1つ得る。
+
+</div>
+<h3 id="id_4aff2feb" class="entry-h"><a id="keen-recollection" class="anchor-alias"></a>目端 <span class="en-name" lang="en">Keen Recollection</span><span class="entry-right"><span class="entry-meta">レベル3</span></span></h3>
+<div>
+　君は自分の専門的でない話題について、関連する事実を思い出すことができる。君が未修得の技能で“知識の想起”の技能判定を行う際、習熟ボーナスは＋0ではなく君のレベルに等しい。
+
+</div>
+<h3 id="id_92c19e09" class="entry-h"><a id="skillful-lesson" class="anchor-alias"></a>技術の教訓 <span class="en-name" lang="en">Skillful Lessons</span><span class="entry-right"><span class="entry-meta">レベル3</span></span></h3>
+<div>
+　3レベルの時点と以降奇数レベル毎に、君は技能特技を1つ得る。この特技は【知力】基準、【判断力】基準、【魅力】基準の技能か、方法論で得た技能のものでなければならない。
+
+</div>
+<h3 id="id_05cf8900" class="entry-h"><a id="ancestry-feat" class="anchor-alias"></a>種族特技 <span class="en-name" lang="en">Ancestry Feats</span><span class="entry-right"><span class="entry-meta">レベル5</span></span></h3>
+<div>
+　開始時の種族特技に加えて、5レベルの時点と以降4レベル毎に、君は種族特技を1つ得る。
+
+</div>
+<h3 id="id_47e7091a" class="entry-h"><a id="weapon-expertise" class="anchor-alias"></a>武器熟練 <span class="en-name" lang="en">Weapon Expertise</span><span class="entry-right"><span class="entry-meta">レベル5</span></span></h3>
+<div>
+　君は武器の複雑さを学ぶことに専念してきた。君の単純武器、軍用武器、素手攻撃への習熟ランクは熟練へと向上する。
+
+</div>
+<h3 id="id_28bacf15" class="entry-h"><a id="vigilant-senses" class="anchor-alias"></a>警戒 <span class="en-name" lang="en">Vigilant Senses</span><span class="entry-right"><span class="entry-meta">レベル7</span></span></h3>
+<div>
+　冒険を通して、君は鋭い警戒と詳細への注意力を成長させた。君の知覚への習熟ランクは達人へと向上する。
+
+</div>
+<h3 id="id_5945e114" class="entry-h"><a id="weapon-specialization" class="anchor-alias"></a>武器開眼 <span class="en-name" lang="en">Weapon Specialization</span><span class="entry-right"><span class="entry-meta">レベル7</span></span></h3>
+<div>
+　君は最もよく知っている武器で大きな怪我を負わせる方法を学んだ。君が熟練である武器や素手攻撃は追加で2ダメージを与える。このダメージは達人で3に、伝説で4に増加する。
+
+</div>
+<h3 id="id_27243b47" class="entry-h"><a id="fortitude-expertise" class="anchor-alias"></a>頑健熟練 <span class="en-name" lang="en">Fortitude Expertise</span><span class="entry-right"><span class="entry-meta">レベル9</span></span></h3>
+<div>
+　君の体躯は驚くほど丈夫だ。君の頑健セーヴの習熟ランクは熟練となる。
+
+</div>
+<h3 id="id_0d817124" class="entry-h"><a id="investigator-expertise" class="anchor-alias"></a>熟練のインヴェスティゲーター <span class="en-name" lang="en">Investigator Expertise</span><span class="entry-right"><span class="entry-meta">レベル9</span></span></h3>
+<div>
+　君の操作技術は並外れて洗練している。“手がかり追跡”による状況ボーナスは＋2に増加する。君のインヴェスティゲーター・クラスDCの習熟ランクは熟練に向上する。
+
+</div>
+<h3 id="id_d71a5c0b" class="entry-h"><a id="deductive-improvisation" class="anchor-alias"></a>演繹なる即興 <span class="en-name" lang="en">Deductive Improvisation</span><span class="entry-right"><span class="entry-meta">レベル11</span></span></h3>
+<div>
+　君は演繹の技術を使って、事件解決に必要なあらゆる作業を行う。技能が未習得であったとしても、君は技能の修得が必要となるあらゆる判定を試みることができる。君は熟練の技能を必要とする判定を、修得していれば試みることができる。君は達人の技能を必要とする判定を、熟練していれば試みることができる。
+
+</div>
+<h3 id="id_16bb8f9d" class="entry-h"><a id="dogged-will" class="anchor-alias"></a>根気 <span class="en-name" lang="en">Dogged Will</span><span class="entry-right"><span class="entry-meta">レベル11</span></span></h3>
+<div>
+　君はくじけることなく真実と知識を追い求める。君の意志セーヴの習熟ランクは達人へと向上する。君が意志セーヴで成功したなら、代わりに大成功を得る。
+
+</div>
+<h3 id="id_86d58a0d" class="entry-h"><a id="incredible-senses" class="anchor-alias"></a>信じがたい感覚 <span class="en-name" lang="en">Incredible Senses</span><span class="entry-right"><span class="entry-meta">レベル13</span></span></h3>
+<div>
+　君は普通の人ではほぼ検知できないことにも気付く。君の知覚の習熟ランクは伝説へと向上する。
+
+</div>
+<h3 id="id_3fdc82b5" class="entry-h"><a id="light-armor-expertise" class="anchor-alias"></a>軽装鎧熟練 <span class="en-name" lang="en">Light Armor Expertise</span><span class="entry-right"><span class="entry-meta">レベル13</span></span></h3>
+<div>
+　軽装鎧を着用しているか鎧を着ていない時に回避する方法を君は学んだ。軽装鎧と鎧無し防御の習熟ランクは熟練へと向上する。
+
+</div>
+<h3 id="id_9fcb5eef" class="entry-h"><a id="weapon-mastery" class="anchor-alias"></a>武器の達人 <span class="en-name" lang="en">Weapon Mastery</span><span class="entry-right"><span class="entry-meta">レベル13</span></span></h3>
+<div>
+　君は武器の複雑さを完璧に理解している。君の単純武器、軍用武器、素手攻撃の習熟ランクは達人へと向上する。
+
+</div>
+<h3 id="id_a31f7f0c" class="entry-h"><a id="greater-weapon-specialization" class="anchor-alias"></a>上級武器開眼 <span class="en-name" lang="en">Greater Weapon Specialization</span><span class="entry-right"><span class="entry-meta">レベル15</span></span></h3>
+<div>
+　熟練の習熟ランクを持つ武器と素手攻撃において、君が武器開眼から得る追加ダメージは4に増加する。このダメージは達人であれば6に、伝説であれば8に増加する。
+
+</div>
+<h3 id="id_2474db16" class="entry-h"><a id="savvy-reflexes" class="anchor-alias"></a>反応への理解 <span class="en-name" lang="en">Savvy Reflexes</span><span class="entry-right"><span class="entry-meta">レベル15</span></span></h3>
+<div>
+　君は襲い来る危険を察知し、危険から身を守る。君の反応セーヴの習熟ランクは達人となる。君は反応セーヴで成功をロールすると、代わりに大成功を得る。
+
+</div>
+<h3 id="id_c531a6ce" class="entry-h"><a id="greater-dogged-will" class="anchor-alias"></a>上級根気 <span class="en-name" lang="en">Greater Dogged Will</span><span class="entry-right"><span class="entry-meta">レベル17</span></span></h3>
+<div>
+　君の意志力は言葉通り壊せない。君の意志セーヴの習熟ランクは伝説へと向上する。君が意志セーヴで成功したなら、代わりに大成功を得る。君が意志セーヴで大失敗をロールしたなら、代わりに失敗となる。君がダメージを与える効果に対する意志セーヴに失敗した場合、半分しかダメージを受けない。
+
+</div>
+<h3 id="id_f7148343" class="entry-h"><a id="light-armor-mastery" class="anchor-alias"></a>軽装鎧の達人 <span class="en-name" lang="en">Light Armor Mastery</span><span class="entry-right"><span class="entry-meta">レベル19</span></span></h3>
+<div>
+　君の軽装鎧の技能は高まり、打撃を回避する能力が深まる。君の軽装鎧、鎧無し防御の習熟ランクは達人へと向上する。
+
+</div>
+<h3 id="id_9d34b3ec" class="entry-h"><a id="master-detective" class="anchor-alias"></a>達人の探偵 <span class="en-name" lang="en">Master Detective</span><span class="entry-right"><span class="entry-meta">レベル19</span></span></h3>
+<div>
+　探偵の達人として、君はどんな事件でも解決し、手がかりをすべて見つけることができる。君の評判は先行し、最も熟練した犯罪者や詐欺師でさえ君を恐れる。君のインヴェスティゲーター・クラスDCの習熟ランクは達人へと向上する。
+
+</div>
+<br>
+<div>
+　加えて、君の有効な捜査の核心にあたる疑問の答えに近づく手助けになる手がかりを含む新しい場所に入ると、手がかりの存在とその種類（物体、人物、呪文の効果など）がGMから通知される。君が手がかりを見つけると、GMからその情報が伝えられる。その場所に複数の手がかりがある場合、GMはその中から1つを選んで通知する。その場所で君が手がかりを見つけると、それが選ばれた手がかりでなくても、他に見つからない手がかりがあっても、GMは君が見つけたことを通知する。
+
+</div>
+<br>
+<div>
+　その場所に複数の手がかりがある場合、GMがそのうち1つを君に伝える。君がその場所の手がかりを全て見つけたなら、例えGMが選択した手がかり以外になかったり、そもそも君が他の手がかりを見つけなかった場合でもGMはその旨を君に伝える。
+
+</div>
+<br>
+
+<div class="plugin_include"><h2 id="id_79eea7d4" class="entry-h"><a id="methodologies" class="anchor-alias"></a>方法論 <span class="en-name" lang="en">Methodologies</span><a class="aon" href="https://2e.aonprd.com/Methodologies.aspx" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 2 103ページ</i>
+<br>
+　君は勉強を通して広範な分野に精通するようになった。中でも君は特定の捜査の進め方に（執拗なほどに）強い興味を持った。君は方法論を1つ選択する。
+
+</div>
+<h3 id="id_9dbcbb47" class="entry-h"><a id="empiricism" class="anchor-alias"></a>経験論 <span class="en-name" lang="en">Empiricism</span><a class="aon" href="https://2e.aonprd.com/Methodologies.aspx?ID=6" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 2 104ページ</i>
+<br>
+　すべてはデータに帰着する。統計を計算し、数字を実行し、帰納的推論を使用することで、あらゆる想定から最も可能性の高い結果を判断でき、場違いなものはすべて君の鋭い注意を引く。
+
+</div>
+<br>
+<div>
+　君が選択する【知力】基準の技能1つを修得にする。君は<a href="#that-s-odd">《違和感》</a>インヴェスター特技を得、“迅速捜査”のフリー・アクションを得る。
+
+</div>
+<h4 id="id_709f1c60" class="entry-h"><a id="expeditious-inspection" class="anchor-alias"></a>“迅速捜査” <span class="pf-act" role="img" title="フリーアクション" aria-label="フリーアクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M516 0L1024 509L509 1024L0 518Z M297 387L406 496L297 605L188 496Z M875 501L516 142L392 266L637 512L386 763L499 876Z"/></svg><span class="pf-act-txt">◇</span></span> <span class="en-name" lang="en">Expeditious Inspection</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2815" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 104ページ</i>
+<br>
+<b>頻度</b> 10分に1回
+</div></div>
+
+<div>
+　君は周囲の環境をものすごい速度で観察し、評価する。君は“知識の想起”、“捜す”、“真意看破”のいずれか1つを行う。
+
+</div>
+<h3 id="id_71c3b517" class="entry-h"><a id="interrogation" class="anchor-alias"></a>尋問 <span class="en-name" lang="en">Interrogation</span><a class="aon" href="https://2e.aonprd.com/Methodologies.aspx?ID=8" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 2 104ページ</i>
+<br>
+　人は君を信頼せずにはいられない。それは、君が本来持っている好かれやすさによるかもしれないし、真実に固執するがゆえかもしれない。君は他の人に話を聞いてもらう方法を持っており、捜査で真実にたどり着くのに役立つ尋問術を身につけている。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#diplomacy" title="Re/PC/技能 (685d)">〈交渉〉</a>を修得にする。君は<a href="1878.html#no-cause-for-alarm" title="Re/PC/特技 (951d)">《騒ぐに及ばぬ》</a>技能特技を得る。君が会話の中でそのクリーチャーに関する質問をしたり、会話の話題に上げることで、君は“懐柔する”を行うと同時に“手かがり追跡”を行える。加えて、君は“鋭き質問”アクションを得る。
+
+</div>
+<h4 id="id_93b47389" class="entry-h"><a id="pointed-question" class="anchor-alias"></a>“鋭き質問” <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Pointed Question</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=549" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_0a1849a2" data-tip="1862#id_0a1849a2">聴覚</a><a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a><a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a><a class="tchip tchip-link" href="1862.html#id_8036bdf6" data-tip="1862#id_8036bdf6">言語</a><a class="tchip tchip-link" href="1862.html#id_81730f76" data-tip="1862#id_81730f76">精神</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Advanced Player&#x27;s Guide 58ページ</i>
+</div></div>
+
+<div>
+　君は正しい方法で誰かを魅了ないし刺激する質問をする。君が見ることができる仲間でないクリーチャー1体に質問する。君はクリーチャーの意志DCに対して<a href="1877.html#diplomacy" title="Re/PC/技能 (685d)">〈交渉〉</a>判定を試みる。その後、そのクリーチャーは1時間の間、一時的耐性を得る。
+
+</div>
+<br>
+<div>
+　<b>大成功</b> 目標は君の質問に直接答えなければならない。目標は正直に答える必要はないが、そのクリーチャーが君に“騙す”を試みる場合、君の知覚DCに＋4の状況ボーナスを得る。その答えが正直であるかにかかわらず、君は目標の身振りから情報を得、自分のターンの終了時までに行う“計画立案”を用いて行う“打撃”において目標を<a href="1922.html#off-guard" title="Re/PC/状態 (229d)">立ちすくみ状態</a>にする。
+<br>
+　<b>成功</b> 大成功と同様だが、知覚DCへの状況ボーナスは＋2。
+<br>
+　<b>失敗</b> 目標は通常通り君への回答を拒める。
+<br>
+　<b>大失敗</b> 目標は通常通り君への回答を拒める上、君への態度は悪い方向に1段階悪化する。
+
+</div>
+<h3 id="id_72d7b643" class="entry-h"><a id="forensic-medicine" class="anchor-alias"></a>法医 <span class="en-name" lang="en">Forensic Medicine</span><a class="aon" href="https://2e.aonprd.com/Methodologies.aspx?ID=7" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 2 104ページ</i>
+<br>
+　ほとんどの場合、特に殺人では、犯罪者は信じたい以上の証拠を身体に残す傾向があることを君は学んだ。あざ、骨折、血の飛び散り、さらには腐肉昆虫の生活環から得られる情報は、場面の再構築に役立つ貴重な手がかりとなる。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#medicine" title="Re/PC/技能 (685d)">〈医術〉</a>を修得にし、<a href="2152.html#forensic-acumen" title="Re/PC2/特技 (232d)">《法医の洞察》</a>と<a href="1878.html#battle-medicine" title="Re/PC/特技 (951d)">《戦医》</a>の技能特技を得る。君が<a href="1878.html#battle-medicine" title="Re/PC/特技 (951d)">《戦医》</a>を使用する際、成功すると目標は君のレベルに等しい値だけヒット・ポイントを追加で回復し、目標は1日ではなく1時間だけ一時的耐性を得る。
+
+</div>
+<h3 id="id_e74d94bc" class="entry-h"><a id="alchemical-sciences" class="anchor-alias"></a>錬金術科学 <span class="en-name" lang="en">Alchemical Sciences</span><a class="aon" href="https://2e.aonprd.com/Methodologies.aspx?ID=5" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 2 103ページ</i>
+<br>
+　君の方法論では、化学析と錬金術による分析を重視しており、現場で発見された異常な粒子や流体から情報を収集する。君は錬金術の知見を持つため、いくつかの液剤を作って、事件に役立てることができる。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#crafting" title="Re/PC/技能 (685d)">〈製作〉</a>を修得にし、<a href="1878.html#alchemical-crafting" title="Re/PC/特技 (951d)">《錬金術アイテム作成》</a>技能特技を得る。加えて、君は標準的な処方書を所持してゲームを開始する。その処方書には<a href="1878.html#alchemical-crafting" title="Re/PC/特技 (951d)">《錬金術アイテム作成》</a>で得られる処方に加えて、<a class="tchip tchip-link" href="1862.html#id_6b7d923c" data-tip="1862#id_6b7d923c">コモン</a>の1レベルの錬金術アイテム（霊薬あるいは錬金術道具でなければならない）の処方が2つ記載されている。レベルを得るたびに、作成できる任意のレベルの<a class="tchip tchip-link" href="1862.html#id_6b7d923c" data-tip="1862#id_6b7d923c">コモン</a>の霊薬あるいは錬金術道具の処方を1つ得る。
+
+</div>
+<br>
+<div>
+　日毎の準備の間に、君は【知力】修正値に等しい数の<a href="2080.html#versatile-vials" title="Re/PC2/クラス/アルケミスト (196d)">多用途瓶</a>を作成できる。加えて、君は“高速液剤加工”アクションを使用して、多用途瓶を自分が処方を知っている霊薬あるいは錬金術道具に変換できる。君が<a href="2080.html#versatile-vials" title="Re/PC2/クラス/アルケミスト (196d)">多用途瓶</a>を作成する能力を複数の要因（アルケミストの<a class="tchip tchip-link" href="1862.html#id_6c02b364" data-tip="1862#id_6c02b364">マルチクラス</a>アーキタイプなど）から得た場合、君は全ての<a href="2080.html#versatile-vials" title="Re/PC2/クラス/アルケミスト (196d)">多用途瓶</a>をいかなる能力に対しても使用できる。
+
+</div>
+<h4 id="id_564cf414" class="entry-h"><a id="quick-tincture" class="anchor-alias"></a>“高速液剤加工” <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Quick Tincture</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2814" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a><a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 103ページ</i>
+<br>
+<b>コスト</b> <a href="2080.html#versatile-vials" title="Re/PC2/クラス/アルケミスト (202d)">多用途瓶</a>1つ
+<br>
+<b>必要条件</b> 君が作成しようとする錬金術アイテムの処方を知っており、錬金術師道具を保持もしくは着用しており、かつ片手が何者にも占められていない。
+</div></div>
+
+<div>
+　君は短時間だけ効能のある液剤を1つ醸造する。君は原材料にかかる通常の費用を支払うことも<a href="1877.html#crafting" title="Re/PC/技能 (685d)">〈製作〉</a>判定を行う必要もなく、君の処方書に掲載されている自分のレベル以下の錬金術霊薬あるいは錬金術道具を1つ作成する。このアイテムは<a class="tchip tchip-link" href="2067.html#id_f4d8a982" data-tip="2067#id_f4d8a982">注入</a>特性を持つが、現在のターンの終了時までしか効力を持たない。
+</div></div>
+
+
+<div class="plugin_include"><h2 id="id_a616628c" class="entry-h">インヴェスティゲーター特技 <span class="en-name" lang="en">Investigator Feats</span></h2>
+<h2 id="id_d12ddc95">1レベル</h2>
+<h3 id="id_7e5fc90b" class="entry-h"><a id="underworld-investigator" class="anchor-alias"></a>《暗黒街のインヴェスティゲーター》 <span class="en-name" lang="en">Underworld Investigator</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5939" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技1</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 107ページ</i>
+</div></div>
+
+<div>
+　インヴェスティゲーターとしての仕事を通して、君は犯罪の要素に精通した。君自身が犯罪者かもしれないし、彼らが外部からどのように活動しているかを理解しているのかもしれない。君は<a href="1877.html#lore" title="Re/PC/技能 (685d)">〈知識：暗黒街〉</a>を修得にし、事件を操作するための<a href="1877.html#thivery" title="Re/PC/技能 (685d)">〈盗賊〉</a>判定（容疑者から手がかりに対して“盗み”を行うための判定や、悪事について書かれた書類の入った金庫を開けるための“解錠”のための判定など）に“手がかり追跡”の捜査ボーナスを得る。
+
+</div>
+<h3 id="id_d39079c6" class="entry-h"><a id="that-s-odd" class="anchor-alias"></a>《違和感》 <span class="en-name" lang="en">That&#x27;s Odd</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5938" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技1</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 107ページ</i>
+</div></div>
+
+<div>
+　部屋や廊下など新しい場所に入ると、君はすぐに異変に気づく。GMは、それが何であるか、あるいは手に取るべき合理的なものが何もないかを判断し、判定なし、あるいは具体的に探すことで簡単に気づける明らかな手がかりを示す。君はある区域や物体が気になることを知るだけで、なぜ違和感があるかはわからない。たとえば、地面に大きな血痕がある研究室に入った場合、血痕は非常に疑わしいことはすでに明らかであるため、GMは代わりに机の引き出しに何か疑わしいものがあると指摘するかもしれない。次に、引き出しをさらに調査して、具体的に何が異常なのかを調べる必要がある。君が望むなら、君は10分以内に“手がかり追跡”を有していた場合でさえこの詳細に関連した“手がかり追跡”を行える。
+
+</div>
+<br>
+<div>
+　《違和感》では、どのクリーチャーが怪しいかどうかはわからない。通常、君がある場所を離れてから戻ってきても何の利益も得られない。しかしその場所で大きな変化が起こり、時間が経過している場合は、GMが新たな利益を得られると判断することがある。
+
+</div>
+<h3 id="id_d3cba292" class="entry-h"><a id="eliminate-red-herring" class="anchor-alias"></a>《誤謬の黙殺》 <span class="en-name" lang="en">Eliminate Red Herring</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5934" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技1</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 106ページ</i>
+</div></div>
+
+<div>
+　君は誤った捜査経路を避ける鋭い感覚を持っている。君が有効な捜査いずれかに関する質問に関連した“知識の想起”のための技能判定に大失敗したなら、君は代わりに失敗を得る。
+
+</div>
+<h3 id="id_bb749c0e" class="entry-h"><a id="known-weaknesses" class="anchor-alias"></a>《弱点見抜き》 <span class="en-name" lang="en">Known Weaknesses</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5936" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技1</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 106ページ</i>
+</div></div>
+
+<div>
+　君が“計画立案”する際、君はd20をロールする前に、そのアクションの一部として“知識の想起”のために判定を行える。君がその“知識の想起”の判定で大成功したなら、君は弱点に気づき、その味方に情報を共有することで対象に対する次の攻撃ロールに＋1の状況ボーナスを与えることができる。この攻撃ロールは次の君のターンの開始時までに行われなければならない。君が攻撃計画を選択した場合、このボーナスはその攻撃ロールにも適用される。
+
+</div>
+<h3 id="id_cab95de6" class="entry-h"><a id="flexible-studies" class="anchor-alias"></a>《柔軟な勉強》 <span class="en-name" lang="en">Flexible Studies</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5935" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技1</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 106ページ</i>
+</div></div>
+
+<div>
+　君はさまざまな作業の準備をするときに参照できる、様々な分野に関する情報を横断的に収集してきた。日毎の準備の間に、君は選択した技能1つに対して一時的に修得になるために特定の主題について集中的に勉強することができる。この習熟度は次に準備するまで持続する。この習熟度は一時的なものであり、技能増加や特技のような永続的なキャラクターの選択肢の前提条件として使用することはできない。
+
+</div>
+<h3 id="id_082a2dec" class="entry-h"><a id="takedown-expert" class="anchor-alias"></a>《捕縛術熟練》 <span class="en-name" lang="en">Takedown Expert</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5937" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技1</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 107ページ</i>
+</div></div>
+
+<div>
+　君は近づいて生きたまま捕まえる戦闘方法を身につけている。通常の武器に加えて、君は片手で使用できる棍棒種の武器（クラブ、スタッフ、サップなど）を用いた場合にも攻撃計画の攻撃ロールに【知力】修正値を使用でき、これらの武器による“打撃”は計画打撃の条件を満たす。加えて、君は通常の－2のペナルティを受けることなく、自分の打撃を<a class="tchip tchip-link" href="1862.html#id_d894342a" data-tip="1862#id_d894342a">非致傷</a>にすることができる。
+
+</div>
+<h3 id="id_b186395d" class="entry-h"><a id="trap-finder" class="anchor-alias"></a>《罠探し》 <span class="en-name" lang="en">Trap Finder</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=4919" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技1</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a><a class="tchip tchip-link" href="1862.html#id_144d50f4" data-tip="1862#id_144d50f4">ローグ</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 169ページ</i>、<i>Player Core 2 107ページ</i>
+<br>
+<b>アーキタイプ</b> アーキラジスト<sup>*</sup>
+<br>
+<sup>*</sup> このアーキタイプは《罠探し》をここに記載されたものとは異なるレベルで得る。
+</div></div>
+
+<div>
+　君には、罠の存在を警告する直感的な感覚がある。君は罠を見つけるための知覚判定、罠による攻撃からのAC、罠に対するセーヴに＋1の状況ボーナスを得る。君が“捜索”していない場合でも、通常は“捜索”する必要がある罠を発見するための判定を行える。依然として、君は罠を発見するために必要な他の必要条件を満たしていなければならない。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#thievery" title="Re/PC/技能 (685d)">〈盗賊〉</a>で達人の習熟を必要とする罠を無力化できる。君が<a href="1877.html#thievery" title="Re/PC/技能 (685d)">〈盗賊〉</a>に達人の習熟を持つ場合、代わりに伝説の習熟を必要とする罠を無力化することができ、罠に対する状況ボーナスは＋2に増加する。
+
+</div>
+<h2 id="id_05eab1b2">2レベル</h2>
+<h3 id="id_54404e96" class="entry-h"><a id="person-of-interest" class="anchor-alias"></a>《意中の人》 <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Person of Interest</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5943" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技2</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 107ページ</i>
+<br>
+<b>頻度</b> 10分毎に1回
+</div></div>
+
+<div>
+　ときに、調査の途中で手がかりを追う必要がある場合もある。現在の調査に関連していない、君が見ることのできるクリーチャーを1体選択する。以降1分間、君はそのクリーチャーに対して、フリー・アクションとして“戦略立案”を行える。
+
+</div>
+<h3 id="id_36dbf47a" class="entry-h"><a id="athletic-strategist" class="anchor-alias"></a>《運動計画》 <span class="en-name" lang="en">Athletic Strategist</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5940" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技2</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 107ページ</i>
+<br>
+<b>前提条件</b> <a href="1877.html#athletics" title="Re/PC/技能 (691d)">〈運動〉</a>の修得
+</div></div>
+
+<div>
+　君は関節や体重を計算的に操作する方法を知っている。“打撃”の代わりの攻撃計画のロールの使用に加えて、君は“足払い”、“位置ずらし”、“組みつき”、“突き飛ばし”、“武器落とし”の試みを修正するために、“計画立案”のロールを<a href="1877.html#athletics" title="Re/PC/技能 (685d)">〈運動〉</a>判定で置き換えることができる。“打撃”と<a href="1877.html#athletics" title="Re/PC/技能 (685d)">〈運動〉</a>アクションのいずれに使用する場合にせよ、最初に実行する適切な“打撃”あるいは<a href="1877.html#athletics" title="Re/PC/技能 (685d)">〈運動〉</a>アクションに置き換えを適用しなければならない。
+
+</div>
+<br>
+<div>
+　加えて、君は“計画立案”ロールを置き換える際、<a href="1877.html#athletics" title="Re/PC/技能 (685d)">〈運動〉</a>判定に【筋力】修正値ではなく【知力】修正値を使用することができる。ただし、君がその戦技に武器を使用していてその武器が“計画立案”で【知力】を使用する制限を満たさない場合、この利益は得られない。
+
+</div>
+<h3 id="id_606855f0" class="entry-h"><a id="shared-stratagem" class="anchor-alias"></a>《計画共有》 <span class="en-name" lang="en">Shared Stratagem</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5944" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技2</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 107ページ</i>
+</div></div>
+
+<div>
+　君が立てる計画には、自分だけでなく味方も含まれている。“計画立案”で自分の攻撃ロールを置き換えたクリーチャーに攻撃を命中させたなら、味方1人を指定する。次の君のターンの開始までに行われた、指定した味方がそのクリーチャーに対して行う次の攻撃に対して、君が攻撃を命中させたクリーチャーはその味方に対して<a href="1922.html#off-guard" title="Re/PC/状態 (229d)">立ちすくみ状態</a>になる。
+
+</div>
+<h3 id="id_d0442374" class="entry-h"><a id="certain-stratagem" class="anchor-alias"></a>《信頼に足る計画》 <span class="en-name" lang="en">Certain Stratagem</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5941" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技2</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 107ページ</i>
+</div></div>
+
+<div>
+　君は急所を打つために敵のどこを叩けばよいかを正確に理解している。君が“計画立案”で【知力】修正値を加えた“打撃”を行い外れた場合、君は目標に計画打撃によるダメージの半分を目標に与える。このダメージ種別は君が“打撃”に用いた武器あるいは素手攻撃のものになる。
+
+</div>
+<h3 id="id_4378a4a7" class="entry-h"><a id="solid-lead" class="anchor-alias"></a>《確かな手がかり》 <span class="en-name" lang="en">Solid Lead</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5945" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技2</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 108ページ</i>
+</div></div>
+
+<div>
+　ときには事件が小さな謎に分かれても、君が全体像を見失うことはない。1日1回、君が“手がかり追跡”を再度使用して手がかりの対象をあきらめたときに、君は追跡を中止した手がかりをその日の確かな手がかりとして指定できる。確かな手がかりの追跡を止めたとしても、君が<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a>の特性を持つ単一アクションを使うことで、君は何度でも確かな手がかりを追跡するように戻すことができる。こうするなら、現在の手がかりの1つが通常どおり終了する。
+
+</div>
+<br>
+<div>
+　次の日毎の準備の間に、君は確かな手がかりを維持しても破棄してもよい。破棄するなら、その日の間に新しい確かな手がかりを指定できる。
+
+</div>
+<h3 id="id_fcfe259a" class="entry-h"><a id="exploit-blunder" class="anchor-alias"></a>《へまの活用》 <span class="pf-act" role="img" title="リアクション" aria-label="リアクション"><svg viewBox="0 0 1035 1024" aria-hidden="true" focusable="false"><path d="M1013 377Q990 306 931 249Q871 192 788 155Q704 118 603 105Q502 91 396 106Q321 117 256 141Q191 165 140 199Q89 233 53 276Q17 318 0 365Q21 339 50 317Q79 294 115 276Q150 258 191 245Q233 232 279 225Q364 213 445 224Q526 235 594 264Q661 294 709 340Q757 386 775 443Q793 501 777 556Q760 611 717 657Q673 702 605 735Q538 767 453 779Q425 783 398 784Q370 786 343 785Q406 799 475 802Q543 805 612 795Q718 780 802 739Q886 699 940 642Q994 586 1015 517Q1035 449 1013 377Z"/><path d="M152 823L641 926L532 777L588 562Z"/></svg><span class="pf-act-txt">↻</span></span> <span class="en-name" lang="en">Exploit Blunder</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5942" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技2</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 107ページ</i>
+<br>
+<b>トリガー</b> 直前のターンに君が“計画立案”したクリーチャーが、君に対して“打撃”を失敗あるいは大失敗した。
+</div></div>
+
+<div>
+　敵をまじかに見て、君はその失敗を最大限に活かす。君は“ステップ”する。
+
+</div>
+<h2 id="id_e3dc0996">4レベル</h2>
+<h3 id="id_9bd0d7b0" class="entry-h"><a id="lie-detector" class="anchor-alias"></a>《嘘発見》 <span class="en-name" lang="en">Lie Detector</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5948" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技4</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 108ページ</i>
+<br>
+<b>前提条件</b> <a href="#empiricism">経験論</a>の方法論もしくは<a href="#interrogation">尋問</a>の方法論
+</div></div>
+
+<div>
+　君は嘘の手がかり――汗をかいたり、顔を紅潮させたり、声が震えたり、脈が速くなったり――に気づくのが上手だ。君は“真意看破”における知覚判定と、君への“騙す”の試みに対する知覚DCに、＋1の状況ボーナスを得る。誰かが君に嘘をついていると判断した場合、君はその偽りを利用して、次の1分以内にそのクリーチャーに対して試みる<a href="1877.html#deception" title="Re/PC/技能 (685d)">〈ペテン〉</a>、<a href="1877.html#diplomacy" title="Re/PC/技能 (685d)">〈交渉〉</a>、<a href="1877.html#intimidation" title="Re/PC/技能 (685d)">〈威圧〉</a>、<a href="1877.html#performance" title="Re/PC/技能 (685d)">〈芸能〉</a>の各判定に＋1の状況ボーナスを得ることができる。
+
+</div>
+<br>
+<div>
+　君が上述の技能のいずれかに対して君の“手がかり追跡”で捜査ボーナスを得ていたなら、このボーナスは記載された＋1のボーナスを得る代わりに、捜査ボーナスを1だけ増加させる。
+
+</div>
+<h3 id="id_da900b68" class="entry-h"><a id="scalpel-s-point" class="anchor-alias"></a>《解剖点》 <span class="en-name" lang="en">Scalpel&#x27;s Point</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5950" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技4</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 109ページ</i>
+<br>
+<b>前提条件</b> <a href="#forensic-medicine">法医</a>の方法論
+</div></div>
+
+<div>
+　君の計画は、解剖学の正確な知識から恩恵を受ける。“計画立案”で攻撃ロールを置き換えた攻撃でクリティカル・ヒットし、その攻撃が［刺突］あるいは［斬撃］ダメージを与えたなら、君は目標に1d6の持続［出血］ダメージを追加で与える。
+
+</div>
+<h3 id="id_d06b3384" class="entry-h"><a id="ongoing-investigation" class="anchor-alias"></a>《継続捜査》 <span class="en-name" lang="en">Ongoing Investigation</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5949" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技4</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 108ページ</i>
+<br>
+<b>アーキタイプ</b> ヴィンディケーター
+</div></div>
+
+<div>
+　君は他の活動をしていても、自分の周りにあるものを常に捜査している。君は“調査”探索連続行動を使用している間も通常の移動速度で移動でき、“調査”を使用しながら別の探索連続行動を1つ使用できる。
+
+</div>
+<h3 id="id_b138ea8d" class="entry-h"><a id="strategic-assessment" class="anchor-alias"></a>《査定計画》 <span class="en-name" lang="en">Strategic Assessment</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5951" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技4</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 109ページ</i>
+</div></div>
+
+<div>
+　君は敵の動きを見ることで、敵の長所と短所を知ることができる。“計画立案”で攻撃ロールを代用した“打撃”がクリーチャーに命中したなら、GMは敵に関する以下の情報の中から1つを選んで君に伝える。
+
+</div>
+<ul><li> 最も値の大きい弱点</li>
+<li> 最も値の大きい抵抗</li>
+<li> 最も値の低いセーヴィング・スロー</li>
+<li> 完全耐性のうち1つ</li></ul>
+<div>
+　GMは意図的に選択してもランダムに選択してもよいが、該当しない情報（たとえば、完全耐性のない敵の完全耐性を選択するなど）を選択することはできない。この利益は、特定のクリーチャーに初めて命中した場合にのみ適用される。
+
+</div>
+<h3 id="id_36244386" class="entry-h"><a id="detective-s-readiness" class="anchor-alias"></a>《探偵の事前準備》 <span class="en-name" lang="en">Detective&#x27;s Readiness</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5947" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技4</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 108ページ</i>
+</div></div>
+
+<div>
+　捜査中、君は容疑者が仕掛けるトリックを避けるために注意深く毅然とした態度を取る。君は現在開かれた操作の核心に関する質問に関連するクリーチャーあるいは効果に対するセーヴィング・スロー（通常通り、およびそのDC）に“手がかり追跡”による状況ボーナスを得る。また、君はそのクリーチャーあるいは効果に対する味方のセーヴィング・スローを補助するために“情報提供”を使用できる。
+
+</div>
+<h3 id="id_74ee370f" class="entry-h"><a id="alchemical-discoveries" class="anchor-alias"></a>《錬金術の発見》 <span class="en-name" lang="en">Alchemical Discoveries</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5946" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技4</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 108ページ</i>
+<br>
+<b>前提条件</b> <a href="#alchemical-sciences">錬金術科学</a>の方法論
+</div></div>
+
+<div>
+　君は研究室で錬金術の知識を向上させるためにさらなる時間を割いている。レベル上昇するたびに、君は錬金術アイテムの処方を1つではなく2つ身につける。依然として、これらは霊薬か錬金術道具でなければならない。君が毎日作成できる多用途瓶の数は、君が<a href="1877.html#crafting" title="Re/PC/技能 (685d)">〈製作〉</a>の熟練なら1つ、達人なら2つ、伝説なら3つだけ増加する。
+
+</div>
+<h2 id="id_e9048e06">6レベル</h2>
+<h3 id="id_2a8d3967" class="entry-h"><a id="thorough-research" class="anchor-alias"></a>《徹底調査》 <span class="en-name" lang="en">Thorough Research</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5954" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技6</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 109ページ</i>
+<br>
+<b>アーキタイプ</b> ヴィンディケーター
+</div></div>
+
+<div>
+　君は興味のある分野について、総合的な知識を持っている。“知識の想起”判定に成功すると、君は対象についての追加の情報あるいは項目を1つ知る。君が“知識の想起”判定に大成功したなら、追加の情報あるいは項目を1つ得るか、続けて質問を行うことができる（GMが選択する）。
+
+</div>
+<h3 id="id_b39b0359" class="entry-h"><a id="connect-the-dots" class="anchor-alias"></a>《点を線に》 <span class="pf-act" role="img" title="2アクション" aria-label="2アクション"><svg viewBox="0 0 1600 1024" aria-hidden="true" focusable="false"><path d="M183 329L366 512L183 695L0 512ZM1018 512L507 1L261 248L525 512L261 776L507 1023ZM1600 504L1152 56L935 272L1167 504L935 736L1152 953Z"/></svg><span class="pf-act-txt">◆◆</span></span> <span class="en-name" lang="en">Connect the Dots</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5952" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技6</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_0a1849a2" data-tip="1862#id_0a1849a2">聴覚</a><a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a><a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a><a class="tchip tchip-link" href="1862.html#id_8036bdf6" data-tip="1862#id_8036bdf6">言語</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 109ページ</i>
+</div></div>
+
+<div>
+　人、場所、概念の間にある一瞬のつながりはほとんどの人には見えない。それらを見ることは君の蓄積であり業である。味方1体と味方でないクリーチャー1体を選択する。君は両方を見ることができなければならない。君は両方の動きを簡単に調べ、味方でないクリーチャーの<a href="1877.html#deception" title="Re/PC/技能 (685d)">〈ペテン〉</a>DCあるいは意志DCの高い方に対して知覚判定を試みる。その後、両方の目標は《点を線に》に対する一時的耐性を得る。
+
+</div>
+<br>
+<div>
+　<b>大成功</b> 君は味方がもう一方の目標の欠点を利用する方法を見出し、それを伝える。次の君のターンの開始時まで、君の味方はそのクリーチャーに対する味方の全ての“打撃”と技能判定に、状況ボーナスとして君の“手がかり追跡”の操作ボーナスを得る。
+<br>
+　<b>成功</b> 大成功と同様だが、味方はそのクリーチャーに対する次の“打撃”あるいは技能判定にのみこのボーナスを得る。
+<br>
+　<b>失敗</b> 君はつながりを見出すことができなかった。
+<br>
+　<b>大失敗</b> 君は重要な情報の核心を捕らえそこね、一時的に狼狽する。君は次の君のターンの終了時まで、<a href="1922.html#stupefied" title="Re/PC/状態 (229d)">知性低下状態</a>1になる。
+
+</div>
+<h3 id="id_7a39dfca" class="entry-h"><a id="predictive-purchase" class="anchor-alias"></a>《予測購入》 <span class="en-name" lang="en">Predictive Purchase</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5953" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技6</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 109ページ</i>
+</div></div>
+
+<div>
+　君は状況にちょうど合うものを持っている。君は<a href="1878.html#prescient-planner" title="Re/PC/特技 (951d)">《先読み計画》</a>と<a href="1878.html#prescient-consumable" title="Re/PC/特技 (951d)">《先読み消耗品》</a>を得る。<a href="1878.html#prescient-planner" title="Re/PC/特技 (951d)">《先読み計画》</a>を使用する際、君は1分ではなく2アクションの連続行動としてアイテムを背負い袋（あるいは同様の容器）から取り出すことができる。
+
+</div>
+<h2 id="id_d2e5b341">8レベル</h2>
+<h3 id="id_1300aedd" class="entry-h"><a id="clue-them-all-in" class="anchor-alias"></a>《全員への情報提供》 <span class="en-name" lang="en">Clue Them All In</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5955" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技8</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 109ページ</i>
+</div></div>
+
+<div>
+　君は味方全てに一度にヒントを与えることができる。君が“情報提供”リアクションを使用する際、有効な捜査1つを調査している同じ判定を試みて“手がかり追跡”をしている味方は、“情報提供”から状況ボーナスを得る。遭遇時にこの特技を使用する場合、利益を得るには《全員への情報提供》の1ラウンド以内に判定を行う必要がある。
+
+</div>
+<h3 id="id_06326a4c" class="entry-h"><a id="whodunnit" class="anchor-alias"></a>《犯人推理》 <span class="en-name" lang="en">Whodunnit?</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5957" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技8</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 109ページ</i>
+<br>
+<b>頻度</b> 1日1回
+</div></div>
+
+<div>
+　君は事件を慎重に検討し、詳細をいくつか絞り込む。君が“手がかり追跡”を行う際、大きな謎に気付き、GMに2つの質問をしながら連続行動を行える。GMは「はい」か「いいえ」で誠実に答えなければならないが、その答えが誤解を招くようなものであったり、君の捜査に実際的に意味がない場合、GMは「重要でない」と答えてもよい。君は日をまたいでも、同じ手がかりに対して《犯人推理》を使用することはできない。
+
+</div>
+<br>
+<div>
+　君の質問は以下の一覧にあるものの内、手がかりのいずれかに当てはまるものでなければならない。
+
+</div>
+<ul><li> 手がかりを残したのは「クリーチャー特性」か？（<span class="tchip">人形生物</span>、<a class="tchip tchip-link" href="1862.html#id_05581b90" data-tip="1862#id_05581b90">アンデッド</a>、<a class="tchip tchip-link" href="1862.html#id_cc5551c8" data-tip="1862#id_cc5551c8">ドワーフ</a>など、クリーチャーの特性を指定する。この特性は、手がかりが残された時点で正確でなければならない）</li>
+<li> この手がかりは1時間以内に残されたものか？</li>
+<li> この手がかりは1日以内に残されたものか？</li>
+<li> この手がかりを残したクリーチャーは、手がかりを残したときに感情が高ぶっていたのか？</li>
+<li> 何者かはこの手がかりを隠そうとしたのか？</li></ul>
+<h3 id="id_bca0654b" class="entry-h"><a id="defensive-stratagem" class="anchor-alias"></a>《防御計画》 <span class="en-name" lang="en">Defensive Stratagem</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5956" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技8</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 109ページ</i>
+</div></div>
+
+<div>
+　君は敵を精査し、敵の攻撃をよりよく回避する方法を理解する。“計画立案”を使用する際、d20をロールした後、攻撃計画と技能計画の代わりに防御計画を選択できる。
+
+</div>
+<br>
+<div>
+　<b>防御計画／Defensive Stratagem</b> 君は次の君のターンの開始時まで目標に“打撃”を試みることはできない。君は次の君のターンの開始時まで、目標による効果に対するすべての防御に＋1の状況ボーナスを得る。
+
+</div>
+<h3 id="id_d99faa3b" class="entry-h"><a id="blind-fight" class="anchor-alias"></a>《無視界戦闘》 <span class="en-name" lang="en">Blind-Fight</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=4809" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技8</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_34e3723a" data-tip="1862#id_34e3723a">ファイター</a><a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a><a class="tchip tchip-link" href="1862.html#id_e7bf2272" data-tip="1862#id_e7bf2272">レンジャー</a><a class="tchip tchip-link" href="1862.html#id_144d50f4" data-tip="1862#id_144d50f4">ローグ</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 145ページ</i>、<i>Player Core 2 109ページ</i>
+<br>
+<b>アーキタイプ</b> エクソシスト<sup>*</sup>、ホライズン・ウォーカー<sup>*</sup>
+<br>
+<b>前提条件</b> 知覚の達人
+<br>
+<sup>*</sup> これらのアーキタイプは《無視界戦闘》をここに記載されたものとは異なるレベルで得る。
+</div></div>
+
+<div>
+　戦闘本能により、君は<a href="1922.html#concealed" title="Re/PC/状態 (229d)">視認困難状態</a>や<a href="1922.html#invisible" title="Re/PC/状態 (229d)">不可視状態</a>の相手により意識を向けるようになる。君は<a href="1922.html#concealed" title="Re/PC/状態 (229d)">視認困難状態</a>のクリーチャーを目標とするために、平目判定で成功する必要はなくなる。君は君から<a href="1922.html#hidden" title="Re/PC/状態 (229d)">隠れた状態</a>のクリーチャーに対して<a href="1922.html#off-guard" title="Re/PC/状態 (229d)">立ちすくみ状態</a>とならない。ただし、<a href="1922.html#hidden" title="Re/PC/状態 (229d)">隠れた状態</a>以外の理由で<a href="1922.html#off-guard" title="Re/PC/状態 (229d)">立ちすくみ状態</a>であるなら、その効果は受ける。また、<a href="1922.html#hidden" title="Re/PC/状態 (229d)">隠れた状態</a>のクリーチャーを目標とする場合、DC 5の平目判定に成功するだけでよい。
+
+</div>
+<br>
+<div>
+　自分のレベル以下の<a href="1922.html#undetected" title="Re/PC/状態 (229d)">未探知状態</a>のクリーチャーに隣接している間、そのクリーチャーは単に君から<a href="1922.html#hidden" title="Re/PC/状態 (229d)">隠れた状態</a>となる。
+
+</div>
+<h2 id="id_4a3758c3">10レベル</h2>
+<h3 id="id_4576d6e0" class="entry-h"><a id="just-one-more-thing" class="anchor-alias"></a>《いま一歩》 <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Just One More Thing</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5958" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技10</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_a8978e9a" data-tip="1862#id_a8978e9a">幸運</a><a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 110ページ</i>
+<br>
+<b>必要条件</b> 君が直前に行ったアクションが“フェイント”、“要望”、“士気をくじく”のいずれかで、失敗したが大失敗ではなかった。
+</div></div>
+
+<div>
+　誰かに影響を与えようとする試みがうまくいかなくなったら、君は別の情報を追加したり鋭い質問をしたりして、以前の試みを救済できるかもしれない。君は失敗した判定を再ロールし、新しい結果を使用する。失敗した判定が有効な捜査に関連するものの場合、再ロールされた判定に対する“手がかり追跡”によるボーナスを2倍にする。クリーチャーは1日の間、《いま一歩》に対して一時的耐性を得る。
+
+</div>
+<br>
+<div>
+　君はこのアクションを“騙す”、“情報収集”、“懐柔する”、“強制”に失敗したが、大失敗しなかった場合にも使用できる。この場合、1アクションではなく判定に費やした時間の半分（最低1ラウンド）だけを《いま一歩》にかける。
+
+</div>
+<h3 id="id_353fd7ad" class="entry-h"><a id="suspect-of-opportunity" class="anchor-alias"></a>《機会容疑》 <span class="pf-act" role="img" title="リアクション" aria-label="リアクション"><svg viewBox="0 0 1035 1024" aria-hidden="true" focusable="false"><path d="M1013 377Q990 306 931 249Q871 192 788 155Q704 118 603 105Q502 91 396 106Q321 117 256 141Q191 165 140 199Q89 233 53 276Q17 318 0 365Q21 339 50 317Q79 294 115 276Q150 258 191 245Q233 232 279 225Q364 213 445 224Q526 235 594 264Q661 294 709 340Q757 386 775 443Q793 501 777 556Q760 611 717 657Q673 702 605 735Q538 767 453 779Q425 783 398 784Q370 786 343 785Q406 799 475 802Q543 805 612 795Q718 780 802 739Q886 699 940 642Q994 586 1015 517Q1035 449 1013 377Z"/><path d="M152 823L641 926L532 777L588 562Z"/></svg><span class="pf-act-txt">↻</span></span> <span class="en-name" lang="en">Suspect of Opportunity</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5960" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技10</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 110ページ</i>
+<br>
+<b>前提条件</b> <a href="#person-of-interest">《意中の人》</a>
+<br>
+<b>トリガー</b> 戦闘中、現在の調査に関連していない、君が見ることのできるクリーチャーが君に対して敵対的なアクションを行った。
+</div></div>
+
+<div>
+　捜査を終わらせるために送られた待ち伏せなど、予期せぬことが事件に入り込んでくることもある。君はトリガーとなったクリーチャーに<a href="#person-of-interest">《意中の人》</a>を使用する。これにより<a href="#person-of-interest">《意中の人》</a>の頻度が通常より増えることはない。
+
+</div>
+<h3 id="id_f406681f" class="entry-h"><a id="ongoing-strategy" class="anchor-alias"></a>《継続計画》 <span class="en-name" lang="en">Ongoing Strategy</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5959" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技10</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 110ページ</i>
+<br>
+<b>前提条件</b> <a href="#strategic-strike">計画打撃</a>
+</div></div>
+
+<div>
+　君は事前に計画を立てなくても他人の動きの小さな部分を常に調べている。君はその武器が“計画立案”で【知力】修正値を使用できるようになる条件を満たす者である限り、君は“計画立案”をしていないときの“打撃”に対して<a href="#strategic-strike">計画打撃</a>のダメージ・ダイス数に等しい［<a class="xref trait-ref" href="1959.html#id_f18efd9c" data-tip="1959#id_f18efd9c">精密</a>］ダメージを与える。
+
+</div>
+<h2 id="id_ee3317de">12レベル</h2>
+<h3 id="id_0a647797" class="entry-h"><a id="foresee-danger" class="anchor-alias"></a>《危険の予見》 <span class="pf-act" role="img" title="リアクション" aria-label="リアクション"><svg viewBox="0 0 1035 1024" aria-hidden="true" focusable="false"><path d="M1013 377Q990 306 931 249Q871 192 788 155Q704 118 603 105Q502 91 396 106Q321 117 256 141Q191 165 140 199Q89 233 53 276Q17 318 0 365Q21 339 50 317Q79 294 115 276Q150 258 191 245Q233 232 279 225Q364 213 445 224Q526 235 594 264Q661 294 709 340Q757 386 775 443Q793 501 777 556Q760 611 717 657Q673 702 605 735Q538 767 453 779Q425 783 398 784Q370 786 343 785Q406 799 475 802Q543 805 612 795Q718 780 802 739Q886 699 940 642Q994 586 1015 517Q1035 449 1013 377Z"/><path d="M152 823L641 926L532 777L588 562Z"/></svg><span class="pf-act-txt">↻</span></span> <span class="en-name" lang="en">Foresee Danger</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5962" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技12</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a><a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 111ページ</i>
+<br>
+<b>トリガー</b> クリーチャーが君を攻撃の目標にし、君は攻撃したものを見ることができる。
+</div></div>
+
+<div>
+　君は敵の攻撃が向かいうるあらゆる経路を認識し、それらすべてを回避しようとする。トリガーとなった攻撃ロールは、ACではなく知覚DCを目標にする。これにより君はACに対するペナルティを無視できるが、そのようなペナルティの原因になる状態やその他の効果は削除されない。たとえば、急所攻撃を持つ敵は、君が<a href="1922.html#off-guard" title="Re/PC/状態 (229d)">立ちすくみ状態</a>であっても攻撃に対する防御に－2の状況ペナルティを受けないが、依然として君に追加ダメージを与える。
+
+</div>
+<h3 id="id_7db12cf7" class="entry-h"><a id="just-as-planned" class="anchor-alias"></a>《計画通り》 <span class="pf-act" role="img" title="フリーアクション" aria-label="フリーアクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M516 0L1024 509L509 1024L0 518Z M297 387L406 496L297 605L188 496Z M875 501L516 142L392 266L637 512L386 763L499 876Z"/></svg><span class="pf-act-txt">◇</span></span> <span class="en-name" lang="en">Just As Planned</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5963" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技12</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_a8978e9a" data-tip="1862#id_a8978e9a">幸運</a><a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 111ページ</i>
+<br>
+<b>頻度</b> 1時間に1回
+</div></div>
+
+<div>
+　君は目をしばたかせ、敵の動きを計算して次の一振りをどこに命中させるべきかを知る。次の君のアクションが“計画立案”なら、君はd20を2回ロールしてより高い出目を選択する。
+
+</div>
+<h3 id="id_e6eb6e72" class="entry-h"><a id="empiricist-s-eye" class="anchor-alias"></a>《経験論者の目》 <span class="en-name" lang="en">Empiricist&#x27;s Eye</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5961" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技12</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 111ページ</i>
+<br>
+<b>前提条件</b> <a href="#empiricism">経験論</a>の方法論
+</div></div>
+
+<div>
+　鋭く貫く君の目はあらゆるものを見、より多くのものを伝える。君の“指し示す”アクションは<a class="tchip tchip-link" href="1862.html#id_0a1849a2" data-tip="1862#id_0a1849a2">聴覚</a>特性を失い、情報を伝えるために味方に音で伝える必要がなくなる。加えて、次の君のターンの開始時まで、君が“指し示す”したクリーチャーは君の味方に対して<a href="1922.html#off-guard" title="Re/PC/状態 (229d)">立ちすくみ状態</a>になる。
+
+</div>
+<br>
+<div>
+　<b>特殊</b> 君が<a href="#blind-fight">《無視界戦闘》</a>特技を持つ場合、《経験論者の目》により<a href="1922.html#off-guard" title="Re/PC/状態 (229d)">立ちすくみ状態</a>になったクリーチャーに対して、君の味方はこの特技の利益を得る。
+
+</div>
+<h3 id="id_28710ed7" class="entry-h"><a id="surgical-shock" class="anchor-alias"></a>《外科医の衝撃》 <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Surgical Shock</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5967" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技12</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_75965604" data-tip="1862#id_75965604">攻撃</a><a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 112ページ</i>
+<br>
+<b>前提条件</b> <a href="#forensic-medicine">法医</a>の方法論
+</div></div>
+
+<div>
+　適切な場所を拳や武器で打つことで、君は敵を当惑させたり無恰好なふるまいをさせたりする。間合い内の目標1体の頑健DCに対して<a href="1877.html#medicine" title="Re/PC/技能 (685d)">〈医術〉</a>判定を試みる。判定の結果に応じて、与えた状態の重大度が決まる。
+
+</div>
+<br>
+<div>
+　<b>大成功</b> 次の君のターンの開始時まで、目標は<a href="1922.html#clumsy" title="Re/PC/状態 (229d)">よたつき状態</a>3あるいは<a href="1922.html#stupefied" title="Re/PC/状態 (229d)">知性低下状態</a>3のいずれかになる。その後1時間の間、目標は《外科医の衝撃》に対して一時的耐性を得る。
+<br>
+　<b>成功</b> 大成功と同様だが、目標は<a href="1922.html#clumsy" title="Re/PC/状態 (229d)">よたつき状態</a>2あるいは<a href="1922.html#stupefied" title="Re/PC/状態 (229d)">知性低下状態</a>2のいずれかになる。
+<br>
+　<b>失敗</b> 目標はわずかに不便を感じる。このターンの終了時までに君が目標に試みる次の<a class="tchip tchip-link" href="1862.html#id_75965604" data-tip="1862#id_75965604">攻撃</a>アクションは、＋1の状況ボーナスを得る。
+<br>
+　<b>大失敗</b> 目標はなんの効果も受けず、君は無理をしてしまう。君は<a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a>アクションを使用したかのようにリアクションのトリガーになる。
+
+</div>
+<h3 id="id_2dd552f5" class="entry-h"><a id="share-tincture" class="anchor-alias"></a>《高速液剤共有》 <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Share Tincture</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5966" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技12</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 112ページ</i>
+<br>
+<b>前提条件</b> <a href="#alchemical-sciences">錬金術科学</a>の方法論
+</div></div>
+
+<div>
+　君は“高速液剤加工”を使用し、君が作成したアイテムは次の君のターンの開始時までその効果を保つ。その後、君はこのアイテムを他のクリーチャーに渡すために“扱う”してもよい。君が投擲して渡す場合、遠隔攻撃は自動的に成功する。通常通り、“高速液剤加工”を使用する際には多用途瓶を有していなければならない。
+
+</div>
+<h3 id="id_b96ab980" class="entry-h"><a id="reason-rapidly" class="anchor-alias"></a>《高速思考》 <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Reason Rapidly</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5965" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技12</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 111ページ</i>
+</div></div>
+
+<div>
+　君の心は、信じられないほどの速さで手がかりをつかむ。君は即座に最大で5回まで“知識の想起”アクションを使用できる。通常であれば君の“知識の想起”をトリガーとする特殊能力やフリー・アクションがあったとしても、君はそれらのアクションをこれらの“知識の想起”に対して使用できない。
+
+</div>
+<h3 id="id_53aba556" class="entry-h"><a id="make-em-sweat" class="anchor-alias"></a>《冷汗》 <span class="en-name" lang="en">Make &#x27;em Sweat</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5964" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技12</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 111ページ</i>
+<br>
+<b>前提条件</b> <a href="#interrogation">尋問</a>の方法論
+</div></div>
+
+<div>
+　君の一連の質問は、君が見透かしていることを容疑者に伝え、彼らを芯まで揺さぶる。君が“鋭き質問”に成功すると、目標はさらに<a href="1922.html#frightened" title="Re/PC/状態 (229d)">恐れ状態</a>1（大成功の場合は<a href="1922.html#frightened" title="Re/PC/状態 (229d)">恐れ状態</a>2）になる。この追加効果は<a class="tchip tchip-link" href="1862.html#id_571d093a" data-tip="1862#id_571d093a">感情</a>かつ<a class="tchip tchip-link" href="1862.html#id_5b55fad1" data-tip="1862#id_5b55fad1">恐怖</a>効果だが、目標が<a class="tchip tchip-link" href="1862.html#id_5b55fad1" data-tip="1862#id_5b55fad1">恐怖</a>に対する完全耐性を持っている場合でも、“鋭き質問”の他の効果は依然として適用される。
+
+</div>
+<h2 id="id_ff1b42e8">14レベル</h2>
+<h3 id="id_3da0f319" class="entry-h"><a id="strategic-bypass" class="anchor-alias"></a>《計画的貫通》 <span class="en-name" lang="en">Strategic Bypass</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5969" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技14</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 112ページ</i>
+</div></div>
+
+<div>
+　君の計画は敵の抵抗を考慮したもので、君は決定的な打撃を与えることができる。“計画立案”によって攻撃ロールを置き換えた“打撃”が命中したなら、君はその攻撃に対して適用される抵抗それぞれに対して、【知力】修正値と同じ値だけ抵抗を無視する。
+
+</div>
+<h3 id="id_eaafbb65" class="entry-h"><a id="sense-the-unseen" class="anchor-alias"></a>《見えざる者への感知》 <span class="pf-act" role="img" title="リアクション" aria-label="リアクション"><svg viewBox="0 0 1035 1024" aria-hidden="true" focusable="false"><path d="M1013 377Q990 306 931 249Q871 192 788 155Q704 118 603 105Q502 91 396 106Q321 117 256 141Q191 165 140 199Q89 233 53 276Q17 318 0 365Q21 339 50 317Q79 294 115 276Q150 258 191 245Q233 232 279 225Q364 213 445 224Q526 235 594 264Q661 294 709 340Q757 386 775 443Q793 501 777 556Q760 611 717 657Q673 702 605 735Q538 767 453 779Q425 783 398 784Q370 786 343 785Q406 799 475 802Q543 805 612 795Q718 780 802 739Q886 699 940 642Q994 586 1015 517Q1035 449 1013 377Z"/><path d="M152 823L641 926L532 777L588 562Z"/></svg><span class="pf-act-txt">↻</span></span> <span class="en-name" lang="en">Sense The Unseen</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=4898" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技14</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a><a class="tchip tchip-link" href="1862.html#id_e7bf2272" data-tip="1862#id_e7bf2272">レンジャー</a><a class="tchip tchip-link" href="1862.html#id_144d50f4" data-tip="1862#id_144d50f4">ローグ</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 162ページ</i>、<i>Player Core 2 112ページ</i>
+<br>
+<b>アーキタイプ</b> エクソシスト<sup>*</sup>、シャドウダンサー<sup>*</sup>
+<br>
+<b>トリガー</b> 君が“捜す”判定に失敗した。
+<br>
+<sup>*</sup> このアーキタイプは《見えざる者への感知》を、ここに記載されたものとは異なるレベルで得る。
+</div></div>
+
+<div>
+　君は敵を探すときに、かすかな動きや肌に触れる気流など、ほんの僅かな手がかりでも捉えることができる。トリガーとなった判定に失敗しているにも関わらず、君は“捜す”の範囲内にいる<a href="1922.html#undetected" title="Re/PC/状態 (229d)">未探知状態</a>のクリーチャーを自動的に感知し、単に君に対して<a href="1922.html#hidden" title="Re/PC/状態 (229d)">隠れた状態</a>にする。
+
+</div>
+<h3 id="id_278bbdf9" class="entry-h"><a id="plot-the-future" class="anchor-alias"></a>《未来の計画》 <span class="en-name" lang="en">Plot the Future</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5968" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技14</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a><a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a><a class="tchip tchip-link" href="1862.html#id_88ba524f" data-tip="1862#id_88ba524f">予知</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 112ページ</i>
+<br>
+<b>アーキタイプ</b> タイム・メイジ<sup>*</sup>
+<br>
+<sup>*</sup> このアーキタイプは《未来の計画》をここに記載されたものとは異なるレベルで得る。
+</div></div>
+
+<div>
+　君は10分間を費やして熟考し、出来事の展開をありえないほど正確に予測する。1週間以内に実行する予定の特定の目標や連続行動、あるいは君が1週間以内に発生すると予測する出来事を1つ選択する。君はそれに対して実現する可能性が高いかどうかを分析し、可能性が高い、やや可能性が高い、やや可能性が低い、非常に可能性が低い、のいずれであるかを知る。加えて、選択した出来事の発生確率を増減させるために、自分や味方が取り得る行動についての助言も得る。GMは、出来事の発生確率と、得られる助言を決定する。
+
+</div>
+<h2 id="id_9abbe73f">16レベル</h2>
+<h3 id="id_5087e327" class="entry-h"><a id="implausible-purchase" class="anchor-alias"></a>《信じがたき購入術》 <span class="en-name" lang="en">Implausible Purchase</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5971" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技16</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 113ページ</i>
+<br>
+<b>前提条件</b> <a href="#predictive-purchase">《予測購入》</a>
+</div></div>
+
+<div>
+　不可能に思えるが、君はあらゆる角度から分析し、遠く離れた場所でも必要なアイテムを正確に取り出し続けることができる。君は商品購入後に既に使用している場合でも<a href="#predictive-purchase">《予測購入》</a>を使用でき、2アクションの連続行動ではなく単一アクションとして使用し、その間に“扱う”してアイテムを準備できる。加えて、君は1日5回、<a href="#predictive-purchase">《予測購入》</a>を使用して自分のレベルより6以上低いレベルの<a class="tchip tchip-link" href="1862.html#id_6b7d923c" data-tip="1862#id_6b7d923c">コモン</a>の消耗品を取り出せる。
+
+</div>
+<h3 id="id_f3b4a20e" class="entry-h"><a id="didactic-strike" class="anchor-alias"></a>《伝達打撃》 <span class="en-name" lang="en">Didactic Strike</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5970" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技16</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 113ページ</i>
+<br>
+<b>前提条件</b> <a href="#shared-stratagem">《計画共有》</a>
+</div></div>
+
+<div>
+　明らかな弱点を見つけたら、敵を全滅させるために味方にそれらを伝えることができる。<a href="#shared-stratagem">《計画共有》</a>を使用する際、君は味方1体ではなく10体までを指定できる。次の君のターンまでに指定された味方による最初の攻撃に対して、その敵は<a href="1922.html#off-guard" title="Re/PC/状態 (229d)">立ちすくみ状態</a>となり、命中したならその目標に対する各味方の最初の攻撃は追加で2d6の［<a class="xref trait-ref" href="1959.html#id_f18efd9c" data-tip="1959#id_f18efd9c">精密</a>］ダメージを与える。
+
+</div>
+<h3 id="id_b149df49" class="entry-h"><a id="reconstruct-the-scene" class="anchor-alias"></a>《場面の再構成》 <span class="en-name" lang="en">Reconstruct The Scene</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=4984" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技16</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a><a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a><a class="tchip tchip-link" href="1862.html#id_144d50f4" data-tip="1862#id_144d50f4">ローグ</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 177ページ</i>、<i>Player Core 2 113ページ</i>
+</div></div>
+
+<div>
+　君は1分間かけて狭い場所（シングルルーム1つなど）を調査し、そこで過去1日の間に発生した出来事の印象を得る。これには、その範囲を移動し、足跡、こぼした飲み物や血などを調査することが含まれる。そこで起こった重大な出来事について、君ははっきりとしない精神的印象を得る。これにより、君は全体的な出来事やその期間など、過去の手がかりや詳細が得られるが、それは完璧な記録ではない。また、君が特定の人物がいたことを知らない場合、出来事に関与した人を特定できるほど十分な情報は得られない。また、GMの決定に従い、君は殺人に使われた記憶に残る武器や、通過時に着用していたマントの種類など、重要な手がかりとなりそうな、一見些細に見える様々な細部に注意を向ける。
+
+</div>
+<h2 id="id_4cb3c9f0">18レベル</h2>
+<h3 id="id_89ada2b3" class="entry-h"><a id="lead-investigator" class="anchor-alias"></a>《引率インヴェスティゲーター》 <span class="en-name" lang="en">Lead Investigator</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5972" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技18</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_5d3334e1" data-tip="1862#id_5d3334e1">探索</a><a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 113ページ</i>
+</div></div>
+
+<div>
+　君は自分が始めた捜査1つについて、最大4人の味方に1分間状況の説明を行う。これらの味方は、操作の確認に関する質問の捜査への判定で得られるものと同じ状況ボーナスを得る。このボーナスは、木小見がその“手がかり追跡”をやめるか、1日が経過するかのいずれかまで持続する。これは、<a href="#detective-s-readiness">《探偵の事前準備》</a> によるセーヴへの状況ボーナスなど、手がかりを追跡することで得られる他の利益を与えるものではない。
+
+</div>
+<h3 id="id_323f1a46" class="entry-h"><a id="trickster-s-ace" class="anchor-alias"></a>《ペテン師の名手》 <span class="pf-act" role="img" title="リアクション" aria-label="リアクション"><svg viewBox="0 0 1035 1024" aria-hidden="true" focusable="false"><path d="M1013 377Q990 306 931 249Q871 192 788 155Q704 118 603 105Q502 91 396 106Q321 117 256 141Q191 165 140 199Q89 233 53 276Q17 318 0 365Q21 339 50 317Q79 294 115 276Q150 258 191 245Q233 232 279 225Q364 213 445 224Q526 235 594 264Q661 294 709 340Q757 386 775 443Q793 501 777 556Q760 611 717 657Q673 702 605 735Q538 767 453 779Q425 783 398 784Q370 786 343 785Q406 799 475 802Q543 805 612 795Q718 780 802 739Q886 699 940 642Q994 586 1015 517Q1035 449 1013 377Z"/><path d="M152 823L641 926L532 777L588 562Z"/></svg><span class="pf-act-txt">↻</span></span> <span class="en-name" lang="en">Trickster&#x27;s Ace</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5973" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技18</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a><a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 113ページ</i>
+<br>
+<b>トリガー</b> その日の日毎の準備をするときにトリガーを指定する。
+<br>
+<b>必要条件</b> 日毎の準備をするとき、君は待機アクションのトリガーに対するものと同じ制限を使用して、このリアクションのトリガーを1つ指定しなければならない。また、4レベル以下の秘術呪文、信仰呪文、伝承呪文、始原呪文のリストから呪文を1つ選択する。この呪文はコストがなく、発動時間が10分未満でなければならない。また、この呪文はクリーチャー1体を目標にすることができるものでなければならず、君がその呪文の有効な目標でなければならない。
+</div></div>
+
+<div>
+　魔法のアイテムの偽造、魔法反応の研究の演繹、あるいはその他の手段によって、君は絶望的な状況に備えて、後ろのポケットに不測の事態を備えている。トリガーが発生すると、君は指定した呪文を発動させる。呪文の目標になるのは、通常影響を受けるクリーチャーの数に関係なく君自身だけである。GMの判断により、特に複雑な条件を定義すると、トリガーが満たされない可能性がある。不測の事態が発生すると、その呪文は次の日毎の準備まで消費されたままになる。
+
+</div>
+<h2 id="id_d7d3a0b3">20レベル</h2>
+<h3 id="id_5e939f10" class="entry-h"><a id="just-the-facts" class="anchor-alias"></a>《ただ事実のみを》 <span class="en-name" lang="en">Just the Facts</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5975" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技20</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 113ページ</i>
+<br>
+<b>前提条件</b> <a href="#thorough-research">《徹底調査》</a>
+</div></div>
+
+<div>
+　自分の研究が間違っているはずがないと言い切れるほどに、君はすべてを根本から理解している。君は永続的に<a href="1922.html#quickened" title="Re/PC/状態 (229d)">加速状態</a>であり、追加のアクションを使用して“知識の想起”を行える。加えて、君は“知識の想起”に以下の利益を得る。
+
+</div>
+<br>
+<ul><li> “知識の想起”の判定は<a class="tchip tchip-link" href="1862.html#id_8005605d" data-tip="1862#id_8005605d">非公開</a>ではなくなる。</li>
+<li> “知識の想起”を使用する際、通常よりも1段階に良い結果を得る。</li>
+<li> “知識の想起”から不正確な情報を与える効果（<a href="1878.html#dubious-knowledge" title="Re/PC/特技 (951d)">《あやふやな知識》</a>など）は、どの情報が不正確であるかがわかる。</li>
+<li> 味方が“知識の想起”を行い嘘の情報を得た場合、君にその情報が共有されれば、君はどの情報が不正確であるかを理解する。</li></ul>
+<h3 id="id_52e9f3de" class="entry-h"><a id="everyone-s-a-suspect" class="anchor-alias"></a>《万人容疑者》 <span class="en-name" lang="en">Everyone&#x27;s a Suspect</span><a class="aon" href="https://2e.aonprd.com/Feats.aspx?ID=5974" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">特技20</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="2067.html#id_1f2e39f3" data-tip="2067#id_1f2e39f3">インヴェスティゲーター</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 113ページ</i>
+</div></div>
+
+<div>
+　君は出会った相手を疑い深く思うあまり、自分の味方であっても、相手全員を倒す方法を頭の中でメモしてしまう。クリーチャーと1分間以上やり取りすると、君はそのクリーチャーを対象に自動的に“手がかり追跡”を行う。君はいつでもこの手がかりをいくつでも確保でき、再び“手がかり追跡”を行う際、これらの自動で取得した対象をいずれも放棄しない。
+</div></div>
+
+                                
+                            </div></main>
+<footer class="site-footer">p2rdj オフライン版／<a href="../license.html">出典・ライセンス</a>／データ取得日: 2026-12-18／版: p2rdj-offline-2026-12-18</footer>
+</div></div><button id="toc-tab" type="button" aria-expanded="false" aria-controls="outline-panel">TOC</button><nav class="outline-panel" id="outline-panel" aria-label="ページ内見出し"><div class="outline-head"><span class="outline-title">Re/PC2/クラス/インヴェスティゲーター</span><button id="outline-close" type="button" aria-label="ページ内見出しを閉じる">×</button></div><ul><li class="lvl2"><a href="#id_417fde86">インヴェスティゲーター（Investigator）</a></li><li class="lvl3"><a href="#id_4f4bfdf5">重要能力値：【知力】 Key Attribute:（INTELLIGENCE）</a></li><li class="lvl4"><a href="#id_9a771eb5">ヒット・ポイント：8＋【耐久力】修正値 Hit Points: 8 plus your Constitution modifier</a></li><li class="lvl2"><a href="#id_93d91c71">インヴェスティゲーターのロールプレイ（Roleplaying the Investigator）</a></li><li class="lvl3"><a href="#id_226c0c76">戦闘遭遇では…… During combat encounters...</a></li><li class="lvl3"><a href="#id_85d9e46f">社会遭遇では…… During social encounters...</a></li><li class="lvl3"><a href="#id_4c4c135a">探索では…… While exploring...</a></li><li class="lvl3"><a href="#id_469d0c71">余暇では…… In downtime...</a></li><li class="lvl3"><a href="#id_0972bf20">君はおそらく…… You might...</a></li><li class="lvl3"><a href="#id_893b25cb">ひょっとしたら他人は君のことを…… Others probably...</a></li><li class="lvl2"><a href="#id_da1530ff">開始時の習熟（Initial Proficiencies）</a></li><li class="lvl3"><a href="#id_e4144996">知覚（Perception）</a></li><li class="lvl3"><a href="#id_13b9e937">セーヴィング・スロー（Saving Throws）</a></li><li class="lvl3"><a href="#id_05c7893e">技能（Skills）</a></li><li class="lvl3"><a href="#id_69d385a6">攻撃（Attacks）</a></li><li class="lvl3"><a href="#id_c8d89e11">防御（Defenses）</a></li><li class="lvl3"><a href="#id_693ea933">クラス（DC Class DC）</a></li><li class="lvl2"><a href="#id_31de74ff">クラスの特徴（Class Features）</a></li><li class="lvl3"><a href="#id_2cd87ea6">種族と来歴（Ancestry and Background）</a></li><li class="lvl3"><a href="#id_a00c4f8a">能力値増強（Attribute Boosts）</a></li><li class="lvl3"><a href="#id_11be2a62">開始時の習熟（Initial Proficiencies）</a></li><li class="lvl3"><a href="#id_89873cf0">常在捜査（On the Case）</a></li><li class="lvl4"><a href="#id_c388ae13">“手がかり追跡”（Pursue a Lead）</a></li><li class="lvl4"><a href="#id_17dd395c">“情報提供”（Clue In）</a></li><li class="lvl3"><a href="#id_287a433c">計画立案（Devise a Stratagem）</a></li><li class="lvl4"><a href="#id_2e65cd7e">“計画立案”（Devise a Stratagem）</a></li><li class="lvl3"><a href="#id_5a97e4e8">方法論（Methodology）</a></li><li class="lvl3"><a href="#id_3571885a">インヴェスティゲーター特技（Investigator Feats）</a></li><li class="lvl3"><a href="#id_b02e10ea">計画打撃（Strategic Strike）</a></li><li class="lvl3"><a href="#id_1a065036">技能特技（Skill Feats）</a></li><li class="lvl3"><a href="#id_580a6599">技能増加（Skill Increase）</a></li><li class="lvl3"><a href="#id_0d49d510">一般特技（General Feats）</a></li><li class="lvl3"><a href="#id_4aff2feb">目端（Keen Recollection）</a></li><li class="lvl3"><a href="#id_92c19e09">技術の教訓（Skillful Lessons）</a></li><li class="lvl3"><a href="#id_05cf8900">種族特技（Ancestry Feats）</a></li><li class="lvl3"><a href="#id_47e7091a">武器熟練（Weapon Expertise）</a></li><li class="lvl3"><a href="#id_28bacf15">警戒（Vigilant Senses）</a></li><li class="lvl3"><a href="#id_5945e114">武器開眼（Weapon Specialization）</a></li><li class="lvl3"><a href="#id_27243b47">頑健熟練（Fortitude Expertise）</a></li><li class="lvl3"><a href="#id_0d817124">熟練のインヴェスティゲーター（Investigator Expertise）</a></li><li class="lvl3"><a href="#id_d71a5c0b">演繹なる即興（Deductive Improvisation）</a></li><li class="lvl3"><a href="#id_16bb8f9d">根気（Dogged Will）</a></li><li class="lvl3"><a href="#id_86d58a0d">信じがたい感覚（Incredible Senses）</a></li><li class="lvl3"><a href="#id_3fdc82b5">軽装鎧熟練（Light Armor Expertise）</a></li><li class="lvl3"><a href="#id_9fcb5eef">武器の達人（Weapon Mastery）</a></li><li class="lvl3"><a href="#id_a31f7f0c">上級武器開眼（Greater Weapon Specialization）</a></li><li class="lvl3"><a href="#id_2474db16">反応への理解（Savvy Reflexes）</a></li><li class="lvl3"><a href="#id_c531a6ce">上級根気（Greater Dogged Will）</a></li><li class="lvl3"><a href="#id_f7148343">軽装鎧の達人（Light Armor Mastery）</a></li><li class="lvl3"><a href="#id_9d34b3ec">達人の探偵（Master Detective）</a></li><li class="lvl2"><a href="#id_79eea7d4">方法論（Methodologies）</a></li><li class="lvl3"><a href="#id_9dbcbb47">経験論（Empiricism）</a></li><li class="lvl4"><a href="#id_709f1c60">“迅速捜査”（Expeditious Inspection）</a></li><li class="lvl3"><a href="#id_71c3b517">尋問（Interrogation）</a></li><li class="lvl4"><a href="#id_93b47389">“鋭き質問”（Pointed Question）</a></li><li class="lvl3"><a href="#id_72d7b643">法医（Forensic Medicine）</a></li><li class="lvl3"><a href="#id_e74d94bc">錬金術科学（Alchemical Sciences）</a></li><li class="lvl4"><a href="#id_564cf414">“高速液剤加工”（Quick Tincture）</a></li><li class="lvl2"><a href="#id_a616628c">インヴェスティゲーター特技（Investigator Feats）</a></li><li class="lvl2"><a href="#id_d12ddc95">1レベル</a></li><li class="lvl3"><a href="#id_7e5fc90b">《暗黒街のインヴェスティゲーター》（Underworld Investigator）</a></li><li class="lvl3"><a href="#id_d39079c6">《違和感》（That&#x27;s Odd）</a></li><li class="lvl3"><a href="#id_d3cba292">《誤謬の黙殺》（Eliminate Red Herring）</a></li><li class="lvl3"><a href="#id_bb749c0e">《弱点見抜き》（Known Weaknesses）</a></li><li class="lvl3"><a href="#id_cab95de6">《柔軟な勉強》（Flexible Studies）</a></li><li class="lvl3"><a href="#id_082a2dec">《捕縛術熟練》（Takedown Expert）</a></li><li class="lvl3"><a href="#id_b186395d">《罠探し》（Trap Finder）</a></li><li class="lvl2"><a href="#id_05eab1b2">2レベル</a></li><li class="lvl3"><a href="#id_54404e96">《意中の人》（Person of Interest）</a></li><li class="lvl3"><a href="#id_36dbf47a">《運動計画》（Athletic Strategist）</a></li><li class="lvl3"><a href="#id_606855f0">《計画共有》（Shared Stratagem）</a></li><li class="lvl3"><a href="#id_d0442374">《信頼に足る計画》（Certain Stratagem）</a></li><li class="lvl3"><a href="#id_4378a4a7">《確かな手がかり》（Solid Lead）</a></li><li class="lvl3"><a href="#id_fcfe259a">《へまの活用》（Exploit Blunder）</a></li><li class="lvl2"><a href="#id_e3dc0996">4レベル</a></li><li class="lvl3"><a href="#id_9bd0d7b0">《嘘発見》（Lie Detector）</a></li><li class="lvl3"><a href="#id_da900b68">《解剖点》（Scalpel&#x27;s Point）</a></li><li class="lvl3"><a href="#id_d06b3384">《継続捜査》（Ongoing Investigation）</a></li><li class="lvl3"><a href="#id_b138ea8d">《査定計画》（Strategic Assessment）</a></li><li class="lvl3"><a href="#id_36244386">《探偵の事前準備》（Detective&#x27;s Readiness）</a></li><li class="lvl3"><a href="#id_74ee370f">《錬金術の発見》（Alchemical Discoveries）</a></li><li class="lvl2"><a href="#id_e9048e06">6レベル</a></li><li class="lvl3"><a href="#id_2a8d3967">《徹底調査》（Thorough Research）</a></li><li class="lvl3"><a href="#id_b39b0359">《点を線に》（Connect the Dots）</a></li><li class="lvl3"><a href="#id_7a39dfca">《予測購入》（Predictive Purchase）</a></li><li class="lvl2"><a href="#id_d2e5b341">8レベル</a></li><li class="lvl3"><a href="#id_1300aedd">《全員への情報提供》（Clue Them All In）</a></li><li class="lvl3"><a href="#id_06326a4c">《犯人推理》（Whodunnit?）</a></li><li class="lvl3"><a href="#id_bca0654b">《防御計画》（Defensive Stratagem）</a></li><li class="lvl3"><a href="#id_d99faa3b">《無視界戦闘》（Blind-Fight）</a></li><li class="lvl2"><a href="#id_4a3758c3">10レベル</a></li><li class="lvl3"><a href="#id_4576d6e0">《いま一歩》（Just One More Thing）</a></li><li class="lvl3"><a href="#id_353fd7ad">《機会容疑》（Suspect of Opportunity）</a></li><li class="lvl3"><a href="#id_f406681f">《継続計画》（Ongoing Strategy）</a></li><li class="lvl2"><a href="#id_ee3317de">12レベル</a></li><li class="lvl3"><a href="#id_0a647797">《危険の予見》（Foresee Danger）</a></li><li class="lvl3"><a href="#id_7db12cf7">《計画通り》（Just As Planned）</a></li><li class="lvl3"><a href="#id_e6eb6e72">《経験論者の目》（Empiricist&#x27;s Eye）</a></li><li class="lvl3"><a href="#id_28710ed7">《外科医の衝撃》（Surgical Shock）</a></li><li class="lvl3"><a href="#id_2dd552f5">《高速液剤共有》（Share Tincture）</a></li><li class="lvl3"><a href="#id_b96ab980">《高速思考》（Reason Rapidly）</a></li><li class="lvl3"><a href="#id_53aba556">《冷汗》（Make &#x27;em Sweat）</a></li><li class="lvl2"><a href="#id_ff1b42e8">14レベル</a></li><li class="lvl3"><a href="#id_3da0f319">《計画的貫通》（Strategic Bypass）</a></li><li class="lvl3"><a href="#id_eaafbb65">《見えざる者への感知》（Sense The Unseen）</a></li><li class="lvl3"><a href="#id_278bbdf9">《未来の計画》（Plot the Future）</a></li><li class="lvl2"><a href="#id_9abbe73f">16レベル</a></li><li class="lvl3"><a href="#id_5087e327">《信じがたき購入術》（Implausible Purchase）</a></li><li class="lvl3"><a href="#id_f3b4a20e">《伝達打撃》（Didactic Strike）</a></li><li class="lvl3"><a href="#id_b149df49">《場面の再構成》（Reconstruct The Scene）</a></li><li class="lvl2"><a href="#id_4cb3c9f0">18レベル</a></li><li class="lvl3"><a href="#id_89ada2b3">《引率インヴェスティゲーター》（Lead Investigator）</a></li><li class="lvl3"><a href="#id_323f1a46">《ペテン師の名手》（Trickster&#x27;s Ace）</a></li><li class="lvl2"><a href="#id_d7d3a0b3">20レベル</a></li><li class="lvl3"><a href="#id_5e939f10">《ただ事実のみを》（Just the Facts）</a></li><li class="lvl3"><a href="#id_52e9f3de">《万人容疑者》（Everyone&#x27;s a Suspect）</a></li></ul></nav></body></html>

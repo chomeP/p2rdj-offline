@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re/PC/クラス</title><link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/custom.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate icon" type="image/png" href="../assets/favicon.png">
+<script>window.P2RDJ_BASE="../";</script>
+<script src="../assets/common.js"></script>
+<script src="../assets/toc.js"></script></head><body>
+<header class="utility-bar"><a class="util-home" href="../index.html">p2rdj オフライン版</a>
+<nav><a href="../splash-index.html">見出し検索</a><a href="../search.html">全文検索</a>
+<a href="../subject-index.html">目的別索引</a><a href="../glossary.html">対訳表</a><a href="../index.html">総目次</a>
+<a href="../license.html">出典・ライセンス</a></nav>
+<span class="util-actions"><button id="toc-toggle" type="button">目次を開く</button>
+<button id="theme" type="button">明暗</button></span></header>
+<div class="layout">
+<aside class="sidebar"><form class="side-search" id="side-search-form" role="search"><input id="side-q" type="search" placeholder="見出し検索" autocomplete="off" aria-label="見出し検索"><div class="side-q-list" id="side-q-list"></div></form><div class="side-tabs"><a href="../search.html">全文検索</a><a href="../subject-index.html">目的別索引</a></div><p class="sidebar-title">目次</p><div id="toc-tree"><noscript><p class="muted">目次ツリーの表示にはJavaScriptが必要です。<a href="../index.html">総目次</a>をご覧ください。</p></noscript></div></aside>
+<div class="content"><nav class="breadcrumbs" aria-label="パンくず"><a href="../index.html">p2rdj オフライン版</a> — <a href="../index.html#toc-Re-PC">Player Core</a> § <span aria-current="page">クラス</span></nav><main><h1>Re/PC/クラス</h1><p class="meta">出典: <a class="external" href="https://w.atwiki.jp/p2rdj/pages/1874.html">https://w.atwiki.jp/p2rdj/pages/1874.html</a> ／ 更新: 2025年01月25日 12:08</p><div class="atwiki-contents" id="wikibody">
+                                <h2 id="id_292234d1" class="entry-h"><a id="chapter-3-classes" class="anchor-alias"></a>第3章：クラス <span class="en-name" lang="en">Chapter 3: Classes</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2098" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 91ページ</i>
+<br>
+　キャラクターの種族がその個性と世界観を表現する上で重要な役割を果たすように、クラスは彼らが冒険者として持ち、今後改良されていく訓練を示している。キャラクターのクラスを選択することは、おそらく最も重要な決定事項だ。プレイヤーのグループは、技能と能力がデータ的に相互補完するキャラクターを作成することが多い。たとえば、癒し手、戦闘指向のキャラクター、隠密性の高いキャラクター、魔法を操る人物などをパーティに含めることができる。そのため、選択肢を決定する前に、グループと話し合うようにしよう。
+
+</div>
+<br>
+<div>
+　各クラス内に記載されているルールを活用することで、君は豊富なキャラクター・コンセプトを実現できる。ひょっとしたら君は、魔法のアイテムの複雑な処方をすらすら暗唱できるが親友の誕生日を思い出すのに苦労する、見事でおっちょこちょいなウィザードを作りたいと思うかもしれない。あるいは、キャラクターを盾を持つと山のように動かなくなる、ムキムキの剣士キャラクターを作りたいかもしれない。あるいは、その指から神秘的な守護者からの力のパルスを放つ、熱心なウィッチになるかもしれない。クラス内でキャラクターに対して行う選択――クレリックの神格の選択、ファイターの武器の選択、ウィザードの専攻など――はルールと世界の概念に沿って、この想像を実現する。
+
+</div>
+<br>
+<div>
+　各項目には、そのクラスのキャラクターを演じるのに必要な情報が含まれており、またそれを1レベルの控えめな始まりから、20レベルの目を見張るような高みまで進めるために必要な情報が含まれている。クラスの項目に加えて以下の項目を参照する必要がある。本項では、追加のキャラクターの選択肢の詳細とキャラクターのレベルを上げる方法について説明する。
+
+</div>
+<br>
+<ul><li> 29ページの<b>レベル上昇</b>には、新しいレベルに達するために十分な経験点を獲得したときにキャラクターを強化する方法が説明されている。</li>
+<li> 206ページの<b>相棒と使い魔</b>では、冒険を共有する動物の相棒または使い魔を作成するためのルールを提供する。このルールを使用するためには、動物の相棒や使い魔を与えるクラス特徴または特技が必要となる。</li>
+<li> 215ページの<b>アーキタイプ</b>には、キャラクターの能力をさらに調整できる主題の選択肢を提供する。これらのルールは初心者にはお勧めしないが、この本のアーキタイプを使用すると、2レベルから開始する他のクラスからの能力を得られる。</li></ul>
+<h2 id="id_0c5490c1" class="entry-h"><a id="reading-class-entries" class="anchor-alias"></a>クラスの項目の読み方 <span class="en-name" lang="en">Reading Class Entries</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2099" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 91ページ</i>
+<br>
+　全てのクラスの項目には、そのクラスの典型的なメンバーに関する情報に加えて、キャラクターとゲームの様々なモードにおける、そのクラスのキャラクターをプレイするための演出上の提案が含まれている。各クラスは君のキャラクターに重要能力値への能力値増強、各レベルで得られるヒット・ポイント、習熟ランク、様々な能力値、装備、技能、クラス特徴による特殊能力、などなどを提供する。キャラクターのクラスの項目には、レベルを得る時に必要な情報も提供しているため、キャンペーンの過程を通じて重要なリファレンスにもなる。
+
+</div>
+<h3 id="id_d8a41d28" class="entry-h"><a id="playing-the-class" class="anchor-alias"></a>クラスをプレイする <span class="en-name" lang="en">Playing the Class</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2100" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 91ページ</i>
+<br>
+　各クラスの最初の項目には、そのクラスの典型的な興味や傾向、および他人がクラスをどう見ているか、関する情報について説明する。これはキャラクターの行動を決定し、キャラクターの性格を定義する時に刺激を与えるのに役立つが、この項目で説明するようにキャラクターをプレイしなければならないというわけではない。
+
+</div>
+<h3 id="id_41bbcba3" class="entry-h"><a id="key-attribute" class="anchor-alias"></a>重要能力値 <span class="en-name" lang="en">Key Attribute</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2101" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 91ページ</i>
+<br>
+　これはクラスに属するものが最も重視する能力修正値である。最も有用で強力な能力の多くは何らかの形でこの能力修正値と結びついている。
+
+</div>
+<br>
+<div>
+　例えば、これはキャラクターのクラス特徴と特技に関連する難易度（DC）を決定するために使用する能力値である。これはクラスDCと呼ばれる。君のキャラクターが呪文発動能力クラスに属する場合、この重要能力値は呪文DCと同様の値を計算するために使用される。
+
+</div>
+<br>
+<div>
+　ほとんどのクラスには1つの重要能力値が関連付けられているが、2つの選択肢から選択できるクラスもある。例えば、ファイターの場合、重要能力値として【筋力】または【敏捷力】を選択できる。【筋力】を選択するファイターは白兵戦に優れているが、【敏捷力】を選択するファイターは遠隔武器または<a class="tchip tchip-link" href="1862.html#id_517d1f09" data-tip="1862#id_517d1f09">巧技</a>武器を好む。
+
+</div>
+<br>
+<div>
+　さらに、キャラクターがクラスを選択すると、キャラクターは重要能力値に対する能力値増強を得て、その能力修正値が1増加する。能力値増強については19ページを参照のこと。
+
+</div>
+<h3 id="id_dc0d7abe" class="entry-h"><a id="hit-points" class="anchor-alias"></a>ヒット・ポイント <span class="en-name" lang="en">Hit Points</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2102" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 91ページ</i>
+<br>
+　この項目は、各レベルでキャラクターがクラスから得るヒット・ポイントの量を示す。キャラクターの開始時のヒット・ポイントを決定するためには、種族を選択した時に得たヒット・ポイントとこの項目にある値を加算する。この値は、固定値に【耐久力】修正値を加えたものに等しい。
+
+</div>
+<br>
+<div>
+　キャラクターが武器を手にして戦闘に突入することを志向するクラスの場合、各レベルで他より多くのヒット・ポイントを獲得する。その一方で、呪文を発動したり風変わりなことを行ったりするキャラクター・クラスは得られるヒット・ポイントが少ない。
+
+</div>
+<br>
+<div>
+　キャラクターがレベルを上げるたび、この項目に示された値だけ最大ヒット・ポイントが増加する。キャラクターの【耐久力】修正値の算出方法とヒット・ポイントの決定方法は24ページを参照のこと。
+
+</div>
+<h3 id="id_84451f61" class="entry-h"><a id="initial-proficiencies" class="anchor-alias"></a>開始時の習熟 <span class="en-name" lang="en">Initial Proficiencies</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2103" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 92ページ</i>
+<br>
+　キャラクターのクラスを選択すると、開始時の習熟として示された一式を得る。習熟は作業を実行し、能力を使用し、判定で成功するためのキャラクターの能力が示されている。習熟ランクは修得から伝説まである。例えばロングボウに修得のキャラクターはロングボウを効率的に使用できるが、ロングボウに伝説の習熟ランクを持つ人は百歩先からでも矢で敵を真っ二つにするかもしれない！
+
+</div>
+<br>
+<div>
+　各クラスの項目には、知覚、セーヴィング・スロー、攻撃、防御、クラスDCの開始時の習熟ランクが示されている。君はクラスで重要な技能1つ以上に対する修得の習熟ランクを得、修得の習熟を得る技能を別に選択する――その正確な数はクラスによって異なる。通常は<a href="1872.html" title="Re/PC/来歴 (981d)">来歴</a>によって既に修得である技能にクラスから修得のランクを得た場合、君は別の技能を1つ選択して修得にすることができる。
+
+</div>
+<br>
+<div>
+　習熟ランクによって、君はさまざまな特技とクラス技能を使用できるようになる。またそのデータに関連して計算される、君の判定ロールやDCの修正値を決定するのにも役立つ。
+
+</div>
+<br>
+<div>
+　知覚、セーヴィング・スロー、またはその他のデータに修得の習熟ランクを得ている場合、そのキャラクターはキャラクター・レベル＋2に等しい習熟ボーナスを得る。熟練の習熟ランクを有する場合、そのキャラクターはキャラクター・レベル＋4に等しい習熟ボーナスを得る。習熟ランクの詳細は11ページを参照のこと。
+
+</div>
+<br>
+<div>
+　呪文発動クラスは呪文攻撃とDCの習熟ランクを与えるが、これらは各クラスの項目でさらに詳しく説明されている。このようなクラスがクラスDCを用いることは滅多にない。
+
+</div>
+<br>
+<div>
+　キャラクターのクラスの項目に記載されていないなら、そのデータの習熟ランクは別の要素から修得を得ていない限り未修得である。君のキャラクターが未修得である場合、そのデータに関連する判定を試みたりDCを計算したりする際、君のキャラクターは±0の習熟ボーナスを加える。
+
+</div>
+<h3 id="id_dcdf3356" class="entry-h"><a id="advancement-table" class="anchor-alias"></a>成長表 <span class="en-name" lang="en">Advancement Table</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2104" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 92ページ</i>
+<br>
+　この表はレベルが上がるにつれてキャラクターが得られる特技、技能増加、能力値増加、その他の利益をまとめたものである。クラス毎のこの表の第一列にはレベルが、第二列にはキャラクターがそのレベルに達した時に得る各特徴が示されている。1レベルの項目には、忘れることがないよう、種族と背景を選択する旨が記載されている。
+
+</div>
+<h3 id="id_ffc97fb6" class="entry-h"><a id="class-features" class="anchor-alias"></a>クラス特徴 <span class="en-name" lang="en">Class Features</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2105" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 92ページ</i>
+<br>
+　この項目には、クラスがキャラクターに付与する全ての能力が示されている。1レベルより高いレベルで得られる能力には、能力の名前の横に必要なレベルが併記されている。全てのクラスにはその後で詳しく説明されるクラス特徴があり、各クラスにはクラス固有の特別なクラス特徴も得られる。多くのクラス特徴では選択肢から1つを選ぶ必要がある。その特定の能力に記載されていない限り、そのような選択を再訓練することなく変更することはできない。
+
+</div>
+<h4 id="id_d014cca4" class="entry-h"><a id="class-feats" class="anchor-alias"></a>クラス特技 <span class="en-name" lang="en">Class Feats</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2106" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 92ページ</i>
+<br>
+　この項目では、キャラクターがクラス特技を得るレベルが示されている。これらは、そのクラスに属するものだけが使用できる、特別な特技である。クラス特技はクラスに応じて1レベルまたは2レベルの時点で初めて与えられる。具体的なクラス特技それぞれは各クラスの後半に詳しく説明されている。
+
+</div>
+<h4 id="id_182de16b" class="entry-h"><a id="skill-feats" class="anchor-alias"></a>技能特技 <span class="en-name" lang="en">Skill Feats</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2107" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 92ページ</i>
+<br>
+　この項目では、技能特技と呼ばれる、<span class="tchip">技能</span>特性を持つ特技をキャラクターが得るレベルが示されている。技能特技は248ページの<a href="1878.html" title="Re/PC/特技 (952d)">「第5章：特技」</a>に掲載されている。ほとんどのクラスでは2レベルの時点と以降2レベル毎に技能特技を1つ得るが、ローグは通常より早いレベルから、通常より頻繁に得る。技能特技を選択するためには、キャラクターは対応する技能に修得のランクを有していなければならない。
+
+</div>
+<h4 id="id_51902a27" class="entry-h"><a id="general-feats" class="anchor-alias"></a>一般特技 <span class="en-name" lang="en">General Feats</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2108" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 92ページ</i>
+<br>
+　この項目では、キャラクターが一般特技を得るレベルが示されている。ほとんどのクラスは3レベルの時点と以降4レベル毎に一般特技を1つ得る。キャラクターが必要条件を満たしているならば、この各レベル毎に、キャラクターは代わりに技能特技を含む一般特技を選択してもよい。詳細については<a href="1878.html" title="Re/PC/特技 (952d)">「第5章：特技」</a>（248ページ）を参照すること。
+
+</div>
+<h4 id="id_89e33922" class="entry-h"><a id="skill-increases" class="anchor-alias"></a>技能増加 <span class="en-name" lang="en">Skill Increases</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2109" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 92ページ</i>
+<br>
+　この項目では、キャラクターが技能の習熟ランクを上昇させられるレベルが示されている。ほとんどのクラスでは3レベルの時点と以降2レベル毎に技能上昇を1つ得るが、ローグは通常より早いレベルから、通常より頻繁に得る。キャラクターは技能上昇を使用して、未修得の技能1つを修得にするか、既に修得の技能1つを熟達にするかのいずれかを行うことができる。
+
+</div>
+<br>
+<div>
+　キャラクターが7レベル以上なら、そのキャラクターは技能上昇を使用して、既に熟達の技能1つを達人とすることができる。15レベル以上なら、そのキャラクターは技能上昇を使用して、既に達人の技能1つを伝説とすることができる。
+
+</div>
+<h4 id="id_4218f865" class="entry-h"><a id="attribute-boosts" class="anchor-alias"></a>能力値増強 <span class="en-name" lang="en">Attribute Boosts</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2110" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 92ページ</i>
+<br>
+　5レベルの時点と以降5レベル毎に、キャラクターは異なる能力値4つを増強できる。これはクラスに簡単に記載されている。能力値増強の完全な詳細ルールとキャラクター作成時の適用方法は19ページを参照のこと。
+
+</div>
+<h4 id="id_aa55931f" class="entry-h"><a id="ancestry-feats" class="anchor-alias"></a>種族特技 <span class="en-name" lang="en">Ancestry Feats</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2111" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 92ページ</i>
+<br>
+　この項目は5レベル、9レベル、13レベル、17レベルでキャラクターが得た種族特技を思い出させるものとして機能する。種族特技は240ページから始まる<a href="1870.html" title="Re/PC/種族 (231d)">第2章</a>の各種族の説明に詳細が書かれている。
+</div>
+                                
+                            </div></main>
+<footer class="site-footer">p2rdj オフライン版／<a href="../license.html">出典・ライセンス</a>／データ取得日: 2026-12-18／版: p2rdj-offline-2026-12-18</footer>
+</div></div><button id="toc-tab" type="button" aria-expanded="false" aria-controls="outline-panel">TOC</button><nav class="outline-panel" id="outline-panel" aria-label="ページ内見出し"><div class="outline-head"><span class="outline-title">Re/PC/クラス</span><button id="outline-close" type="button" aria-label="ページ内見出しを閉じる">×</button></div><ul><li class="lvl2"><a href="#id_292234d1">第3章：クラス（Chapter 3: Classes）</a></li><li class="lvl2"><a href="#id_0c5490c1">クラスの項目の読み方（Reading Class Entries）</a></li><li class="lvl3"><a href="#id_d8a41d28">クラスをプレイする（Playing the Class）</a></li><li class="lvl3"><a href="#id_41bbcba3">重要能力値（Key Attribute）</a></li><li class="lvl3"><a href="#id_dc0d7abe">ヒット・ポイント（Hit Points）</a></li><li class="lvl3"><a href="#id_84451f61">開始時の習熟（Initial Proficiencies）</a></li><li class="lvl3"><a href="#id_dcdf3356">成長表（Advancement Table）</a></li><li class="lvl3"><a href="#id_ffc97fb6">クラス特徴（Class Features）</a></li><li class="lvl4"><a href="#id_d014cca4">クラス特技（Class Feats）</a></li><li class="lvl4"><a href="#id_182de16b">技能特技（Skill Feats）</a></li><li class="lvl4"><a href="#id_51902a27">一般特技（General Feats）</a></li><li class="lvl4"><a href="#id_89e33922">技能増加（Skill Increases）</a></li><li class="lvl4"><a href="#id_4218f865">能力値増強（Attribute Boosts）</a></li><li class="lvl4"><a href="#id_aa55931f">種族特技（Ancestry Feats）</a></li></ul></nav></body></html>

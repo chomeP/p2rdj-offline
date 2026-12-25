@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re/PC/来歴/詳細</title><link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/custom.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate icon" type="image/png" href="../assets/favicon.png">
+<script>window.P2RDJ_BASE="../";</script>
+<script src="../assets/common.js"></script>
+<script src="../assets/toc.js"></script></head><body>
+<header class="utility-bar"><a class="util-home" href="../index.html">p2rdj オフライン版</a>
+<nav><a href="../splash-index.html">見出し検索</a><a href="../search.html">全文検索</a>
+<a href="../subject-index.html">目的別索引</a><a href="../glossary.html">対訳表</a><a href="../index.html">総目次</a>
+<a href="../license.html">出典・ライセンス</a></nav>
+<span class="util-actions"><button id="toc-toggle" type="button">目次を開く</button>
+<button id="theme" type="button">明暗</button></span></header>
+<div class="layout">
+<aside class="sidebar"><form class="side-search" id="side-search-form" role="search"><input id="side-q" type="search" placeholder="見出し検索" autocomplete="off" aria-label="見出し検索"><div class="side-q-list" id="side-q-list"></div></form><div class="side-tabs"><a href="../search.html">全文検索</a><a href="../subject-index.html">目的別索引</a></div><p class="sidebar-title">目次</p><div id="toc-tree"><noscript><p class="muted">目次ツリーの表示にはJavaScriptが必要です。<a href="../index.html">総目次</a>をご覧ください。</p></noscript></div></aside>
+<div class="content"><nav class="breadcrumbs" aria-label="パンくず"><a href="../index.html">p2rdj オフライン版</a> — <a href="../index.html#toc-Re-PC">Player Core</a> › <a href="../pages/1872.html">来歴</a> § <span aria-current="page">詳細</span></nav><main><h1>Re/PC/来歴/詳細</h1><p class="meta">出典: <a class="external" href="https://w.atwiki.jp/p2rdj/pages/1901.html">https://w.atwiki.jp/p2rdj/pages/1901.html</a> ／ 更新: 2026年08月08日 12:58</p><div class="atwiki-contents" id="wikibody">
+                                
+<div class="atwiki_plugin_divclass widelist"><ul><li><a href="#tinker">鋳掛屋／Tinker</a></li>
+<li><a href="#fortune-teller">占い師／Fortune Teller</a></li>
+<li><a href="#scholar">学者／Scholar</a></li>
+<li><a href="#hunter">狩人／Hunter</a></li>
+<li><a href="#acrobat">軽業師／Acrobat</a></li>
+<li><a href="#noble">貴族／Noble</a></li>
+<li><a href="#teacher">教師／Teacher</a></li>
+<li><a href="#cultist">教団員／Cultist</a></li>
+<li><a href="#artist">芸術家／Artist</a></li>
+<li><a href="#entertainer">芸達者／Entertainer</a></li>
+<li><a href="#gladiator">剣闘士／Gladiator</a></li>
+<li><a href="#miner">鉱夫／Miner</a></li>
+<li><a href="#guard">護衛／Guard</a></li>
+<li><a href="#barkeep">酒場の主人／Barkeep</a></li>
+<li><a href="#bandit">山賊／Bandit</a></li>
+<li><a href="#acolyte">侍祭／Acolyte</a></li>
+<li><a href="#prisoner">囚人／Prisoner</a></li>
+<li><a href="#bounty-hunter">賞金稼ぎ／Bounty Hunter</a></li>
+<li><a href="#merchant">商人／Merchant</a></li>
+<li><a href="#artisan">職人／Artisan</a></li>
+<li><a href="#raised-by-belief">信念に基づいた教育／Raised by Belief</a></li>
+<li><a href="#martial-disciple">戦士見習い／Martial Disciple</a></li>
+<li><a href="#detective">探偵／Detective</a></li>
+<li><a href="#animal-whisperer">動物の友／Animal Whisperer</a></li>
+<li><a href="#emissary">特使／Emissary</a></li>
+<li><a href="#laborer">人足／Laborer</a></li>
+<li><a href="#farmhand">農夫／Farmhand</a></li>
+<li><a href="#scout">野伏／Scout</a></li>
+<li><a href="#gambler">ばくち打ち／Gambler</a></li>
+<li><a href="#criminal">犯罪者／Criminal</a></li>
+<li><a href="#sailor">船乗り／Sailor</a></li>
+<li><a href="#street-urchin">浮浪児／Street Urchin</a></li>
+<li><a href="#warrior">兵士／Warrior</a></li>
+<li><a href="#charlatan">ペテン師／Charlatan</a></li>
+<li><a href="#barrister">弁護士／Barrister</a></li>
+<li><a href="#nomad">放浪の民／Nomad</a></li>
+<li><a href="#herbalist">薬草師／Herbalist</a></li>
+<li><a href="#field-medic">野戦医師／Field Medic</a></li>
+<li><a href="#hermit">世捨人／Hermit</a></li>
+<li><a href="#cook">料理人／Cook</a></li></ul></div>
+
+<h3 id="id_1479a5fe" class="entry-h"><a id="tinker" class="anchor-alias"></a>鋳掛屋 <span class="en-name" lang="en">Tinker</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=444" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 88ページ</i>、<i>Core Rulebook 64ページ</i>
+<br>
+　あらゆる種類の小さな発明品を作成することは、問題解決の悩みの突破口となる。君の工学の技能は特に創造的なものを向いており、君が次に何を思いつくかは誰もわからない。
+
+</div>
+<br>
+<div>
+　それは途方も無い可能性を秘めた天才的な装置かもしれない……爆発するかもしれないが。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。1つは【敏捷力】あるいは【知力】から選択し、さらに任意の能力値増強をもう1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#crafting" title="Re/PC/技能 (692d)">〈製作〉</a>と<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：工学〉</a>の技能を修得にする。君は<a href="1878.html#specialty-crafting" title="Re/PC/特技 (957d)">《十八番の作成》</a>技能特技を得る。
+
+</div>
+<h3 id="id_3bdccecf" class="entry-h"><a id="fortune-teller" class="anchor-alias"></a>占い師 <span class="en-name" lang="en">Fortune Teller</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=424" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 86ページ</i>、<i>Core Rulebook 62ページ</i>
+<br>
+　一般人が未来を占うことができる多くの伝統的な形式を学ぶように、運命の糸は君には明らかなものである。
+
+</div>
+<br>
+<div>
+　君はこの技能を自分の共同体を導くために使ったかもしれないし、単にお金を稼ぐために使ったかもしれない。しかしこの実践を少しでも覗いてみると、宇宙の心霊の神秘に君をつなげる。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。1つは【知力】あるいは【魅力】から選択し、さらに任意の能力値増強をもう1つ得る。君は<a href="1877.html#occultism" title="Re/PC/技能 (692d)">〈伝承学〉</a>と<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：占い〉</a>の技能を修得にする。君は<a href="1878.html#oddity-identification" title="Re/PC/特技 (957d)">《特異な識別》</a>技能特技を得る。
+
+</div>
+<h3 id="id_843dc0e4" class="entry-h"><a id="scholar" class="anchor-alias"></a>学者 <span class="en-name" lang="en">Scholar</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=440" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 88ページ</i>、<i>Core Rulebook 63ページ</i>
+<br>
+　君には学習の才能があり、可能な限り全てのことを学ぶために外の世界から隔離されていた。君は本でたくさんの不思議な場所や物について読み、いつか本物を見ることを夢見ていた。
+
+</div>
+<br>
+<div>
+　その好奇心がきっかけで、君は研究を離れ冒険者となった。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。1つは【知力】あるいは【判断力】から選択し、さらに任意の能力値増強をもう1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#arcana" title="Re/PC/技能 (692d)">〈秘術〉</a>、<a href="1877.html#nature" title="Re/PC/技能 (692d)">〈自然〉</a>、<a href="1877.html#occultism" title="Re/PC/技能 (692d)">〈伝承学〉</a>、<a href="1877.html#religion" title="Re/PC/技能 (692d)">〈宗教〉</a>技能の中から選択した技能1つを修得にし、それに対応した<a href="1878.html#assurance" title="Re/PC/特技 (957d)">《技能の保証》</a>技能特技を得る。加えて、君は<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：学会〉</a>の技能を修得にする。
+
+</div>
+<h3 id="id_718964cd" class="entry-h"><a id="hunter" class="anchor-alias"></a>狩人 <span class="en-name" lang="en">Hunter</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=430" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 87ページ</i>、<i>Core Rulebook 62ページ</i>
+<br>
+　君は野生動物や他のクリーチャーを探したり捕まえていたりした。動物の皮を剥いだり、肉を採ったり、調理したりすることも訓練の一環で、冒険をしている間も有用な資源を得ることができる。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。1つは【敏捷力】あるいは【判断力】から選択し、さらに任意の能力値増強をもう1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#survival" title="Re/PC/技能 (692d)">〈生存〉</a>と<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：革なめし〉</a>の技能を修得にする。君は<a href="1878.html#survey-wildlife" title="Re/PC/特技 (957d)">《野生生物の調査》</a>技能特技を得る。
+
+</div>
+<h3 id="id_84fa8a84" class="entry-h"><a id="acrobat" class="anchor-alias"></a>軽業師 <span class="en-name" lang="en">Acrobat</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=407" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 84ページ</i>、<i>Core Rulebook 60ページ</i>
+<br>
+　君はサーカスや路上で曲芸を演じて給与を得ていた。お金が底をついた時に冒険に転じたのかもしれないし、単に君の技能をより有効的に使うことに決めたのかもしれない。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。1つは【筋力】あるいは【敏捷力】から選択し、さらに任意の能力値増強をもう1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#acrobatics" title="Re/PC/技能 (692d)">〈軽業〉</a>と<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：サーカス〉</a>の技能を修得にする。君は<a href="1878.html#steady-balance" title="Re/PC/特技 (957d)">《安定した平衡感覚》</a>技能特技を得る。
+
+</div>
+<h3 id="id_51ab7021" class="entry-h"><a id="noble" class="anchor-alias"></a>貴族 <span class="en-name" lang="en">Noble</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=435" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 87ページ</i>、<i>Core Rulebook 63ページ</i>
+<br>
+　庶民にとっては貴族の生活は牧歌的な贅沢のように見える。しかし貴族として成長した、あるいは志を持った地主の一員として育った君は現実を知っている。貴族の多くは義務と陰謀である。冒険で自分の義務から逃れようとしたのか、自分の地位を向上させようとしたのかに関わらず、君は絹と華美な人生を冒険者の生活と交換した。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。1つは【知力】あるいは【魅力】から選択し、さらに任意の能力値増強をもう1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#society" title="Re/PC/技能 (692d)">〈社会〉</a>と、<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：系譜〉</a>あるいは<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：紋章学〉</a>の選択した方の技能を修得にする。君は<a href="1878.html#courtly-graces" title="Re/PC/特技 (957d)">《宮廷の所作》</a>技能特技を得る。
+
+</div>
+<h3 id="id_151ed09d" class="entry-h"><a id="teacher" class="anchor-alias"></a>教師 <span class="en-name" lang="en">Teacher</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=443" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 88ページ</i>、<i>Advanced Player&#x27;s Guide 49ページ</i>
+<br>
+　君の知識と技能は信じられない程に卓越しており、世界とその不思議について子供や大人たちに教える訓練も受けているかもしれない。本から講義に至るまで、あらゆる知識を伝えることに専念している。しかし、全ての物事を本から教えたり学んだりできる訳ではない。君はより直接的に物事を学び、その知恵を学徒たちに還元するために冒険家になったのだ。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。一つは【知力】または【判断力】から選択し、さらに任意の能力値増強を1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#performance" title="Re/PC/技能 (692d)">〈芸能〉</a>または<a href="1877.html#social" title="Re/PC/技能 (692d)">〈社会〉</a>技能のどちらか一つと<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：学界〉</a>技能を修得にする。君は<a href="1878.html#experienced-professional" title="Re/PC/特技 (957d)">《手練の職人》</a>の技能特技を得る。
+
+</div>
+<h3 id="id_ba477150" class="entry-h"><a id="cultist" class="anchor-alias"></a>教団員 <span class="en-name" lang="en">Cultist</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=418" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 86ページ</i>、<i>Advanced Player&#x27;s Guide 48ページ</i>
+<br>
+　君はかつて（あるいは今も）、豊穣を祈る神聖な踊りや、闇の力を呼び起こす悲惨な儀式を行うカルト教団の一員であった。君は教団の目的を達成するため、または世界の壮大な神秘に触れるため、あるいは好ましくない習慣や厳格さから逃れるために冒険を始めたかもしれない。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。一つは【知力】または【魅力】から選択し、さらに任意の能力値増強を1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#occultism" title="Re/PC/技能 (692d)">〈伝承学〉</a>技能と君が信仰する神格または教団に関する<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識〉</a>技能を修得にする。君は<a href="1878.html#schooled-in-secrets" title="Re/PC/特技 (957d)">《秘印教育》</a>の技能特技（208ページ）を得る。
+
+</div>
+<h3 id="id_0a0997a5" class="entry-h"><a id="artist" class="anchor-alias"></a>芸術家 <span class="en-name" lang="en">Artist</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=410" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 84ページ</i>、<i>Core Rulebook 60ページ</i>
+<br>
+　君の芸術は、どんな形であれ、君の最大の情熱である。
+
+</div>
+<br>
+<div>
+　冒険は閃きを得るのに役立つかもしれないし、単に君が世界的に有名な芸術家になるまで生き残るための手段かもしれない。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。1つは【敏捷力】あるいは【魅力】から選択し、さらに任意の能力値増強をもう1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#crafting" title="Re/PC/技能 (692d)">〈製作〉</a>および<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：芸術〉</a>の技能を修得にする。君は<a href="1878.html#specialty-crafting" title="Re/PC/特技 (957d)">《十八番の作成》</a>技能特技を得る。
+
+</div>
+<h3 id="id_b20f27f2" class="entry-h"><a id="entertainer" class="anchor-alias"></a>芸達者 <span class="en-name" lang="en">Entertainer</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=421" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 86ページ</i>、<i>Core Rulebook 61ページ</i>
+<br>
+　君は芸術の教育を受けたり、ひたすら練習したりして、群衆を楽しませることを学んだ。君は俳優、踊り子、音楽家、通りの手品師、それ以外の芸人だったかもしれない。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。1つは【敏捷力】あるいは【魅力】から選択し、さらに任意の能力値増強をもう1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#performance" title="Re/PC/技能 (692d)">〈芸能〉</a>および<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：劇〉</a>の技能を修得にする。君は<a href="1878.html#fascinating-performance" title="Re/PC/特技 (957d)">《恍惚の芸》</a>技能特技を得る。
+
+</div>
+<h3 id="id_cf1c0aa2" class="entry-h"><a id="gladiator" class="anchor-alias"></a>剣闘士 <span class="en-name" lang="en">Gladiator</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=426" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 86ページ</i>、<i>Core Rulebook 62ページ</i>
+<br>
+　武闘場での血塗れの試合は君に戦闘術を教えた。真の名声を得る前に、君は世界を探索しようと闘技場を発った――または逃げ出した。血と群衆の注目を集める君の技能は、新たな冒険の人生の中で実を結ぶ。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。1つは【筋力】あるいは【魅力】から選択し、さらに任意の能力値増強をもう1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#performance" title="Re/PC/技能 (692d)">〈芸能〉</a>および<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：剣闘〉</a>の技能を修得にする。君は<a href="1878.html#impressive-performance" title="Re/PC/特技 (957d)">《印象的な演技》</a>技能特技を得る。
+
+</div>
+<h3 id="id_8d7fb8cb" class="entry-h"><a id="miner" class="anchor-alias"></a>鉱夫 <span class="en-name" lang="en">Miner</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=434" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 87ページ</i>、<i>Core Rulebook 63ページ</i>
+<br>
+　君は地中の光のない深いところから貴重な鉱物を採掘して生計を立てていた。冒険はこの重労働に比べれば儲けがあり、魅惑的であるように思ったかもしれない――そして地下に戻る必要があれば、鉱夫のピッケルではなく、本物の武器で武装するつもりだ。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。1つは【筋力】あるいは【判断力】から選択し、さらに任意の能力値増強をもう1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#survival" title="Re/PC/技能 (692d)">〈生存〉</a>および<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：採掘〉</a>の技能を修得にする。君は<a href="1878.html#terrain-expertise" title="Re/PC/特技 (957d)">《地形の専門家：地下》</a>技能特技を得る。
+
+</div>
+<h3 id="id_230eedd4" class="entry-h"><a id="guard" class="anchor-alias"></a>護衛 <span class="en-name" lang="en">Guard</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=427" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 86ページ</i>、<i>Core Rulebook 62ページ</i>
+<br>
+　愛国心からか、小銭がほしいからか、君は護衛となった。いずれにせよ、君は難しい容疑者に話させる方法を知っている。
+
+</div>
+<br>
+<div>
+　どのように護衛をやめたとしても、君はより広い舞台で自分の技能を使うために冒険をしたいと考えている。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。1つは【筋力】あるいは【魅力】から選択し、さらに任意の能力値増強をもう1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#intimidation" title="Re/PC/技能 (692d)">〈威圧〉</a>、および<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：法律〉</a>または<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：戦争〉</a>の技能を修得にする。君は<a href="1878.html#quick-coercion" title="Re/PC/特技 (957d)">《高速強制》</a>技能特技を得る。
+
+</div>
+<h3 id="id_245b7af8" class="entry-h"><a id="barkeep" class="anchor-alias"></a>酒場の主人 <span class="en-name" lang="en">Barkeep</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=412" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 84ページ</i>、<i>Core Rulebook 60ページ</i>
+<br>
+　君には5つの得意分野がある。樽持ち、酒飲み、ジョッキ磨き、酒飲み、そして酒飲みだ。君はバーで働いていたので、そこで自分の酒の持ち方を覚え、乱暴な付き合い方をしていた。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。1つは【耐久力】あるいは【魅力】から選択し、さらに任意の能力値増強をもう1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#diplomacy" title="Re/PC/技能 (692d)">〈交渉〉</a>、および<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：酒〉</a>の技能を修得にする。君は<a href="1878.html#hobnobber" title="Re/PC/特技 (957d)">《社交的》</a>技能特技を得る。
+
+</div>
+<h3 id="id_e2c4947b" class="entry-h"><a id="bandit" class="anchor-alias"></a>山賊 <span class="en-name" lang="en">Bandit</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=411" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 84ページ</i>、<i>Advanced Player&#x27;s Guide 48ページ</i>
+<br>
+　君の過去には地方の山賊として、道行く旅人から金品を奪って生活していたことも少なからずある。強盗が地方の貴族に認められていたにせよ、自分の意志でやったにせよ、君はやがて冒険生活に巻き込まれることになる。今となっては冒険こそが君の仕事であり、長年の野営や小競り合いもその一助となっている。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。一つは【敏捷力】または【魅力】から選択し、さらに任意の能力値増強を1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#intimidation" title="Re/PC/技能 (692d)">〈威圧〉</a>技能と、君が活動していた地形に関する<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識〉</a>技能（<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：砂漠〉</a>または<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：平地〉</a>など）を修得にする。君は<a href="1878.html#group-coercion" title="Re/PC/特技 (957d)">《集団への強制》</a>技能特技を得る。
+
+</div>
+<h3 id="id_4b80eb47" class="entry-h"><a id="acolyte" class="anchor-alias"></a>侍祭 <span class="en-name" lang="en">Acolyte</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=406" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 84ページ</i>、<i>Core Rulebook 60ページ</i>
+<br>
+　幼少の頃、君は修道院で過ごした。君の宗教的な言葉を広めるために、または信仰の教えを捨てたために、君は世界に旅立ったかもしれない。しかし、君の心の奥底には常に学んだ教えがある。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。1つは【知力】あるいは【判断力】から選択し、さらに任意の能力値増強をもう1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#religion" title="Re/PC/技能 (692d)">〈宗教〉</a>、および<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：書記〉</a>の技能を修得にする。君は<a href="1878.html#student-of-the-canon" title="Re/PC/特技 (957d)">《聖典の学徒》</a>技能特技を得る。
+
+</div>
+<h3 id="id_7d4f9b67" class="entry-h"><a id="prisoner" class="anchor-alias"></a>囚人 <span class="en-name" lang="en">Prisoner</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=437" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 88ページ</i>、<i>Core Rulebook 63ページ</i>
+<br>
+　君は罪を犯して投獄されたことがあるかもしれないし（有罪か無罪かは別として）、育った環境の一部で奴隷であったかもしれない。冒険生活で、君は新たに発見した自由を最大限に活用する。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。1つは【筋力】あるいは【耐久力】から選択し、さらに任意の能力値増強をもう1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#stealth" title="Re/PC/技能 (692d)">〈隠密〉</a>および<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：裏社会〉</a>の技能を修得にする。君は<a href="1878.html#experienced-smuggler" title="Re/PC/特技 (957d)">《手練の密輸》</a>技能特技を得る。
+
+</div>
+<h3 id="id_76c086fc" class="entry-h"><a id="bounty-hunter" class="anchor-alias"></a>賞金稼ぎ <span class="en-name" lang="en">Bounty Hunter</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=414" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 85ページ</i>、<i>Core Rulebook 61ページ</i>
+<br>
+　犯罪者を連れてくれば君の懐には金が入ってくる。利他的な動機かもしれないし、利他的な動機で犯罪者を連れてきて裏通りをより安全にしようとしたのかもしれない。あるいは、賞金という十分な理由であったのかもしれない。犯罪者を追い詰める君の技術は冒険者の生活にも簡単に応用できる。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。1つは【筋力】あるいは【判断力】から選択し、さらに任意の能力値増強をもう1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#survival" title="Re/PC/技能 (692d)">〈生存〉</a>、および<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：法律〉</a>の技能を修得にする。君は<a href="1878.html#experienced-tracker" title="Re/PC/特技 (957d)">《手練の追跡》</a>技能特技を得る。
+
+</div>
+<h3 id="id_82623f17" class="entry-h"><a id="merchant" class="anchor-alias"></a>商人 <span class="en-name" lang="en">Merchant</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=433" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 87ページ</i>、<i>Core Rulebook 63ページ</i>
+<br>
+　埃っぽい店、市場の露店、商人の商隊で、君は硬貨や貿易品を商品と交換した。君が修得した技能は冒険の人生でもまだ活かされ、鎧を着れば死を防ぐこともできる。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。1つは【知力】あるいは【魅力】から選択し、さらに任意の能力値増強をもう1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#diplomacy" title="Re/PC/技能 (692d)">〈交渉〉</a>、および<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：商業〉</a>の技能を修得にする。君は<a href="1878.html#bargain-hunter" title="Re/PC/特技 (957d)">《特売品漁り》</a>技能特技を得る。
+
+</div>
+<h3 id="id_5fb61ab0" class="entry-h"><a id="artisan" class="anchor-alias"></a>職人 <span class="en-name" lang="en">Artisan</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=409" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 84ページ</i>、<i>Core Rulebook 60ページ</i>
+<br>
+　見習いとして、君は特定の建物や工芸品を練習し、専門的な技能を身に着けた。君は鍛冶屋の見習いとして数えきれないほどの時間を費やしたり、若い仕立て屋で様々な種類の衣類を塗ったり、船の船体を成形していたりしたかもしれない。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。1つは【筋力】あるいは【知力】から選択し、さらに任意の能力値増強をもう1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#crafting" title="Re/PC/技能 (692d)">〈製作〉</a>、および<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：組合〉</a>の技能を修得にする。君は<a href="1878.html#specialty-crafting" title="Re/PC/特技 (957d)">《十八番の作成》</a>技能特技を得る。
+
+</div>
+<h3 id="id_d5ef44ef" class="entry-h"><a id="raised-by-belief" class="anchor-alias"></a>信念に基づいた教育 <span class="en-name" lang="en">Raised by Belief</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=438" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 88ページ</i>、<i>Gods &amp; Magic 9ページ</i>
+<br>
+　修道院、宗教的な家庭、日常生活の一部のいずれにせよ、君の育った環境は、信仰や哲学の伝統に染まっていた。君は献身的であり続けるかもしれないし、子供の頃の信条から離れたかもしれないが、君の技術はまだ献身に基づいたものだ。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。1つは神格の「信仰能力」項目にある修正値とし、さらに任意の能力値増強を得る。
+
+</div>
+<br>
+<div>
+　君は神格に関連した技能を習得にする。加えて君はその技能に対応する<a href="1878.html#assurance" title="Re/PC/特技 (957d)">《技能の保証》</a>技能特技を得る。君は神格に対応する副種別の<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識〉</a>（例えば<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：アバダル〉</a>など）を得る。
+
+</div>
+<h3 id="id_7e2d0e5e" class="entry-h"><a id="martial-disciple" class="anchor-alias"></a>戦士見習い <span class="en-name" lang="en">Martial Disciple</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=432" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 87ページ</i>、<i>Core Rulebook 63ページ</i>
+<br>
+　偉大な戦士となるために、君は厳しい訓練と厳格な研究に専念した。君が通っていた学校は、伝統主義の修道院、上流階級の軍事学校、または一流の傭兵組織の地方支部だったかもしれない。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。1つは【筋力】あるいは【敏捷力】から選択し、さらに任意の能力値増強をもう1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#athletics" title="Re/PC/技能 (692d)">〈運動〉</a>または<a href="1877.html#acrobatics" title="Re/PC/技能 (692d)">〈軽業〉</a>の選択した方の技能を修得にする。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#acrobatics" title="Re/PC/技能 (692d)">〈軽業〉</a>を選択した場合は<a href="1878.html#cat-fall" title="Re/PC/特技 (957d)">《猫の如き着地》</a>、<a href="1877.html#athletics" title="Re/PC/技能 (692d)">〈運動〉</a>を選択した場合は<a href="1878.html#quick-jump" title="Re/PC/特技 (957d)">《高速跳躍》</a>の技能特技を得る。
+
+</div>
+<br>
+<div>
+　加えて、君は<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：戦争〉</a>の技能を修得にする。
+
+</div>
+<h3 id="id_62f96c95" class="entry-h"><a id="detective" class="anchor-alias"></a>探偵 <span class="en-name" lang="en">Detective</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=419" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 86ページ</i>、<i>Core Rulebook 61ページ</i>
+<br>
+　君は警察の検査官として犯罪を解決したり、私立探偵として富裕層の依頼を受けたりしていた。次の大きな謎の一部として冒険者となったかもしれないし、前の事件の結果や余波によるものかもしれない。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。1つは【知力】あるいは【判断力】から選択し、さらに任意の能力値増強をもう1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#society" title="Re/PC/技能 (692d)">〈社会〉</a>、および<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：裏社会〉</a>の技能を修得にする。君は<a href="1878.html#streetwise" title="Re/PC/特技 (957d)">《土地勘》</a>技能特技を得る。
+
+</div>
+<h3 id="id_ff292644" class="entry-h"><a id="animal-whisperer" class="anchor-alias"></a>動物の友 <span class="en-name" lang="en">Animal Whisperer</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=408" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 84ページ</i>、<i>Core Rulebook 60ページ</i>
+<br>
+　君はいつも動物との繋がりを感じてきたが、動物を訓練することを学ぶのは、ほんの少しの飛躍であった。君が旅をすると、様々なクリーチャーと遭遇し途中で仲良くなる。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。1つは【判断力】あるいは【魅力】から選択し、さらに任意の能力値増強をもう1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#nature" title="Re/PC/技能 (692d)">〈自然〉</a>および君が好きな動物が生息する地形1つに関連した<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識〉</a>技能を修得にする。君は<a href="1878.html#train-animal" title="Re/PC/特技 (957d)">《調教》</a>技能特技を得る。
+
+</div>
+<h3 id="id_5a254ef1" class="entry-h"><a id="emissary" class="anchor-alias"></a>特使 <span class="en-name" lang="en">Emissary</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=420" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 86ページ</i>、<i>Core Rulebook 61ページ</i>
+<br>
+　外交官や伝令として、君は遠く広い土地に旅をした。新しい人々のと交流や同盟関係を形成することは君の商売道具である。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。1つは【知力】あるいは【魅力】から選択し、さらに任意の能力値増強をもう1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#society" title="Re/PC/技能 (692d)">〈社会〉</a>および君が頻繁に訪れた都市に関する<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識〉</a>技能を修得にする。君は<a href="1878.html#multilingual" title="Re/PC/特技 (957d)">《マルチリンガル》</a>技能特技を得る。
+
+</div>
+<h3 id="id_3070dd4f" class="entry-h"><a id="laborer" class="anchor-alias"></a>人足 <span class="en-name" lang="en">Laborer</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=431" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 87ページ</i>、<i>Core Rulebook 62ページ</i>
+<br>
+　君は何年もかけて過酷な肉体労働をしてきた。苦しい人生であったが、君はどうにかして生き延びた。君はもっと簡単な方法として冒険を受け入れたのかもしれないし、誰かの命令で冒険をしたのかもしれない。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。1つは【筋力】あるいは【耐久力】から選択し、さらに任意の能力値増強をもう1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#athletics" title="Re/PC/技能 (692d)">〈運動〉</a>および<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：労働〉</a>技能を修得にする。君は<a href="1878.html#hefty-hauler" title="Re/PC/特技 (957d)">《厳つい運搬人》</a>技能特技を得る。
+
+</div>
+<h3 id="id_c4fb2dc7" class="entry-h"><a id="farmhand" class="anchor-alias"></a>農夫 <span class="en-name" lang="en">Farmhand</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=422" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 86ページ</i>、<i>Core Rulebook 62ページ</i>
+<br>
+　丈夫な背中と季節の巡りを理解した君は、土地を耕し、作物を育てていた。農場が侵略者によって荒らされたかもしれないし、土地に縛りつけていた家族を失ったのかもしれない。あるいは単に仕事に疲れたのかもしれないが、あるとき君は冒険者となった。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。1つは【耐久力】あるいは【判断力】から選択し、さらに任意の能力値増強をもう1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#athletics" title="Re/PC/技能 (692d)">〈運動〉</a>および<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：農業〉</a>技能を修得にする。君は<a href="1878.html#assurance" title="Re/PC/特技 (957d)">《技能の保証：〈運動〉》</a>技能特技を得る。
+
+</div>
+<h3 id="id_d843b1e3" class="entry-h"><a id="scout" class="anchor-alias"></a>野伏 <span class="en-name" lang="en">Scout</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=441" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 88ページ</i>、<i>Core Rulebook 64ページ</i>
+<br>
+　君は荒野を故郷と呼び、小道を見つけ旅人を案内していた。君の放浪癖は君を冒険の世界へと誘ったのかもしれないし、兵士のための偵察員を務める戦い好きだったのかもしれない。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。1つは【敏捷力】あるいは【判断力】から選択し、さらに任意の能力値増強をもう1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#survival" title="Re/PC/技能 (692d)">〈生存〉</a>および君の偵察してきた地形の1つに関連する<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識〉</a>技能（<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：森〉</a>や<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：洞窟〉</a>など）を修得にする。君は<a href="1878.html#forager" title="Re/PC/特技 (957d)">《食料探し》</a>技能特技を得る。
+
+</div>
+<h3 id="id_49d66bb4" class="entry-h"><a id="gambler" class="anchor-alias"></a>ばくち打ち <span class="en-name" lang="en">Gambler</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=425" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 86ページ</i>、<i>Core Rulebook 62ページ</i>
+<br>
+　勝利のスリルが君を偶然のゲームに引き込んだ。これは冒険の本当のリスクに比べて見劣りした儲かる副業だったのかもしれないし、ギャンブルが原因で苦境に陥り、負のスパイラルから抜け出すために冒険を追い求めたのかもしれない。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。1つは【敏捷力】あるいは【魅力】から選択し、さらに任意の能力値増強をもう1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#deception" title="Re/PC/技能 (692d)">〈ペテン〉</a>および<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：ゲーム〉</a>技能を修得にする。君は<a href="1878.html#lie-to-me" title="Re/PC/特技 (957d)">《嘘は真実を語る》</a>技能特技を得る。
+
+</div>
+<h3 id="id_e30962df" class="entry-h"><a id="criminal" class="anchor-alias"></a>犯罪者 <span class="en-name" lang="en">Criminal</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=417" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 85ページ</i>、<i>Core Rulebook 61ページ</i>
+<br>
+　悪い単独犯としてまたは地下組織の一員として、君は犯罪の人生を送ってきた。贖罪を求めるため、法から逃れるため、単により大きな戦利品を手に入れるために君は冒険者になったのかもしれない。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。1つは【敏捷力】あるいは【知力】から選択し、さらに任意の能力値増強をもう1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#stealth" title="Re/PC/技能 (692d)">〈隠密〉</a>および<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：裏社会〉</a>技能を修得にする。君は<a href="1878.html#experienced-smuggler" title="Re/PC/特技 (957d)">《手練の密輸》</a>技能特技を得る。
+
+</div>
+<h3 id="id_5c431cd3" class="entry-h"><a id="sailor" class="anchor-alias"></a>船乗り <span class="en-name" lang="en">Sailor</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=439" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 88ページ</i>、<i>Core Rulebook 63ページ</i>
+<br>
+　君は幼いころから波の音を聴いてきた。あるいは君は商人の船に乗り込んだり、海軍に入隊したり、海賊やならず者と親しくなったのかもしれない。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。1つは【筋力】あるいは【敏捷力】から選択し、さらに任意の能力値増強をもう1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#athletics" title="Re/PC/技能 (692d)">〈運動〉</a>および<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：航海〉</a>技能を修得にする。君は<a href="1878.html#underwater-marauder" title="Re/PC/特技 (957d)">《水中の襲撃》</a>技能特技を得る。
+
+</div>
+<h3 id="id_7bebf044" class="entry-h"><a id="street-urchin" class="anchor-alias"></a>浮浪児 <span class="en-name" lang="en">Street Urchin</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=442" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 88ページ</i>、<i>Core Rulebook 64ページ</i>
+<br>
+　次の食事がどこにあるのかわからないまま、君は大都市の路上で小遣い稼ぎをして生計を立てていた。栄光のために冒険をする者もいれば、生き残るためにそうする者もいる。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。1つは【敏捷力】あるいは【耐久力】から選択し、さらに任意の能力値増強をもう1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#thievery" title="Re/PC/技能 (692d)">〈盗賊〉</a>および君が浮浪児として住んでいた都市1つの<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識〉</a>技能を修得にする。君は<a href="1878.html#pickpocket" title="Re/PC/特技 (957d)">《盗み取り》</a>技能特技を得る。
+
+</div>
+<h3 id="id_42b31af1" class="entry-h"><a id="warrior" class="anchor-alias"></a>兵士 <span class="en-name" lang="en">Warrior</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=445" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 88ページ</i>、<i>Core Rulebook 64ページ</i>
+<br>
+　若いころ、君は傭兵として、遊牧民を守る戦士として、民兵や軍隊の一員として戦いに身を投じていた。この軍隊の統制構造から抜け出したかったのかもしれないし、今と同じように常に独立した戦士だったのかもしれない。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。1つは【筋力】あるいは【耐久力】から選択し、さらに任意の能力値増強をもう1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#intimidation" title="Re/PC/技能 (692d)">〈威圧〉</a>および<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：戦争〉</a>技能を修得にする。君は<a href="1878.html#intimidating-glare" title="Re/PC/特技 (957d)">《威圧の眼光》</a>技能特技を得る。
+
+</div>
+<h3 id="id_013bf992" class="entry-h"><a id="charlatan" class="anchor-alias"></a>ペテン師 <span class="en-name" lang="en">Charlatan</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=415" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 85ページ</i>、<i>Core Rulebook 61ページ</i>
+<br>
+　君は各地を旅して、ある町では偽りの財宝と蛇の油を売り、亡命した王族のふりをして、次の町では裕福な相続人を誘惑した。冒険者になることは次の大きな詐欺かもしれないし、自分の才能をより大きな目的のために使おうとすることかもしれない。英雄のふりをした後にそれが仮面であることに気づくのだから、それはほんの少しの違いなのかもしれない。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。1つは【知力】あるいは【魅力】から選択し、さらに任意の能力値増強をもう1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#deception" title="Re/PC/技能 (692d)">〈ペテン〉</a>および<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：裏社会〉</a>技能を修得にする。君は<a href="1878.html#charming-liar" title="Re/PC/特技 (957d)">《魅惑的な嘘》</a>技能特技を得る。
+
+</div>
+<h3 id="id_ce1e739f" class="entry-h"><a id="barrister" class="anchor-alias"></a>弁護士 <span class="en-name" lang="en">Barrister</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=413" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 85ページ</i>、<i>Core Rulebook 60ページ</i>
+<br>
+　法的文書、厳しい先生、法廷での経験の積み重ねが、法的問題に指示をする。君は法廷で起訴または弁護を行うことができ、地域の法律に後れを取らないようにする傾向がある。急な通知で法をいつ知る必要があるかわからないためである。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。1つは【知力】あるいは【魅力】から選択し、さらに任意の能力値増強をもう1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#diplomacy" title="Re/PC/技能 (692d)">〈交渉〉</a>および<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：法律〉</a>技能を修得にする。君は<a href="1878.html#group-impression" title="Re/PC/特技 (957d)">《集団の懐柔》</a>技能特技を得る。
+
+</div>
+<h3 id="id_d497103a" class="entry-h"><a id="nomad" class="anchor-alias"></a>放浪の民 <span class="en-name" lang="en">Nomad</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=436" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 88ページ</i>、<i>Core Rulebook 63ページ</i>
+<br>
+　君は遠く広く旅をし、道や道の土地で生き残るための基本的な戦術を身に着け、少ない物資と少ない快適さに乗り切った。冒険者となってもなお、君は危険な場所の多くへ、時には過去より危険な場所へと旅をする。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。1つは【耐久力】あるいは【判断力】から選択し、さらに任意の能力値増強をもう1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#survival" title="Re/PC/技能 (692d)">〈生存〉</a>および君が旅してきた地形の1つに関連する<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識〉</a>技能1つ（<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：砂漠〉</a>や<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：沼地〉</a>など）を修得にする。君は<a href="1878.html#assurance" title="Re/PC/特技 (957d)">《技能の保証：〈生存〉》</a>技能特技を得る。
+
+</div>
+<h3 id="id_92a17bf8" class="entry-h"><a id="herbalist" class="anchor-alias"></a>薬草師 <span class="en-name" lang="en">Herbalist</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=428" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 86ページ</i>、<i>Core Rulebook 62ページ</i>
+<br>
+　正式に訓練を受けた薬剤師や、田舎の民間療法の実践者として、君は様々な薬草の癒しの特性を学んだ。君はあらゆる種類の環境で適切な自然療法を収集し、適切に準備することに長けている。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。1つは【耐久力】あるいは【判断力】から選択し、さらに任意の能力値増強をもう1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#nature" title="Re/PC/技能 (692d)">〈自然〉</a>および<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：薬草学〉</a>技能を修得にする。君は<a href="1878.html#natural-medicine" title="Re/PC/特技 (957d)">《自然薬品》</a>技能特技を得る。
+
+</div>
+<h3 id="id_612e90fb" class="entry-h"><a id="field-medic" class="anchor-alias"></a>野戦医師 <span class="en-name" lang="en">Field Medic</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=423" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 86ページ</i>、<i>Core Rulebook 62ページ</i>
+<br>
+　戦闘の混沌とした混乱の中で、君は戦死者を管理しながら、急速に変化する状況に適応する方法を学んだ。
+
+</div>
+<br>
+<div>
+　君は兵士、衛兵、それ以外の戦闘員を応急処置し、戦争の後方支援についてかなりの量を学んだ。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。1つは【耐久力】あるいは【判断力】から選択し、さらに任意の能力値増強をもう1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#medicine" title="Re/PC/技能 (692d)">〈医術〉</a>および<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：戦争〉</a>技能を修得にする。君は<a href="1878.html#battle-medicine" title="Re/PC/特技 (957d)">《戦医》</a>技能特技を得る。
+
+</div>
+<h3 id="id_db1e51ef" class="entry-h"><a id="hermit" class="anchor-alias"></a>世捨人 <span class="en-name" lang="en">Hermit</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=429" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 87ページ</i>、<i>Core Rulebook 62ページ</i>
+<br>
+　孤立した場所――洞窟、遠い地のオアシス、人里離れた邸宅など――で、君は孤独な生活を送っていた。冒険は、しばらくの間他の人の中へと初めて出ていくことを意味するかもしれない。これは孤独からの歓迎された一次の解放かもしれないし、望まない変化かもしれない。だがどちらの場合でも、君はまだぶっきらぼうに見えるかもしれない。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。1つは【耐久力】あるいは【知力】から選択し、さらに任意の能力値増強をもう1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#nature" title="Re/PC/技能 (692d)">〈自然〉</a>または<a href="1877.html#occultism" title="Re/PC/技能 (692d)">〈伝承学〉</a>からいずれか1つに加えて、世捨人として生活してきた地形に関連する<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識〉</a>技能1つ（<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：洞窟〉</a>や<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：砂漠〉</a>など）を修得にする。君は<a href="1878.html#dubious-knowledge" title="Re/PC/特技 (957d)">《あやふやな知識》</a>技能特技を得る。
+
+</div>
+<h3 id="id_4802d0dc" class="entry-h"><a id="cook" class="anchor-alias"></a>料理人 <span class="en-name" lang="en">Cook</span><a class="aon" href="https://2e.aonprd.com/Backgrounds.aspx?ID=416" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 85ページ</i>、<i>Advanced Player&#x27;s Guide 48ページ</i>
+<br>
+　君は酒場や食堂の厨房で育ち、そこで卓越した料理人になった。君はパン作りや料理、ちょっとした醸造など、裏方として人目につかないところで過ごすことが多かった。そろそろ外に出て、自分の目で世界を確かめる頃合いかもしれない。
+
+</div>
+<br>
+<div>
+　君は能力値増強を2つ得る。一つは【耐久力】または【知力】から選択し、さらに任意の能力値増強を1つ得る。
+
+</div>
+<br>
+<div>
+　君は<a href="1877.html#survival" title="Re/PC/技能 (692d)">〈生存〉</a>技能と<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：料理〉</a>技能を修得にする。君は<a href="1878.html#seasoned" title="Re/PC/特技 (957d)">《熟練料理人》</a>の技能特技を得る。
+</div>
+                                
+                            </div></main>
+<footer class="site-footer">p2rdj オフライン版／<a href="../license.html">出典・ライセンス</a>／データ取得日: 2026-12-18／版: p2rdj-offline-2026-12-18</footer>
+</div></div><button id="toc-tab" type="button" aria-expanded="false" aria-controls="outline-panel">TOC</button><nav class="outline-panel" id="outline-panel" aria-label="ページ内見出し"><div class="outline-head"><span class="outline-title">Re/PC/来歴/詳細</span><button id="outline-close" type="button" aria-label="ページ内見出しを閉じる">×</button></div><ul><li class="lvl3"><a href="#id_1479a5fe">鋳掛屋（Tinker）</a></li><li class="lvl3"><a href="#id_3bdccecf">占い師（Fortune Teller）</a></li><li class="lvl3"><a href="#id_843dc0e4">学者（Scholar）</a></li><li class="lvl3"><a href="#id_718964cd">狩人（Hunter）</a></li><li class="lvl3"><a href="#id_84fa8a84">軽業師（Acrobat）</a></li><li class="lvl3"><a href="#id_51ab7021">貴族（Noble）</a></li><li class="lvl3"><a href="#id_151ed09d">教師（Teacher）</a></li><li class="lvl3"><a href="#id_ba477150">教団員（Cultist）</a></li><li class="lvl3"><a href="#id_0a0997a5">芸術家（Artist）</a></li><li class="lvl3"><a href="#id_b20f27f2">芸達者（Entertainer）</a></li><li class="lvl3"><a href="#id_cf1c0aa2">剣闘士（Gladiator）</a></li><li class="lvl3"><a href="#id_8d7fb8cb">鉱夫（Miner）</a></li><li class="lvl3"><a href="#id_230eedd4">護衛（Guard）</a></li><li class="lvl3"><a href="#id_245b7af8">酒場の主人（Barkeep）</a></li><li class="lvl3"><a href="#id_e2c4947b">山賊（Bandit）</a></li><li class="lvl3"><a href="#id_4b80eb47">侍祭（Acolyte）</a></li><li class="lvl3"><a href="#id_7d4f9b67">囚人（Prisoner）</a></li><li class="lvl3"><a href="#id_76c086fc">賞金稼ぎ（Bounty Hunter）</a></li><li class="lvl3"><a href="#id_82623f17">商人（Merchant）</a></li><li class="lvl3"><a href="#id_5fb61ab0">職人（Artisan）</a></li><li class="lvl3"><a href="#id_d5ef44ef">信念に基づいた教育（Raised by Belief）</a></li><li class="lvl3"><a href="#id_7e2d0e5e">戦士見習い（Martial Disciple）</a></li><li class="lvl3"><a href="#id_62f96c95">探偵（Detective）</a></li><li class="lvl3"><a href="#id_ff292644">動物の友（Animal Whisperer）</a></li><li class="lvl3"><a href="#id_5a254ef1">特使（Emissary）</a></li><li class="lvl3"><a href="#id_3070dd4f">人足（Laborer）</a></li><li class="lvl3"><a href="#id_c4fb2dc7">農夫（Farmhand）</a></li><li class="lvl3"><a href="#id_d843b1e3">野伏（Scout）</a></li><li class="lvl3"><a href="#id_49d66bb4">ばくち打ち（Gambler）</a></li><li class="lvl3"><a href="#id_e30962df">犯罪者（Criminal）</a></li><li class="lvl3"><a href="#id_5c431cd3">船乗り（Sailor）</a></li><li class="lvl3"><a href="#id_7bebf044">浮浪児（Street Urchin）</a></li><li class="lvl3"><a href="#id_42b31af1">兵士（Warrior）</a></li><li class="lvl3"><a href="#id_013bf992">ペテン師（Charlatan）</a></li><li class="lvl3"><a href="#id_ce1e739f">弁護士（Barrister）</a></li><li class="lvl3"><a href="#id_d497103a">放浪の民（Nomad）</a></li><li class="lvl3"><a href="#id_92a17bf8">薬草師（Herbalist）</a></li><li class="lvl3"><a href="#id_612e90fb">野戦医師（Field Medic）</a></li><li class="lvl3"><a href="#id_db1e51ef">世捨人（Hermit）</a></li><li class="lvl3"><a href="#id_4802d0dc">料理人（Cook）</a></li></ul></nav></body></html>

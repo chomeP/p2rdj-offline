@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re/GMC/ゲームの構築/環境</title><link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/custom.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate icon" type="image/png" href="../assets/favicon.png">
+<script>window.P2RDJ_BASE="../";</script>
+<script src="../assets/common.js"></script>
+<script src="../assets/toc.js"></script></head><body>
+<header class="utility-bar"><a class="util-home" href="../index.html">p2rdj オフライン版</a>
+<nav><a href="../splash-index.html">見出し検索</a><a href="../search.html">全文検索</a>
+<a href="../subject-index.html">目的別索引</a><a href="../glossary.html">対訳表</a><a href="../index.html">総目次</a>
+<a href="../license.html">出典・ライセンス</a></nav>
+<span class="util-actions"><button id="toc-toggle" type="button">目次を開く</button>
+<button id="theme" type="button">明暗</button></span></header>
+<div class="layout">
+<aside class="sidebar"><form class="side-search" id="side-search-form" role="search"><input id="side-q" type="search" placeholder="見出し検索" autocomplete="off" aria-label="見出し検索"><div class="side-q-list" id="side-q-list"></div></form><div class="side-tabs"><a href="../search.html">全文検索</a><a href="../subject-index.html">目的別索引</a></div><p class="sidebar-title">目次</p><div id="toc-tree"><noscript><p class="muted">目次ツリーの表示にはJavaScriptが必要です。<a href="../index.html">総目次</a>をご覧ください。</p></noscript></div></aside>
+<div class="content"><nav class="breadcrumbs" aria-label="パンくず"><a href="../index.html">p2rdj オフライン版</a> — <a href="../index.html#toc-Re-GMC">GM Core</a> › <a href="../pages/2058.html">ゲームの構築</a> § <span aria-current="page">環境</span></nav><main><h1>Re/GMC/ゲームの構築/環境</h1><p class="meta">出典: <a class="external" href="https://w.atwiki.jp/p2rdj/pages/2060.html">https://w.atwiki.jp/p2rdj/pages/2060.html</a> ／ 更新: 2024年12月01日 17:21</p><div class="atwiki-contents" id="wikibody">
+                                <h2 id="id_39000328" class="entry-h">環境 <span class="en-name" lang="en">Environment</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2768" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>GM Core 90ページ</i>
+<br>
+　主に探索時に使用される環境のルールは、君のパーティが旅する場所に生命を吹き込む。環境は常識的な判断で済むことが多いが、本当に突出した環境では特別なルールが必要だ。
+
+</div>
+<br>
+<div>
+　本項で紹介する環境は、それぞれ異なる方法で地形ルール（<i>Player Core</i> 423ページ）を使用する。そのため、本項を読む前にそれらのルールを一読すること。いくつかの環境は、気候（95ページ）や自然災害（96ページから始まる）のルールを参照する。多くの場所は複数の環境の特徴を備えている。例えば、雪山は極地環境と山岳環境の両方の特徴を備えている。高度や深度に基づく効果を持つ環境の特徴は、その効果はクリーチャーのサイズによってさらに変化する。例えば、中型クリーチャーの浅い沼は小型クリーチャーにとっては深い沼かもしれないし、中型クリーチャーの深い沼は大型クリーチャーにとっては浅い沼でしかない（本当に巨大なクリーチャーにとっては移動困難地形ですらないほど些末なものである）かもしれない。
+
+</div>
+<br>
+<div>
+　後述の「表：環境」の特徴は、素早く参照できるように様々な環境の特徴を五十音順に並べたものだ。習熟度DCの項目は、その環境の特徴に適した単純DCの範囲を示すと同時に、その特徴の危険度や複雑さのおおよその推定値を示している。
+
+</div>
+<h3 id="id_2cb742da" class="entry-h"><a id="environmental-damage" class="anchor-alias"></a>環境によるダメージ <span class="en-name" lang="en">Environmental Damage</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2769" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 90ページ</i>
+<br>
+　環境の要素や自然災害の中にはダメージを与えるものがある。被害の大きさはその状況によって異なるため、特定の環境と自然災害に関するルールでは、正確な数値ではなく、被害の区分を使用して被害を表現する。以下の「表：環境によるダメージ」を使用して環境や自然災害によるダメージを決定すること。正確なダメージを決定する際、その危険性がどの程度厳しいものかによって、適切に裁定すること。
+
+</div>
+<br>
+<div>
+<b>表10-11：環境によるダメージ</b> <small>Environmental Damage</small>
+
+</div>
+<table>
+<thead><tr class="atwiki_tr_odd atwiki_tr_1">		<th>区分</th>
+		<th>ダメージ</th></tr></thead>
+<tr class="atwiki_tr_even atwiki_tr_2">		<td>小規模</td>
+		<td>1d6～2d6</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_3">		<td>中規模</td>
+		<td>4d6～6d6</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_4">		<td>大規模</td>
+		<td>8d6～12d6</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_5">		<td>特大規模</td>
+		<td>18d6～24d6</td></tr>
+</table>
+<br>
+<div>
+<b>表10-12：環境の特徴</b> <small>Environmental Features</small>
+
+</div>
+<table>
+<thead><tr class="atwiki_tr_odd atwiki_tr_1">		<th>特徴</th>
+		<th>習熟DCの範囲</th></tr></thead>
+<tr class="atwiki_tr_even atwiki_tr_2">		<td>生け垣</td>
+		<td>未修得～修得</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_3">		<td>岩棚</td>
+		<td>未修得～達人</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_4">		<td>階段</td>
+		<td>未修得～修得</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_5">		<td>崖</td>
+		<td>修得～達人</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_6">		<td>火山の噴火</td>
+		<td>修得～伝説</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_7">		<td>風</td>
+		<td>未修得～伝説</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_8">		<td>壁</td>
+		<td>対応ページを参照</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_9">		<td>瓦礫</td>
+		<td>未修得～熟練</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_10">		<td>木</td>
+		<td>未修得～達人</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_11">		<td>気温</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_12">		<td>霧</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_13">		<td>群衆</td>
+		<td>修得～達人</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_14">		<td>下水道</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_15">		<td>降水</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_16">		<td>洪水</td>
+		<td>熟練～伝説</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_17">		<td>護衛</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_18">		<td>氷</td>
+		<td>修得～達人</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_19">		<td>裂け目</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_20">		<td>地震</td>
+		<td>修得～伝説</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_21">		<td>自然火災</td>
+		<td>熟練～伝説</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_22">		<td>下生え</td>
+		<td>未修得～熟練</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_23">		<td>下生えの視界</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_24">		<td>斜面</td>
+		<td>未修得～修得</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_25">		<td>樹冠</td>
+		<td>修得～達人</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_26">		<td>水流</td>
+		<td>修得～達人</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_27">		<td>砂</td>
+		<td>未修得～熟練</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_28">		<td>砂嵐</td>
+		<td>修得～達人</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_29">		<td>石筍</td>
+		<td>修得～熟練</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_30">		<td>竜巻</td>
+		<td>達人～伝説</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_31">		<td>津波</td>
+		<td>達人～伝説</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_32">		<td>吊り扉</td>
+		<td>対応ページを参照</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_33">		<td>泥濘</td>
+		<td>未修得～修得</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_34">		<td>通り</td>
+		<td>未修得～修得</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_35">		<td>扉</td>
+		<td>対応ページを参照</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_36">		<td>雪崩</td>
+		<td>熟練～伝説</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_37">		<td>吹雪</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_38">		<td>崩落</td>
+		<td>熟練～伝説</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_39">		<td>門</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_40">		<td>屋根</td>
+		<td>修得～達人</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_41">		<td>床</td>
+		<td>未修得～熟練</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_42">		<td>雪</td>
+		<td>未修得～熟練</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_43">		<td>溶岩</td>
+		<td>熟練～伝説</td></tr>
+</table>
+<h3 id="id_d86ca8d4" class="entry-h"><a id="aquatic" class="anchor-alias"></a>水界 <span class="en-name" lang="en">Aquatic</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=592" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 90ページ</i>
+<br>
+　水界環境は、異世界や非日常的な次元界に赴かないPCにとって、最も困難な環境のひとつだ。水界環境にいるPCには呼吸する方法（通常は<i><a href="1999.html#water-breathing" title="Re/PC/呪文/呪文 (790d)">ウォーター・ブリージング</a></i>の呪文）が必要だ。また、通常は“水泳”しなければ移動できないが、底まで沈んだPCは上級移動困難地形のルールを使って、ぎこちなく歩くことができる。水界環境にいるキャラクターは、水中戦闘（30ページ、<i>Player Core 437ページ</i>）や溺れと窒息のルール（<i>Player Core</i>437ページ）を頻繁に使用する。
+
+</div>
+<h4 id="id_313368cf" class="entry-h"><a id="currents-and-flowing-water" class="anchor-alias"></a>水流と流れる水 <span class="en-name" lang="en">Currents and Flowing Water</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2771" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 91ページ</i>
+<br>
+　海流、流れる川、および同種の動く水は、流れに逆らって“水泳”するクリーチャーにとって移動困難地形あるいは上級移動困難地形（水の速度で決まる）である。クリーチャーのターン終了時に、そのクリーチャーは流れの速度に応じて一定の距離を移動する。例えば、10フィートの水流は、ターン終了時にそのクリーチャーを水流の方向に10フィートだけ移動させる。
+
+</div>
+<h4 id="id_a3e11f1d" class="entry-h"><a id="underwater-visibility" class="anchor-alias"></a>水中での視界 <span class="en-name" lang="en">Visibility</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2772" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 91ページ</i>
+<br>
+　水中では陸上よりも遠くのものを見るのが難しい。特に水が濁っていたり、粒子が多い場合は難題となる。きれいな水の中では、小さなものを見るのに必要な視認距離はおよそ240フィートだが、濁った水中では視認距離はわずか10フィート以下にまで低下する。
+
+</div>
+<h3 id="id_ae44f993" class="entry-h"><a id="arctic" class="anchor-alias"></a>極地 <span class="en-name" lang="en">Arctic</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2773" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 91ページ</i>
+<br>
+　極地環境では気温が極端に低いことが大きな課題だが、氷や雪も存在する。極地で発生しやすい災害は、雪崩、吹雪、洪水などだ。
+
+</div>
+<h4 id="id_7ae17cb4" class="entry-h"><a id="ice" class="anchor-alias"></a>氷 <span class="en-name" lang="en">Ice</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2774" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 91ページ</i>
+<br>
+　凍った地面は摩擦が低く、キャラクターが滑ってしまう。そのためでこぼこの地面であると同時に移動困難地形でもある。
+
+</div>
+<h4 id="id_497355c3" class="entry-h"><a id="snow" class="anchor-alias"></a>雪 <span class="en-name" lang="en">Snow</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2775" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 91ページ</i>
+<br>
+　雪の深さや成分によって、ほとんどの雪地は移動困難地形か上級移動困難地形のどちらかになる。雪が固まったところでは、キャラクターは雪面を踏み抜かずに歩くことができるが、中にはふわふわして柔らかく、でこぼこの地面になっているところもある。
+
+</div>
+<h3 id="id_97036c14" class="entry-h"><a id="desert" class="anchor-alias"></a>砂漠 <span class="en-name" lang="en">Desert</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2776" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 91ページ</i>
+<br>
+　砂漠には、砂砂漠、礫砂漠、悪地が含まれている。ツンドラも厳密には砂漠だが、このような地域では気候が第一の課題であるため、極地に分類する。砂砂漠では、流砂の障害（107ページ）や砂嵐の危険性がある。
+
+</div>
+<h4 id="id_135dc330" class="entry-h"><a id="rubble" class="anchor-alias"></a>瓦礫 <span class="en-name" lang="en">Rubble</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2777" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 91ページ</i>
+<br>
+　礫砂漠には瓦礫が多く、それらは移動困難地形だ。瓦礫が密集しているとその上を歩くことになるため、でこぼこした地面になる。
+
+</div>
+<h4 id="id_cc6b5f6f" class="entry-h"><a id="sand" class="anchor-alias"></a>砂 <span class="en-name" lang="en">Sand</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2778" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 91ページ</i>
+<br>
+　通常、凝縮された砂はキャラクターの動きを大きく妨げることはない。しかし柔らかい砂は浅い場合は移動困難地形、深い場合はでこぼこした地面となる。砂漠では風によって砂が移動し、砂丘と呼ばれる緩い砂の丘ができる。砂丘は風向きと逆向きにはでこぼこした地面、風向きと同じ向きには傾斜のある地面となることが多い。
+
+</div>
+<h3 id="id_4f8c71e8" class="entry-h"><a id="forest" class="anchor-alias"></a>森林 <span class="en-name" lang="en">Forest</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2779" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 91ページ</i>
+<br>
+　これらはジャングルや雑木林などの多様な環境である。時には自然火災にも見舞われる。
+
+</div>
+<h4 id="id_549f6a8d" class="entry-h"><a id="canopies" class="anchor-alias"></a>樹冠 <span class="en-name" lang="en">Canopies</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2780" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 91ページ</i>
+<br>
+　熱帯雨林のような特に密集した森林には、地上より高い位置に樹冠がある。樹冠に到達しようとするクリーチャーや樹冠に沿って移動しようとするクリーチャーは“登攀”をする必要がある。つるや枝にぶら下がるには、通常、<a href="1877.html#acrobatics" title="Re/PC/技能 (686d)">〈軽業〉</a>または<a href="1877.html#athletics" title="Re/PC/技能 (686d)">〈運動〉</a>の判定が必要だ。樹冠は遮蔽を提供する。樹冠が厚いと樹冠の中にいるクリーチャーから地上のクリーチャーが見えなくなるし、逆も同様である。
+
+</div>
+<h4 id="id_5bf0c407" class="entry-h"><a id="trees" class="anchor-alias"></a>木 <span class="en-name" lang="en">Trees</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2781" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 91ページ</i>
+<br>
+　森には木がたくさんある。しかし通常、キャラクターが“遮蔽をとる”アクションを使用しない限り木は遮蔽にはなりません。マップ上で5フィート・マス全体（あるいはそれ以上）を占める大きな木だけが、自動的に遮蔽を提供するのに十分な大きさを持っている。
+
+</div>
+<h4 id="id_83a5b4a2" class="entry-h"><a id="undergrowth" class="anchor-alias"></a>下生え <span class="en-name" lang="en">Undergrowth</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2782" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 91ページ</i>
+<br>
+　薄い下生えは、キャラクターが“遮蔽をとる”を行える移動困難地形である。厚い下生えは、上級移動困難地形であり、自動的に遮蔽を提供する。茨のような下生えは障害地形であり、曲がりくねった根がたくさんある場所はでこぼこした地面になることもある。
+
+</div>
+<h3 id="id_aaa5ad13" class="entry-h"><a id="mountain" class="anchor-alias"></a>山岳 <span class="en-name" lang="en">Mountain</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2783" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 91ページ</i>
+<br>
+　山岳環境には丘陵地も含まれる。丘陵地は山岳と多くの面を共有しているが、極端な特徴を持たない。これらにおける最も多い災害は雪崩である。
+
+</div>
+<h4 id="id_32d4cd2f" class="entry-h"><a id="chasms" class="anchor-alias"></a>裂け目 <span class="en-name" lang="en">Chasms</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2784" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 91ページ</i>
+<br>
+　裂け目は自然の穴で、通常少なくとも20フィートの長さがあり、（一般的な努力、あるいは魔法の力で隠そうとしない限り）はっきりと視認できる。裂け目がもたらす主な危険は、キャラクターが“幅跳び”で渡らなければならないことだ。あるいは、裂け目の手前側を降りて、向こう側を登るという、より安全だが時間のかかる方法を取ることもできる。
+
+</div>
+<h4 id="id_14719eac" class="entry-h"><a id="cliffs" class="anchor-alias"></a>崖 <span class="en-name" lang="en">Cliffs</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2785" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 91ページ</i>
+<br>
+　崖や岩壁をクリーチャーが登ったり降りたりするためには“登攀”が必要だ。安全対策をしっかりしないと、“登攀”の判定で大失敗すると大きな落下ダメージを受ける可能性がある。
+
+</div>
+<h4 id="id_eb40668c" class="entry-h"><a id="rubble-2" class="anchor-alias"></a>瓦礫 <span class="en-name" lang="en">Rubble</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2786" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 91ページ</i>
+<br>
+　山には極端な岩場や、砂利が転がる砂利道があり、移動困難地形であることが多い。特に瓦礫が多かったり、あたりかまわず広がっているところはでこぼこした地面である。
+
+</div>
+<h4 id="id_ebe9af51" class="entry-h"><a id="slopes" class="anchor-alias"></a>斜面 <span class="en-name" lang="en">Slopes</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2787" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 91ページ</i>
+<br>
+　斜面は、緩やかに変化する通常の地形から急勾配の移動困難地形まで、高低差によって様々だ。通常、下り坂は通常の地形だが、キャラクターは特に急な斜面に対して“登攀”する必要があるかもしれない。
+
+</div>
+<h4 id="id_37c957b7" class="entry-h"><a id="undergrowth-2" class="anchor-alias"></a>下生え <span class="en-name" lang="en">Undergrowth</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2788" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 92ページ</i>
+<br>
+　山では薄い下生えが一般的だ。これらは移動困難地形であり、キャラクターは“遮蔽をとる”を行える。
+
+</div>
+<h3 id="id_21d3434f" class="entry-h"><a id="plains" class="anchor-alias"></a>平地 <span class="en-name" lang="en">Plains</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2789" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 92ページ</i>
+<br>
+　平地環境には、サバンナなどの草原や農地が挙げられる。平地での災害は、竜巻や自然火災が多い。
+
+</div>
+<h4 id="id_b50c0451" class="entry-h"><a id="hedges" class="anchor-alias"></a>生け垣 <span class="en-name" lang="en">Hedges</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2790" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 92ページ</i>
+<br>
+　生け垣とは、潅木や低木、樹木を植えた列のことだ。冒険で現れる象徴的な生け垣は、迷路のように伸びた背の高いものだ。典型的な生け垣は高さ2～5フィートで、マスを1列占め、遮蔽を提供する。生け垣を突き破ろうとするキャラクターは上級移動困難地形に対処する必要がある。時には“登攀”したほうが早いこともある。
+
+</div>
+<h4 id="id_ed384ed1" class="entry-h"><a id="undergrowth-3" class="anchor-alias"></a>下生え <span class="en-name" lang="en">Undergrowth</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2791" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 92ページ</i>
+<br>
+　薄い下生えは、キャラクターが“遮蔽を取る”を行える移動困難地形である。厚い下生えは、上級移動困難地形で、自動的に遮蔽を提供する。平野の下生えは通常薄い下生えで、厚い下生えがいくつか点在している。トウモロコシのような特定の作物の畑は全体が厚い下生えである。
+
+</div>
+<h3 id="id_3ceb019b" class="entry-h"><a id="swamp" class="anchor-alias"></a>沼地 <span class="en-name" lang="en">Swamp</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2792" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 92ページ</i>
+<br>
+　湿地が最も一般的だが、湿原のような乾燥した沼も含まれる。沼地には流砂の障害（107ページ）があることが多い。沼地は水の多い場所である。しかし沼地は天然のスポンジのような働きをし、浸水する前に大量の水を吸収するため、洪水にはまずならない。
+
+</div>
+<h4 id="id_96db390b" class="entry-h"><a id="bogs" class="anchor-alias"></a>泥濘 <span class="en-name" lang="en">Bogs</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2793" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 92ページ</i>
+<br>
+　泥沼とも呼ばれる泥濘は泥炭が蓄積した水域で、低木や苔に覆われており、時には深い縁を覆う植物の浮島を特徴とする。浅い泥濘は中型クリーチャーにとって移動困難地形であり、深い泥濘は上級移動困難地形である。沼が深くてクリーチャーが底に到達できない場合、そのクリーチャーは“水泳”しなければならない。沼地は酸性であるため、特に極端な沼地や魔法の沼地は障害地形になることもある。
+
+</div>
+<h4 id="id_18d4a9c5" class="entry-h"><a id="Undergrowth-4" class="anchor-alias"></a>下生え <span class="en-name" lang="en">Undergrowth</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2794" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 92ページ</i>
+<br>
+　薄い下生えは、キャラクターが“遮蔽を取る”を行える移動困難地形である。厚い下生えは、上級移動困難地形で、自動的に遮蔽を提供する。茨などの下生えは障害地形でもあり、根がたくさん絡まっているところはでこぼこした地面でもある。
+
+</div>
+<h3 id="id_bf74fead" class="entry-h"><a id="urban" class="anchor-alias"></a>都市 <span class="en-name" lang="en">Urban</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2795" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+　都市環境には、建物だけでなく、開かれた都市空間も含まれる。本項に掲載される建物の情報は、遺跡や建設されたダンジョンにも適用される。都市は、その構造や立地条件によって、様々な災害、特に火災や洪水などの被害を受けやすいことがある。
+
+</div>
+<h4 id="id_d8682695" class="entry-h"><a id="crowds" class="anchor-alias"></a>群衆 <span class="en-name" lang="en">Crowds</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2796" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 92ページ</i>
+<br>
+　人通りの多い大通りなどは移動困難地形であり、特に人が密集している場合は上級移動困難地形となる。キャラクターは<a href="1877.html#intimidation" title="Re/PC/技能 (686d)">〈威圧〉</a>、<a href="1877.html#performance" title="Re/PC/技能 (686d)">〈芸能〉</a>、<a href="1877.html#diplomacy" title="Re/PC/技能 (686d)">〈交渉〉</a>を使って群衆を引き離すことができるかもしれない。
+
+</div>
+<br>
+<div>
+　火事や暴れ回るモンスターのような明らかな危険にさらされた群衆は、できるだけ早くその危険から離れようとする。しかしその質量に押されてその動きは鈍くなる。逃げ惑う群衆は通常、平均的な人物の移動速度（通常25フィート）だけ毎ラウンド移動するが、動きの遅いメンバーを踏みつぶしたり、置き去りにしたりすることがある。
+
+</div>
+<h4 id="id_162fce68" class="entry-h"><a id="doors" class="anchor-alias"></a>扉 <span class="en-name" lang="en">Doors</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2797" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 92ページ</i>
+<br>
+　鍵のかかっていない扉を開けるには、“扱う”アクションが1回（特に複雑な扉や大きな扉の場合は、2回以上）必要になる。動かない扉は“こじ開け”しなければならず、施錠された扉はキャラクターが“解錠”あるいは“こじ開け”する必要がある。
+
+</div>
+<h4 id="id_fc7364a1" class="entry-h"><a id="floors" class="anchor-alias"></a>床 <span class="en-name" lang="en">Floors</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2798" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 93ページ</i>
+<br>
+　木製の床は歩きやすく、石をはめ込んだ敷石の床も同様だ。しかし、磨り減った敷石の床は、でこぼこした地面であることが多い。
+
+</div>
+<h4 id="id_b0c28e88" class="entry-h"><a id="gates" class="anchor-alias"></a>門 <span class="en-name" lang="en">Gates</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2799" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 93ページ</i>
+<br>
+　城壁に囲まれた集落には、防御のために閉じ、移動を可能にするために開けることのできる門がよく存在する。典型的な門は、門番小屋の両端にある1つの吊り扉と、その間にある、殺人孔のような警備兵が敵を攻撃できる保護された場所から構成されている。
+
+</div>
+<h4 id="id_badd2596" class="entry-h"><a id="guards" class="anchor-alias"></a>護衛 <span class="en-name" lang="en">Guards</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2800" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 93ページ</i>
+<br>
+　ある程度の大きさを持つ居住地には、常に集落を守るために交代で警備員がいて、街路の巡回や様々な場所の警備を行っているところがほとんどだ。この部隊の規模は、住民1,000人につき1人の警備員からその10倍の部隊までさまざまだ。
+
+</div>
+<h4 id="id_7f63683c" class="entry-h"><a id="portcullises" class="anchor-alias"></a>吊り扉 <span class="en-name" lang="en">Portcullises</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2801" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 93ページ</i>
+<br>
+　吊り扉は門や通路を封鎖するために降下する木や鉄の格子である。縄や鎖で吊り上げられているものが多く、簡単に持ち上げられないように施錠機構が施されている。吊り扉の吊り上げや棒を曲げる際に用いるルールは、本ページのサイドバーに記載されている。もし吊り扉がクリーチャーの上に落ちてきた場合、<a href="2059.html#slamming-door" title="Re/GMC/ゲームの構築/障害 (58d)">叩きつける扉</a>の罠（104ページ）を用いること。
+
+</div>
+<h4 id="id_3e29c5bb" class="entry-h"><a id="rooftops" class="anchor-alias"></a>屋根 <span class="en-name" lang="en">Rooftops</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2802" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 93ページ</i>
+<br>
+　屋根は、印象的な待ち伏せ、追跡シーン、潜入、走り回る戦いに適している。平らな屋根は移動しやすいが、雪が大量に積もると屋根が崩れてしまうので雪が大量に降る居住区にはめったにない。角のある屋根はでこぼこした地面で、特に急な場合には傾斜がある。角のある屋根のてっぺんは狭い足場である。
+
+</div>
+<br>
+<div>
+　屋根から屋根への移動には、しばしば“幅跳び”が必要だが、建物によっては“跳躍”できるほど近いこともある。高い屋根に登るには“高跳び”が必要な場合もあるし、“跳躍”の後に“しがみつき”をして、それから“登攀”で登る必要があることもある。
+
+</div>
+<h4 id="id_74e07dd1" class="entry-h"><a id="sewers" class="anchor-alias"></a>下水道 <span class="en-name" lang="en">Sewers</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2803" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 93ページ</i>
+<br>
+　下水道は通常、街路から10フィート以上の深さにあり、梯子などの昇降手段を備えている。壁に沿って高くなった通路は下水道作業員が通過でき、中央の水路は廃棄物そのものを運んでいる。下水道があまり整備されていない場合や普段作業員が立ち入らない場所では、病気が蔓延した廃棄物をかき分けなければならないこともある。下水道には下水道用の格子があり、これを開けるには通常“扱う”アクションが2回以上必要だ。
+
+</div>
+<h5 id="id_7955668e" class="entry-h"><a id="sewer-gas" class="anchor-alias"></a>下水道の気体 <span class="en-name" lang="en">Sewer Gas</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2804" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h5>
+<div>
+<b>出典</b> <i>GM Core 93ページ</i>
+<br>
+　下水道にはしばしば非常に燃えやすい気体溜まりがある。下水道の気体溜まりが火炎源にさらされると爆発し、範囲内のクリーチャーに中程度の環境［火災］ダメージを与える。
+
+</div>
+<h4 id="id_4e55bc2d" class="entry-h"><a id="stairs" class="anchor-alias"></a>階段 <span class="en-name" lang="en">Stairs</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2805" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 94ページ</i>
+<br>
+　階段は登るキャラクターにとって移動困難地形であり、粗悪な階段はでこぼこした地面であることもある。寺院や巨人の建てた建造物には上りも下りも移動困難地形になっていたり、一歩一歩“登攀”する必要があったりする巨大な階段があることもある。
+
+</div>
+<h4 id="id_ca8f4d2f" class="entry-h"><a id="streets" class="anchor-alias"></a>通り <span class="en-name" lang="en">Streets</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2806" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 94ページ</i>
+<br>
+　ほとんどの居住地には、狭く曲がりくねった道があるが、これは集落の成長とともに有機的に作られたものだ。これらの道の幅は20フィートより大きいことはほとんどなく、路地は5フィートほどしかない。通りは一般に石畳で舗装されている。石畳の状態が悪いと、移動困難地形やでこぼこした地面であることもある。
+
+</div>
+<br>
+<div>
+　特に秩序だったよく計画された都市には、荷馬車や商人が市場や町の重要な場所に到達するための主要な大通りがある。これらは、荷馬車が両方向に移動できるように少なくとも25フィートの幅が必要で、歩行者が荷馬車の通行を避けられるように狭い歩道が設けられていることが多い。
+
+</div>
+<h4 id="id_4f72c9ee" class="entry-h"><a id="walls" class="anchor-alias"></a>壁 <span class="en-name" lang="en">Walls</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2807" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 94ページ</i>
+<br>
+　よくできた建造物の外壁はレンガ製あるいは石造りである。小規模、低品質、または仮設の建造物では、木製の壁が使用されることもある。内壁はあまり頑丈でないことが多く、木の板でできていたり、厚い不透明な紙を木の枠で囲んでいるだけだったりする。地下の構造物では、地面の重みで構造物が崩れないように、固い岩を削って厚い壁を作ることもある。壁の登攀と破壊のルールは93ページのサイドバーに掲載されている。
+
+</div>
+<h3 id="id_5490fbae" class="entry-h"><a id="underground" class="anchor-alias"></a>地下 <span class="en-name" lang="en">Underground</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2808" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 94ページ</i>
+<br>
+　地下環境は、洞窟や自然の地下で構成されている。人工的なダンジョンや遺跡は、地下の地形と階段や壁などの都市的な地形が組み合わされている。また、地下深くにある宝物庫には、裂け目や崖など、山と同じような地形的特徴がある。地下で最も多い災害は崩落である。
+
+</div>
+
+
+
+<h4 id="id_9712c733" class="entry-h"><a id="floors-2" class="anchor-alias"></a>床 <span class="en-name" lang="en">Floors</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2809" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 94ページ</i>
+<br>
+　自然の地下環境で床が平らであることは少なく、急激な高低差がある。その結果として、移動困難地形やでこぼこした地面、傾斜がある。
+
+</div>
+<h4 id="id_9fc8362b" class="entry-h"><a id="ledges" class="anchor-alias"></a>岩棚 <span class="en-name" lang="en">Ledges</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2810" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 94ページ</i>
+<br>
+　岩棚は、低い場所を見下ろすことができる狭い面であり、裂け目の端に沿って移動するための唯一の手段だ。狭い岩棚を移動するには、<a href="1877.html#acrobatics" title="Re/PC/技能 (686d)">〈軽業〉</a>で“平衡感覚”する必要がある。
+
+</div>
+<h4 id="id_6057d8a7" class="entry-h"><a id="rubble-3" class="anchor-alias"></a>瓦礫 <span class="en-name" lang="en">Rubble</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2811" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 94ページ</i>
+<br>
+　洞窟は瓦礫に覆われていて移動困難地形となることがある。また、分厚い瓦礫や散らばった瓦礫はでこぼこした地面である。
+
+</div>
+<h4 id="id_7a74a568" class="entry-h"><a id="stalagmites-and-stalactites" class="anchor-alias"></a>石筍と鍾乳石 <span class="en-name" lang="en">Stalagmites and Stalactites</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2812" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 94ページ</i>
+<br>
+　石筍は、洞窟の床から生えた先細りの柱だ。石筍で埋め尽くされた場所は上級移動困難地形であり、特に大きな石筍は迂回したり、“登攀”しなければなならない。石筍は鋭いため、状況によっては障害地形として使用できる。また、鍾乳石は洞窟の屋根から垂れ下がる氷柱状の物体で、天井や張り出しから叩き落とされた場合、障害地形として使用できる。
+
+</div>
+<h4 id="id_8c74fd0c" class="entry-h"><a id="walls-2" class="anchor-alias"></a>壁 <span class="en-name" lang="en">Walls</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2813" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 94ページ</i>
+<br>
+　自然の洞窟の壁は荒れていてでこぼこで、くぼみや棚もある。洞窟の多くは水によって形成されているため、洞窟の壁が湿っていることが多く、“登攀”するのは難しい。
+
+</div>
+<h3 id="id_065b4efe" class="entry-h"><a id="climate" class="anchor-alias"></a>気候 <span class="en-name" lang="en">Climate</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2814" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 95ページ</i>
+<br>
+　天候は、単に雰囲気を演出するための装飾用具というだけではない。より印象的な遭遇を作り出すために、環境要素と組み合わせることができるルール的な効果もある。天候は特定の判定に、－1〜－4の状況ペナルティを与えることがある。
+
+</div>
+<h4 id="id_bbca1862" class="entry-h"><a id="fog" class="anchor-alias"></a>霧 <span class="en-name" lang="en">Fog</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2815" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 95ページ</i>
+<br>
+　霧は、その濃さによって視覚の知覚判定に状況ペナルティを与える。また、霧は半マイル以下、場合によってはそれ以下の距離ですべての視界を遮断する。視界が1マイル程度に制限されるものは霧、3マイル程度に制限されるものはもやと呼ばれる。
+
+</div>
+<h4 id="id_7a5fc496" class="entry-h"><a id="precipitation" class="anchor-alias"></a>降水 <span class="en-name" lang="en">Precipitation</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2816" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 95ページ</i>
+<br>
+　降水には、雨のほか、雪、みぞれ、あられなどがある。雨は炎を消し、氷を含む場合は地面に雪や氷の領域を作る。霧雨や小雪は、視界が狭くなる程度で、ルール的な影響はほとんどない。
+
+</div>
+<h5 id="id_27b34d1f" class="entry-h"><a id="visibility-2" class="anchor-alias"></a>視界 <span class="en-name" lang="en">Visibility</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2817" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h5>
+<div>
+<b>出典</b> <i>GM Core 95ページ</i>
+<br>
+　ほとんどの降水は、視覚に基づく知覚判定に状況ペナルティを与える。雹はまばらに降るが大きな音を出すため、代わりに聴覚の知覚判定にペナルティを与えることが多い。豪雨や豪雪のような特に激しい降水は、クリーチャーが遠くにいる場合、<a href="1922.html#concealed" title="Re/PC/状態 (230d)">視認困難状態</a>を与えることもある。
+
+</div>
+<h5 id="id_007478d9" class="entry-h"><a id="fatigue" class="anchor-alias"></a>疲労 <span class="en-name" lang="en">Fatigue</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2818" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h5>
+<div>
+<b>出典</b> <i>GM Core 95ページ</i>
+<br>
+　降水は、不快感や疲労を引き起こす。霧雨や小雪より厳しいものは、地上の移動でキャラクターが<a href="1922.html#fatigued" title="Re/PC/状態 (230d)">疲労状態</a>になるまでの時間を4時間だけ短縮する。厳しい降水は、キャラクターが防護なしで行く場合、寒い環境では危険になりうる。濡れたキャラクターは、気温が1段階低くなったものとして扱われる（酷寒から猛寒、猛寒から極寒、というように。後述の<a href="#temperature">気温</a>を参照）。
+
+</div>
+<h5 id="id_c049ebee" class="entry-h"><a id="thunderstorms" class="anchor-alias"></a>雷雨 <span class="en-name" lang="en">Thunderstorms</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2819" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h5>
+<div>
+<b>出典</b> <i>GM Core 95ページ</i>
+<br>
+　多くの雷雨は強風と降雨を伴う。また、ごくまれに雷に打たれることがある。落雷は通常なら中程度、激しい雷雨の場合は大規模の［<a class="xref trait-ref" href="1862.html#id_9946d572" data-tip="1862#id_9946d572">雷撃</a>］ダメージを与える。
+
+</div>
+<h4 id="id_dc66018b" class="entry-h"><a id="temperature" class="anchor-alias"></a>気温 <span class="en-name" lang="en">Temperature</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2820" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 95ページ</i>
+<br>
+　多くの場合、気温は、キャラクターが快適に過ごすために必要な服装を記述する以上に、心配するほどの力学的な影響を与えない。極端な暑さや寒さは陸路の移動中にクリーチャーをより早く疲労させ、「表：気温の効果」に示すように、十分に過酷であればダメージを与えることもある。
+
+</div>
+<br>
+<div>
+　適切な防寒具（防寒着など）は、酷寒によるダメージを無効化したり、猛寒によるダメージを酷寒のダメージに軽減したりすることができる。
+
+</div>
+<br>
+<div>
+<b>表10-13：気温の効果</b> <small>Temperature Effects</small>
+
+</div>
+<table>
+<thead><tr class="atwiki_tr_odd atwiki_tr_1">		<th>区分</th>
+		<th>気温</th>
+		<th>疲労</th>
+		<th>ダメージ</th></tr></thead>
+<tr class="atwiki_tr_even atwiki_tr_2">		<td>極寒</td>
+		<td>華氏－80度（摂氏－62.2度）未満</td>
+		<td>2時間</td>
+		<td>1分毎に中規模［<a class="xref trait-ref" href="1862.html#id_1104dff9" data-tip="1862#id_1104dff9">氷雪</a>］</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_3">		<td>猛寒</td>
+		<td>華氏－79度～－20度（摂氏－62.2度～－28.9度）</td>
+		<td>4時間</td>
+		<td>10分毎に小規模［<a class="xref trait-ref" href="1862.html#id_1104dff9" data-tip="1862#id_1104dff9">氷雪</a>］</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_4">		<td>酷寒</td>
+		<td>華氏－19度～12度（摂氏－28.9度～－11.1度）</td>
+		<td>4時間</td>
+		<td>1時間毎に小規模［<a class="xref trait-ref" href="1862.html#id_1104dff9" data-tip="1862#id_1104dff9">氷雪</a>］</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_5">		<td>寒い</td>
+		<td>華氏13度～32度（摂氏－11.1度～0度）</td>
+		<td>4時間</td>
+		<td>なし</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_6">		<td>通常</td>
+		<td>華氏33度～94度（摂氏0度～34.4度）</td>
+		<td>8時間</td>
+		<td>なし</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_7">		<td>暑い</td>
+		<td>華氏95度<sup>*</sup>～104度<sup>*</sup>（摂氏34.4度～40度）</td>
+		<td>4時間</td>
+		<td>なし</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_8">		<td>酷暑</td>
+		<td>華氏105度<sup>*</sup>～114度（摂氏40度～45.6度）</td>
+		<td>4時間</td>
+		<td>1時間毎に小規模［<a class="xref trait-ref" href="1862.html#id_cb78fc7d" data-tip="1862#id_cb78fc7d">火炎</a>］</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_9">		<td>猛暑</td>
+		<td>華氏115度～139度（摂氏45.6度～59.4度）</td>
+		<td>4時間</td>
+		<td>10分毎に小規模［<a class="xref trait-ref" href="1862.html#id_cb78fc7d" data-tip="1862#id_cb78fc7d">火炎</a>］</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_10">		<td>極暑</td>
+		<td>華氏140度（摂氏59.4度）以上</td>
+		<td>2時間</td>
+		<td>1分毎に中規模［<a class="xref trait-ref" href="1862.html#id_cb78fc7d" data-tip="1862#id_cb78fc7d">火炎</a>］</td></tr>
+</table>
+<div>
+<sup>*</sup> 湿度が高い地域では華氏15度（摂氏8.3度）気温を下げて調整すること。
+
+</div>
+<h4 id="id_31d2caf3" class="entry-h"><a id="Wind" class="anchor-alias"></a>風 <span class="en-name" lang="en">Wind</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2821" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 95ページ</i>
+<br>
+　風はその強さに応じて聴覚の知覚判定に状況ペナルティを与える。また、アローのような物理的な遠隔攻撃は妨害され、そのような武器による攻撃ロールに状況ペナルティを与え、強い風雨の中ではその武器による攻撃を不可能にすることさえある。風は手持ちの炎を消す。ランタンは風から炎を守るが、特に強力な風はこれらも消し去ることがある。
+
+</div>
+<h5 id="id_01165d27" class="entry-h"><a id="moving-in-wind" class="anchor-alias"></a>風の中の移動 <span class="en-name" lang="en">Moving in Wind</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2822" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h5>
+<div>
+<b>出典</b> <i>GM Core 95ページ</i>
+<br>
+　飛行中、風は移動困難地形あるいは上級移動困難地形である。十分な強さの風の中を移動するには“飛行機動”アクションが必要で、大失敗するか、毎ラウンド最低1回はこの判定に成功しないと吹き飛ばされてしまう。
+
+</div>
+<br>
+<div>
+　地上であっても、特に強い風の中では移動するために<a href="1877.html#athletics" title="Re/PC/技能 (686d)">〈運動〉</a>判定に成功する必要があり、大失敗するとクリーチャーは押し戻されて<a href="1922.html#prone" title="Re/PC/状態 (230d)">伏せ状態</a>になる。このような判定では、小型のクリーチャーは通常－1、超小型のクリーチャーは通常－2の状況ペナルティを受ける。
+
+</div>
+<h3 id="id_8a5ad790" class="entry-h"><a id="natural-disasters" class="anchor-alias"></a>自然災害 <span class="en-name" lang="en">Natural Disasters</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2823" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 95ページ</i>
+<br>
+　気候や環境の特徴は、妨げになったり、長期的な脅威になったりする。特に自然災害は、特にその猛威に直接さらされる人々にとって、すぐに対処が必要な危険である。以下の項におけるダメージでは、90ページの「表：環境によるダメージ」に掲載された区分を使用する。
+
+</div>
+<h4 id="id_94b8a104" class="entry-h"><a id="avalanches" class="anchor-alias"></a>雪崩 <span class="en-name" lang="en">Avalanches</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2824" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 96ページ</i>
+<br>
+　雪崩は、山の斜面を流れ落ちる氷や雪の流れを指すが、地滑りや土砂崩れなど、同様の災害にも同じルールが適用される。湿った雪の雪崩は、通常、1ラウンド毎に200フィートまでの距離を移動するが、粉雪であれば最大で10倍までの速度で移動することもある。岩崩れや土石流はもっと遅く、時にはキャラクターが逃げ切れるほど遅くなることもある。
+
+</div>
+<br>
+<div>
+　雪崩はその進路上にあるクリーチャーや物体に大規模～特大規模の［殴打］ダメージを与える。加えて、これらの犠牲者はかなりの質量の下に生き埋めになる。雪崩の進路に巻き込まれたクリーチャーは反応セーヴを試みることができ、成功すれば［殴打］ダメージを半分だけ受け、大成功すれば生き埋めにもならずにすむ。
+
+</div>
+<h5 id="id_5fe8a5d6" class="entry-h"><a id="burial" class="anchor-alias"></a>生き埋め <span class="en-name" lang="en">Burial</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2825" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h5>
+<div>
+<b>出典</b> <i>GM Core 96ページ</i>
+<br>
+　生き埋めになったクリーチャーは1分毎に小規模の［殴打］ダメージを受ける。特に雪崩の下に埋もれた場合、小規模の［<a class="xref trait-ref" href="1862.html#id_1104dff9" data-tip="1862#id_1104dff9">氷雪</a>］ダメージを受けることもあり得る。GMの判断により、十分な空気を含む空間のないクリーチャーは窒息する危険もある（<i>Player Core</i>437ページ）。生き埋めになったクリーチャーは<a href="1922.html#restrained" title="Re/PC/状態 (230d)">拘束状態</a>であり、通常は脱出できない。
+
+</div>
+<br>
+<div>
+　その味方や影響を受けていないものは、生き埋めのクリーチャーを掘り出そうと試みることができる。穴を掘るそれぞれのクリーチャーは<a href="1877.html#athletics" title="Re/PC/技能 (686d)">〈運動〉</a>判定に成功することで、およそ5フィート×5フィートの空間を4分で掘り進めることができる（大成功すると2分）。シャベルや他の適切な道具を使えば、掘削時間は半分になる。
+
+</div>
+<h4 id="id_96a38a4d" class="entry-h"><a id="blizzards" class="anchor-alias"></a>吹雪 <span class="en-name" lang="en">Blizzards</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2826" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 96ページ</i>
+<br>
+　吹雪は、寒さと大雪、そして強風の組み合わせだ。他の災害のように直接的な脅威を1つだけ与えることはない。これらの要因が一度に重なることで、キャラクターにとって大きな障害となる。
+
+</div>
+<h4 id="id_588a8f79" class="entry-h"><a id="collapses" class="anchor-alias"></a>崩落 <span class="en-name" lang="en">Collapses</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2827" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 96ページ</i>
+<br>
+　崩落や陥没は、洞窟や建物が落下して、その下や中にいる人たちに大量の岩やその他の物質が降り注ぐことで発生する。崩落の下にいるクリーチャーは、雪崩と同じように、大規模～特大規模の［殴打］ダメージを受け、生き埋めになる。幸いなことに、その地域全体の統合性を弱めてさらなる崩壊を引き起こさない限り、崩壊が広がることはない。
+
+</div>
+<h4 id="id_ab48c1e3" class="entry-h"><a id="earthquakes" class="anchor-alias"></a>地震 <span class="en-name" lang="en">Earthquakes</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2828" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 96ページ</i>
+<br>
+　地震は、雪崩、崩壊、洪水、津波などの自然災害を引き起こすことが多いが、亀裂、地盤の液状化、振動など、地震特有の脅威もある。
+
+</div>
+<h5 id="id_2bd4eddf" class="entry-h"><a id="fissures" class="anchor-alias"></a>亀裂 <span class="en-name" lang="en">Fissures</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2829" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h5>
+<div>
+<b>出典</b> <i>GM Core 96ページ</i>
+<br>
+　亀裂やその他の地割れは建造物を不安定にすることがある。しかし、より直接的には、クリーチャーが亀裂に落ちて［殴打］ダメージを受けることにつながる。
+
+</div>
+<h5 id="id_40e9fc86" class="entry-h"><a id="soil-liquefaction" class="anchor-alias"></a>地盤の液状化 <span class="en-name" lang="en">Soil Liquefaction</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2830" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h5>
+<div>
+<b>出典</b> <i>GM Core 96ページ</i>
+<br>
+　液状化現象とは、粒状の小片が揺れ動くことで、一時的に固体でなくなり、液状になることだ。これが土壌に起こると、クリーチャーや建物全体が地面に沈んでしまうことさえある。より具体的なルールとして<i><a href="1999.html#earthquake" title="Re/PC/呪文/呪文 (790d)">アースクウェイク</a></i>呪文と同様の処理を使えるが、この呪文はある特定の種類の局所的な地震を表しているに過ぎない。
+
+</div>
+<h5 id="id_5e740efc" class="entry-h"><a id="tremors" class="anchor-alias"></a>振動 <span class="en-name" lang="en">Tremors</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2831" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h5>
+<div>
+<b>出典</b> <i>GM Core 96ページ</i>
+<br>
+　震動はクリーチャーを<a href="1922.html#prone" title="Re/PC/状態 (230d)">伏せ状態</a>にし、他の物体に衝突させ、震動の大きさに応じた［殴打］ダメージを与える。
+
+</div>
+<h4 id="id_42eab3ef" class="entry-h"><a id="floods" class="anchor-alias"></a>洪水 <span class="en-name" lang="en">Floods</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2832" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 96ページ</i>
+<br>
+　緩やかな洪水は構造物にダメージを与え、クリーチャーを溺れさせる。鉄砲水は固体ではなく液体の塊であることを除いて、雪崩と似ている。クリーチャーが生き埋めになる代わりに、鉄砲水はクリーチャーや巨大な物体さえも運び去り、クリーチャーに衝撃を与え、溺れさせる可能性がある。洪水のルールは<i>Player Core</i>の437ページを参照。
+
+</div>
+<h4 id="id_b23692d6" class="entry-h"><a id="sandstorms" class="anchor-alias"></a>砂嵐 <span class="en-name" lang="en">Sandstorms</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2833" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 96ページ</i>
+<br>
+　軽い砂嵐や砂塵嵐は風の強い雨嵐ほど危険ではないが、クリーチャーの肺にダメージを与え、長距離に渡って病気を広げる可能性がある。激しい砂嵐は砂にさらされた者に毎ラウンド小規模の［斬撃］ダメージを与えるか、クリーチャーが窒息しないように息を止めることを強いるか、あるいはその両方を行う。
+
+</div>
+<h4 id="id_8aad5533" class="entry-h"><a id="tornadoes" class="anchor-alias"></a>竜巻 <span class="en-name" lang="en">Tornadoes</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2834" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 96ページ</i>
+<br>
+　竜巻の通り道では風の状態によって厳しい状況ペナルティが与えられる。ただし、通常なら吹き飛ばされるクリーチャーは代わりに竜巻の渦に拾われ、最終的に排出されるまで渦の中を上昇しながら、飛び交う破片から特大規模の［殴打］ダメージを受ける（落下による［殴打］ダメージも受ける）。
+
+</div>
+<br>
+<div>
+　竜巻は通常、1ラウンド300フィート（時速おおよそ30マイル）の速度で移動する。通常、竜巻は数マイル移動して消滅する。静止している竜巻や、もっと速く移動する竜巻もある。
+
+</div>
+<h4 id="id_8dbd71de" class="entry-h"><a id="tsunamis" class="anchor-alias"></a>津波 <span class="en-name" lang="en">Tsunamis</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2835" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 96ページ</i>
+<br>
+　津波は鉄砲水と同じような危険性を持つが、より大きく、より破壊的だ。津波は高さ100フィート以上にもなり、波そのものと、津波によって巻き上げられた瓦礫によって、その破壊経路にある建物やクリーチャーに特大規模の［殴打］ダメージを与える。
+
+</div>
+<h4 id="id_5693fd5f" class="entry-h"><a id="volcanic-eruptions" class="anchor-alias"></a>火山の噴火 <span class="en-name" lang="en">Volcanic Eruptions</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2836" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 97ページ</i>
+<br>
+　火山の噴火は、火山灰、溶岩弾、溶岩流、火砕流、噴気孔のあらゆる組み合わせを含むことがある。
+
+</div>
+<h5 id="id_501770d7" class="entry-h"><a id="ash" class="anchor-alias"></a>火山灰 <span class="en-name" lang="en">Ash</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2837" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h5>
+<div>
+<b>出典</b> <i>GM Core 97ページ</i>
+<br>
+　火山噴火から生じた灰は高温で、1分毎に小規模の［<a class="xref trait-ref" href="1862.html#id_cb78fc7d" data-tip="1862#id_cb78fc7d">火炎</a>］ダメージを与える。火山灰は濃霧のように視界を制限し、空気を吸えなくすることがあるため、キャラクターは窒息しないように息を止める必要がある（<i>Player Core</i>437ページ）。火山灰の雲は火山雷を発生させ、通常中程度の［<a class="xref trait-ref" href="1862.html#id_9946d572" data-tip="1862#id_9946d572">雷撃</a>］ダメージを与えるが、個々のクリーチャーに命中する可能性は極めて低い。また、大気中の灰は数週間から数ヶ月にわたって太陽を遮り、気温の低下と長い冬をもたらす。
+
+</div>
+<h5 id="id_d611fb7e" class="entry-h"><a id="lava-bombs" class="anchor-alias"></a>火山弾 <span class="en-name" lang="en">Lava Bombs</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2838" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h5>
+<div>
+<b>出典</b> <i>GM Core 97ページ</i>
+<br>
+　圧力が溶岩を空へと発射し、それは火山弾として落ちてくる。溶岩の塊は飛ぶと固まり、衝撃で粉々になる。少なくとも中程度の［殴打］ダメージと中程度の［<a class="xref trait-ref" href="1862.html#id_cb78fc7d" data-tip="1862#id_cb78fc7d">火炎</a>］ダメージを与える。
+
+</div>
+<h5 id="id_5f7ea2de" class="entry-h"><a id="lava-flows" class="anchor-alias"></a>溶岩流 <span class="en-name" lang="en">Lava Flows</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2839" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h5>
+<div>
+<b>出典</b> <i>GM Core 97ページ</i>
+<br>
+　溶岩流は火山を象徴する脅威である。通常の地面では1ラウンド毎に5～60フィートしか移動しないため、キャラクターはしばしば逃げ切ることができる。しかし、急峻な火山管や水路では1ラウンド毎に300フィートまで移動できる。溶岩は熱を発し、クリーチャーに接触する前から小規模の［<a class="xref trait-ref" href="1862.html#id_cb78fc7d" data-tip="1862#id_cb78fc7d">火炎</a>］ダメージを与える。全身が溶岩に浸かると毎ラウンド特大規模の［<a class="xref trait-ref" href="1862.html#id_cb78fc7d" data-tip="1862#id_cb78fc7d">火炎</a>］ダメージを与える。
+
+</div>
+<h5 id="id_9c9c96e5" class="entry-h"><a id="pyroclastic-flows" class="anchor-alias"></a>火砕流 <span class="en-name" lang="en">Pyroclastic Flows</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2840" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h5>
+<div>
+<b>出典</b> <i>GM Core 97ページ</i>
+<br>
+　高温のガスと岩石の破片が混ざった火砕流は、溶岩よりはるかに速く広がり、時にその速度は1ラウンド4,000フィート以上にもなる。火砕流は最も熱い溶岩よりは低い温度だが、集落全体を覆い尽くすことができる。火砕流は雪崩と同様に扱うが、ダメージの半分は［<a class="xref trait-ref" href="1862.html#id_cb78fc7d" data-tip="1862#id_cb78fc7d">火炎</a>］ダメージだ。
+
+</div>
+<h5 id="id_b3a74c75" class="entry-h"><a id="vents" class="anchor-alias"></a>噴気 <span class="en-name" lang="en">Vents</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2841" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h5>
+<div>
+<b>出典</b> <i>GM Core 97ページ</i>
+<br>
+　地面からは蒸気が噴出する。これは広範囲に中程度以上の［<a class="xref trait-ref" href="1862.html#id_cb78fc7d" data-tip="1862#id_cb78fc7d">火炎</a>］ダメージを与える。地表から放出される酸性ガスや毒ガスは、小規模以上の［<a class="xref trait-ref" href="1862.html#id_440d3d6d" data-tip="1862#id_440d3d6d">強酸</a>］ダメージや［<a class="xref trait-ref" href="1862.html#id_ea94640a" data-tip="1862#id_ea94640a">毒</a>］ダメージを与える障害地形を広範囲に作り出すことがある。
+
+</div>
+<h4 id="id_f99d103d" class="entry-h"><a id="wildfires" class="anchor-alias"></a>自然火災 <span class="en-name" lang="en">Wildfires</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2842" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 97ページ</i>
+<br>
+　自然火災は、主に線状の炎が一方向に進んでいく。森林では、この線は1ラウンドに70フィート（時速7マイル）ほど進むことがある。平地では日陰がなく、湿度が比較的低いため、最大でその2倍の速度で移動する。火災の燃えさしは風と上昇する熱気によって運ばれ、起点となった自然火災から10マイルも離れた場所で狭い領域に火災を作ることがある。自然火災には、炎、熱、煙の3つの脅威がある。
+
+</div>
+<h5 id="id_ad3c539f" class="entry-h"><a id="flames" class="anchor-alias"></a>火 <span class="en-name" lang="en">Flames</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2843" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h5>
+<div>
+<b>出典</b> <i>GM Core 97ページ</i>
+<br>
+　炎は障害地形である。通常は中程度のダメージを与え、キャラクターを着火させる可能性がある。着火すると中程度の持続的［<a class="xref trait-ref" href="1862.html#id_cb78fc7d" data-tip="1862#id_cb78fc7d">火炎</a>］ダメージを与える。小さな火災から生じる炎は、大きな自然火災の前からやってくる熱よりも危険度が低いことが多い。
+
+</div>
+<h5 id="id_2fd4146e" class="entry-h"><a id="heat" class="anchor-alias"></a>熱 <span class="en-name" lang="en">Heat</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2844" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h5>
+<div>
+<b>出典</b> <i>GM Core 97ページ</i>
+<br>
+　自然火災は前に進む線の前方の気温を上昇させる。火が到達したときには華氏1,500度（摂氏816度）知覚に達し、溶岩と同程度に高温になる。線からある程度離れた場所では毎ラウンド小規模の［<a class="xref trait-ref" href="1862.html#id_cb78fc7d" data-tip="1862#id_cb78fc7d">火炎</a>］ダメージを与え、自然火災の中にいるものには特大規模の［<a class="xref trait-ref" href="1862.html#id_cb78fc7d" data-tip="1862#id_cb78fc7d">火炎</a>］ダメージにまで増加する。
+
+</div>
+<h5 id="id_0c92b67c" class="entry-h"><a id="smoke" class="anchor-alias"></a>煙 <span class="en-name" lang="en">Smoke</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2845" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h5>
+<div>
+<b>出典</b> <i>GM Core 97ページ</i>
+<br>
+　風は煙を自然火事自体の前方遠くまで運んでしまう。煙はその濃さに応じて視覚に応じた知覚判定に状況ペナルティを与える。大量の煙を通して見るクリーチャーを<a href="1922.html#concealed" title="Re/PC/状態 (230d)">視認困難状態</a>にし、半マイル以下ではすべての視界を遮断する。自然火事の近くやその中では、煙と熱せられた空気の組み合わせで、キャラクターは窒息しないように息を止めなければならない。
+</div>
+                                
+                            </div></main>
+<footer class="site-footer">p2rdj オフライン版／<a href="../license.html">出典・ライセンス</a>／データ取得日: 2026-12-18／版: p2rdj-offline-2026-12-18</footer>
+</div></div><button id="toc-tab" type="button" aria-expanded="false" aria-controls="outline-panel">TOC</button><nav class="outline-panel" id="outline-panel" aria-label="ページ内見出し"><div class="outline-head"><span class="outline-title">Re/GMC/ゲームの構築/環境</span><button id="outline-close" type="button" aria-label="ページ内見出しを閉じる">×</button></div><ul><li class="lvl2"><a href="#id_39000328">環境（Environment）</a></li><li class="lvl3"><a href="#id_2cb742da">環境によるダメージ（Environmental Damage）</a></li><li class="lvl3"><a href="#id_d86ca8d4">水界（Aquatic）</a></li><li class="lvl4"><a href="#id_313368cf">水流と流れる水（Currents and Flowing Water）</a></li><li class="lvl4"><a href="#id_a3e11f1d">水中での視界（Visibility）</a></li><li class="lvl3"><a href="#id_ae44f993">極地（Arctic）</a></li><li class="lvl4"><a href="#id_7ae17cb4">氷（Ice）</a></li><li class="lvl4"><a href="#id_497355c3">雪（Snow）</a></li><li class="lvl3"><a href="#id_97036c14">砂漠（Desert）</a></li><li class="lvl4"><a href="#id_135dc330">瓦礫（Rubble）</a></li><li class="lvl4"><a href="#id_cc6b5f6f">砂（Sand）</a></li><li class="lvl3"><a href="#id_4f8c71e8">森林（Forest）</a></li><li class="lvl4"><a href="#id_549f6a8d">樹冠（Canopies）</a></li><li class="lvl4"><a href="#id_5bf0c407">木（Trees）</a></li><li class="lvl4"><a href="#id_83a5b4a2">下生え（Undergrowth）</a></li><li class="lvl3"><a href="#id_aaa5ad13">山岳（Mountain）</a></li><li class="lvl4"><a href="#id_32d4cd2f">裂け目（Chasms）</a></li><li class="lvl4"><a href="#id_14719eac">崖（Cliffs）</a></li><li class="lvl4"><a href="#id_eb40668c">瓦礫（Rubble）</a></li><li class="lvl4"><a href="#id_ebe9af51">斜面（Slopes）</a></li><li class="lvl4"><a href="#id_37c957b7">下生え（Undergrowth）</a></li><li class="lvl3"><a href="#id_21d3434f">平地（Plains）</a></li><li class="lvl4"><a href="#id_b50c0451">生け垣（Hedges）</a></li><li class="lvl4"><a href="#id_ed384ed1">下生え（Undergrowth）</a></li><li class="lvl3"><a href="#id_3ceb019b">沼地（Swamp）</a></li><li class="lvl4"><a href="#id_96db390b">泥濘（Bogs）</a></li><li class="lvl4"><a href="#id_18d4a9c5">下生え（Undergrowth）</a></li><li class="lvl3"><a href="#id_bf74fead">都市（Urban）</a></li><li class="lvl4"><a href="#id_d8682695">群衆（Crowds）</a></li><li class="lvl4"><a href="#id_162fce68">扉（Doors）</a></li><li class="lvl4"><a href="#id_fc7364a1">床（Floors）</a></li><li class="lvl4"><a href="#id_b0c28e88">門（Gates）</a></li><li class="lvl4"><a href="#id_badd2596">護衛（Guards）</a></li><li class="lvl4"><a href="#id_7f63683c">吊り扉（Portcullises）</a></li><li class="lvl4"><a href="#id_3e29c5bb">屋根（Rooftops）</a></li><li class="lvl4"><a href="#id_74e07dd1">下水道（Sewers）</a></li><li class="lvl5"><a href="#id_7955668e">下水道の気体（Sewer Gas）</a></li><li class="lvl4"><a href="#id_4e55bc2d">階段（Stairs）</a></li><li class="lvl4"><a href="#id_ca8f4d2f">通り（Streets）</a></li><li class="lvl4"><a href="#id_4f72c9ee">壁（Walls）</a></li><li class="lvl3"><a href="#id_5490fbae">地下（Underground）</a></li><li class="lvl4"><a href="#id_9712c733">床（Floors）</a></li><li class="lvl4"><a href="#id_9fc8362b">岩棚（Ledges）</a></li><li class="lvl4"><a href="#id_6057d8a7">瓦礫（Rubble）</a></li><li class="lvl4"><a href="#id_7a74a568">石筍と鍾乳石（Stalagmites and Stalactites）</a></li><li class="lvl4"><a href="#id_8c74fd0c">壁（Walls）</a></li><li class="lvl3"><a href="#id_065b4efe">気候（Climate）</a></li><li class="lvl4"><a href="#id_bbca1862">霧（Fog）</a></li><li class="lvl4"><a href="#id_7a5fc496">降水（Precipitation）</a></li><li class="lvl5"><a href="#id_27b34d1f">視界（Visibility）</a></li><li class="lvl5"><a href="#id_007478d9">疲労（Fatigue）</a></li><li class="lvl5"><a href="#id_c049ebee">雷雨（Thunderstorms）</a></li><li class="lvl4"><a href="#id_dc66018b">気温（Temperature）</a></li><li class="lvl4"><a href="#id_31d2caf3">風（Wind）</a></li><li class="lvl5"><a href="#id_01165d27">風の中の移動（Moving in Wind）</a></li><li class="lvl3"><a href="#id_8a5ad790">自然災害（Natural Disasters）</a></li><li class="lvl4"><a href="#id_94b8a104">雪崩（Avalanches）</a></li><li class="lvl5"><a href="#id_5fe8a5d6">生き埋め（Burial）</a></li><li class="lvl4"><a href="#id_96a38a4d">吹雪（Blizzards）</a></li><li class="lvl4"><a href="#id_588a8f79">崩落（Collapses）</a></li><li class="lvl4"><a href="#id_ab48c1e3">地震（Earthquakes）</a></li><li class="lvl5"><a href="#id_2bd4eddf">亀裂（Fissures）</a></li><li class="lvl5"><a href="#id_40e9fc86">地盤の液状化（Soil Liquefaction）</a></li><li class="lvl5"><a href="#id_5e740efc">振動（Tremors）</a></li><li class="lvl4"><a href="#id_42eab3ef">洪水（Floods）</a></li><li class="lvl4"><a href="#id_b23692d6">砂嵐（Sandstorms）</a></li><li class="lvl4"><a href="#id_8aad5533">竜巻（Tornadoes）</a></li><li class="lvl4"><a href="#id_8dbd71de">津波（Tsunamis）</a></li><li class="lvl4"><a href="#id_5693fd5f">火山の噴火（Volcanic Eruptions）</a></li><li class="lvl5"><a href="#id_501770d7">火山灰（Ash）</a></li><li class="lvl5"><a href="#id_d611fb7e">火山弾（Lava Bombs）</a></li><li class="lvl5"><a href="#id_5f7ea2de">溶岩流（Lava Flows）</a></li><li class="lvl5"><a href="#id_9c9c96e5">火砕流（Pyroclastic Flows）</a></li><li class="lvl5"><a href="#id_b3a74c75">噴気（Vents）</a></li><li class="lvl4"><a href="#id_f99d103d">自然火災（Wildfires）</a></li><li class="lvl5"><a href="#id_ad3c539f">火（Flames）</a></li><li class="lvl5"><a href="#id_2fd4146e">熱（Heat）</a></li><li class="lvl5"><a href="#id_0c92b67c">煙（Smoke）</a></li></ul></nav></body></html>

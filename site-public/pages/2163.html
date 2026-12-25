@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re/PC2/装備品/魔法の消耗品</title><link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/custom.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate icon" type="image/png" href="../assets/favicon.png">
+<script>window.P2RDJ_BASE="../";</script>
+<script src="../assets/common.js"></script>
+<script src="../assets/toc.js"></script></head><body>
+<header class="utility-bar"><a class="util-home" href="../index.html">p2rdj オフライン版</a>
+<nav><a href="../splash-index.html">見出し検索</a><a href="../search.html">全文検索</a>
+<a href="../subject-index.html">目的別索引</a><a href="../glossary.html">対訳表</a><a href="../index.html">総目次</a>
+<a href="../license.html">出典・ライセンス</a></nav>
+<span class="util-actions"><button id="toc-toggle" type="button">目次を開く</button>
+<button id="theme" type="button">明暗</button></span></header>
+<div class="layout">
+<aside class="sidebar"><form class="side-search" id="side-search-form" role="search"><input id="side-q" type="search" placeholder="見出し検索" autocomplete="off" aria-label="見出し検索"><div class="side-q-list" id="side-q-list"></div></form><div class="side-tabs"><a href="../search.html">全文検索</a><a href="../subject-index.html">目的別索引</a></div><p class="sidebar-title">目次</p><div id="toc-tree"><noscript><p class="muted">目次ツリーの表示にはJavaScriptが必要です。<a href="../index.html">総目次</a>をご覧ください。</p></noscript></div></aside>
+<div class="content"><nav class="breadcrumbs" aria-label="パンくず"><a href="../index.html">p2rdj オフライン版</a> — <a href="../index.html#toc-Re-PC2">Player Core 2</a> › <a href="../index.html#toc-Re-PC2-装備品">装備品</a> § <span aria-current="page">魔法の消耗品</span></nav><main><h1>Re/PC2/装備品/魔法の消耗品</h1><p class="meta">出典: <a class="external" href="https://w.atwiki.jp/p2rdj/pages/2163.html">https://w.atwiki.jp/p2rdj/pages/2163.html</a> ／ 更新: 2025年04月12日 10:52</p><div class="atwiki-contents" id="wikibody">
+                                <h2 id="id_7637f3c9" class="entry-h">消耗品</h2>
+<ul><li> <a href="#magical-ammunition">魔法の矢弾</a></li>
+<li> <a href="#oil">オイル</a></li>
+<li> <a href="#potion">ポーション</a></li>
+<li> <a href="#talisman">魔除け</a></li>
+<li> <a href="#other-consumables">その他の消耗品</a></li></ul>
+
+<div class="plugin_include"><h3 id="id_6eacab0a" class="entry-h"><a id="magical-ammunition" class="anchor-alias"></a>魔法の矢弾 <span class="en-name" lang="en">Magical Ammunition</span></h3>
+<table>
+<thead><tr class="atwiki_tr_odd atwiki_tr_1">		<th>レベル</th>
+		<th>アイテム</th>
+		<th>市価</th></tr></thead>
+<tr class="atwiki_tr_even atwiki_tr_2">		<td>2</td>
+		<td><a href="#antler-arrow">アントラー・アロー</a></td>
+		<td>7 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_3">		<td>3</td>
+		<td><a href="#slumber-arrow">スランバー・アロー</a></td>
+		<td>10 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_4">		<td>4</td>
+		<td><a href="#viper-arrow">ヴァイパー・アロー</a></td>
+		<td>17 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_5">		<td>5</td>
+		<td><a href="#freezing-ammunition">フリージング・アミュニション</a></td>
+		<td>25 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_6">		<td>6</td>
+		<td><a href="#terrifying-ammunition">テリファイング・アミュニション</a></td>
+		<td>50 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_7">		<td>7</td>
+		<td><a href="#corrosive-ammunition">コローシヴ・アミュニション</a></td>
+		<td>70 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_8">		<td>9</td>
+		<td><a href="#storm-arrow">ストーム・アロー</a></td>
+		<td>130 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_9">		<td>15</td>
+		<td><a href="#disintegration-bolt">ディスインテグレイション・ボルト</a><sup>アンコモン</sup></td>
+		<td>1,300 gp</td></tr>
+</table>
+<h4 id="id_6e5fbd6b" class="entry-h"><a id="antler-arrow" class="anchor-alias"></a>アントラー・アロー <span class="en-name" lang="en">Antler Arrow</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3390" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム2</span></span></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<span class="tchip">召喚術</span><a class="tchip tchip-link" href="1862.html#id_373ab98b" data-tip="1862#id_373ab98b">消耗品</a><a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 301ページ</i>
+<br>
+<b>市価</b> 7 gp
+<br>
+<b>矢弾</b> アロー
+<br>
+<b>起動</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span>（<a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a>）
+</div></div>
+
+<div>
+　これらのアローは、敵を平和的に制止しようとしたホーンド・アルコンとの遭遇に触発されて作られた。起動した<i>アントラー・アロー</i>が目標に命中すると、骨の角が伸びて固定する。目標はDC16の反応セーヴを行わねばならず、失敗すると面に打ち付けられ、弓のクリティカル開眼効果を受ける。
+
+</div>
+<br>
+<div>
+　<i>アントラー・アロー</i>がクリティカル・ヒットで命中し、使用者が弓種のクリティカル開眼効果の使用権を持つ場合、<a href="1877.html#athletics" title="Re/PC/技能 (679d)">〈運動〉</a>判定のDCは15に増加する。
+
+</div>
+<h4 id="id_ae858dd4" class="entry-h"><a id="viper-arrow" class="anchor-alias"></a>ヴァイパー・アロー <span class="en-name" lang="en">Viper Arrow</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3397" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム4</span></span></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_373ab98b" data-tip="1862#id_373ab98b">消耗品</a><a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 301ページ</i>
+<br>
+<b>市価</b> 17 gp
+<br>
+<b>矢弾</b> アロー
+<br>
+<b>起動</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span>（<a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a>）
+</div></div>
+
+<div>
+　このアローの軸は緑色の細かい鱗で覆われ、鉄の矢尻は牙のように尖っている。このアローが目標に命中すると、アローは<a href="2346.html" title="Re/MC/スネーク/ヴァイパー (574d)">ヴァイパー・スネーク</a>に変身する。目標はヴァイパー・スネークに噛まれた場合と同様に毒に冒される。その後、<a href="2346.html" title="Re/MC/スネーク/ヴァイパー (574d)">ヴァイパー・スネーク</a>は目標に隣接する誰にも占められていないマスに着地する。
+<br>
+　この<a href="2346.html" title="Re/MC/スネーク/ヴァイパー (574d)">ヴァイパー</a>は<a class="tchip tchip-link" href="1862.html#id_3a214b8a" data-tip="1862#id_3a214b8a">招来</a>の特性を持ち、使用者のターン終了時に行動するが、このとき使用者は“呪文の維持”アクションを使用しない。これはGMの制御下にあるが、一般にはアローが命中したクリーチャーを攻撃する。<a href="2346.html" title="Re/MC/スネーク/ヴァイパー (574d)">ヴァイパー</a>は1分が経過するか、殺されると消滅する。
+
+</div>
+<br>
+<div>
+　<b>作成要件</b> <i><a href="1999.html#summon-animal" title="Re/PC/呪文/呪文 (782d)">サモン・アニマル</a></i>の1回起動を提供すること。
+
+</div>
+<h4 id="id_51562197" class="entry-h"><a id="corrosive-ammunition" class="anchor-alias"></a>コローシヴ・アミュニション <span class="en-name" lang="en">Corrosive Ammunition</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3391" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム7</span></span></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_373ab98b" data-tip="1862#id_373ab98b">消耗品</a><a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 301ページ</i>
+<br>
+<b>市価</b> 70 gp
+<br>
+<b>矢弾</b> なんでも
+<br>
+<b>起動</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span>（<a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a>）
+</div></div>
+
+<div>
+　この特殊な矢弾は黄色い砂で覆われており、触れると染みになる。起動した<i>コローシヴ・アミュニション</i>が目標に命中すると、目標の鎧を貫いて溶解させる。矢弾は鎧に、硬度を無視して1d8の持続的な［<a class="xref trait-ref" href="1862.html#id_440d3d6d" data-tip="1862#id_440d3d6d">強酸</a>］ダメージを与える。目標が鎧を着用していない場合、目標が代わりに［<a class="xref trait-ref" href="1862.html#id_440d3d6d" data-tip="1862#id_440d3d6d">強酸</a>］ダメージを受ける。このダメージは、目標のターンの終了時に発生する。
+
+</div>
+<br>
+<div>
+　クリーチャーは“扱う”アクションを使って腐食性の砂を拭き取ってこの効果を終わらせることができる。そうしない場合、この効果は鎧が<a href="1922.html#broken" title="Re/PC/状態 (223d)">破損状態</a>になると終了する。
+
+</div>
+<h4 id="id_5875db9a" class="entry-h"><a id="storm-arrow" class="anchor-alias"></a>ストーム・アロー <span class="en-name" lang="en">Storm Arrow</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3395" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム9</span></span></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_31cb8c63" data-tip="1862#id_31cb8c63">風</a><a class="tchip tchip-link" href="1862.html#id_373ab98b" data-tip="1862#id_373ab98b">消耗品</a><a class="tchip tchip-link" href="1862.html#id_9946d572" data-tip="1862#id_9946d572">雷撃</a><a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 301ページ</i>
+<br>
+<b>市価</b> 130 gp
+<br>
+<b>矢弾</b> アロー
+<br>
+<b>起動</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span>（<a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a>）
+</div></div>
+
+<div>
+　この矢の矢尻は輝く銅でできている。
+<br>
+　起動した<i>ストーム・アロー</i>が目標に命中すると、目標は荒れ狂う風にあおられ、3d12の［<a class="xref trait-ref" href="1862.html#id_9946d572" data-tip="1862#id_9946d572">雷撃</a>］ダメージを与える稲妻に打たれ、目標はDC25の反応セーヴィング・スローを試みなければならない。このアローが<i><a href="2064.html#shock" title="Re/GMC/宝物庫/鎧と武装/武器のルーン (27d)">ショック</a></i>の性質ルーンを持つ武器から放たれた場合、この攻撃は<i><a href="2064.html#shock" title="Re/GMC/宝物庫/鎧と武装/武器のルーン (27d)">ショック</a></i>の性質ルーンの恩恵を受けないが、セーヴのDCは27に増加する。
+<br>
+　<b>大成功</b> クリーチャーはなんの効果も受けない。
+<br>
+　<b>成功</b> クリーチャーは半減ダメージを受けるが、風の影響を受けない。
+<br>
+　<b>失敗</b> クリーチャーはすべてのダメージを受け、1ラウンドの間風にあおられて遠隔攻撃ロールに－2の状況ペナルティと、飛行移動速度に－10フィートの状況ペナルティを受ける。
+<br>
+　<b>大失敗</b> 失敗と同様だが、クリーチャーは2倍のダメージを受ける。
+
+</div>
+<h4 id="id_dc2430bc" class="entry-h"><a id="slumber-arrow" class="anchor-alias"></a>スランバー・アロー <span class="en-name" lang="en">Antler Arrow</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3394" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム3</span></span></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_373ab98b" data-tip="1862#id_373ab98b">消耗品</a><a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a><a class="tchip tchip-link" href="1862.html#id_81730f76" data-tip="1862#id_81730f76">精神</a><a class="tchip tchip-link" href="1862.html#id_f1bb2275" data-tip="1862#id_f1bb2275">睡眠</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 301ページ</i>
+<br>
+<b>市価</b> 10 gp
+<br>
+<b>矢弾</b> アロー
+<br>
+<b>起動</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span>（<a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a>）
+</div></div>
+
+<div>
+　<i>スランバー・アロー</i>は、深い青や黒の軸を持つことが多く、その矢羽根は非常に柔らかく、綿毛のようだ。起動した<i>スランバー・アロー</i>はダメージを与えず、命中したクリーチャーは無気力になり、DC17の意志セーヴィング・スローを試みなければならない。失敗すると、1ラウンドの間、クリーチャーは移動速度に－5フィートの状態ペナルティを受け、大失敗の場合、1ラウンドの間<a href="1922.html#slowed" title="Re/PC/状態 (223d)">減速状態</a>1になる。
+
+</div>
+<br>
+<div>
+　<b>作成要件</b> <i><a href="1999.html#sleep" title="Re/PC/呪文/呪文 (782d)">スリープ</a></i>の発動を1回提供すること。
+
+</div>
+<h4 id="id_47f1787c" class="entry-h"><a id="disintegration-bolt" class="anchor-alias"></a>ディスインテグレイション・ボルト <span class="en-name" lang="en">Disintegration Bolt</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3392" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム15</span></span></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_373ab98b" data-tip="1862#id_373ab98b">消耗品</a><a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 301ページ</i>
+<br>
+<b>市価</b> 1,300 gp
+<br>
+<b>矢弾</b> ボルト
+<br>
+<b>起動</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span>（<a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a>）
+</div></div>
+
+<div>
+　このボルトの軸は焼け焦げて黒くなり、扱うと指に細かい黒い粉が付着する。起動した<i>ディスインテグレイション・ボルト</i>が目標に命中すると、目標はDC34の頑健セーヴを要求する<i><a href="1999.html#disintegrate" title="Re/PC/呪文/呪文 (782d)">ディスインテグレイト</a></i>呪文の目標となる。呪文と同様に、攻撃ロールがクリティカル・ヒットすると、目標のセーヴィング・スローの成功段階が一段回悪化する。
+
+</div>
+<br>
+<div>
+　<b>作成要件</b> <i><a href="1999.html#disintegrate" title="Re/PC/呪文/呪文 (782d)">ディスインテグレイト</a></i>の発動1回を提供すること。
+
+</div>
+<h4 id="id_c29117e1" class="entry-h"><a id="terrifying-ammunition" class="anchor-alias"></a>テリファイング・アミュニション <span class="en-name" lang="en">Terrifying Ammunition</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3396" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム6</span></span></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_373ab98b" data-tip="1862#id_373ab98b">消耗品</a><a class="tchip tchip-link" href="1862.html#id_571d093a" data-tip="1862#id_571d093a">感情</a><a class="tchip tchip-link" href="1862.html#id_5b55fad1" data-tip="1862#id_5b55fad1">恐怖</a><a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a><a class="tchip tchip-link" href="1862.html#id_81730f76" data-tip="1862#id_81730f76">精神</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 302ページ</i>
+<br>
+<b>市価</b> 50 gp
+<br>
+<b>矢弾</b> なんでも
+<br>
+<b>起動</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span>（<a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a>）
+</div></div>
+
+<div>
+　この黒と灰色の矢弾には、伝承的な紋章とにやにやとした笑みを浮かべた小さな頭蓋骨が刻まれている。起動した<i>テリファイング・アミュニション</i>がクリーチャーにダメージを与えると、クリーチャーの心は彼ら自身の失敗、悲劇、そして最終的には彼ら自身の死の幻視に満たされる。クリーチャーはDC 20の意志セーヴを試みなければならない。
+
+</div>
+<br>
+<div>
+　<b>大成功</b> クリーチャーはなんの効果も受けない。
+<br>
+　<b>成功</b> クリーチャーは<a href="1922.html#frightened" title="Re/PC/状態 (223d)">恐れ状態</a>1になる。
+<br>
+　<b>失敗</b> クリーチャーは<a href="1922.html#frightened" title="Re/PC/状態 (223d)">恐れ状態</a>1になる。この<a href="1922.html#frightened" title="Re/PC/状態 (223d)">恐れ状態</a>値は、自分の心を落ち着かせるために<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a>特性を持つ1アクションを行うまで1未満に減少させることはできない。
+<br>
+　<b>大失敗</b> 失敗と同様だが、クリーチャーは<a href="1922.html#frightened" title="Re/PC/状態 (223d)">恐れ状態</a>2になる。
+
+</div>
+<h4 id="id_921c967e" class="entry-h"><a id="freezing-ammunition" class="anchor-alias"></a>フリージング・アミュニション <span class="en-name" lang="en">Freezing Ammunition</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3393" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム5</span></span></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_1104dff9" data-tip="1862#id_1104dff9">氷雪</a><a class="tchip tchip-link" href="1862.html#id_373ab98b" data-tip="1862#id_373ab98b">消耗品</a><a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 301ページ</i>
+<br>
+<b>市価</b> 25 gp
+<br>
+<b>矢弾</b> なんでも
+<br>
+<b>起動</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span>（<a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a>）
+</div></div>
+
+<div>
+　この凍えるような矢弾は濃い青色で、触れると冷たい。起動した<i>フリージング・アミュニション</i>が目標に命中した場合、目標はDC 19の頑健セーヴを行わねばならず、失敗すると強烈な冷気によって1ラウンドの間<a href="1922.html#slowed" title="Re/PC/状態 (223d)">減速状態</a>1になる（大失敗の場合は1分間<a href="1922.html#slowed" title="Re/PC/状態 (223d)">減速状態</a>1になる）。
+</div></div>
+
+
+<div class="plugin_include"><h3 id="id_5f1c8a17" class="entry-h"><a id="oil" class="anchor-alias"></a>オイル <span class="en-name" lang="en">Oil</span></h3>
+<table>
+<thead><tr class="atwiki_tr_odd atwiki_tr_1">		<th>レベル</th>
+		<th>アイテム</th>
+		<th>市価</th></tr></thead>
+<tr class="atwiki_tr_even atwiki_tr_2">		<td>1</td>
+		<td><a href="#shielding-salve">シールディング・サーヴ</a></td>
+		<td>4 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_3">		<td>5</td>
+		<td><a href="#oil-of-revelation">オイル・オヴ・レヴェレイション</a></td>
+		<td>25 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_4">		<td>5</td>
+		<td><a href="#tricky-liniment">トリッキー・リニメント</a></td>
+		<td>25 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_5">		<td>8</td>
+		<td><a href="#oil-of-dynamism">オイル・オヴ・ダイナミズム</a></td>
+		<td>85 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_6">		<td>16</td>
+		<td><a href="#oil-of-dynamism">グレーター・オイル・オヴ・ダイナミズム</a></td>
+		<td>1,400 gp</td></tr>
+</table>
+<h4 id="id_a5e41011" class="entry-h"><a id="oil-of-dynamism" class="anchor-alias"></a>オイル・オヴ・ダイナミズム <span class="en-name" lang="en">Oil of Dynamism</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=716" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム8～</span></span></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_373ab98b" data-tip="1862#id_373ab98b">消耗品</a><a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a><a class="tchip tchip-link" href="2038.html#id_5b17b223" title="特性「オイル」の説明へ">オイル</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 303ページ</i>
+<br>
+<b>使用方法</b> 両手で保持；<b>バルク</b> ―
+<br>
+<b>起動</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span>（<a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a>）
+</div></div>
+
+<div>
+　この素晴らしい黄金色のオイルは小さく青い容器に入っている。注意深くこのオイルを物体1つに振り撒くと、その物体は同じ種類のアニメイテッド・オブジェクトになる。例えば、石像に振り撒けばアニメイテッド・スタチューになる。アニメイテッド・オブジェクトのレベルが3を超える場合、オイルは自律させようとするが常に失敗する。
+
+</div>
+<br>
+<div>
+　このアニメイテッド・オブジェクトは<a class="tchip tchip-link" href="1862.html#id_2fcf4b7a" data-tip="1862#id_2fcf4b7a">手下</a>特性を持つ。つまり、使用者が“命令する”を行うことで2アクションを行える。使用者は軌道の一部としてそのターンの“命令する”を行っても良い。物体は動かなくなるまで1分間自律行動し続ける。通常通り、使用者は指揮下に<a class="tchip tchip-link" href="1862.html#id_2fcf4b7a" data-tip="1862#id_2fcf4b7a">手下</a>を最大で4体まで持つことができる。
+
+</div>
+<h5 id="id_c27cdf29" class="entry-h">オイル・オヴ・ダイナミズム <span class="en-name" lang="en">Oil of Dynamism</span><span class="entry-right"><span class="entry-meta">アイテム8</span></span></h5>
+<div>
+<b>出典</b> <i>Player Core 2 303ページ</i>
+<br>
+<b>市価</b> 85 gp
+
+</div>
+<h5 id="id_9a6e0e4b" class="entry-h">グレーター・オイル・オヴ・ダイナミズム <span class="en-name" lang="en">Oil of Dynamism (Greater)</span><span class="entry-right"><span class="entry-meta">アイテム16</span></span></h5>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 303ページ</i>
+<br>
+<b>市価</b> 1,400 gp
+</div></div>
+
+<div>
+　使用者は11レベル以下の物体1つを自律行動させることができる。
+
+</div>
+<h4 id="id_7b3f35eb" class="entry-h"><a id="oil-of-revelation" class="anchor-alias"></a>オイル・オヴ・レヴェレイション <span class="en-name" lang="en">Oil of Revelation</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3399" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム5</span></span></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_373ab98b" data-tip="1862#id_373ab98b">消耗品</a><a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a><a class="tchip tchip-link" href="2038.html#id_5b17b223" title="特性「オイル」の説明へ">オイル</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 303ページ</i>
+<br>
+<b>市価</b> 25 gp
+<br>
+<b>使用方法</b> 両手で保持；<b>バルク</b> 軽
+<br>
+<b>起動</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span>（<a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a>）
+</div></div>
+
+<div>
+　この明るい色のオイルは人間が暗闇の中で戦う助けになるように作ったもので、は小さな宝石のかけらがはまっており、叩いたマッチ棒のような匂いがする。
+
+</div>
+<br>
+<div>
+　このオイルで覆った武器で最初にクリーチャーにダメージを与えると、その傷は1分間光を放つ。クリーチャーが<a href="1922.html#invisible" title="Re/PC/状態 (222d)">不可視状態</a>の場合、光の位置によりそのクリーチャーは光を見ることができないクリーチャーでない限り、<a href="1922.html#unnoticed" title="Re/PC/状態 (222d)">未察知状態</a>ではなく<a href="1922.html#hidden" title="Re/PC/状態 (222d)">隠れた状態</a>になる。光による<a href="1922.html#concealed" title="Re/PC/状態 (222d)">視認困難状態</a>もまた効果を失わせる。オイルに覆われた武器が1時間以内にクリーチャーにダメージを与えない場合、オイルは流れ落ちてその力を失う。
+
+</div>
+<h4 id="id_1a87940b" class="entry-h"><a id="shielding-salve" class="anchor-alias"></a>シールディング・サーヴ <span class="en-name" lang="en">Shielding Salve</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3400" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム1</span></span></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_373ab98b" data-tip="1862#id_373ab98b">消耗品</a><a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a><a class="tchip tchip-link" href="2038.html#id_5b17b223" title="特性「オイル」の説明へ">オイル</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 303ページ</i>
+<br>
+<b>市価</b> 4 gp
+<br>
+<b>使用方法</b> 両手で保持；<b>バルク</b> 軽
+<br>
+<b>起動</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span>（<a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a>）
+</div></div>
+
+<div>
+　この明滅するペーストは<i><a href="1999.html#shield" title="Re/PC/呪文/呪文 (781d)">シールド</a></i>呪文の多くの特性を持つ。使用者がクリーチャー1体あるいは物体1つに塗りつけると、目標は1ラウンドの間ACに＋1の状況ボーナスを得る。このラウンド中に物理的な攻撃あるいは<i><a href="1999.html#force-barrage" title="Re/PC/呪文/呪文 (781d)">フォース・バラージ</a></i>が目標に初めて命中したなら、オイルはその攻撃あるいは呪文から5ダメージを防ぎ、オイルはその後効果を失う。
+
+</div>
+<h4 id="id_9155ceda" class="entry-h"><a id="tricky-liniment" class="anchor-alias"></a>トリッキー・リニメント <span class="en-name" lang="en">Tricky Liniment</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=183" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム5</span></span></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_373ab98b" data-tip="1862#id_373ab98b">消耗品</a><a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a><a class="tchip tchip-link" href="2038.html#id_5b17b223" title="特性「オイル」の説明へ">オイル</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"></div>
+
+<div>
+{
+<br>
+<b>出典</b> <i>Player Core 2 303ページ</i>
+<br>
+<b>市価</b> 25gp
+<br>
+<b></b>{使用方法 両手で保持；<b>バルク</b> 軽
+<br>
+<b>起動</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span>（<a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a>）
+<br>
+}
+<br>
+　この緑色をした持続性のある油脂を鎧に塗布すると、8時間の間非常に滑りやすくなり、着用者は“脱出”あるいは“無理矢理入り込む”における<a href="1877.html#acrobatics" title="Re/PC/技能 (678d)">〈軽業〉</a>判定に＋2のアイテム・ボーナスを得る。
+</div></div>
+
+
+<div class="plugin_include"><h2 id="id_251a4e04" class="entry-h"><a id="potion" class="anchor-alias"></a>ポーション <span class="en-name" lang="en">Potion</span></h2>
+<table>
+<thead><tr class="atwiki_tr_odd atwiki_tr_1">		<th>レベル</th>
+		<th>アイテム</th>
+		<th>市価</th></tr></thead>
+<tr class="atwiki_tr_even atwiki_tr_2">		<td>1</td>
+		<td><a href="#potion-of-emergency-escape">ポーション・オヴ・エマージェンシー・エスケープ</a></td>
+		<td>3 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_3">		<td>1</td>
+		<td><a href="#ration-tonic">レーション・トニック</a></td>
+		<td>3 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_4">		<td>1</td>
+		<td><a href="#potion-of-retaliation">マイナー・ポーション・オヴ・リタリエーション</a></td>
+		<td>4 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_5">		<td>3</td>
+		<td><a href="#potion-of-retaliation">レッサー・ポーション・オヴ・リタリエーション</a></td>
+		<td>12 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_6">		<td>5</td>
+		<td><a href="#potion-of-disguise">レッサー・ポーション・オヴ・ディスガイズ</a><sup>アンコモン</sup></td>
+		<td>30 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_7">		<td>6</td>
+		<td><a href="#potion-of-retaliation">モデレット・ポーション・オヴ・リタリエーション</a></td>
+		<td>50 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_8">		<td>7</td>
+		<td><a href="#ration-tonic">グレーター・レーション・トニック</a></td>
+		<td>55 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_9">		<td>8</td>
+		<td><a href="#potion-of-disguise">モデレット・ポーション・オヴ・ディスガイズ</a><sup>アンコモン</sup></td>
+		<td>100 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_10">		<td>11</td>
+		<td><a href="#potion-of-disguise">グレーター・ポーション・オヴ・ディスガイズ</a><sup>アンコモン</sup></td>
+		<td>300 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_11">		<td>12</td>
+		<td><a href="#potion-of-retaliation">グレーター・ポーション・オヴ・リタリエーション</a></td>
+		<td>400 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_12">		<td>18</td>
+		<td><a href="#potion-of-retaliation">メジャー・ポーション・オヴ・リタリエーション</a></td>
+		<td>5,000 gp</td></tr>
+</table>
+<h3 id="id_8a1859e4" class="entry-h"><a id="potion-of-emergency-escape" class="anchor-alias"></a>ポーション・オヴ・エマージェンシー・エスケープ <span class="en-name" lang="en">Potion of Emergency Escape</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3403" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム1</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_373ab98b" data-tip="1862#id_373ab98b">消耗品</a><a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a><a class="tchip tchip-link" href="2038.html#id_6bc71c82" title="特性「ポーション」の説明へ">ポーション</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 304ページ</i>、<i>GM Core 259ページ</i>
+<br>
+<b>市価</b> 3 gp
+<br>
+<b>使用方法</b> 片手で保持；<b>バルク</b> 軽
+<br>
+<b>起動</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span>（<a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a>）
+</div></div>
+
+<div>
+　<i>ポーション・オヴ・エマージェンシー・エスケープ</i>の封は、ひどい状況でも簡単に開くように作られている。このポーションを飲むと1分間、使用者は自分が気付いている全ての敵対的なクリーチャーに対して<a href="1922.html#fleeing" title="Re/PC/状態 (227d)">逃亡状態</a>になる。使用者が<a href="1922.html#fleeing" title="Re/PC/状態 (227d)">逃亡状態</a>の間、すべての移動速度に対して＋40フィートの状態ボーナスを得る。使用者は即座に“歩行”を1回行う。
+
+</div>
+<h3 id="id_39f7a580" class="entry-h"><a id="potion-of-disguise" class="anchor-alias"></a>ポーション・オヴ・ディスガイズ <span class="en-name" lang="en">Potion of Disguise</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3402" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム5～</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_373ab98b" data-tip="1862#id_373ab98b">消耗品</a><a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a><a class="tchip tchip-link" href="1862.html#id_77810278" data-tip="1862#id_77810278">完全変身</a><a class="tchip tchip-link" href="2038.html#id_6bc71c82" title="特性「ポーション」の説明へ">ポーション</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 304ページ</i>
+<br>
+<b>使用方法</b> 片手で保持；<b>バルク</b> 軽
+<br>
+<b>起動</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> “扱う”
+</div></div>
+
+<div>
+　このポーションを飲むと、使用者は特定の種類のクリーチャーの外観を2d12時間再現する。クリーチャーの種類は、ポーションを作成するときに決定される。たとえば、<i>ポーション・オヴ・エルフ・ディスガイズ</i>や<i>ポーション・オヴ・フロッグ・ディスガイズ</i>などが存在する。このポーションを飲んでも効果の持続時間についてはわからない。GMは秘密裏に持続時間をロールする。
+
+</div>
+<br>
+<div>
+　変装しても特性やデータは変わらず、変装しているクリーチャーの特殊能力も得られない。しかし返送した姿は、どのアイテムを保持・着用できるかに影響する可能性がある。例えば、使用者の新しい姿には、他の指と向きの異なる親指がないかもしれない。このポーションは、最小で小型サイズまで縮小でき、使用者のサイズと同じサイズを維持することもできる。たとえば、中型のクリーチャーが<i>ポーション・オヴ・ファイアー・ジャイアント・ディスガイズ</i>を飲むと、ファイアー・ジャイアントの外見になるが、サイズは中型のままだ。返送先のクリーチャーは「猫科」ではなく「レパード」や「ライオン」、「巨人」ではなく「ファイアー・ジャイアント」や「オーガ」など、特定の種類のものでなければならないが、このポーションで特定のクリーチャーの個体を模倣することはできない。
+
+</div>
+<br>
+<div>
+　このポーションの効果は、<a href="1877.html#deception" title="Re/PC/技能 (683d)">〈ペテン〉</a>の“なりすます”連続行動と同じルールを使用する。見るものは、積極的に“捜す”していない限り、常に使用者が選ばれた種別のクリーチャーだと思い込む。このような知覚判定に対して、使用者は<a href="1877.html#deception" title="Re/PC/技能 (683d)">〈ペテン〉</a>DCに＋4の状態ボーナスを得るとともに、未習得でもレベルを加える。
+
+</div>
+<br>
+<div>
+<b>作成要項</b> 最初の原材料にポーションの使用者が模倣できるクリーチャーの少量の血、髪の毛、肉のいずれかが含まれていなければならない。
+
+</div>
+<h4 id="id_196c0e8b" class="entry-h">レッサー・ポーション・オヴ・ディスガイズ <span class="en-name" lang="en">Potion of Disguise (Lesser)</span><span class="entry-right"><span class="entry-meta">アイテム5</span></span></h4>
+<div>
+<b>出典</b> <i>Player Core 2 304ページ</i>
+<br>
+<b>市価</b> 30 gp
+<br>
+<b>バルク</b> 軽
+
+</div>
+<h4 id="id_0e334abe" class="entry-h">モデレット・ポーション・オヴ・ディスガイズ <span class="en-name" lang="en">Potion of Disguise (Moderate)</span><span class="entry-right"><span class="entry-meta">アイテム8</span></span></h4>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 304ページ</i>
+<br>
+<b>市価</b> 100 gp
+<br>
+<b>バルク</b> 軽
+</div></div>
+
+<div>
+　このポーションは、クリーチャーが使用者より大きい場合にはサイズを大きくすることができ、最大サイズは大型、最小サイズは超小型である。これにより、超小型クリーチャーの場合に間合いが0フィートに減少することを除いて、データは変更しない。
+
+</div>
+<h4 id="id_4d82ffd7" class="entry-h">グレーター・ポーション・オヴ・ディスガイズ <span class="en-name" lang="en">Potion of Disguise (Greater)</span><span class="entry-right"><span class="entry-meta">アイテム11</span></span></h4>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 304ページ</i>
+<br>
+<b>市価</b> 300 gp
+<br>
+<b>バルク</b> 軽
+</div></div>
+
+<div>
+　<i>グレーター・ポーション・オヴ・ディスガイズ</i>を飲む際に、変身したい特定の姿を思い浮かべると、使用者はその姿に変身する。特定の個人に“なりすます”ことを試みることもできるが、依然として<a href="1877.html#deception" title="Re/PC/技能 (683d)">〈ペテン〉</a>をロールする必要がある。
+
+</div>
+<h3 id="id_d69e6530" class="entry-h"><a id="potion-of-retaliation" class="anchor-alias"></a>ポーション・オヴ・リテイリエーション <span class="en-name" lang="en">Potion of Retaliation</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3404" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム1～</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_373ab98b" data-tip="1862#id_373ab98b">消耗品</a><a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a><a class="tchip tchip-link" href="2038.html#id_6bc71c82" title="特性「ポーション」の説明へ">ポーション</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 304ページ</i>
+<br>
+<b>使用方法</b> 片手で保持；<b>バルク</b> 軽
+<br>
+<b>起動</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span>（<a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a>）
+</div></div>
+
+<div>
+　<i>ポーション・オヴ・リテイリエーション</i>は4種類（強酸、氷雪、雷撃、火炎）あり、それぞれが内包するエネルギーを連想される色で僅かに明滅している。<i>ポーション・オヴ・リテイリエーション</i>を飲んだ後1分間、使用者はそのエネルギーに微弱なオーラを放ち、使用者に接触したクリーチャー（使用者に素手攻撃を行った、距離が接触の呪文を使用者に用いたなど）はその種別のダメージを与える。モデレット版、グレーター版、メジャー版は使用者に隣接して近接武器“打撃”を命中させたクリーチャーにもダメージを与える。
+
+</div>
+<h4 id="id_6b95bb06" class="entry-h">マイナー・ポーション・オヴ・リテイリエーション <span class="en-name" lang="en">Potion of Retaliation (Minor)</span><span class="entry-right"><span class="entry-meta">アイテム1</span></span></h4>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 304ページ</i>
+<br>
+<b>市価</b> 4 gp
+<br>
+<b>バルク</b> 軽
+</div></div>
+
+<div>
+　オーラは1のダメージを与える。
+
+</div>
+<h4 id="id_276f6e12" class="entry-h">レッサー・ポーション・オヴ・リテイリエーション <span class="en-name" lang="en">Potion of Retaliation (Lesser)</span><span class="entry-right"><span class="entry-meta">アイテム3</span></span></h4>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 304ページ</i>
+<br>
+<b>市価</b> 12 gp
+<br>
+<b>バルク</b> 軽
+</div></div>
+
+<div>
+　オーラは1d4のダメージを与える。
+
+</div>
+<h4 id="id_2d337af3" class="entry-h">モデレット・ポーション・オヴ・リテイリエーション <span class="en-name" lang="en">Potion of Retaliation (Moderate)</span><span class="entry-right"><span class="entry-meta">アイテム6</span></span></h4>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 304ページ</i>
+<br>
+<b>市価</b> 50 gp
+<br>
+<b>バルク</b> 軽
+</div></div>
+
+<div>
+　オーラは2d4のダメージを与える。
+
+</div>
+<h4 id="id_2237bf87" class="entry-h">グレーター・ポーション・オヴ・リテイリエーション <span class="en-name" lang="en">Potion of Retaliation (Greater)</span><span class="entry-right"><span class="entry-meta">アイテム12</span></span></h4>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 304ページ</i>
+<br>
+<b>市価</b> 400 gp
+<br>
+<b>バルク</b> 軽
+</div></div>
+
+<div>
+　オーラは3d6のダメージを与える。
+
+</div>
+<h4 id="id_64c220d9" class="entry-h">メジャー・ポーション・オヴ・リテイリエーション <span class="en-name" lang="en">Potion of Retaliation (Major)</span><span class="entry-right"><span class="entry-meta">アイテム18</span></span></h4>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 304ページ</i>
+<br>
+<b>市価</b> 5,000 gp
+<br>
+<b>バルク</b> 軽
+</div></div>
+
+<div>
+　オーラは4d8のダメージを与える。
+
+</div>
+<h3 id="id_b5d7d95a" class="entry-h"><a id="ration-tonic" class="anchor-alias"></a>レーション・トニック <span class="en-name" lang="en">Ration Tonic</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3405" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム1～</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_373ab98b" data-tip="1862#id_373ab98b">消耗品</a><a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a><a class="tchip tchip-link" href="2038.html#id_6bc71c82" title="特性「ポーション」の説明へ">ポーション</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 304ページ</i>
+<br>
+<b>使用方法</b> 片手で保持；<b>バルク</b> 軽
+<br>
+<b>起動</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span>（<a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a>）
+</div></div>
+
+<div>
+　この細い瓶には、わずかに果物の匂いがする透明な明るい色の水が入っているように見える。<i>レーション・トニック</i>を飲むと、使用者は1日分の飲食を摂取しただけの栄養を魔法によって与える。このトニックは作成時に指定した美味しい味がわずかにする。
+
+</div>
+<h4 id="id_252d2ec6" class="entry-h">レーション・トニック <span class="en-name" lang="en">Ration Tonic</span><span class="entry-right"><span class="entry-meta">アイテム1</span></span></h4>
+<div>
+<b>出典</b> <i>Player Core 2 304ページ</i>
+<br>
+<b>市価</b> 3 gp
+<br>
+<b>バルク</b> 軽
+
+</div>
+<h4 id="id_b19cd3e8" class="entry-h">グレーター・レーション・トニック <span class="en-name" lang="en">Ration Tonic (Greater)</span><span class="entry-right"><span class="entry-meta">アイテム7</span></span></h4>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 304ページ</i>
+<br>
+<b>市価</b> 3 gp
+<br>
+<b>バルク</b> 軽
+</div></div>
+
+<div>
+　<i>グレーター・レーション・トニック</i>は1日ではなく1週間の飲食を接種しただけの栄養を使用者に与え、1週間にわたって一定の健康的な流れで栄養を配分する。
+</div></div>
+
+
+<div class="plugin_include"><h3 id="id_d64bf204" class="entry-h"><a id="talisman" class="anchor-alias"></a>魔除け <span class="en-name" lang="en">Talisman</span></h3>
+<table>
+<thead><tr class="atwiki_tr_odd atwiki_tr_1">		<th>レベル</th>
+		<th>アイテム</th>
+		<th>市価</th></tr></thead>
+<tr class="atwiki_tr_even atwiki_tr_2">		<td>2</td>
+		<td><a href="#hunter-s-bane">ハンターズ・ベイン</a></td>
+		<td>6 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_3">		<td>8</td>
+		<td><a href="#jade-bauble">ジェイド・ボーブル</a></td>
+		<td>100 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_4">		<td>12</td>
+		<td><a href="#balisse-feather">バリセ・フェザー</a></td>
+		<td>400 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_5">		<td>12</td>
+		<td><a href="#iron-equalizer">アイアン・イクェイザー</a></td>
+		<td>400 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_6">		<td>14</td>
+		<td><a href="#iron-cudgel">アイアン・カジェル</a></td>
+		<td>900 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_7">		<td>16</td>
+		<td><a href="#flame-navette">フレイム・ナヴェット</a></td>
+		<td>1,800 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_8">		<td>16</td>
+		<td><a href="#balisse-feather">グレーター・バリセ・フェザー</a></td>
+		<td>2,000 gp</td></tr>
+</table>
+<h4 id="id_0c494bcb" class="entry-h"><a id="iron-equalizer" class="anchor-alias"></a>アイアン・イクェイザー <span class="en-name" lang="en">Iron Equalizer</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3410" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム12</span></span></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_373ab98b" data-tip="1862#id_373ab98b">消耗品</a><a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a><a class="tchip tchip-link" href="2038.html#id_7fc63dec" data-tip="2038#id_7fc63dec">魔除け</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 305ページ</i>
+<br>
+<b>市価</b> 400gp
+<br>
+<b>使用方法</b> 武器に貼付；<b>バルク</b> ―
+<br>
+<b>起動</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span>（<a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a>）
+</div></div>
+
+<div>
+　これは小さな鉄の帯で、重さが変化し、装着した武器のバランスを均等にする。これを起動すると、<a href="1957.html#certain-strike" title="Re/PC/クラス/ファイター (263d)">《確実打》</a>のファイター特技を使用する。<a class="tchip tchip-link" href="1862.html#id_ca2ee969" data-tip="1862#id_ca2ee969">連携</a>特性を含む、通常の条件を満たしている必要がある。
+
+</div>
+<br>
+<div>
+　使用者が<a href="1957.html#certain-strike" title="Re/PC/クラス/ファイター (263d)">《確実打》</a>を有している場合、失敗時の効果が改善し、武器の通常ダメージを与える。
+
+</div>
+<h4 id="id_c0a7250f" class="entry-h"><a id="iron-cudgel" class="anchor-alias"></a>アイアン・カジェル <span class="en-name" lang="en">Iron Cudgel</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3409" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム14</span></span></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_373ab98b" data-tip="1862#id_373ab98b">消耗品</a><a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a><a class="tchip tchip-link" href="2038.html#id_7fc63dec" data-tip="2038#id_7fc63dec">魔除け</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 305ページ</i>
+<br>
+<b>市価</b> 900gp
+<br>
+<b>使用方法</b> 武器に貼付；<b>バルク</b> ―
+<br>
+<b>起動</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span>（<a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a>）
+</div></div>
+
+<div>
+　この棍棒のミニチュアは鉄の鎖で武器に貼付される。この棍棒を起動すると、ファイター特技の<a href="1957.html#brutal-finish" title="Re/PC/クラス/ファイター (263d)">《終わりの猛打》</a>を使用する。<a class="tchip tchip-link" href="1862.html#id_ca2ee969" data-tip="1862#id_ca2ee969">連携</a>の特性を含む、通常の条件を満たしている必要がある。
+
+</div>
+<br>
+<div>
+　使用者が<a href="1957.html#brutal-finish" title="Re/PC/クラス/ファイター (263d)">《終わりの猛打》</a>特技を有している場合、成功または失敗において、武器ダメージ・ダイスを2つ追加する。
+
+</div>
+<h4 id="id_df5de9d2" class="entry-h"><a id="jade-bauble" class="anchor-alias"></a>ジェイド・ボーブル <span class="en-name" lang="en">Jade Bauble</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3411" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム8</span></span></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_373ab98b" data-tip="1862#id_373ab98b">消耗品</a><span class="tchip">心術</span><a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a><a class="tchip tchip-link" href="1862.html#id_81730f76" data-tip="1862#id_81730f76">精神</a><a class="tchip tchip-link" href="2038.html#id_7fc63dec" data-tip="2038#id_7fc63dec">魔除け</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 305ページ</i>
+<br>
+<b>市価</b> 100gp
+<br>
+<b>使用方法</b> 近接武器に貼付；<b>バルク</b> ―
+<br>
+<b>起動</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span>（<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a>）
+</div></div>
+
+<div>
+　この翡翠の破片は通常、決闘者、あるいは複数の腕を持つクリーチャーの形に彫られている。
+<br>
+　このお守りを起動すると、魔法の力で敵の注意を引きつける。次のターンの開始時まで、この魔除けを付けた武器の間合い内にいる敵は<a href="1922.html#off-guard" title="Re/PC/状態 (225d)">立ちすくみ状態</a>となる。
+
+</div>
+<h4 id="id_2b7fad8a" class="entry-h"><a id="balisse-feather" class="anchor-alias"></a>バリセ・フェザー <span class="en-name" lang="en">Balisse Feather</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3406" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム12～</span></span></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_373ab98b" data-tip="1862#id_373ab98b">消耗品</a><a class="tchip tchip-link" href="1862.html#id_d711c931" data-tip="1862#id_d711c931">聖</a><a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a><a class="tchip tchip-link" href="2038.html#id_7fc63dec" data-tip="2038#id_7fc63dec">魔除け</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 305ページ</i>
+<br>
+<b>使用方法</b> 武器に貼付
+<br>
+<b>起動</b> <span class="pf-act" role="img" title="フリーアクション" aria-label="フリーアクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M516 0L1024 509L509 1024L0 518Z M297 387L406 496L297 605L188 496Z M875 501L516 142L392 266L637 512L386 763L499 876Z"/></svg><span class="pf-act-txt">◇</span></span>（<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a>）；<b>トリガー</b> <a class="tchip tchip-link" href="1862.html#id_ef98d906" data-tip="1862#id_ef98d906">邪</a>特性を持つクリーチャーか、過去1分以内に味方か無辜の民か戦闘に参加していないものを傷つけたことを使用者が知っているクリーチャーに使用者が貼付した武器でダメージを与える。
+</div></div>
+
+<div>
+　この長く炎のように赤い羽根は、取り付けた武器からいぶされているように見える。この羽根を起動すると、使用者がダメージを与えたクリーチャーは清浄なる炎で焼かれる。クリーチャーはDC29の意志セーヴを行わねばならず、失敗するとACとセーヴィング・スローに－2のペナルティを受け、抵抗を5だけ減少させる。これらの効果は使用者の次のターンの終了時まで持続する。このアイテムは<a class="tchip tchip-link" href="1862.html#id_d711c931" data-tip="1862#id_d711c931">聖</a>特性を持つクリーチャーには何の効果もない。
+
+</div>
+<h5 id="id_caf8f3b8" class="entry-h">バリセ・フェザー <span class="en-name" lang="en">Balisse Feather</span><span class="entry-right"><span class="entry-meta">アイテム12</span></span></h5>
+<div>
+<b>出典</b> <i>Player Core 2 305ページ</i>
+<br>
+<b>市価</b> 400 gp
+
+</div>
+<h5 id="id_19ad9cbe" class="entry-h">グレーター・バリセ・フェザー <span class="en-name" lang="en">Balisse Feather (Greater)</span><span class="entry-right"><span class="entry-meta">アイテム16</span></span></h5>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 305ページ</i>
+<br>
+<b>市価</b> 2,000 gp
+</div></div>
+
+<div>
+　DCは35、クリーチャーの抵抗を10だけ減少させる。
+
+</div>
+<h4 id="id_33dce66b" class="entry-h"><a id="hunter-s-bane" class="anchor-alias"></a>ハンターズ・ベイン <span class="en-name" lang="en">Hunter&#x27;s Bane</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3408" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム2</span></span></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_373ab98b" data-tip="1862#id_373ab98b">消耗品</a><a class="tchip tchip-link" href="1862.html#id_cadb15e1" data-tip="1862#id_cadb15e1">探知</a><a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a><a class="tchip tchip-link" href="2038.html#id_7fc63dec" data-tip="2038#id_7fc63dec">魔除け</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 305ページ</i>
+<br>
+<b>市価</b> 6 gp
+<br>
+<b>使用方法</b> 鎧に貼付；<b>バルク</b> ―
+<br>
+<b>起動</b> <span class="pf-act" role="img" title="フリーアクション" aria-label="フリーアクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M516 0L1024 509L509 1024L0 518Z M297 387L406 496L297 605L188 496Z M875 501L516 142L392 266L637 512L386 763L499 876Z"/></svg><span class="pf-act-txt">◇</span></span>（<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a>）；<b>トリガー</b> <a href="1922.html#hidden" title="Re/PC/状態 (236d)">隠れた状態</a>あるいは<a href="1922.html#undetected" title="Re/PC/状態 (236d)">未探知状態</a>の敵が使用者に攻撃を命中させる；<b>使用条件</b> <a href="1877.html#survival" title="Re/PC/技能 (692d)">〈生存〉</a>の修得であること。
+</div></div>
+
+<div>
+　この魔除けは乾燥した藁を織り込んだ輪だ。<i>ハンターズ・ベイン</i>を起動すると、攻撃者の正確な位置を感知する。クリーチャーが使用者に対して<a href="1922.html#hidden" title="Re/PC/状態 (225d)">隠れた状態</a>なら、使用者に対して<a href="1922.html#observed" title="Re/PC/状態 (225d)">可視状態</a>になる。クリーチャーが使用者に対して<a href="1922.html#undetected" title="Re/PC/状態 (225d)">未探知状態</a>なら、使用者に対して<a href="1922.html#hidden" title="Re/PC/状態 (225d)">隠れた状態</a>になる。攻撃者が鉛の後ろにいる場合、<i>ハンターズ・ベイン</i>はなんの効果もない。
+
+</div>
+<h4 id="id_5445f4f5" class="entry-h"><a id="flame-navette" class="anchor-alias"></a>フレイム・ナヴェット <span class="en-name" lang="en">Flame Navette</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3407" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム16</span></span></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_373ab98b" data-tip="1862#id_373ab98b">消耗品</a><a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a><a class="tchip tchip-link" href="2038.html#id_7fc63dec" data-tip="2038#id_7fc63dec">魔除け</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 305ページ</i>
+<br>
+<b>市価</b> 1,800gp
+<br>
+<b>使用方法</b> 鎧に貼付；<b>バルク</b> ―
+<br>
+<b>起動</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span>（<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a>）
+</div></div>
+
+<div>
+　このブロンザイト（古銅輝石）は、両端が尖った楕円形の形をしている。中心には炎が彫られており、伝統的に心臓の上に着用される。<i>フレイム・ナヴェット</i>は1日につき1つだけ起動できる。<i>フレイム・ナヴェット</i>を起動すると、使用者はファイター・クラス特技<a href="1957.html#determination" title="Re/PC/クラス/ファイター (263d)">《不退転》</a>の効果を得られる。この無効化ランクは8で無効化修正は＋22。
+
+</div>
+<br>
+<div>
+　使用者が既に<a href="1957.html#determination" title="Re/PC/クラス/ファイター (263d)">《不退転》</a>特技を有している場合、自分の修正値が良ければそれを使ってもよい。
+</div></div>
+
+
+<div class="plugin_include"><h3 id="id_b82f092f" class="entry-h"><a id="other-consumables" class="anchor-alias"></a>その他の消耗品 <span class="en-name" lang="en">Other Consumables</span></h3>
+<table>
+<thead><tr class="atwiki_tr_odd atwiki_tr_1">		<th>レベル</th>
+		<th>アイテム</th>
+		<th>市価</th></tr></thead>
+<tr class="atwiki_tr_even atwiki_tr_2">		<td>7</td>
+		<td><a href="#candle-of-revealing">キャンドル・オヴ・リヴィリング</a></td>
+		<td>60 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_3">		<td>8</td>
+		<td><a href="#dust-of-corpse-animation">ダスト・オヴ・コープス・アニメイション</a><sup>アンコモン</sup></td>
+		<td>100 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_4">		<td>12</td>
+		<td><a href="#incense-of-distilled-death">インセンス・オヴ・ディスティルド・デス</a></td>
+		<td>350 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_5">		<td>13</td>
+		<td><a href="#taper-of-sanctification">テイパー・オヴ・サンクティフィケーション</a><sup>アンコモン</sup></td>
+		<td>600 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_6">		<td>16</td>
+		<td><a href="#dust-of-corpse-animation">グレーター・ダスト・オヴ・コープス・アニメイション</a><sup>アンコモン</sup></td>
+		<td>1,500 gp</td></tr>
+</table>
+<h4 id="id_d32fbda6" class="entry-h"><a id="incense-of-distilled-death" class="anchor-alias"></a>インセンス・オヴ・ディスティルド・デス <span class="en-name" lang="en">Incense of Distilled Death</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3414" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム12</span></span></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_373ab98b" data-tip="1862#id_373ab98b">消耗品</a><a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a><a class="tchip tchip-link" href="1862.html#id_6d37d758" data-tip="1862#id_6d37d758">虚無</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 306ページ</i>
+<br>
+<b>市価</b> 350 gp
+<br>
+<b>使用方法</b> 片手で保持；<b>バルク</b> ―
+<br>
+<b>起動</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span>（<a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a>）
+</div></div>
+
+<div>
+　この黒い香は新鮮な土と灰の匂いがする。使用者が火をつけてこの香を起動すると、10フィート放射の範囲に虚無エネルギーを持つ油っぽい煙が満ちる。<a class="tchip tchip-link" href="1862.html#id_05581b90" data-tip="1862#id_05581b90">アンデッド</a>クリーチャーは、この範囲内で高速治癒4を得る。この治癒は虚無エネルギーによるものなので、生きているクリーチャーにはこの治癒の効果はない。火をつけると、香は1分経過するまで燃え続け、その間火を消すことはできない。
+
+</div>
+<h4 id="id_d7932e74" class="entry-h"><a id="candle-of-revealing" class="anchor-alias"></a>キャンドル・オヴ・リヴィリング <span class="en-name" lang="en">Candle of Revealing</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3412" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム7</span></span></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_373ab98b" data-tip="1862#id_373ab98b">消耗品</a><a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 306ページ</i>
+<br>
+<b>市価</b> 60 gp
+<br>
+<b>使用方法</b> 片手で保持；<b>バルク</b> ―
+<br>
+<b>起動</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span>（<a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a>）
+</div></div>
+
+<div>
+　火を灯すと、この黒いろうそくの不気味な青い炎が<a href="1922.html#invisible" title="Re/PC/状態 (223d)">不可視状態</a>のクリーチャーの存在を明らかにする。この火のついたろうそくの半径10フィート以内では、クリーチャーは<a href="1922.html#invisible" title="Re/PC/状態 (223d)">不可視状態</a>の利益を得られない。その体には輪郭が表れ、完全な<a href="1922.html#invisible" title="Re/PC/状態 (223d)">不可視状態</a>ではなく、<a href="1922.html#hidden" title="Re/PC/状態 (223d)">隠れた状態</a>になる。火がつくと、このろうそくは1分間燃え続け、その後効果は終了する。消火すると、再点灯することはできない。
+
+</div>
+<h4 id="id_25e5bcfc" class="entry-h"><a id="dust-of-corpse-animation" class="anchor-alias"></a>ダスト・オヴ・コープス・アニメイション <span class="en-name" lang="en">Dust of Corpse Animation</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3413" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム8～</span></span></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_373ab98b" data-tip="1862#id_373ab98b">消耗品</a><a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 306ページ</i>
+<br>
+<b>使用方法</b> 両手で保持
+<br>
+<b>起動</b> <span class="pf-act" role="img" title="2アクション" aria-label="2アクション"><svg viewBox="0 0 1600 1024" aria-hidden="true" focusable="false"><path d="M183 329L366 512L183 695L0 512ZM1018 512L507 1L261 248L525 512L261 776L507 1023ZM1600 504L1152 56L935 272L1167 504L935 736L1152 953Z"/></svg><span class="pf-act-txt">◆◆</span></span>（<a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a>）
+</div></div>
+
+<div>
+　この黒いポーチには細かい骨粉に見えるものが入っている。この粉をした井上に特別な様式で振りかけると、その死体は<a class="tchip tchip-link" href="1862.html#id_05581b90" data-tip="1862#id_05581b90">アンデッド</a>クリーチャーに変わる。作成されるアンデッドの種別は死体の状態に従って、スケルトンあるいはゾンビになる。アンデッドのレベルが4以上なら、粉は死体を自律行動させるのに失敗する。死体は使用者が作成したいアンデッドに対して適切なサイズと種別でなければならない。例えば、スケルタル・ホースを自律行動させたいならホースの骨に粉を撒かなければならない。適切なレベルに複数のアンデッドがいる場合（中型の人型生物の骨におけるスケルタル・ガードとスケルタル・チャンピオンなど）、使用者が選択する。
+
+</div>
+<br>
+<div>
+　自律行動するアンデッドは<a class="tchip tchip-link" href="1862.html#id_2fcf4b7a" data-tip="1862#id_2fcf4b7a">手下</a>特性を持ち、使用者が“命令する”ことで2アクションを行える。使用者は起動の一部として現在のターンの“命令する”を行っても良い。この<a class="tchip tchip-link" href="1862.html#id_05581b90" data-tip="1862#id_05581b90">アンデッド</a>クリーチャーは死体へと戻るまでに1分間自律行動し続ける。通常通り、使用者は自分の制御下に<a class="tchip tchip-link" href="1862.html#id_2fcf4b7a" data-tip="1862#id_2fcf4b7a">手下</a>を最大で4体まで持つことができる。
+
+</div>
+<h5 id="id_84756e04" class="entry-h">ダスト・オヴ・コープス・アニメイション <span class="en-name" lang="en">Dust of Corpse Animation</span><span class="entry-right"><span class="entry-meta">アイテム8</span></span></h5>
+<div>
+<b>出典</b> <i>Player Core 2 306ページ</i>
+<br>
+<b>市価</b> 100 gp
+
+</div>
+<h5 id="id_195afbde" class="entry-h">グレーター・ダスト・オヴ・コープス・アニメイション <span class="en-name" lang="en">Dust of Corpse Animation (Greater)</span><span class="entry-right"><span class="entry-meta">アイテム16</span></span></h5>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 306ページ</i>
+<br>
+<b>市価</b> 1,500 gp
+</div></div>
+
+<div>
+　使用者は11レベル以下のアンデッドを自律行動させることができる。
+
+</div>
+<h4 id="id_503520b9" class="entry-h"><a id="taper-of-sanctification" class="anchor-alias"></a>テイパー・オヴ・サンクティフィケーション <span class="en-name" lang="en">Taper of Sanctification</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3415" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム13</span></span></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_373ab98b" data-tip="1862#id_373ab98b">消耗品</a><a class="tchip tchip-link" href="1862.html#id_45c0dea0" data-tip="1862#id_45c0dea0">信仰</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 306ページ</i>
+<br>
+<b>市価</b> 600 gp
+<br>
+<b>使用方法</b> 片手で保持；<b>バルク</b> ―
+<br>
+<b>起動</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span>（<a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a>）
+</div></div>
+
+<br>
+<div>
+　この細い金色のろうそくには、特定の神格の宗教印が表面に飾られており、その神の信仰の図像に囲まれている。<i>テイパー・オヴ・サンクティフィケーション</i>は、<a class="tchip tchip-link" href="1862.html#id_d711c931" data-tip="1862#id_d711c931">聖</a>あるいは<a class="tchip tchip-link" href="1862.html#id_ef98d906" data-tip="1862#id_ef98d906">邪</a>に傾倒していなければならず、対応する特性を持つ神に捧げられなければならない。このアイテムは対応する特性を持つ。神格の傾倒に両方の選択肢が記載されている場合、作成者は作成時にどちらかを選択しなければならない。
+
+</div>
+<br>
+<div>
+　一度火をつけると、このろうそくは1時間燃え続け、消すことはできない。同意するクリーチャーが火のついたこのろうそくから10フィート以内で神格への祈りに1時間を全て費やすと、そのクリーチャーの“打撃”は、次にそのクリーチャーが日毎の準備を行うまで、<a class="tchip tchip-link" href="1862.html#id_d711c931" data-tip="1862#id_d711c931">聖</a>あるいは<a class="tchip tchip-link" href="1862.html#id_ef98d906" data-tip="1862#id_ef98d906">邪</a>（このろうそくに対応するもの）の特性を得る。この間、クリーチャーはその神格の不義の制約を受ける。もしこのクリーチャーが不義を侵すと、<i>テイパー・オヴ・サンクティフィケーション</i>の利益を失う。<a class="tchip tchip-link" href="1862.html#id_d711c931" data-tip="1862#id_d711c931">聖</a>のクリーチャーは<a class="tchip tchip-link" href="1862.html#id_ef98d906" data-tip="1862#id_ef98d906">邪</a>の<i>テイパー・オヴ・サンクティフィケーション</i>から利益を得られない。また、<a class="tchip tchip-link" href="1862.html#id_ef98d906" data-tip="1862#id_ef98d906">邪</a>のクリーチャーは<a class="tchip tchip-link" href="1862.html#id_d711c931" data-tip="1862#id_d711c931">聖</a>の<i>テイパー・オヴ・サンクティフィケーション</i>から利益を得られない。
+</div></div>
+
+                                
+                            </div></main>
+<footer class="site-footer">p2rdj オフライン版／<a href="../license.html">出典・ライセンス</a>／データ取得日: 2026-12-18／版: p2rdj-offline-2026-12-18</footer>
+</div></div><button id="toc-tab" type="button" aria-expanded="false" aria-controls="outline-panel">TOC</button><nav class="outline-panel" id="outline-panel" aria-label="ページ内見出し"><div class="outline-head"><span class="outline-title">Re/PC2/装備品/魔法の消耗品</span><button id="outline-close" type="button" aria-label="ページ内見出しを閉じる">×</button></div><ul><li class="lvl2"><a href="#id_7637f3c9">消耗品</a></li><li class="lvl3"><a href="#id_6eacab0a">魔法の矢弾（Magical Ammunition）</a></li><li class="lvl4"><a href="#id_6e5fbd6b">アントラー・アロー（Antler Arrow）</a></li><li class="lvl4"><a href="#id_ae858dd4">ヴァイパー・アロー（Viper Arrow）</a></li><li class="lvl4"><a href="#id_51562197">コローシヴ・アミュニション（Corrosive Ammunition）</a></li><li class="lvl4"><a href="#id_5875db9a">ストーム・アロー（Storm Arrow）</a></li><li class="lvl4"><a href="#id_dc2430bc">スランバー・アロー（Antler Arrow）</a></li><li class="lvl4"><a href="#id_47f1787c">ディスインテグレイション・ボルト（Disintegration Bolt）</a></li><li class="lvl4"><a href="#id_c29117e1">テリファイング・アミュニション（Terrifying Ammunition）</a></li><li class="lvl4"><a href="#id_921c967e">フリージング・アミュニション（Freezing Ammunition）</a></li><li class="lvl3"><a href="#id_5f1c8a17">オイル（Oil）</a></li><li class="lvl4"><a href="#id_a5e41011">オイル・オヴ・ダイナミズム（Oil of Dynamism）</a></li><li class="lvl5"><a href="#id_c27cdf29">オイル・オヴ・ダイナミズム（Oil of Dynamism）</a></li><li class="lvl5"><a href="#id_9a6e0e4b">グレーター・オイル・オヴ・ダイナミズム（Oil of Dynamism (Greater)）</a></li><li class="lvl4"><a href="#id_7b3f35eb">オイル・オヴ・レヴェレイション（Oil of Revelation）</a></li><li class="lvl4"><a href="#id_1a87940b">シールディング・サーヴ（Shielding Salve）</a></li><li class="lvl4"><a href="#id_9155ceda">トリッキー・リニメント（Tricky Liniment）</a></li><li class="lvl2"><a href="#id_251a4e04">ポーション（Potion）</a></li><li class="lvl3"><a href="#id_8a1859e4">ポーション・オヴ・エマージェンシー・エスケープ（Potion of Emergency Escape）</a></li><li class="lvl3"><a href="#id_39f7a580">ポーション・オヴ・ディスガイズ（Potion of Disguise）</a></li><li class="lvl4"><a href="#id_196c0e8b">レッサー・ポーション・オヴ・ディスガイズ（Potion of Disguise (Lesser)）</a></li><li class="lvl4"><a href="#id_0e334abe">モデレット・ポーション・オヴ・ディスガイズ（Potion of Disguise (Moderate)）</a></li><li class="lvl4"><a href="#id_4d82ffd7">グレーター・ポーション・オヴ・ディスガイズ（Potion of Disguise (Greater)）</a></li><li class="lvl3"><a href="#id_d69e6530">ポーション・オヴ・リテイリエーション（Potion of Retaliation）</a></li><li class="lvl4"><a href="#id_6b95bb06">マイナー・ポーション・オヴ・リテイリエーション（Potion of Retaliation (Minor)）</a></li><li class="lvl4"><a href="#id_276f6e12">レッサー・ポーション・オヴ・リテイリエーション（Potion of Retaliation (Lesser)）</a></li><li class="lvl4"><a href="#id_2d337af3">モデレット・ポーション・オヴ・リテイリエーション（Potion of Retaliation (Moderate)）</a></li><li class="lvl4"><a href="#id_2237bf87">グレーター・ポーション・オヴ・リテイリエーション（Potion of Retaliation (Greater)）</a></li><li class="lvl4"><a href="#id_64c220d9">メジャー・ポーション・オヴ・リテイリエーション（Potion of Retaliation (Major)）</a></li><li class="lvl3"><a href="#id_b5d7d95a">レーション・トニック（Ration Tonic）</a></li><li class="lvl4"><a href="#id_252d2ec6">レーション・トニック（Ration Tonic）</a></li><li class="lvl4"><a href="#id_b19cd3e8">グレーター・レーション・トニック（Ration Tonic (Greater)）</a></li><li class="lvl3"><a href="#id_d64bf204">魔除け（Talisman）</a></li><li class="lvl4"><a href="#id_0c494bcb">アイアン・イクェイザー（Iron Equalizer）</a></li><li class="lvl4"><a href="#id_c0a7250f">アイアン・カジェル（Iron Cudgel）</a></li><li class="lvl4"><a href="#id_df5de9d2">ジェイド・ボーブル（Jade Bauble）</a></li><li class="lvl4"><a href="#id_2b7fad8a">バリセ・フェザー（Balisse Feather）</a></li><li class="lvl5"><a href="#id_caf8f3b8">バリセ・フェザー（Balisse Feather）</a></li><li class="lvl5"><a href="#id_19ad9cbe">グレーター・バリセ・フェザー（Balisse Feather (Greater)）</a></li><li class="lvl4"><a href="#id_33dce66b">ハンターズ・ベイン（Hunter&#x27;s Bane）</a></li><li class="lvl4"><a href="#id_5445f4f5">フレイム・ナヴェット（Flame Navette）</a></li><li class="lvl3"><a href="#id_b82f092f">その他の消耗品（Other Consumables）</a></li><li class="lvl4"><a href="#id_d32fbda6">インセンス・オヴ・ディスティルド・デス（Incense of Distilled Death）</a></li><li class="lvl4"><a href="#id_d7932e74">キャンドル・オヴ・リヴィリング（Candle of Revealing）</a></li><li class="lvl4"><a href="#id_25e5bcfc">ダスト・オヴ・コープス・アニメイション（Dust of Corpse Animation）</a></li><li class="lvl5"><a href="#id_84756e04">ダスト・オヴ・コープス・アニメイション（Dust of Corpse Animation）</a></li><li class="lvl5"><a href="#id_195afbde">グレーター・ダスト・オヴ・コープス・アニメイション（Dust of Corpse Animation (Greater)）</a></li><li class="lvl4"><a href="#id_503520b9">テイパー・オヴ・サンクティフィケーション（Taper of Sanctification）</a></li></ul></nav></body></html>

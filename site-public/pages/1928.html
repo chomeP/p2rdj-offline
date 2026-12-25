@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re/PC/ゲームの進行/ダメージ・ロール</title><link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/custom.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate icon" type="image/png" href="../assets/favicon.png">
+<script>window.P2RDJ_BASE="../";</script>
+<script src="../assets/common.js"></script>
+<script src="../assets/toc.js"></script></head><body>
+<header class="utility-bar"><a class="util-home" href="../index.html">p2rdj オフライン版</a>
+<nav><a href="../splash-index.html">見出し検索</a><a href="../search.html">全文検索</a>
+<a href="../subject-index.html">目的別索引</a><a href="../glossary.html">対訳表</a><a href="../index.html">総目次</a>
+<a href="../license.html">出典・ライセンス</a></nav>
+<span class="util-actions"><button id="toc-toggle" type="button">目次を開く</button>
+<button id="theme" type="button">明暗</button></span></header>
+<div class="layout">
+<aside class="sidebar"><form class="side-search" id="side-search-form" role="search"><input id="side-q" type="search" placeholder="見出し検索" autocomplete="off" aria-label="見出し検索"><div class="side-q-list" id="side-q-list"></div></form><div class="side-tabs"><a href="../search.html">全文検索</a><a href="../subject-index.html">目的別索引</a></div><p class="sidebar-title">目次</p><div id="toc-tree"><noscript><p class="muted">目次ツリーの表示にはJavaScriptが必要です。<a href="../index.html">総目次</a>をご覧ください。</p></noscript></div></aside>
+<div class="content"><nav class="breadcrumbs" aria-label="パンくず"><a href="../index.html">p2rdj オフライン版</a> — <a href="../index.html#toc-Re-PC">Player Core</a> › <a href="../pages/1923.html">ゲームの進行</a> § <span aria-current="page">ダメージ・ロール</span></nav><main><h1>Re/PC/ゲームの進行/ダメージ・ロール</h1><p class="meta">出典: <a class="external" href="https://w.atwiki.jp/p2rdj/pages/1928.html">https://w.atwiki.jp/p2rdj/pages/1928.html</a> ／ 更新: 2026年04月24日 02:47</p><div class="atwiki-contents" id="wikibody">
+                                <h2 id="id_6977c4cd" class="entry-h"><a id="damage-rolls" class="anchor-alias"></a>ダメージ・ロール <span class="en-name" lang="en">Damage Rolls</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2301" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 406ページ</i>
+<br>
+　“打撃”、呪文、障害、その他の数多の危険は、クリーチャーを殺し物体を破壊できるダメージを与える。
+
+</div>
+<br>
+<div>
+　ダメージはクリーチャーのヒット・ポイント（HP）を1対1の割合で減少させる（つまり、6のダメージを受けたクリーチャーは6点のヒット・ポイントを失う）。この詳細なルールは410ページの「ヒット・ポイント、治療、瀕死」の項に記載されている。
+
+</div>
+<br>
+<div>
+　ダメージは固定値で与えられることもあるが、ほとんどの場合はダメージ・ロールを行って与えるダメージ量を決定することになる。ダメージ・ロールは通常、使用した武器や素手攻撃、あるいは発動した呪文によって決められた種類のダイスを決められた数だけ使用し、さらに様々な修正値やボーナス、ペナルティによって修正される。判定と同様に、ダメージ・ロール（特に近接武器によるダメージ・ロール）は多くの修正値、ペナルティ、ボーナスによって修正される。詳細は後述するが、ダメージ・ロールを行う際には以下の手順を踏む。
+
+</div>
+<br>
+<ul><li> 武器、素手攻撃、または呪文毎に示された<b>ダメージ・ダイスをロール</b>し、その結果に適用される修正値、ボーナス、ペナルティを適用する。</li>
+<li> <b>ダメージ種別</b>を決定する。</li>
+<li> そのダメージに対する目標の<b>完全耐性</b>、<b>弱点</b>、<b>抵抗</b>を適用する。</li>
+<li> ダメージが残っている場合、目標の<b>ヒット・ポイントをその値だけ減少させる</b>。</li></ul>
+<h3 id="id_1d508d30" class="entry-h"><a id="step-1-roll-damage-dice" class="anchor-alias"></a>手順1：ダメージ・ダイスをロールする <span class="en-name" lang="en">Step 1: Roll the Damage Dice</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2302" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 406ページ</i>
+<br>
+　武器や素手攻撃、呪文、時には魔法のアイテムによって、ダメージのためにロールするダイスの種類と数が決定される。例えば、君が通常のロングソードを使用している場合、1d8をロールする。また、君が3ランクの<i><a href="1999.html#fireball" title="Re/PC/呪文/呪文 (783d)">ファイアーボール</a></i>呪文を発動する場合、6d6をロールする。特に武器を使用した場合、ダメージに修正値、ボーナス、ペナルティを適用することもある。
+
+</div>
+<br>
+<div>
+　近接武器と素手攻撃のダメージ・ロールには、通常【筋力】修正値を加える。
+
+</div>
+<br>
+
+<div class="center_plugin"><div>
+<b>近接ダメージ・ロール＝武器または素手攻撃のダメージ・ダイス＋【筋力】修正値＋ボーナス＋ペナルティ</b>
+</div></div>
+
+<br>
+<div>
+　<b>遠隔</b>武器のダメージ・ロールには通常、能力修正値を加算しない。しかし<a class="tchip tchip-link" href="1862.html#id_a9d0de5f" data-tip="1862#id_a9d0de5f">投擲</a>武器によるダメージ・ロールには【筋力】修正値を、<a class="tchip tchip-link" href="1862.html#id_92439201" data-tip="1862#id_92439201">推力</a>特性を持つ遠隔武器によるダメージ・ロールには【筋力】修正値の半分を加える。
+
+</div>
+<br>
+
+<div class="center_plugin"><div>
+<b>遠隔ダメージ・ロール＝武器のダメージ・ダイス</b>（投擲武器なら＋【筋力】修正値、<a class="tchip tchip-link" href="1862.html#id_92439201" data-tip="1862#id_92439201">推力</a>武器なら【筋力】修正値の半分）<b>＋ボーナス＋ペナルティ</b>
+</div></div>
+
+<br>
+<div>
+　<b>呪文</b>、<b>錬金術爆弾</b>、同種のアイテムによるダメージ・ロールには、特別な記述がない限り能力修正値を加算しない。
+
+</div>
+<br>
+
+<div class="center_plugin"><div>
+<b>呪文</b>（あるいは同種の効果の）<b>ダメージ・ロール＝効果のダメージ・ダイス＋ボーナス＋ペナルティ</b>
+</div></div>
+
+<br>
+<div>
+　判定と同様、状況ボーナス、状態ボーナス、アイテム・ボーナスがダメージ・ロールに加算されることもある。同じ種別のボーナスを複数持つ場合、その種別の中で最も高いボーナスのみを加算する。また、状況ペナルティ、状態ペナルティ、アイテム・ペナルティ、無名ペナルティがダメージ・ロールに適用されることもある。特定の種別のペナルティのうち最も高いペナルティのみを適用するが、無名ペナルティは全て適用する。
+
+</div>
+<br>
+<div>
+　攻撃にペナルティを適用した結果、ダメージが0以下になる場合でも、依然として1のダメージを与える。以下のような特別な配慮が必要となる場合もある。
+
+</div>
+<h4 id="id_e325d2d0" class="entry-h"><a id="adding-damage-dice" class="anchor-alias"></a>ダメージ・ダイスの追加 <span class="en-name" lang="en">Adding Damage Dice</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2303" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 406ページ</i>
+<br>
+　武器にはそれぞれ、ダメージ・ロールに使用するダメージ・ダイスが記載されている。標準的な武器はダメージにダイス1つ分を与えるが、魔法の<i>ストライキング・ルーン</i>、特別なアクションや呪文はロールするダイス数を増加できる。これらの追加ダイスは武器安で攻撃の通常のダメージ・ダイスと同じダイス・サイズを用いる。
+
+</div>
+<h4 id="id_368bbff3" class="entry-h"><a id="counting-damage-dice" class="anchor-alias"></a>ダメージ・ダイスの数え方 <span class="en-name" lang="en">Counting Damage Dice</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2304" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 406ページ</i>
+<br>
+　武器のダメージ・ダイス数に基づく効果は武器のダメージ・ダイス＋<i>ストライキング・ルーン</i>による追加ダイスのみを含める。能力、クリティカル開眼効果、性質ルーン、武器特性等による追加ダイスは数えない。
+
+</div>
+<h4 id="id_81b746da" class="entry-h"><a id="increasing-die-size" class="anchor-alias"></a>ダイス・サイズの増加 <span class="en-name" lang="en">Counting Damage Dice</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2304" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 406ページ</i>
+<br>
+　効果が君の武器ダメージ・ダイスのサイズを増加させる時、君は通常の武器ダメージ・ダイスを使用する代わりに、以下のように一つ大きいダイスを用いる（もし君がd4を使用しているならd6を使用する、というように）。君が既にd12を使用している場合、サイズは既に最大だ。君はダメージ・ダイスのサイズを同時に2つ以上増加させることはできない。
+
+</div>
+<br>
+
+<div class="center_plugin"><div>
+<b>1d4 » 1d6 » 1d8 » 1d10 » 1d12</b>
+</div></div>
+
+<h4 id="id_e67b41ff" class="entry-h"><a id="persistent-damage" class="anchor-alias"></a>持続ダメージ <span class="en-name" lang="en">Persistent Damage</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2306" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 406ページ</i>
+<br>
+　持続ダメージとは、当初の効果を繰り返してダメージが継続する状態のことだ。通常のダメージ同様、攻撃ロールやセーヴィング・スローの結果に基づいて、持続ダメージも2倍になったり半減されたりする。通常のダメージとは異なり、持続ダメージを受けてもすぐにはダメージを受けない。代わりに自身のターン終了時に指定されたダメージを受け、その後、DC15の平目判定で持続ダメージから回復しようと試みる。持続ダメージに関する詳細なルールは445ページの付録「<a href="1922.html" title="Re/PC/状態 (224d)">状態</a>」を参照すること。
+
+</div>
+<h4 id="id_34feabb4" class="entry-h"><a id="doubling-and-halving-damage" class="anchor-alias"></a>ダメージの倍増と半減 <span class="en-name" lang="en">Doubling and Halving Damage</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2307" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 406ページ</i>
+<br>
+　例えば、“打撃”の結果がクリティカル・ヒットだった場合や呪文に対する基本反応セーヴに成功した場合など、ダメージ量を半分または2倍にする必要があるときがある。このような場合、通常の修正値、ボーナス、ペナルティを全て適用して通常通りダメージ・ロールを行う。その後、その合計を2倍または半分にする（端数切り捨て、ただし1ダメージを半分にしても最低1ダメージは残る）。
+
+</div>
+<br>
+<div>
+　2倍にする際、GMは合計全体を2倍にする代わりに、ダイスを2回ロールして修正値、ボーナス、ペナルティを2倍にすることを許可することもある。これは通常、低レベル時における単体の目標に対する攻撃や呪文で、ロールすべきダメージ・ダイスの数が少ない場合に最も効果的だ。<i>フレイミング・ルーン</i>が彫刻された武器による持続［<a class="xref trait-ref" href="1862.html#id_cb78fc7d" data-tip="1862#id_cb78fc7d">火炎</a>］ダメージや<a class="tchip tchip-link" href="1862.html#id_8619c3d4" data-tip="1862#id_8619c3d4">深手</a>武器特性による追加ダメージ・ダイスのように、クリティカル・ヒット時に常に得られる利益は2倍にならない。
+
+</div>
+<h3 id="id_5d336b08" class="entry-h"><a id="step-2-damage-type" class="anchor-alias"></a>手順2：ダメージ種別 <span class="en-name" lang="en">Step 2: Damage Type</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2308" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 406ページ</i>
+<br>
+　ダメージ量を算出したら、次はダメージ種別を決定する。ダメージには多くの種別があり、特定の種別が異なる方法で適用されることもある。クラブによる叩き付けは［殴打］ダメージを与え、スピアによる突き刺しは［刺突］ダメージを与える。<i><a href="1999.html#lightning-bolt" title="Re/PC/呪文/呪文 (783d)">ライトニング・ボルト</a></i>呪文により放たれた電撃は［<a class="xref trait-ref" href="1862.html#id_9946d572" data-tip="1862#id_9946d572">雷撃</a>］ダメージを与える。クリーチャーの急所に命中した場合や、目標が何らかの理由で脆弱になっている場合により多くのダメージを与える、［<a class="xref trait-ref" href="1959.html#id_f18efd9c" data-tip="1959#id_f18efd9c">精密</a>］ダメージを適用する場合もある。ダメージ種別は409ページに詳細が記載されている。
+
+</div>
+<h3 id="id_1a5776f1" class="entry-h"><a id="step-3-apply-immunities-weaknesses-and-resistances" class="anchor-alias"></a>手順3：完全耐性、弱点、抵抗を適用する <span class="en-name" lang="en">Step 3: Apply Immunities, Weaknesses, and Resistances</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2309" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 406ページ</i>
+<br>
+　特定のダメージや効果に対する防御力を完全耐性または抵抗と呼び、脆弱性を弱点と呼ぶ。最初に完全耐性を、次に弱点を、そして3番目に抵抗を適用する。408ページを参照のこと。
+
+</div>
+<h3 id="id_e9c89ce7" class="entry-h"><a id="step-4-reduce-hit-points" class="anchor-alias"></a>手順4：ヒット・ポイントを減少させる <span class="en-name" lang="en">Step 4: Reduce Hit Points</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2310" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 406ページ</i>
+<br>
+　残ったダメージは1対1の割合で目標のヒット・ポイントを減少させる。ヒット・ポイントについての詳細は410ページの「ヒット・ポイント、治療、瀕死」の項を参照すること。
+
+</div>
+<h4 id="id_8a3d24f0" class="entry-h"><a id="nonlethal-attacks" class="anchor-alias"></a>非致傷攻撃 <span class="en-name" lang="en">Nonlethal Attacks</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2311" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 406ページ</i>
+<br>
+　君は誰かを殺す代わりにノックアウトさせるために非致傷攻撃を行うことができる（「ノックアウトと瀕死」を参照）。<a class="tchip tchip-link" href="1862.html#id_d894342a" data-tip="1862#id_d894342a">非致傷</a>特性を持つ武器（拳を含む）は自動的にこれを行う。<a class="tchip tchip-link" href="1862.html#id_d894342a" data-tip="1862#id_d894342a">非致傷</a>特性を持たない武器を使用して非致傷攻撃を行う場合、攻撃ロールに－2の状況ペナルティを受ける。また、<a class="tchip tchip-link" href="1862.html#id_d894342a" data-tip="1862#id_d894342a">非致傷</a>特性を持つ武器を使用して致傷攻撃を行う場合にもこのペナルティを受ける。<a class="tchip tchip-link" href="1862.html#id_d894342a" data-tip="1862#id_d894342a">非致傷</a>特性を持つ呪文やその他の効果はクリーチャーのヒット・ポイントを0にした際に、殺すのではなくノックアウトさせる。
+</div>
+                                
+                            </div></main>
+<footer class="site-footer">p2rdj オフライン版／<a href="../license.html">出典・ライセンス</a>／データ取得日: 2026-12-18／版: p2rdj-offline-2026-12-18</footer>
+</div></div><button id="toc-tab" type="button" aria-expanded="false" aria-controls="outline-panel">TOC</button><nav class="outline-panel" id="outline-panel" aria-label="ページ内見出し"><div class="outline-head"><span class="outline-title">Re/PC/ゲームの進行/ダメージ・ロール</span><button id="outline-close" type="button" aria-label="ページ内見出しを閉じる">×</button></div><ul><li class="lvl2"><a href="#id_6977c4cd">ダメージ・ロール（Damage Rolls）</a></li><li class="lvl3"><a href="#id_1d508d30">手順1：ダメージ・ダイスをロールする（Step 1: Roll the Damage Dice）</a></li><li class="lvl4"><a href="#id_e325d2d0">ダメージ・ダイスの追加（Adding Damage Dice）</a></li><li class="lvl4"><a href="#id_368bbff3">ダメージ・ダイスの数え方（Counting Damage Dice）</a></li><li class="lvl4"><a href="#id_81b746da">ダイス・サイズの増加（Counting Damage Dice）</a></li><li class="lvl4"><a href="#id_e67b41ff">持続ダメージ（Persistent Damage）</a></li><li class="lvl4"><a href="#id_34feabb4">ダメージの倍増と半減（Doubling and Halving Damage）</a></li><li class="lvl3"><a href="#id_5d336b08">手順2：ダメージ種別（Step 2: Damage Type）</a></li><li class="lvl3"><a href="#id_1a5776f1">手順3：完全耐性、弱点、抵抗を適用する（Step 3: Apply Immunities, Weaknesses, and Resistances）</a></li><li class="lvl3"><a href="#id_e9c89ce7">手順4：ヒット・ポイントを減少させる（Step 4: Reduce Hit Points）</a></li><li class="lvl4"><a href="#id_8a3d24f0">非致傷攻撃（Nonlethal Attacks）</a></li></ul></nav></body></html>

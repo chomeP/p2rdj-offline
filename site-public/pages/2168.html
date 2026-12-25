@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re/PC2/装備品/ワンド</title><link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/custom.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate icon" type="image/png" href="../assets/favicon.png">
+<script>window.P2RDJ_BASE="../";</script>
+<script src="../assets/common.js"></script>
+<script src="../assets/toc.js"></script></head><body>
+<header class="utility-bar"><a class="util-home" href="../index.html">p2rdj オフライン版</a>
+<nav><a href="../splash-index.html">見出し検索</a><a href="../search.html">全文検索</a>
+<a href="../subject-index.html">目的別索引</a><a href="../glossary.html">対訳表</a><a href="../index.html">総目次</a>
+<a href="../license.html">出典・ライセンス</a></nav>
+<span class="util-actions"><button id="toc-toggle" type="button">目次を開く</button>
+<button id="theme" type="button">明暗</button></span></header>
+<div class="layout">
+<aside class="sidebar"><form class="side-search" id="side-search-form" role="search"><input id="side-q" type="search" placeholder="見出し検索" autocomplete="off" aria-label="見出し検索"><div class="side-q-list" id="side-q-list"></div></form><div class="side-tabs"><a href="../search.html">全文検索</a><a href="../subject-index.html">目的別索引</a></div><p class="sidebar-title">目次</p><div id="toc-tree"><noscript><p class="muted">目次ツリーの表示にはJavaScriptが必要です。<a href="../index.html">総目次</a>をご覧ください。</p></noscript></div></aside>
+<div class="content"><nav class="breadcrumbs" aria-label="パンくず"><a href="../index.html">p2rdj オフライン版</a> — <a href="../index.html#toc-Re-PC2">Player Core 2</a> › <a href="../index.html#toc-Re-PC2-装備品">装備品</a> § <span aria-current="page">ワンド</span></nav><main><h1>Re/PC2/装備品/ワンド</h1><p class="meta">出典: <a class="external" href="https://w.atwiki.jp/p2rdj/pages/2168.html">https://w.atwiki.jp/p2rdj/pages/2168.html</a> ／ 更新: 2025年04月13日 17:07</p><div class="atwiki-contents" id="wikibody">
+                                <h2 id="id_bd08da75" class="entry-h">ワンド <span class="en-name" lang="en">Wands</span></h2>
+<table>
+<thead><tr class="atwiki_tr_odd atwiki_tr_1">		<th>レベル</th>
+		<th>アイテム</th>
+		<th>市価</th></tr></thead>
+<tr class="atwiki_tr_even atwiki_tr_2">		<td>6</td>
+		<td><a href="#wand-of-hopeless-night">ワンド・オヴ・ホープレス・ナイト（2ランク呪文）</a></td>
+		<td>250 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_3">		<td>7</td>
+		<td><a href="#wand-of-the-spider">ワンド・オヴ・ザ・スパイダー（2ランク呪文）</a></td>
+		<td>360 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_4">		<td>8</td>
+		<td><a href="#wand-of-crackling-lightning">ワンド・オヴ・クラックリング・ライトニング（3ランク呪文）</a></td>
+		<td>500 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_5">		<td>8</td>
+		<td><a href="#wand-of-smoldering-fireballs">ワンド・オヴ・スモルダリング・ファイアーボールズ（3ランク呪文）</a></td>
+		<td>500 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_6">		<td>9</td>
+		<td><a href="#wand-of-overflowing-life">ワンド・オヴ・オーヴァーフローイング・ライフ（3ランク呪文）</a></td>
+		<td>700 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_7">		<td>10</td>
+		<td><a href="#wand-of-crackling-lightning">ワンド・オヴ・クラックリング・ライトニング（4ランク呪文）</a></td>
+		<td>1,000 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_8">		<td>10</td>
+		<td><a href="#wand-of-hopeless-night">ワンド・オヴ・ホープレス・ナイト（4ランク呪文）</a></td>
+		<td>1,000 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_9">		<td>11</td>
+		<td><a href="#wand-of-overflowing-life">ワンド・オヴ・オーヴァーフローイング・ライフ（4ランク呪文）</a></td>
+		<td>1,400 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_10">		<td>11</td>
+		<td><a href="#wand-of-the-spider">ワンド・オヴ・ザ・スパイダー（4ランク呪文）</a></td>
+		<td>1,400 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_11">		<td>12</td>
+		<td><a href="#wand-of-smoldering-fireballs">ワンド・オヴ・スモルダリング・ファイアーボールズ（5ランク呪文）</a></td>
+		<td>2,000 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_12">		<td>13</td>
+		<td><a href="#wand-of-overflowing-life">ワンド・オヴ・オーヴァーフローイング・ライフ（5ランク呪文）</a></td>
+		<td>3,000 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_13">		<td>14</td>
+		<td><a href="#wand-of-crackling-lightning">ワンド・オヴ・クラックリング・ライトニング（6ランク呪文）</a></td>
+		<td>4,500 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_14">		<td>14</td>
+		<td><a href="#wand-of-the-snowfields">ワンド・オヴ・ザ・スノウフィールズ（5ランク呪文）</a></td>
+		<td>4,500 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_15">		<td>15</td>
+		<td><a href="#wand-of-overflowing-life">ワンド・オヴ・オーヴァーフローイング・ライフ（6ランク呪文）</a></td>
+		<td>6,500 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_16">		<td>16</td>
+		<td><a href="#wand-of-smoldering-fireballs">ワンド・オヴ・スモルダリング・ファイアーボールズ（7ランク呪文）</a></td>
+		<td>10,000 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_17">		<td>16</td>
+		<td><a href="#wand-of-slaughter">ワンド・オヴ・スローター（7ランク呪文）</a></td>
+		<td>10,000 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_18">		<td>17</td>
+		<td><a href="#wand-of-overflowing-life">ワンド・オヴ・オーヴァーフローイング・ライフ（7ランク呪文）</a></td>
+		<td>15,000 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_19">		<td>18</td>
+		<td><a href="#wand-of-crackling-lightning">ワンド・オヴ・クラックリング・ライトニング（8ランク呪文）</a></td>
+		<td>24,000 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_20">		<td>18</td>
+		<td><a href="#wand-of-the-snowfields">ワンド・オヴ・ザ・スノウフィールズ（7ランク呪文）</a></td>
+		<td>24,000 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_21">		<td>18</td>
+		<td><a href="#wand-of-slaughter">ワンド・オヴ・スローター（8ランク呪文）</a></td>
+		<td>24,000 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_22">		<td>19</td>
+		<td><a href="#wand-of-overflowing-life">ワンド・オヴ・オーヴァーフローイング・ライフ（8ランク呪文）</a></td>
+		<td>40,000 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_23">		<td>20</td>
+		<td><a href="#wand-of-smoldering-fireballs">ワンド・オヴ・スモルダリング・ファイアーボールズ（9ランク呪文）</a></td>
+		<td>70,000 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_24">		<td>20</td>
+		<td><a href="#wand-of-slaughter">ワンド・オヴ・スローター（9ランク呪文）</a></td>
+		<td>70,000 gp</td></tr>
+</table>
+<h3 id="id_41cf6e0e" class="entry-h"><a id="wand-of-overflowing-life" class="anchor-alias"></a>ワンド・オヴ・オーヴァーフローイング・ライフ <span class="en-name" lang="en">Wand of Overflowing Life</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3426" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム9～</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_67766018" data-tip="1862#id_67766018">治癒</a><a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a><span class="tchip">正のエネルギー</span><a class="tchip tchip-link" href="1862.html#id_013906e1" data-tip="1862#id_013906e1">ワンド</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 309ページ</i>
+<br>
+<b>使用方法</b> 片手で保持；<b>バルク</b> 軽
+</div></div>
+
+<div>
+　こちらのアラバスター（雪花石膏）製のワンドの先端には透明な水晶がついている。
+
+</div>
+<br>
+<div>
+　<b>起動</b> “呪文発動”；<b>頻度</b> 1日1回、加えて超過チャージ；<b>効果</b> 使用者は指定されたランクで<i><a href="1999.html#heal" title="Re/PC/呪文/呪文 (792d)">ヒール</a></i>を発動する。この呪文を発動した後、次の使用者のターンの開始時に、過剰な癒しの魔法がこのワンドから湧き出て、同じ呪文ランクで1アクション版の<i><a href="1999.html#heal" title="Re/PC/呪文/呪文 (792d)">ヒール</a></i>を使用者に発動したかのように治癒する。同じターンに複数回<i><a href="1999.html#heal" title="Re/PC/呪文/呪文 (792d)">ヒール</a></i>呪文を<i>ワンド・オヴ・オーヴァーフローイング・ライフ</i>から発動しても、この利益を受けるのは一度だけ。
+
+</div>
+<br>
+<div>
+　<b>作成要項</b> 適切なランクの<i><a href="1999.html#heal" title="Re/PC/呪文/呪文 (792d)">ヒール</a></i>の発動を1回提供することこと。
+
+</div>
+<h4 id="id_68bd3e72" class="entry-h">ワンド・オヴ・オーヴァーフローイング・ライフ（3ランク呪文） <span class="en-name" lang="en">Wand of Overflowing Life (3rd-Rank Spell)</span><span class="entry-right"><span class="entry-meta">アイテム9</span></span></h4>
+<div>
+<b>出典</b> <i>Player Core 2 309ページ</i>
+<br>
+<b>市価</b> 700 gp
+<br>
+<b>バルク</b> 軽
+
+</div>
+<h4 id="id_ba541b21" class="entry-h">ワンド・オヴ・オーヴァーフローイング・ライフ（4ランク呪文） <span class="en-name" lang="en">Wand of Overflowing Life (4th-Rank Spell)</span><span class="entry-right"><span class="entry-meta">アイテム11</span></span></h4>
+<div>
+<b>出典</b> <i>Player Core 2 309ページ</i>
+<br>
+<b>市価</b> 1,400 gp
+<br>
+<b>バルク</b> 軽
+
+</div>
+<h4 id="id_c922e20f" class="entry-h">ワンド・オヴ・オーヴァーフローイング・ライフ（5ランク呪文） <span class="en-name" lang="en">Wand of Overflowing Life (5th-Rank Spell)</span><span class="entry-right"><span class="entry-meta">アイテム13</span></span></h4>
+<div>
+<b>出典</b> <i>Player Core 2 309ページ</i>
+<br>
+<b>市価</b> 3,000 gp
+<br>
+<b>バルク</b> 軽
+
+</div>
+<h4 id="id_77fb623c" class="entry-h">ワンド・オヴ・オーヴァーフローイング・ライフ（6ランク呪文） <span class="en-name" lang="en">Wand of Overflowing Life (6th-Rank Spell)</span><span class="entry-right"><span class="entry-meta">アイテム15</span></span></h4>
+<div>
+<b>出典</b> <i>Player Core 2 309ページ</i>
+<br>
+<b>市価</b> 6,500 gp
+<br>
+<b>バルク</b> 軽
+
+</div>
+<h4 id="id_58881e9a" class="entry-h">ワンド・オヴ・オーヴァーフローイング・ライフ（7ランク呪文） <span class="en-name" lang="en">Wand of Overflowing Life (7th-Rank Spell)</span><span class="entry-right"><span class="entry-meta">アイテム17</span></span></h4>
+<div>
+<b>出典</b> <i>Player Core 2 309ページ</i>
+<br>
+<b>市価</b> 15,000 gp
+<br>
+<b>バルク</b> 軽
+
+</div>
+<h4 id="id_b9c7f818" class="entry-h">ワンド・オヴ・オーヴァーフローイング・ライフ（8ランク呪文） <span class="en-name" lang="en">Wand of Overflowing Life (8th-Rank Spell)</span><span class="entry-right"><span class="entry-meta">アイテム19</span></span></h4>
+<div>
+<b>出典</b> <i>Player Core 2 309ページ</i>
+<br>
+<b>市価</b> 40,000 gp
+<br>
+<b>バルク</b> 軽
+
+</div>
+<h3 id="id_a8cb52cb" class="entry-h"><a id="wand-of-crackling-lightning" class="anchor-alias"></a>ワンド・オヴ・クラックリング・ライトニング <span class="en-name" lang="en">Wand of Crackling Lightning</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3424" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム8～</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_9946d572" data-tip="1862#id_9946d572">雷撃</a><a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a><a class="tchip tchip-link" href="1862.html#id_013906e1" data-tip="1862#id_013906e1">ワンド</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 309ページ</i>
+<br>
+<b>使用方法</b> 片手で保持；<b>バルク</b> 軽
+</div></div>
+
+<div>
+　このワンドは2枚の銅板を陶器製の中央部で作られている。
+
+</div>
+<br>
+<div>
+　<b>起動</b> “呪文発動”；<b>頻度</b> 1日1回、加えて超過チャージ；<b>効果</b> 使用者は<i><a href="1999.html#lightning-bolt" title="Re/PC/呪文/呪文 (792d)">ライトニング・ボルト</a></i>を発動する。呪文の範囲は2倍になり（平行に隣接させた120フィートの直線状2本）、セーヴに失敗したクリーチャーは1ラウンドの間<a href="1922.html#off-guard" title="Re/PC/状態 (232d)">立ちすくみ状態</a>になる。
+
+</div>
+<br>
+<div>
+　<b>作成要項</b> 適切なランクの<i><a href="1999.html#lightning-bolt" title="Re/PC/呪文/呪文 (792d)">ライトニング・ボルト</a></i>の発動を1回提供すること。
+
+</div>
+<h4 id="id_b417b31c" class="entry-h">ワンド・オヴ・クラックリング・ライトニング（3ランク呪文） <span class="en-name" lang="en">Wand of Crackling Lightning (3rd-Rank Spell)</span><span class="entry-right"><span class="entry-meta">アイテム8</span></span></h4>
+<div>
+<b>出典</b> <i>Player Core 2 309ページ</i>
+<br>
+<b>市価</b> 500 gp
+<br>
+<b>バルク</b> 軽
+
+</div>
+<h4 id="id_3e95449c" class="entry-h">ワンド・オヴ・クラックリング・ライトニング（4ランク呪文） <span class="en-name" lang="en">Wand of Crackling Lightning (4th-Rank Spell)</span><span class="entry-right"><span class="entry-meta">アイテム10</span></span></h4>
+<div>
+<b>出典</b> <i>Player Core 2 309ページ</i>
+<br>
+<b>市価</b> 1,000 gp
+<br>
+<b>バルク</b> 軽
+
+</div>
+<h4 id="id_d6ad9e6a" class="entry-h">ワンド・オヴ・クラックリング・ライトニング（6ランク呪文） <span class="en-name" lang="en">Wand of Crackling Lightning (6th-Rank Spell)</span><span class="entry-right"><span class="entry-meta">アイテム14</span></span></h4>
+<div>
+<b>出典</b> <i>Player Core 2 309ページ</i>
+<br>
+<b>市価</b> 4,500 gp
+<br>
+<b>バルク</b> 軽
+
+</div>
+<h4 id="id_9d7371b0" class="entry-h">ワンド・オヴ・クラックリング・ライトニング（8ランク呪文） <span class="en-name" lang="en">Wand of Crackling Lightning (8th-Rank Spell)</span><span class="entry-right"><span class="entry-meta">アイテム18</span></span></h4>
+<div>
+<b>出典</b> <i>Player Core 2 309ページ</i>
+<br>
+<b>市価</b> 24,000 gp
+<br>
+<b>バルク</b> 軽
+
+</div>
+<h3 id="id_c4039426" class="entry-h"><a id="wand-of-the-spider" class="anchor-alias"></a>ワンド・オヴ・ザ・スパイダー <span class="en-name" lang="en">Wand of the Spider</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3430" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム7～</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a><a class="tchip tchip-link" href="1862.html#id_ea94640a" data-tip="1862#id_ea94640a">毒</a><a class="tchip tchip-link" href="1862.html#id_013906e1" data-tip="1862#id_013906e1">ワンド</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 309ページ</i>
+<br>
+<b>使用方法</b> 片手で保持；<b>バルク</b> 軽
+</div></div>
+
+<div>
+　このワンドの柄はねじれた蜘蛛の脚である。
+
+</div>
+<br>
+<div>
+　<b>起動</b> “呪文発動”；<b>頻度</b> 1日1回、加えて超過チャージ；<b>効果</b> 使用者は<i><a href="1999.html#web" title="Re/PC/呪文/呪文 (792d)">ウェブ</a></i>を発動するが、蜘蛛の糸は毒を帯びている。<a href="1877.html#athletics" title="Re/PC/技能 (688d)">〈運動〉</a>判定や反応セーヴで蜘蛛の糸を取り除けなかったクリーチャーは、1d6の［<a class="xref trait-ref" href="1862.html#id_ea94640a" data-tip="1862#id_ea94640a">毒</a>］ダメージを受ける。
+
+</div>
+<br>
+<div>
+　<b>作成要項</b> 適切なランクの<i><a href="1999.html#web" title="Re/PC/呪文/呪文 (792d)">ウェブ</a></i>の発動を1回提供すること。
+
+</div>
+<h4 id="id_8bf61aaa" class="entry-h">ワンド・オヴ・ザ・スパイダー（2ランク呪文） <span class="en-name" lang="en">Wand of the Spider (2nd-Rank Spell)</span><span class="entry-right"><span class="entry-meta">アイテム7</span></span></h4>
+<div>
+<b>出典</b> <i>Player Core 2 309ページ</i>
+<br>
+<b>市価</b> 360 gp
+<br>
+<b>バルク</b> 軽
+
+</div>
+<h4 id="id_d7a97465" class="entry-h">ワンド・オヴ・ザ・スパイダー（4ランク呪文） <span class="en-name" lang="en">Wand of the Spider (4th-Rank Spell)</span><span class="entry-right"><span class="entry-meta">アイテム11</span></span></h4>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 309ページ</i>
+<br>
+<b>市価</b> 1,400 gp
+<br>
+<b>バルク</b> 軽
+</div></div>
+
+<div>
+　糸は2d6の［<a class="xref trait-ref" href="1862.html#id_ea94640a" data-tip="1862#id_ea94640a">毒</a>］ダメージと1d6の持続［<a class="xref trait-ref" href="1862.html#id_ea94640a" data-tip="1862#id_ea94640a">毒</a>］ダメージを与える。
+
+</div>
+<h3 id="id_6fe2cd46" class="entry-h"><a id="wand-of-the-snowfields" class="anchor-alias"></a>ワンド・オヴ・ザ・スノウフィールズ <span class="en-name" lang="en">Wand of the Snowfields</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3429" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム14～</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_1104dff9" data-tip="1862#id_1104dff9">氷雪</a><a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a><a class="tchip tchip-link" href="1862.html#id_013906e1" data-tip="1862#id_013906e1">ワンド</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 309ページ</i>
+<br>
+<b>使用方法</b> 片手で保持；<b>バルク</b> 軽
+</div></div>
+
+<div>
+　この杖は細長いアイスブルー色のガラス製だ。
+
+</div>
+<br>
+<div>
+　<b>起動</b> “呪文発動”；<b>頻度</b> 1日1回、加えて超過チャージ；<b>効果</b> 使用者は<i><a href="1999.html#howling-blizzard" title="Re/PC/呪文/呪文 (792d)">ハウリング・ブリザード</a></i>を発動する。雪は効果範囲内にとどまり、1分の間移動困難地形になる。
+
+</div>
+<br>
+<div>
+　<b>作成要項</b> 適切なランクの<i><a href="1999.html#howling-blizzard" title="Re/PC/呪文/呪文 (792d)">ハウリング・ブリザード</a></i>の発動を1回提供すること。
+
+</div>
+<h4 id="id_2652d9a4" class="entry-h">ワンド・オヴ・ザ・スノウフィールズ（5ランク呪文） <span class="en-name" lang="en">Wand of the Snowfields (5th-Rank Spell)</span><span class="entry-right"><span class="entry-meta">アイテム14</span></span></h4>
+<div>
+<b>出典</b> <i>Player Core 2 309ページ</i>
+<br>
+<b>市価</b> 4,500 gp
+<br>
+<b>バルク</b> 軽
+
+</div>
+<h4 id="id_dd72d73d" class="entry-h">ワンド・オヴ・ザ・スノウフィールズ（7ランク呪文） <span class="en-name" lang="en">Wand of the Snowfields (7th-Rank Spell)</span><span class="entry-right"><span class="entry-meta">アイテム18</span></span></h4>
+<div>
+<b>出典</b> <i>Player Core 2 309ページ</i>
+<br>
+<b>市価</b> 24,000 gp
+<br>
+<b>バルク</b> 軽
+
+</div>
+<h3 id="id_f5cf19ed" class="entry-h"><a id="wand-of-smoldering-fireballs" class="anchor-alias"></a>ワンド・オヴ・スモルダリング・ファイアーボールズ <span class="en-name" lang="en">Wand of Smoldering Fireballs</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3428" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム8～</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_cb78fc7d" data-tip="1862#id_cb78fc7d">火炎</a><a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a><a class="tchip tchip-link" href="1862.html#id_013906e1" data-tip="1862#id_013906e1">ワンド</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 309ページ</i>
+<br>
+<b>使用方法</b> 片手で保持；<b>バルク</b> 軽
+</div></div>
+
+<div>
+　この黒く激しく燃えた棒は、かすかに硝石の臭いがする。
+
+</div>
+<hr>
+<div>
+<b>起動</b> （“呪文発動”）；<b>頻度</b> 1日1回、加えて超過チャージ；<b>効果</b> 使用者は<i><a href="1999.html#fireball" title="Re/PC/呪文/呪文 (792d)">ファイアーボール</a></i>を対応したレベルで発動する。セーヴに失敗したクリーチャーはそれぞれ、持続［<a class="xref trait-ref" href="1862.html#id_cb78fc7d" data-tip="1862#id_cb78fc7d">火炎</a>］ダメージを受ける。
+
+</div>
+<br>
+<div>
+　<b>作成要件</b> 対応するレベルで<i><a href="1999.html#fireball" title="Re/PC/呪文/呪文 (792d)">ファイアーボール</a></i>の発動を1回提供すること。
+
+</div>
+<h4 id="id_c7f0e334" class="entry-h">ワンド・オヴ・スモルダリング・ファイアーボールズ（3ランク呪文） <span class="en-name" lang="en">Wand of Smoldering Fireballs (3rd-Rank Spell)</span><span class="entry-right"><span class="entry-meta">アイテム8</span></span></h4>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 309ページ</i>
+<br>
+<b>市価</b> 500 gp
+<br>
+<b>バルク</b> 軽
+</div></div>
+
+<div>
+　持続ダメージは1d6。
+
+</div>
+<h4 id="id_ebb9ce9e" class="entry-h">ワンド・オヴ・スモルダリング・ファイアーボールズ（5ランク呪文） <span class="en-name" lang="en">Wand of Smoldering Fireballs (5th-Rank Spell)</span><span class="entry-right"><span class="entry-meta">アイテム12</span></span></h4>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 309ページ</i>
+<br>
+<b>市価</b> 2,000 gp
+<br>
+<b>バルク</b> 軽
+</div></div>
+
+<div>
+　持続ダメージは2d6。
+
+</div>
+<h4 id="id_c838342e" class="entry-h">ワンド・オヴ・スモルダリング・ファイアーボールズ（7ランク呪文） <span class="en-name" lang="en">Wand of Smoldering Fireballs (7th-Rank Spell)</span><span class="entry-right"><span class="entry-meta">アイテム16</span></span></h4>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 309ページ</i>
+<br>
+<b>市価</b> 10,000 gp
+<br>
+<b>バルク</b> 軽
+</div></div>
+
+<div>
+　持続ダメージは3d6。
+
+</div>
+<h4 id="id_95188412" class="entry-h">ワンド・オヴ・スモルダリング・ファイアーボールズ（9ランク呪文） <span class="en-name" lang="en">Wand of Smoldering Fireballs (9th-Rank Spell)</span><span class="entry-right"><span class="entry-meta">アイテム20</span></span></h4>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 309ページ</i>
+<br>
+<b>市価</b> 70,000 gp
+<br>
+<b>バルク</b> 軽
+</div></div>
+
+<div>
+　持続ダメージは4d6。
+
+</div>
+<h3 id="id_49d0d553" class="entry-h"><a id="wand-of-slaughter" class="anchor-alias"></a>ワンド・オヴ・スローター <span class="en-name" lang="en">Wand of Slaughter</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3427" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム16～</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a><a class="tchip tchip-link" href="1862.html#id_6d37d758" data-tip="1862#id_6d37d758">虚無</a><a class="tchip tchip-link" href="1862.html#id_013906e1" data-tip="1862#id_013906e1">ワンド</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 309ページ</i>
+<br>
+<b>使用方法</b> 片手で保持；<b>バルク</b> 軽
+</div></div>
+
+<div>
+　この磨かれた黒い杖の先端には緑色の宝石がはめられており、それを覗き込んだものは皆、笑みを浮かべた頭蓋骨の鏡像を目にする。
+
+</div>
+<br>
+<div>
+　<b>起動</b> “呪文発動”；<b>頻度</b> 1日1回、加えて超過チャージ；<b>効果</b> 術者は指定されたランクの<i><a href="1999.html#execute" title="Re/PC/呪文/呪文 (792d)">エグゼキュート</a></i>を発動する。呪文が生きている目標を殺すと、死体は20フィート放射に恐ろしいエネルギーを放出し、呪文ランクの2倍に等しい［<a class="xref trait-ref" href="1862.html#id_6d37d758" data-tip="1862#id_6d37d758">虚無</a>］ダメージを与える。
+
+</div>
+<br>
+<div>
+　<b>作成要項</b> 適切なランクの<i><a href="1999.html#execute" title="Re/PC/呪文/呪文 (792d)">エグゼキュート</a></i>の発動を1回提供すること。
+
+</div>
+<h4 id="id_6be09857" class="entry-h">ワンド・オヴ・スローター（7ランク呪文） <span class="en-name" lang="en">Wand of Slaughter (7th-Rank Spell)</span><span class="entry-right"><span class="entry-meta">アイテム16</span></span></h4>
+<div>
+<b>出典</b> <i>Player Core 2 309ページ</i>
+<br>
+<b>市価</b> 10,000 gp
+<br>
+<b>バルク</b> 軽
+
+</div>
+<h4 id="id_c14cc891" class="entry-h">ワンド・オヴ・スローター（8ランク呪文） <span class="en-name" lang="en">Wand of Slaughter (8th-Rank Spell)</span><span class="entry-right"><span class="entry-meta">アイテム18</span></span></h4>
+<div>
+<b>出典</b> <i>Player Core 2 309ページ</i>
+<br>
+<b>市価</b> 24,000 gp
+<br>
+<b>バルク</b> 軽
+
+</div>
+<h4 id="id_91596eb4" class="entry-h">ワンド・オヴ・スローター（9ランク呪文） <span class="en-name" lang="en">Wand of Slaughter (9th-Rank Spell)</span><span class="entry-right"><span class="entry-meta">アイテム20</span></span></h4>
+<div>
+<b>出典</b> <i>Player Core 2 309ページ</i>
+<br>
+<b>市価</b> 70,000 gp
+<br>
+<b>バルク</b> 軽
+
+</div>
+<h3 id="id_32da18ba" class="entry-h"><a id="wand-of-hopeless-night" class="anchor-alias"></a>ワンド・オヴ・ホープレス・ナイト <span class="en-name" lang="en">Wand of Hopeless Night</span><a class="aon" href="https://2e.aonprd.com/Equipment.aspx?ID=3425" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">アイテム6～</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_15343362" data-tip="1862#id_15343362">闇</a><a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a><a class="tchip tchip-link" href="1862.html#id_013906e1" data-tip="1862#id_013906e1">ワンド</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 309ページ</i>
+<br>
+<b>使用方法</b> 片手で保持；<b>バルク</b> 軽
+</div></div>
+
+<div>
+　このワンドは鋳造した鉄でできている。
+
+</div>
+<br>
+<div>
+　<b>起動</b> “呪文発動”；<b>頻度</b> 1日1回、加えて超過チャージ；<b>効果</b> 使用者は<i><a href="1999.html#darkness" title="Re/PC/呪文/呪文 (792d)">ダークネス</a></i>を発動する。呪文の範囲内でターンを終了した各クリーチャーはDC20の意志セーヴを試みなければならず、失敗すると<a href="1922.html#frightened" title="Re/PC/状態 (232d)">恐れ状態</a>1になる（大失敗なら<a href="1922.html#frightened" title="Re/PC/状態 (232d)">恐れ状態</a>2）。
+
+</div>
+<br>
+<div>
+　<b>作成要項</b> 適切なランクの<i><a href="1999.html#darkness" title="Re/PC/呪文/呪文 (792d)">ダークネス</a></i>の発動を1回提供すること。
+
+</div>
+<h4 id="id_b13c54c0" class="entry-h">ワンド・オヴ・ホープレス・ナイト（2ランク呪文） <span class="en-name" lang="en">Wand of Hopeless Night (2nd-Rank Spell)</span><span class="entry-right"><span class="entry-meta">アイテム6</span></span></h4>
+<div>
+<b>出典</b> <i>Player Core 2 309ページ</i>
+<br>
+<b>市価</b> 250 gp
+<br>
+<b>バルク</b> 軽
+
+</div>
+<h4 id="id_fceac381" class="entry-h">ワンド・オヴ・ホープレス・ナイト（4ランク呪文） <span class="en-name" lang="en">Wand of Hopeless Night (4th-Rank Spell)</span><span class="entry-right"><span class="entry-meta">アイテム10</span></span></h4>
+<div>
+<b>出典</b> <i>Player Core 2 309ページ</i>
+<br>
+<b>市価</b> 1,000 gp
+<br>
+<b>バルク</b> 軽
+</div>
+                                
+                            </div></main>
+<footer class="site-footer">p2rdj オフライン版／<a href="../license.html">出典・ライセンス</a>／データ取得日: 2026-12-18／版: p2rdj-offline-2026-12-18</footer>
+</div></div><button id="toc-tab" type="button" aria-expanded="false" aria-controls="outline-panel">TOC</button><nav class="outline-panel" id="outline-panel" aria-label="ページ内見出し"><div class="outline-head"><span class="outline-title">Re/PC2/装備品/ワンド</span><button id="outline-close" type="button" aria-label="ページ内見出しを閉じる">×</button></div><ul><li class="lvl2"><a href="#id_bd08da75">ワンド（Wands）</a></li><li class="lvl3"><a href="#id_41cf6e0e">ワンド・オヴ・オーヴァーフローイング・ライフ（Wand of Overflowing Life）</a></li><li class="lvl4"><a href="#id_68bd3e72">ワンド・オヴ・オーヴァーフローイング・ライフ（3ランク呪文）（Wand of Overflowing Life (3rd-Rank Spell)）</a></li><li class="lvl4"><a href="#id_ba541b21">ワンド・オヴ・オーヴァーフローイング・ライフ（4ランク呪文）（Wand of Overflowing Life (4th-Rank Spell)）</a></li><li class="lvl4"><a href="#id_c922e20f">ワンド・オヴ・オーヴァーフローイング・ライフ（5ランク呪文）（Wand of Overflowing Life (5th-Rank Spell)）</a></li><li class="lvl4"><a href="#id_77fb623c">ワンド・オヴ・オーヴァーフローイング・ライフ（6ランク呪文）（Wand of Overflowing Life (6th-Rank Spell)）</a></li><li class="lvl4"><a href="#id_58881e9a">ワンド・オヴ・オーヴァーフローイング・ライフ（7ランク呪文）（Wand of Overflowing Life (7th-Rank Spell)）</a></li><li class="lvl4"><a href="#id_b9c7f818">ワンド・オヴ・オーヴァーフローイング・ライフ（8ランク呪文）（Wand of Overflowing Life (8th-Rank Spell)）</a></li><li class="lvl3"><a href="#id_a8cb52cb">ワンド・オヴ・クラックリング・ライトニング（Wand of Crackling Lightning）</a></li><li class="lvl4"><a href="#id_b417b31c">ワンド・オヴ・クラックリング・ライトニング（3ランク呪文）（Wand of Crackling Lightning (3rd-Rank Spell)）</a></li><li class="lvl4"><a href="#id_3e95449c">ワンド・オヴ・クラックリング・ライトニング（4ランク呪文）（Wand of Crackling Lightning (4th-Rank Spell)）</a></li><li class="lvl4"><a href="#id_d6ad9e6a">ワンド・オヴ・クラックリング・ライトニング（6ランク呪文）（Wand of Crackling Lightning (6th-Rank Spell)）</a></li><li class="lvl4"><a href="#id_9d7371b0">ワンド・オヴ・クラックリング・ライトニング（8ランク呪文）（Wand of Crackling Lightning (8th-Rank Spell)）</a></li><li class="lvl3"><a href="#id_c4039426">ワンド・オヴ・ザ・スパイダー（Wand of the Spider）</a></li><li class="lvl4"><a href="#id_8bf61aaa">ワンド・オヴ・ザ・スパイダー（2ランク呪文）（Wand of the Spider (2nd-Rank Spell)）</a></li><li class="lvl4"><a href="#id_d7a97465">ワンド・オヴ・ザ・スパイダー（4ランク呪文）（Wand of the Spider (4th-Rank Spell)）</a></li><li class="lvl3"><a href="#id_6fe2cd46">ワンド・オヴ・ザ・スノウフィールズ（Wand of the Snowfields）</a></li><li class="lvl4"><a href="#id_2652d9a4">ワンド・オヴ・ザ・スノウフィールズ（5ランク呪文）（Wand of the Snowfields (5th-Rank Spell)）</a></li><li class="lvl4"><a href="#id_dd72d73d">ワンド・オヴ・ザ・スノウフィールズ（7ランク呪文）（Wand of the Snowfields (7th-Rank Spell)）</a></li><li class="lvl3"><a href="#id_f5cf19ed">ワンド・オヴ・スモルダリング・ファイアーボールズ（Wand of Smoldering Fireballs）</a></li><li class="lvl4"><a href="#id_c7f0e334">ワンド・オヴ・スモルダリング・ファイアーボールズ（3ランク呪文）（Wand of Smoldering Fireballs (3rd-Rank Spell)）</a></li><li class="lvl4"><a href="#id_ebb9ce9e">ワンド・オヴ・スモルダリング・ファイアーボールズ（5ランク呪文）（Wand of Smoldering Fireballs (5th-Rank Spell)）</a></li><li class="lvl4"><a href="#id_c838342e">ワンド・オヴ・スモルダリング・ファイアーボールズ（7ランク呪文）（Wand of Smoldering Fireballs (7th-Rank Spell)）</a></li><li class="lvl4"><a href="#id_95188412">ワンド・オヴ・スモルダリング・ファイアーボールズ（9ランク呪文）（Wand of Smoldering Fireballs (9th-Rank Spell)）</a></li><li class="lvl3"><a href="#id_49d0d553">ワンド・オヴ・スローター（Wand of Slaughter）</a></li><li class="lvl4"><a href="#id_6be09857">ワンド・オヴ・スローター（7ランク呪文）（Wand of Slaughter (7th-Rank Spell)）</a></li><li class="lvl4"><a href="#id_c14cc891">ワンド・オヴ・スローター（8ランク呪文）（Wand of Slaughter (8th-Rank Spell)）</a></li><li class="lvl4"><a href="#id_91596eb4">ワンド・オヴ・スローター（9ランク呪文）（Wand of Slaughter (9th-Rank Spell)）</a></li><li class="lvl3"><a href="#id_32da18ba">ワンド・オヴ・ホープレス・ナイト（Wand of Hopeless Night）</a></li><li class="lvl4"><a href="#id_b13c54c0">ワンド・オヴ・ホープレス・ナイト（2ランク呪文）（Wand of Hopeless Night (2nd-Rank Spell)）</a></li><li class="lvl4"><a href="#id_fceac381">ワンド・オヴ・ホープレス・ナイト（4ランク呪文）（Wand of Hopeless Night (4th-Rank Spell)）</a></li></ul></nav></body></html>

@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re/GMC/ゲームの運営/遭遇の運営</title><link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/custom.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate icon" type="image/png" href="../assets/favicon.png">
+<script>window.P2RDJ_BASE="../";</script>
+<script src="../assets/common.js"></script>
+<script src="../assets/toc.js"></script></head><body>
+<header class="utility-bar"><a class="util-home" href="../index.html">p2rdj オフライン版</a>
+<nav><a href="../splash-index.html">見出し検索</a><a href="../search.html">全文検索</a>
+<a href="../subject-index.html">目的別索引</a><a href="../glossary.html">対訳表</a><a href="../index.html">総目次</a>
+<a href="../license.html">出典・ライセンス</a></nav>
+<span class="util-actions"><button id="toc-toggle" type="button">目次を開く</button>
+<button id="theme" type="button">明暗</button></span></header>
+<div class="layout">
+<aside class="sidebar"><form class="side-search" id="side-search-form" role="search"><input id="side-q" type="search" placeholder="見出し検索" autocomplete="off" aria-label="見出し検索"><div class="side-q-list" id="side-q-list"></div></form><div class="side-tabs"><a href="../search.html">全文検索</a><a href="../subject-index.html">目的別索引</a></div><p class="sidebar-title">目次</p><div id="toc-tree"><noscript><p class="muted">目次ツリーの表示にはJavaScriptが必要です。<a href="../index.html">総目次</a>をご覧ください。</p></noscript></div></aside>
+<div class="content"><nav class="breadcrumbs" aria-label="パンくず"><a href="../index.html">p2rdj オフライン版</a> — <a href="../index.html#toc-Re-GMC">GM Core</a> › <a href="../pages/2010.html">ゲームの運営</a> § <span aria-current="page">遭遇の運営</span></nav><main><h1>Re/GMC/ゲームの運営/遭遇の運営</h1><p class="meta">出典: <a class="external" href="https://w.atwiki.jp/p2rdj/pages/2013.html">https://w.atwiki.jp/p2rdj/pages/2013.html</a> ／ 更新: 2026年04月26日 12:02</p><div class="atwiki-contents" id="wikibody">
+                                <h2 id="id_5be683ff" class="entry-h"><a id="running-encounters" class="anchor-alias"></a>遭遇の運営 <span class="en-name" lang="en">Running Encounters</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=829" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>GM Core 24ページ</i>
+<br>
+　遭遇は物語の主要な構成要素であり、キャラクターたちが互いに直接関わり合いになる。それは居酒屋での乱闘、世界終末の装置が爆発する前に武装解除するための競争、女王との情熱的な交渉など、さまざまな形をとる。賭け金が高く、キャラクターの一瞬一瞬の行動がシーンを左右する可能性がある場合は、主導権を求めて遭遇モードに飛び込むことを推奨する。
+
+</div>
+<ul><li> <b>報奨</b>：中～高。遭遇には常に大きな危険があり、それを反映するように段階的な時間枠でプレイされる。</li>
+<li> <b>時間の尺度</b>：遭遇モードは高度に構造化されており、戦闘遭遇では分割されたラウンド単位で進行し、各キャラクターは決まった順番に従って行動するためにターンを得る。戦闘遭遇では1分間に1ラウンドは6秒だ（だから1分にわたる決闘は10ラウンドかかる）。社交遭遇では、きちんとしたタイミングを決めるために十分な時間を話者に与えるため、分単位やそれより長い単位での信仰を君が決定することになるかもしれない。</li>
+<li> <b>アクションとリアクション</b>：戦闘遭遇では、各参加者のターンは個別のアクションに分割され、参加者はトリガーが生じた際にリアクションを使用できる。リアクションは社交的な状況でも発生するが、そのトリガーは通常より説明的で戦術性は薄い。</li></ul>
+
+
+
+<h2 id="id_c5b20d48" class="entry-h"><a id="starting-the-encounter" class="anchor-alias"></a>遭遇の開始 <span class="en-name" lang="en">Starting the Encounter</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2539" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>GM Core 24ページ</i>
+<br>
+　通常、遭遇は、プレイヤーにイニシアチブをロールしてもらうことで始まる。これにより、キャラクターが行動する順序が設定される。イニシアチブをロールするための完全なルールは、<i>Player Core</i>の435ページに記載されている。簡単に言うと、イニシアチブには各キャラクターが判定をロールすることが含まれる。通常は知覚判定だが、適切と判断された場合は別の技能を使用させてもよい。その後、最大値から最低値へと順番に行動する。以下では、特定の種類のイニシアチブを実行したり、問題に対処したりする方法について詳しく説明する。これらは指針であり、君の卓では別の方法でイニシアチブを実行してもよい。
+
+</div>
+<br>
+<div>
+　いつプレイヤーたちにイニシアチブのロールを指示すべきか？　ほとんどの場合、それはとても単純なことだ。参加者の誰かが攻撃しようとする時点（または挑発する、武器を抜く、準備呪文を発動する、討論などの社交遭遇を始める、或いは敵が間違いなく気付くであろう行動を始める）ですぐにロールを呼び掛ける。もし自分のキャラクターが争いを起こそうとしている場合にはプレイヤーがそれを君に伝える。その際に君は、NPCや他のクリーチャーの行動によって戦闘が開始される時期を決定する。時には両者が偶然に出食わすこともあるかもしれない。この場合には判断する時間は余りないが、それでも誰かが攻撃する意思があるかどうか聞いておくべきだろう。PCもNPCも単に話したり交渉したりしたいだけであれば、すぐに戦闘を放棄するのが目に見えているのにロールする必要はないのだ！
+
+</div>
+<h3 id="id_59820204" class="entry-h"><a id="alternative-initiative-skills" class="anchor-alias"></a>代替イニシアチブ技能 <span class="en-name" lang="en">Alternative Initiative Skills</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2540" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 24ページ</i>
+<br>
+　ほとんどの場合、キャラクターは知覚を用いてイニシアチブをロールする。しかし、別の技能が意味を持つことも多い。時にはイニシアチブ判定で異なる技能を要求することは、遭遇に多様性を生み出す良い方法である。許可する判定を決定する際には、次の要素を考慮すること。
+
+</div>
+<ul><li> 戦闘前に“隠形”を使用したり隠れたりしているキャラクターは、<a href="1877.html#stealth" title="Re/PC/技能 (692d)">〈隠密〉</a>が該当するだろう。</li>
+<li> 交渉中にキャラクターが奇襲攻撃を開始することを決定した場合、<a href="1877.html#deception" title="Re/PC/技能 (692d)">〈ペテン〉</a>が該当するとしてもよい。</li>
+<li> 話している外交官が実際には表向きの話の誤りからスパイであることに気づいたキャラクターに<a href="1877.html#society" title="Re/PC/技能 (692d)">〈社会〉</a>が該当するとしてもよい。</li>
+<li> パーティと戦うために突然モンスターを召喚する奇妙な魔法現象を研究している術者のために、<a href="1877.html#arcana" title="Re/PC/技能 (692d)">〈秘術〉</a>や<a href="1877.html#occultism" title="Re/PC/技能 (692d)">〈伝承学〉</a>のような魔法技能を要求してもよいだろう。</li></ul>
+<div>
+　知覚とは別の技能を使用する必要があるとプレイヤーが主張してそれを認めてもよいが、それは君が事前に確立したものに基づいている場合に限る。例えば、攻撃の前に、メリシエルのプレイヤーが「シャンデリアからぶら下がって敵の前に落とす」と言った場合、<a href="1877.html#acrobatics" title="Re/PC/技能 (692d)">〈軽業〉</a>を使ってイニシアチブをロールさせてもよい。もし事前に理由を決めずに「ねえ、あいつらを攻撃したいの。<a href="1877.html#acrobatics" title="Re/PC/技能 (692d)">〈軽業〉</a>は使える？」と言ったのなら、君はそれを許すべきではないだろう。
+
+</div>
+<br>
+<div>
+　プレイヤーの知覚が低くても、別の技能の修正値が高い場合、そのプレイヤーは今後の対戦でそれを使用しようとする可能性がある。物語が合理的に展開される限り、その技能を許可しても構わない。ただし、ペットの技能を使用するために奇妙な状況を作り始めたり、技能を使用する理由を説明するのに時間がかかりすぎる場合は、しばらくの間知覚を使用するように伝えよう。
+
+</div>
+<h3 id="id_d2a3b84d" class="entry-h"><a id="initiative-with-hidden-enemies" class="anchor-alias"></a>隠れた状態の敵とのイニシアチブ <span class="en-name" lang="en">Initiative with Hidden Enemies</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2541" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 25ページ</i>
+<br>
+　これから発生する戦闘の一方または双方が隠密行動していた場合、君は遭遇の開始時に<a href="1877.html#stealth" title="Re/PC/技能 (692d)">〈隠密〉</a>の影響を処理する必要がある。&quot;隠行&quot;を行なっている者は、イニシアチブに<a href="1877.html#stealth" title="Re/PC/技能 (692d)">〈隠密〉</a>判定を試みるべきである。通常のボーナスとペナルティは全て適用され、これには&quot;遮蔽&quot;によるボーナスも含まれる。代わりに知覚をロールする選択肢を与えてもよいが、その場合には<a href="1877.html#stealth" title="Re/PC/技能 (692d)">〈隠密〉</a>を放棄することになり、間違いなく発見されることになる。
+
+</div>
+<br>
+<div>
+　遭遇に参加している他のプレイヤーに対して<a href="1922.html#undetected" title="Re/PC/状態 (236d)">未探知状態</a>あるいは<a href="1922.html#unnoticed" title="Re/PC/状態 (236d)">未察知状態</a>かを判断するには、依然としてそのプレイヤーのイニシアチブ判定のための<a href="1877.html#stealth" title="Re/PC/技能 (692d)">〈隠密〉</a>判定と、敵の知覚DCを比較する。知覚DC以上なら、そのプレイヤーは<a href="1922.html#undetected" title="Re/PC/状態 (236d)">未探知状態</a>かつ<a href="1922.html#unnoticed" title="Re/PC/状態 (236d)">未察知状態</a>でもある。では、対象がイニシアチブで他の参加者より良い結果を出したが、その敵の全員が知覚DCを上回っていた場合はどうすればよいだろうか？　この場合、全ての敵は<a href="1922.html#undetected" title="Re/PC/状態 (236d)">未探知状態</a>となるが、<a href="1922.html#unnoticed" title="Re/PC/状態 (236d)">未察知状態</a>ではない。つまり、高い出目を出した参加者は何者かが存在することを察知し、移動を開始する、捜す、戦闘の準備を始めることができる。しかし、“隠行”を行なっているキャラクターには依然として大きな強みがある。そのキャラクターを見つけるためにはアクションを消費し、追加の判定を試みる必要があるからだ。
+
+</div>
+<br>
+<div>
+　双方が隠密行動で移動している場合はどうすればよいだろう？　互いに気付かずに素通りしてしまうかもしれないし、同じ場所に向かっているのであればばったり出くわすかもしれない。
+
+</div>
+<h3 id="id_27614392" class="entry-h"><a id="batch-initiative" class="anchor-alias"></a>一括イニシアチブ <span class="en-name" lang="en">Batch Initiative</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2542" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 25ページ</i>
+<br>
+　同じ種別の敵が複数存在する場合、例えば4体のゴブリンの闘士がいる場合などは、簡素化するために同じイニシアチブで行動させたいと思うかもしれない。その際には全ての対象分を1回のイニシアチブ判定で済ますことができる。その場合でも対象はそれぞれ個別のターンを持ち、“行動遅延”によって個別にイニシアチブを変更できる。幸運なるイニシアチブ判定とは一群となったクリーチャーがPCの周囲に、たちどころに群がることを意味する。酷い出目はPCが何もできないうちに全員が打ちのめされることを意味する。そのため、ゲームを進めるために必要な場合のみ、この手段を使用するように注意すること。
+
+</div>
+<h3 id="id_2bbc5869" class="entry-h"><a id="placing-characters-on-the-map" class="anchor-alias"></a>キャラクターのマップ配置 <span class="en-name" lang="en">Placing Characters on the Map</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2543" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 25ページ</i>
+<br>
+　小規模なダンジョンでよくあるように、PCが既にマス目上を移動している場合は、イニシアチブをロールした時点でどこにいるか明確になっている。もし自由形式の探索で移動している場合には、イニシアチブをロールした時点でマップに配置することになる。最も手早い方法は、予めプレイヤーたちに基本的な隊列をミニチュアで配置してもらっておき、その隊列をそのままマップに反映させることである。これが上手く適用できない場合、例えば1人以上のPCが離れた場所にいる場合や、マップが隊列にそぐわない場合などではPCのミニチュアを君が配置し、全員がその位置で良いか尋ねる、或いはプレイヤーたちに自分のミニチュアを配置させることもできる。もし、プレイヤーたちが自分で配置すると時間が掛かり過ぎる（特に事前に距離を計算しようとした場合など）ようであれば、方法を変えても良いだろう。<a href="1877.html#stealth" title="Re/PC/技能 (692d)">〈隠密〉</a>を使うキャラクターは、例え隊列を調整しなければならないとしても、身を隠すのに適切な場所に配置することを忘れないこと。
+
+</div>
+<h3 id="id_34ede911" class="entry-h"><a id="setting-the-scene" class="anchor-alias"></a>場面の設定 <span class="en-name" lang="en">Setting the Scene</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2544" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 25ページ</i>
+<br>
+　遭遇が始まった時に、まだその場所について説明をしていない場合は、少し時間を掛けて説明しよう。その際には「臨場感のある環境」に記載されている要点の幾つかを使ってみよう。敵がいる場所がどのような環境であるのかを説明することで、プレイヤーたちがよりその場面に入り込むことができる。また、敵の描写を行うことで、その場面に深みを増すことができる。落とし穴の近くに立っている敵は警戒しているのか？　それとも天井から水滴が落ちてきて苛立っているのか？　輝く紋章は敵を不吉な赤い光で照らしているのか？
+
+</div>
+<h2 id="id_2ffa169b" class="entry-h"><a id="running-the-encounter" class="anchor-alias"></a>具体的な遭遇の運営 <span class="en-name" lang="en">Running the Encounter</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2545" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>GM Core 26ページ</i>
+<br>
+　主導権を握って場を整えたら、次は遭遇を始めよう。イニシアチブ順に従って卓を回し、各プレイヤーに自分の番で何をしたいか尋る。NPC、モンスター、環境要素が動くタイミングが来たなら、君がそれらを動かす。
+
+</div>
+<h3 id="id_1c26a775" class="entry-h"><a id="choosing-adversaries-actions" class="anchor-alias"></a>敵のアクションの選択 <span class="en-name" lang="en">Choosing Adversaries&#x27; Actions</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2546" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 26ページ</i>
+<br>
+　プレイヤーは可能な限り効率的に行動するよう調整し、計画を立てることが多いが、敵はそうではないかもしれない。GMである君はこれらの敵のロールプレイを行い、その戦術を決定する。
+
+</div>
+<br>
+<div>
+　ほとんどのクリーチャーは、挟撃や単一の目標への集中といった単純な戦術を基本的に把握している。しかし、彼らもまた感情に基づいて反応し、――おそらくはプレイヤー・キャラクターよりも多く――間違いを犯すことを忘れてはならない。
+
+</div>
+<br>
+<div>
+　目標を選ぶとき、あるいはどの能力を使うかを選ぶときは、自分の知識ではなく、敵の知識に頼ること。君はクレリックの意志セーヴ修正値が高いことを知っているかもしれないが、それでもモンスターは彼女に<a class="tchip tchip-link" href="1862.html#id_5b55fad1" data-tip="1862#id_5b55fad1">恐怖</a>能力を使おうとするかもしれない。だからといって、敵対者を完全に愚か者として演じるべきだというわけではない。彼らは失敗から学び、適切な計画を立て、プレイヤー・キャラクターを事前に調査することさえできる。
+
+</div>
+<br>
+<div>
+　敵は通常、<a href="1922.html#unconscious" title="Re/PC/状態 (236d)">気絶状態</a>のキャラクターを攻撃しない。たとえ倒れたキャラクターが戦いに戻ってくるかもしれないと知っていたとしても、最も残忍なクリーチャーだけが、周囲のより直接的な脅威ではなく、無力な敵に注目するのだ。
+
+</div>
+<br>
+<div>
+　敵対者を運用することは、そのクリーチャーに忠実であることであり、同時にゲームのドラマにとって最良のことを行うことでもある。映画や小説の戦闘シーンのように、遭遇を考えてみよう。ファイターがファイアー・ジャイアントをあざむいて、もろいウィザードから注意をそらすとした場合、戦術的に正しい判断はジャイアントがウィザードを殴り続けることだ。しかし、それはその場面で最良の選択だろうか？　もしかしたら、ジャイアントの怒りの矛先がファイターに向いた方が、みんなが楽しめるかもしれない。
+
+</div>
+<h3 id="id_5c26e7cb" class="entry-h"><a id="speed-of-play" class="anchor-alias"></a>プレイの速度 <span class="en-name" lang="en">Speed of Play</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2547" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 26ページ</i>
+<br>
+　遭遇は素早く進行させ、PCが成功を味わい、失敗を嘆くのに十分な時間を与える必要がある。そのためには全員の協力が必要となるが、クリーチャーやNPCを効率よく動かせばそれは容易なことだ。まずは遭遇を実行する際の小さな間違いを気にし過ぎないことだ。クリーチャーの特別ボーナスを適用し忘れたり、そのクリーチャーがダメージを受けるのを防ぐ行動をとらなかったりしても、大した問題ではない。冒険中に強調すべき内容にも気を配ってみよう。通常の攻撃については手短に、クリティカル・ヒットや強力な呪文についてはもう少し時間を掛けて説明する。これは全て重要性によって判断する。重要なことはゆっくり進め、そうでないことは速やかに進めるのが理想的だ。ゲームを進めていく内に、何が重要で何が重要でないか、すぐに感覚的に判るようになる。
+
+</div>
+<h4 id="id_8df4e5d4" class="entry-h"><a id="looking-up-rules" class="anchor-alias"></a>ルールの参照 <span class="en-name" lang="en">Looking up Rules</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2548" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 26ページ</i>
+<br>
+　ゲームの進行を遅くする主な原因の1つは、自分や他のプレイヤーがルールを調べる必要がある場合に要する時間である。あまり影響のないものは、その場で裁定を下して次に進むのがよいだろう。プレイヤーには自分の手番でない時に調べてもよいし、その後は書かれているとおりにプレイするが、その間にゲームを進める必要があることを伝えること。呪文の説明や死亡と瀕死状態のルールなど、重要かつルールに大きく依存するものを調べるのは問題ないだろう。その場合であっても、ルールの文章を丸ごと読み上げるとなると、プレイの流れを阻害することがあるため、要約するようにしよう。また、プレイヤーたちが必要だと思うことは事前に調べておき、プレイヤーたちのターンが回ってきた時にすぐに使えるように準備しておくことも効果的である。基本的にGMには常に自分のターンが回ってくるため大変に感じるかもしれない。しかし、自分が調べている間にプレイヤーに何かを調べてもらうように頼んだり、特定の本を参照するためにしばらく時間を必要とするような場合は、その間に次のターンでの行動を計画するようにプレイヤーにお願いできる。
+
+</div>
+<h4 id="id_9e9df655" class="entry-h"><a id="rewinding" class="anchor-alias"></a>巻き戻し <span class="en-name" lang="en">Rewinding</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2549" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 26ページ</i>
+<br>
+　「巻き戻し」はどのプレイ・モードでも起こり得るが、通常では最も可能性が高いのは遭遇時だろう。「巻き戻し」は、プレイヤーがあるボーナスの追加やある行動を忘れたり、別の順番でアクションを行えばよかったと思うなど、見逃した分を巻き戻したいと考えた場合に起こる。最も良い方針は、自分のターンでは必要に応じて「巻き戻し」をさせるが、他の者のターンになる前に止めることである。こうすることで、中断を合理的な範囲に抑えることができる。自分のターンでない場合でも、簡単な調整であれば許可できるかもしれない。例えば、<i><a href="1999.html#runic-weapon" title="Re/PC/呪文/呪文 (795d)">ルーニック・ウェポン</a></i>による追加ダメージを忘れた場合、別のターンで該当するモンスターのHPを減らすのは非常に簡単だろう。しかし、<i><a href="1999.html#bless" title="Re/PC/呪文/呪文 (795d)">ブレス</a></i>によるボーナスを忘れたために攻撃が失敗したと気付いた場合、それは余りにも大きな中断と成り得る。このような問題については君が裁定を行うことが必要だろう。どのような場合に「巻き戻し」を行うかについて、一貫性を持たせるようにすること。
+
+</div>
+<h4 id="id_94fb7e92" class="entry-h"><a id="complex-rolls" class="anchor-alias"></a>複雑なロール <span class="en-name" lang="en">Complex Rolls</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=833" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 27ページ</i>
+<br>
+　特に範囲呪文や複数目標呪文に対して複数のクリーチャーのセーヴィング・スローを試みる場合、同時に複数のロールを行うことも多い。クリーチャー毎にセーヴ結果を解決し、その成功段階を判断していると、かなりの時間を要することがある。これを迅速に行うには、次のいずれかの方法を使用してもよい。以下の各例ではPCの呪文を例に挙げているが、これらの推奨事項は呪文によるものでない同様のロールにも適用できる。
+
+</div>
+<br>
+<ul><li> PCのDCを先に取得してプレイヤーにダメージをロールしてもらっている間に、君はセーヴィング・スローをロールする。</li>
+<li> 敵の種類毎に異なる色のダイスを使う、またはクリーチャーやNPCが判別しやすいようにダイスを配置する。</li>
+<li> 敵の結果が良いもの（合計が多いもの）から悪いものへと順番に進める。つまり、成功時の結果を求めるのは一回だけ、失敗時のダメージは一回だけといったように求める。また、その都度再計算するのではなく、成功段階が低い方に移る時だけ把握すればよい。</li></ul>
+<div>
+　PCにロールを求める場合は少し難しくなる可能性がある。影響を受けたPCの全てのプレイヤーに注意を促す。対象となった全員にロールしてもらうが、その結果を発表するのは控えること。彼らがセーヴをロールしている間にダメージやその他の効果をロールし、それからDCを発表する。その際には「大成功した人はいますか？」、「成功の人は？」と尋ね、各成功段階の結果を一度に共有できるようにする。DCを発表せず、代わりに10の倍数で結果を求めることもできるが、一般的に時間が掛かるだろう。それでもプレイヤーがDCを決定したり推定することは可能である。
+
+</div>
+<h3 id="id_d0c1d065" class="entry-h"><a id="adjudicating-actions" class="anchor-alias"></a>アクションの裁定 <span class="en-name" lang="en">Adjudicating Actions</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2551" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 27ページ</i>
+<br>
+　ゲーム中の基本アクションの一部には、ルールがどのように適用されるべきかを解釈しなければならないものもある。ここでは頻繁に起こり得るルール判断の種類に関する助言を示す。ルールの判断が二者択一（例えばクリーチャーが“援護”または“遮蔽をとる”のどちらかを使える）である場合、PCは行動を取る前にそれが実行可能かどうかを判断できる。それが何らかの理由で実行できない場合は、試行錯誤に時間や行動、物資を費やす前に、それが上手くいかないと警告すること。但し、これには例外もある。特に、ある行動が上手くいかない理由が、キャラクターの知らないことである場合である。例えばキャラクターが壁の後ろに“遮蔽をとる”を試みようとした際に、壁が幻であることに気付かなかった場合、早々に壁が幻であることを明らかにすべきではない。
+
+</div>
+<h4 id="id_74ae242e" class="entry-h"><a id="aid" class="anchor-alias"></a>援護 <span class="en-name" lang="en">Aid</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2552" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 27ページ</i>
+<br>
+　対象となる者が味方を“援護”するのに準備が十分であるかどうかは君の判断による。その準備は行おうとする作業に特化したものであるべきだ。例えば、解錠器具の固定を補助しようとするのは、“解錠”の試みを“援護”するのに十分な準備かもしれない。しかし、ただ&quot;勇気づける&quot;だけではそうとは言えないだろう。次に、“援護”を行おうとするキャラクターは、手助けをするのに適切な位置にいて、必要な情報を伝えることができる必要がある。壁を“登攀”しているキャラクターを助けるには、“援護”しようとするキャラクターが近くにいない限りは難しいだろう。同様に、味方や敵に攻撃されたキャラクターを“援護”するには、通常では隣接していなければならない。また、準備に掛かる時間も決めておく必要がある。1ラウンドで終わるような作業であれば1アクションで十分だろうが、研究のような長期的な作業を手伝うには、その仕事が終わるまで“援護”を継続する必要がある。
+
+</div>
+<h4 id="id_0803a07e" class="entry-h"><a id="ready" class="anchor-alias"></a>待機 <span class="en-name" lang="en">Ready</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2553" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 27ページ</i>
+<br>
+　&quot;待機&quot;を行った者は、自分が準備を整えたアクションのトリガーを選択できる。しかし、時には選択できるものに制限を設ける必要があるかもしれない。特に、トリガーはゲームの世界に存在しないルール上の概念ではなく、世界で起こり、キャラクターが観察できるものでなければならない。例えば、プレイヤーが「彼女が<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a>アクションを使った際に矢を放つ“待機”をする」、「彼のヒット・ポイントが47未満になったら攻撃する“待機”をする」などと言った場合、そのキャラクターが具体的に何を観察しようとしているのかを確認する。それに対する明確な答えがない場合は、アクションを調整する必要がある。
+
+</div>
+<h4 id="id_04b0332e" class="entry-h"><a id="seek" class="anchor-alias"></a>捜す <span class="en-name" lang="en">Seek</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2554" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Gamemastery Guide 13ページ</i>
+<br>
+　“捜す”アクションで捜索に掛かる時間については君の判断に委ねられているが、これは常識的に考えればよい。大抵の場合、長時間の探索活動ではなく狭い場所に隠れているクリーチャーを捜索しようとするような、“捜す”アクションで容易に発見できそうなものは1アクションで済ませるべきである。大きな区別としては、要する時間が3アクション以下で1ターンで達成できるものか、それ以上の時間を必要として遭遇の中では全く達成できないものか、というように分けられる。キャラクターがこれを遭遇中にやり遂げることに意味があるかどうか、そしてそれが物語を紡ぐ上で面白い展開になり得るかどうかを考えてみて欲しい。
+
+</div>
+<h4 id="id_91d2034a" class="entry-h"><a id="sense-motive" class="anchor-alias"></a>真意看破 <span class="en-name" lang="en">Sense Motive</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2555" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 28ページ</i>
+<br>
+　誰かがNPCに対して“真意看破”を試みる際には、その者が受け取る情報をどのように伝えるかを考える必要がある。&quot;行動が不自然だ。&quot;と伝えるよりは、嘘をついている対象の身振りや手振り、妙な言葉の選び方、汗のかき方など、それとなく伝えるようにするのが最良だろう。しかし、時には大成功の際に、「おっ、この人は間違いなく嘘をついている！」などと刺激の強い言葉を投げ掛けることで満足感が得られることもある。また、誰かが再び“真意看破”を試みようと考える程に、状況が変化した時節を見極める必要があるかもしれない。通常、これは対象の行動が変化した、あるいは判定を試みる者が何か普通でないという新しい証拠を受け取る必要があることを意味する。もし他のPCが“真意看破”を試み、対象に関する他の情報を得て共有したとしても、以前に試みたPCにとっては新しい情報とはみなさない。むしろ、その結果どのように思考が変化するかは、プレイヤーたちのロールプレイ次第である。
+
+</div>
+<h4 id="id_29190191" class="entry-h"><a id="take-cover" class="anchor-alias"></a>遮蔽をとる <span class="en-name" lang="en">Take Cover</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2556" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 28ページ</i>
+<br>
+　“遮蔽をとる”ことが可能かどうかを判断しなければならない場合、通常では背後に身を隠すのに十分な大きさの物体が必要となる。キャラクターがしゃがんでいる場面を想像し、対象の物体がキャラクターをほぼ完全に覆い隠すことができるかどうかを思い浮かべてみて欲しい。また、テーブルの下に隠れる場合などに“遮蔽をとる”には併せて“伏せる”が必要な場合もある。ほとんどの場合、2つのアクションを別々に使うのではなくこれらを組み合わせるようにする。
+
+</div>
+<h3 id="id_14e6e2f4" class="entry-h"><a id="ad-hoc-bonuses-and-penalties" class="anchor-alias"></a>臨時ボーナスとペナルティ <span class="en-name" lang="en">Ad Hoc Bonuses and Penalties</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2557" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 28ページ</i>
+<br>
+　この項目ではPCの戦術にどう対応するのが最適なのか、いつ臨時ボーナスやペナルティを適用するか、いつNPCに特定の戦術を使用するかについて、いくつかの基本ルールを説明する。PCが敵に対して優位に立とうと取り組んでいる際に、その戦術が物語上で意味を成すのであれば、何らかの見返りがあって然るべきだろう。臨時ボーナスおよびペナルティは、それを強調するための機械的な手段を提供する。また、戦術に対応するために物語の流れを変えることができることも覚えておくこと。敵の行動を変えることは、単にボーナスを得ることよりも満足のいく結果に成り得る。
+
+</div>
+<br>
+<div>
+　ルールで定義されていない臨時ボーナスを与えるかどうかを判断する、あるいはプレイヤーから何かをすることでボーナスを得られるかどうかを尋ねられた場合、以下の項目について自問してみよう。
+
+</div>
+<br>
+<ul><li> これは、当該のキャラクターが興味深い、驚くべき、あるいは斬新な戦略をとった結果か？</li>
+<li> この作戦を立てるために努力や知恵を絞ったのか？</li>
+<li> この作戦はほとんどの戦闘で簡単に再現できるか？</li></ul>
+<div>
+　最初の2つのいずれかに「はい」と答えられる場合ボーナスを割り当てるべきである可能性が高く、通常であれば＋1～＋2の状況ボーナスを割り当てる。しかし、もし3つ目に「はい」と答えたのであれば、その戦術が何度も使われるのを本当に見たいのでない限り、ボーナスを割り当てるべきではないだろう。
+
+</div>
+<br>
+<div>
+　臨時ペナルティよりも、臨時ボーナスを少し多めに適用するようにしよう。もしペナルティが適切だと思うのであれば、以下の事項を自問してみよう。
+
+</div>
+<br>
+<ul><li> 環境や地形によってキャラクターが不利になるようなことはないか？</li>
+<li> 当該のキャラクターは、すでに知っていることに基づき、これがより困難であることを予期できたか？</li>
+<li> この状況はペナルティを受ける側の間違った判断によって引き起こされたか？</li>
+<li> この不利な状況は、大方の戦闘で再現しやすいものであるか？</li></ul>
+<div>
+　繰り返しとなるが、これらの問のほとんどに「はい」と答えると、ペナルティを適用すべき可能性が高くなる。逆に、最後の問いに「はい」と答えたのであれば、ペナルティを適用すべき可能性は低くなるだろう。
+
+</div>
+<h3 id="id_03024208" class="entry-h"><a id="maps-and-minitures" class="anchor-alias"></a>マップとミニチュア <span class="en-name" lang="en">Maps and Miniatures</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=847" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 28ページ</i>
+<br>
+　マス目とミニチュアは、プレイヤーたちが戦闘を視覚化し、集中するための視覚的な中心点を与えることができる。マップは即興の手描きの線とキャラクターなどを示すコインを置いた基本的なマス目から、公式の塗装済ミニチュアや厚紙のポーンを使ったフルカラーのフリップ・マット、さらには3Dダンジョン地形と手描きの各キャラクターのミニチュアなど様々な構成ができる。多くの仮想テーブルトップには予め用意されたマップやトークン・パック、移動と視線に関する機能が組み込まれている。これらの要素は楽しいプレイを提供することだろう！　マップは時間的な制約や予算、求める見た目に合わせて準備する必要がある。
+
+</div>
+<br>
+<div>
+　また、音や匂い、温度、立体的な要素など、マップでは表現できない感覚的なものを描写することで、場面を生き生きとしたものにできる。剣が盾を打つ音が響く、外れた<i><a href="1999.html#electric-arc" title="Re/PC/呪文/呪文 (795d)">エレクトリック・アーク</a></i>がテーブルの上に置かれた銀食器に火花を躍らせるなどで、ゲームの臨場感を盛り上げることができるだろう。
+
+</div>
+<br>
+<div>
+　ミニチュアをマス目上に配置すると、厳密にルールに従わねばならないように感じられるが、即興の余地は残されている！　例えば坂を下っているプレイヤーに追加で5フィートの移動距離を与え、そのターンがより劇的になるようにすることもできる。君にはプレイヤーたちに対し、君が語りたい物語に沿ったちょっとした後押しを与える権限がある。<i>Core Rulebook</i>に含まれている要素を超えて、その場面に応じた微妙な演出を加えることができるのだ。
+
+</div>
+<h4 id="id_e383b279" class="entry-h"><a id="cover" class="anchor-alias"></a>遮蔽 <span class="en-name" lang="en">Cover</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=848" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 28ページ</i>
+<br>
+　君はキャラクターが遮蔽を得ているかどうかを判断する。単純なケースでは<i>Player Core</i>に記載されている直線で結ぶ方法が役立つが、より複雑な状況では君の判断で決定すること。戦闘マップに描かれているもの以外にも、環境の詳細や3次元の空間を考慮しよう。例えば、垂れ幕が遮蔽を提供するかもしれないし、棚に登ったPCが低い壁の向こうに立つ敵を狙い撃ちできるかもしれない。特に、移動や“遮蔽をとる”のために貴重なアクションを費やした場合、創造力を駆使して抜け目ない位置取りを行ったPCには寛大であるべきだろう。
+
+</div>
+<h4 id="id_e1a3db35" class="entry-h"><a id="splitting-and-combining-movement" class="anchor-alias"></a>移動の分割と結合 <span class="en-name" lang="en">Splitting and Combining Movement</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=849" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 28ページ</i>
+<br>
+　移動を含む様々な種類のアクションは、クリーチャーのアクションとルールがどう連動するかを解りやすくするために分割されている。しかし、例えばクリーチャーが何かを掴むために垂直方向に“跳躍”したい場合、その範囲に入るためにわずかばかり移動してから“跳躍”し、その後に移動を続けるという奇妙な状況に陥ることがある。これは、この行動を実現するために移動力を大きく損なっているように感じられる。君の裁量で、PCがこの行動を一連の流動的な動き（“跳躍”の範囲に移動し、“跳躍”後に残った移動速度を使用する、など）として2アクションで行えるようにしてもよい。
+
+</div>
+<br>
+<div>
+　これは通常、移動の方法を連鎖させる場合にのみ有効である。“扱う”で扉を開けたり“打撃”をすることはある程度の時間動きを停めるため、移動の途中で行うことは現実的ではない。
+
+</div>
+<h3 id="id_d984173b" class="entry-h"><a id="special-battles-and-movement" class="anchor-alias"></a>特殊な戦闘と移動 <span class="en-name" lang="en">Special Battles and Movement</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2561" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 29ページ</i>
+<br>
+　より複雑な戦闘では、特殊なルールが必要になることもある。
+
+</div>
+<h4 id="id_01e82d91" class="entry-h"><a id="mounted-combat" class="anchor-alias"></a>騎乗戦闘 <span class="en-name" lang="en">Mounted Combat</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2562" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 29ページ</i>
+<br>
+　騎乗戦闘の管理には少し特別な作業が必要となる。戦闘が始まることが解っている場合、君は通常よりも大きなクリーチャーを複数相手にする可能性が高いため、移動する空間が十分にある場所で行うように仕向けよう。片方だけが騎乗している戦闘の場合、騎乗するには狭すぎる場所を一部に含む環境を用意し、徒歩側がそこで戦術的優位に立ち、相手側の機動力を相殺できるようにするとよいだろう。
+
+</div>
+<br>
+<div>
+　PCが騎乗している場合、敵はその乗騎ではなくPCに攻撃の焦点を合わせるべきである。PCの乗騎を狙う敵が多すぎると本当に苛立たしく感じるため、敵には本来の脅威を狙わせるようにしよう！　PCが騎乗した敵と戦う場合には、乗騎のレベルをPCと同程度になるようにする。2レベルの軍馬に13レベルの敵を乗せるのではなく、11レベルのグレーター・ナイトメアなどを使用する。この方が主題的にもしっくりくるだろうし、敵が簡単に落馬してしまうのを防げる。乗騎が倒された際に、乗騎が静止していたのであれば騎手は問題なく降りることができるだろうが、行動中であった場合は騎手に反応セーヴを試みさせるべきだろう。失敗した場合、騎手は短い距離を投げ出され、うつ伏せに倒れる。この判定には、熟練の簡易DCとして20に設定すると上手くいくことが多い。
+
+</div>
+<br>
+<div>
+　マス目での騎乗戦闘は、双方が完全な速度で走るような戦闘では困難である。しかし、ミニチュアは相対的な位置関係や遠隔攻撃のための距離の把握に役立つ。そのような競走では、代わりに<a href="2004.html" title="Re/GMC/サブシステム/追撃 (793d)">追撃サブシステム</a>を使用することも検討してみよう。
+
+</div>
+<br>
+<div>
+　騎乗ルールは人型生物が四足歩行の動物に乗るという、一般的な状況を想定している。獣や他の種類のクリーチャーに騎乗する場合であっても、少し調整することで可能になる。知能の高い動物（ペガサスやユニコーンなど）には標準的な騎乗戦闘ルールを用いるが、騎手は“動物に命令する”で判定を試みる代わりに同じ数のアクションを使い、対象の動物に自分の望むことをするように頼む。GMとして君はクリーチャーが要求通りに動くかどうか、<a href="1877.html#diplomacy" title="Re/PC/技能 (692d)">〈交渉〉</a>判定などを必要とするかどうか判断する。超小型のPCがいる場合、他のPCの肩に乗りたいと思うかもしれない。この場合、PC2体はイニシアチブをロールし、少ない値で一緒に行動しなければならない。大きいPCは小さいPCのバランスを維持するために1アクションを費やし、小さいPCは体を保つために1アクションを費やさなければならないため、ターンの開始時にアクションを3つではなく2つしか得られない。
+
+</div>
+<h4 id="id_8c1bf422" class="entry-h"><a id="aerial-combat" class="anchor-alias"></a>空中戦闘 <span class="en-name" lang="en">Aerial Combat</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2563" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 30ページ</i>
+<br>
+　空中での位置取りは扱いが難しいため、移動ルールや挟撃などは、平面のマス目上で行う場合よりも緩やかに扱った方が良いことが多い。戦闘は飛行によってより分散されることに注意すること。もしいずれかのクリーチャーが飛行するのであれば、その範囲にある潜在的な障害物の高さを早めに確定させておくことが重要である。そうすることで天井が思ったより低かったり、高い木が障害になったりしても、誰も驚かない。PCが空を飛ぶ魔法を使えるようになる前の空中戦には注意が必要である。PCが有効な手段を持ち合わせていない可能性があるため、特に遠隔攻撃を行う飛行する敵には注意しよう。
+
+</div>
+<br>
+<div>
+　飛行のルールでは、クリーチャーが難しい機動を行う際には、場合によって“飛行機動”で<a href="1877.html#acrobatics" title="Re/PC/技能 (692d)">〈軽業〉</a>判定を試みる必要があると記されている。この判断については、地上で移動する際の<a href="1877.html#acrobatics" title="Re/PC/技能 (692d)">〈軽業〉</a>判定を要求する場合と同様で構わない。狭い場所に飛び込んだり、急旋回を行う場合などは、簡易DCによる判定を行えば良いだろう。
+
+</div>
+<br>
+<div>
+　墜落は致命的で、<i><a href="1999.html#fly" title="Re/PC/呪文/呪文 (795d)">フライ</a></i>や類似の呪文が無効化された場合に起こり得る。これは空を飛ぶにあたって避け難き危険の一部なのだ！　飛行する敵はこの危険を避けるために地面に近い場所にいる、または<i><a href="1999.html#gentle-landing" title="Re/PC/呪文/呪文 (795d)">ジェントル・ランディング</a></i>呪文でダメージを防いだり、<i>ジェイド・キャット</i>の魔除けでダメージを軽減したりすることができる。
+
+</div>
+<h4 id="id_63dd8dc6" class="entry-h"><a id="aquatic-combat" class="anchor-alias"></a>水中戦闘 <span class="en-name" lang="en">Aquatic Combat</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2564" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 30ページ</i>
+<br>
+　パスファインダーのルールは水中での激しい戦闘にかなり寛大である。<a class="tchip tchip-link" href="1862.html#id_46c7e17d" data-tip="1862#id_46c7e17d">水棲</a>でないクリーチャーにとって重大な問題が2つある。水中での呼吸（あるいは呼吸を止めること）と水泳速度を持たないこと。水中での冒険は、PCがこれらの問題を解決する魔法が使えるようになる上級レベルまで待った方がよいだろう。飛行する魔法のように陸上での冒険で活用するのは容易ではないため、代わりに早めに水中用の魔法を与えておくこともできるだろう。飛行と同様、水中での呼吸が魔法頼みである場合、解呪は致命的となる可能性がある。水中で呼吸できる敵に、PCの命綱である水中呼吸の魔法を解呪させるのは避けた方がよいだろう。PCは<i><a href="1999.html#air-bubble" title="Re/PC/呪文/呪文 (795d)">エア・バブル</a></i>を使うか<i>ウォーター・ブリージング</i>を素早く発動することで水中での呼吸を再開できるかもしれないが、これが何度も起これば苛立たしいだろう。これを避けるために非常に高レベルの<i>ウォーター・ブリージング</i>呪文を準備しなければならないのは余り楽しいことではない。水泳速度を持たないことについては<a href="1877.html#athletics" title="Re/PC/技能 (692d)">〈運動〉</a>技能が乏しいキャラクターを除いては対処しやすいが、その欠点を回避するために戦略を練る必要があるだろう。“水泳”のためのDCは通常では15、穏やかな水中では13とそれほど高くはない。
+
+</div>
+<br>
+<div>
+　水中で気絶した場合、通常は浮き上がるか沈んでしまうだろう。君はこれを浮力によって判断することになるが、ほとんどの冒険者は沈む程度の重い荷物を所持している。
+
+</div>
+<br>
+<div>
+　ある集団が水中にいて、別の集団が水の外にいる場合、攻撃に関する水中戦闘ルールはどちらかのパーティが水中にいる際に適用されることに注意すること。水中にいるキャラクターが水の揺らぎによって水の外にいる者に対して<a href="1922.html#concealed" title="Re/PC/状態 (236d)">視認困難状態</a>であると判断することもあるだろうし、その逆もあり得る。
+
+</div>
+<h3 id="id_80eaa269" class="entry-h"><a id="social-encounters" class="anchor-alias"></a>社交遭遇 <span class="en-name" lang="en">Social Encounters</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2565" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 31ページ</i>
+<br>
+　ほとんどの会話は自由なロールプレイとして最適であり、社交的な技能が含まれる判定は1つか2つ程度である。
+
+</div>
+<br>
+<div>
+　しかし時には、緊迫した状況や重要な駆け引きが、戦闘と同じようにイニシアチブを使用する社交遭遇を必要とする。他の遭遇と同様に、社交遭遇は高揚させるものでなければならない！　社交遭遇が失敗すると、キャラクターが投獄されたり死刑になったり、主要なライバルが政治的権力者になったり、重要な同盟者が恥をかいて追放されたりする可能性がある。
+
+</div>
+<br>
+<div>
+　遭遇の構造を使用すると、自由形式のプレイよりもタイミングが明確になり、各キャラクターが貢献しているように感じられるため有益だ。社交遭遇を行う場合、前もって利害関係を定めておき、プレイヤーに成功または失敗した場合の結果と、遭遇を終わらせる条件を理解させておく。
+
+</div>
+<br>
+<div>
+　社交遭遇の運営方法は、戦闘遭遇よりもはるかに柔軟性がある。ラウンドの長さを6秒より長くしたり、より即興的にしたり、特殊攻撃や呪文に重点を置かないなどによって、社交遭遇を戦闘遭遇と差別化することができる。ほとんどの場合、キャラクターの動きを気にする必要はないし、地図も必要ない。社交遭遇を運営する際には、柔軟性と促す気持ちを持ち、極端な場合を除いて、キャラクターの動きなどの本質的な詳細について考慮しないように。PCは、プレイヤーが卓中でできる限り自由に情報を共有できるようにする。1人のキャラクターが相手の嘘の兆候を目にした場合、他のキャラクターにそれをさりげなく簡単に伝えることができると想定しよう。プレイヤーがその場では意識していなくても、キャラクターが知っていたり、気づいていそうなことをプレイヤーに思い出させるのは良いだろう。NPCの精神状態を説明し、必要に応じてPCの態度について説明を求めること。
+
+</div>
+<br>
+<div>
+　社交遭遇の例としては、以下のようなものがある。
+
+</div>
+<ul><li> 裁判官の前で誰かの無実を証明する。</li>
+<li> 隣国の君主を説得し、侵略から守る手助けをする。</li>
+<li> ライバルの吟遊詩人に知恵比べで勝つ。</li>
+<li> 高貴な宮廷の前で、悪人の偽りを暴く。</li>
+<li> 錬金術師組合の集会の前でライバルの科学理論を論破する。</li>
+<li> 緊迫したにらみ合いを終わらせる。</li></ul>
+<h4 id="id_5b4bda43" class="entry-h"><a id="non-combat-level" class="anchor-alias"></a>戦闘でない場合におけるレベル <span class="en-name" lang="en">Non-Combat Level</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2566" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 31ページ</i>
+<br>
+　クリーチャーのレベルは戦闘での能力を測定したものだが、戦闘で強引になるクリーチャーの中には、社交遭遇や他の試練では危険なものもある。そのようなクリーチャーは、通常、技能修正値と精神的防御力が、そのレベルが示すよりもはるかに高い。これらのデータの設定については、128ページを参照すること。
+
+</div>
+<br>
+<div>
+　社交遭遇でNPCを倒した場合、クリーチャーの戦闘レベルではなく対応するレベルに基づいてXPを与える。このようなNPCは、次のような能力を持つ可能性がある。
+
+</div>
+<br>
+<div>
+　<b>法廷の専門家／Courtroom Specialist</b> 裁判やその他の法的手続きでは、裁判官は6レベルの試練である。
+
+</div>
+<h4 id="id_a91345ee" class="entry-h"><a id="initiative-and-actions" class="anchor-alias"></a>イニシアチブとアクション <span class="en-name" lang="en">Initiative and Actions</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2567" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 31ページ</i>
+<br>
+　社交遭遇におけるイニシアチブは、通常、キャラクターが<a href="1877.html#society" title="Re/PC/技能 (692d)">〈社会〉</a>、<a href="1877.html#diplomacy" title="Re/PC/技能 (692d)">〈交渉〉</a>、<a href="1877.html#deception" title="Re/PC/技能 (692d)">〈ペテン〉</a>といったの【魅力】基準の技能をロールすることになる。他の遭遇と同様、キャラクターの紛争への取り組み方によって、どの技能をロールするかが決まる。キャラクターのターンでは、通常技能アクションを使用して1回だけロールを試みることができる。プレイヤーにキャラクターの発言をロールプレイさせ、次に何をロールするかを決定する。ただし、ほとんどの人は呪文を発動したという視覚的な兆候を見ると、誰かが魔法を使って自分に影響を与えたり危害を加えようとしていると思い、否定的な反応を示すことを覚えておくように。一般に、ターンはキャラクターが1つの顕著なポイントを作成し、イニシアチブ順で次のキャラクターに移動する前に判定1つ試みるのに十分な長さにする必要がある。
+
+</div>
+<br>
+<div>
+　良い社交遭遇には、対立者が存在する。これは、キャラクターの言い分に反論するライバルのような直接的なものでも、ラウンドが進むごとに自動的に手に負えなくなる暴徒のような受動的なものでもよい。対立者にはイニシアチブ順に位置を1つ以上与え、彼らが何をしているかを伝えられるようにする。特に個人の場合、敵のデータを作成することができるが、手に負えない暴徒のような状況では、次第に難しくなる一連のDCを設定することくらいしか必要ないかもしれない。
+
+</div>
+<h4 id="id_9f0fc71a" class="entry-h"><a id="measuring-success-and-progress" class="anchor-alias"></a>成功と進行度の計測 <span class="en-name" lang="en">Measuring Success and Progress</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2568" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 31ページ</i>
+<br>
+　目標となるACや削るHPがないため、社交遭遇におけるキャラクターの成功をどのように測定するかを決める必要がある。55ページでは社交技能アクションのDCを設定する指針があり、多くの場合目標の意志DCを用いる。群衆やNPCなど、データを持たない人々に対するDCが必要な場合、DCの設定に関する指針を使用する。簡易DCかレベル基準DCを選択して使用し、対象者のレベルや揺さぶりをかける難易度を推定する。
+
+</div>
+<br>
+<div>
+　態度状態――<a href="1922.html#hostile" title="Re/PC/状態 (236d)">敵対的状態</a>、<a href="1922.html#unfriendly" title="Re/PC/状態 (236d)">非友好的状態</a>、<a href="1922.html#indifferent" title="Re/PC/状態 (236d)">中立的状態</a>、<a href="1922.html#friendly" title="Re/PC/状態 (236d)">友好的状態</a>、<a href="1922.html#helpful" title="Re/PC/状態 (236d)">協力的状態</a>――は、社交遭遇の経過を追跡するのに便利な方法だ。権威者、群衆、陪審員などの態度を表現するためにこれらを使用する。社交遭遇の典型的な目標は、ある人や集団の態度を親切に変えて君を助けてもらうこと、あるいは敵対する集団や人をなだめて状況を和らげることだ。遭遇が進むにつれて、プレイヤーにどれだけ進歩したかが明確にわかるようにしよう。
+
+</div>
+<br>
+<div>
+　また、成功や失敗の回数を記録するとか、<a href="2023.html" title="Re/GMC/サブシステム/勝利ポイント (768d)">勝利ポイント</a>（184ページ）や感化＞Re/GMC/サブシステム/感化（187ページ）のようなサブシステムや他の臨時ルールを用いるのもよいだろう。
+
+</div>
+<br>
+<div>
+　例えば、衛兵4人を騙して持ち場を離れさせる必要がある場合、必要な成功回数を4回として、“騙す”や“陽動”の成功数を数えるという形だ。2つの方法を組み合わせることもできる。例えば、PCが重要な貴族の集団に投票する必要がある場合、その貴族の過半数がPCに対して対立者よりも良い態度を取るようにすることを、限られた時間の中で行うことが目標になるかもしれない。
+
+</div>
+<h4 id="id_0f6cd2d1" class="entry-h"><a id="consequences" class="anchor-alias"></a>結末 <span class="en-name" lang="en">Consequences</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2569" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 32ページ</i>
+<br>
+　社交遭遇の開始時に報奨を設定する場合、その結果についてのアイデアを与えよう。プレイヤー・キャラクターが得るかもしれない物語上の利益の他に、社交遭遇は通常XPの付与が含まれる。これは戦闘と同じ系統の遭遇なので、相応量のXPが付与される。通常は中程度の成果として、あるいはその遭遇が長期計画の集大成であったり、重要な敵が報いを受けた場合には大きな成果としてXPが付与される。
+<br>
+　社交遭遇の結果は、ゲームの物語を方向付けるものであるべきだ。反響を見出そう。どのNPCがPCをより好意的に見るようになったか？　どのNPCが恨みを抱き、あるいは新たな計画を練るだろうか？　社交遭遇はNPCの運命を決定づけ、彼らの物語を終わらせることができるが、それはプレイヤー・キャラクターには当てはまらない。例え彼らにとって本当に悲惨な状況、たとえば死刑判決が下ったとしても、社交遭遇は終わりではない――まだ、絶望的な英雄的行為や、物語の展開のための時間があるのだ。
+
+</div>
+<h2 id="id_3f39aca5" class="entry-h"><a id="ending-encounters" class="anchor-alias"></a>遭遇の終了 <span class="en-name" lang="en">Ending Encounters</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2570" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>GM Core 32ページ</i>
+<br>
+　戦闘遭遇は通常、一方の側のクリーチャーがすべて殺されるか気絶させられると終了する。これが起これば、イニシアチブ順に行動を停止することができる。生存している側は、倒された全員が倒れないようにするための十分な時間がある。しかし、プレイヤー・キャラクターが<a href="1922.html#dying" title="Re/PC/状態 (236d)">瀕死状態</a>であったり、崖につかまっていたり、生存のために一刻を争うような状況であれば、戦闘ラウンドを使い続けなければならないかもしれない。
+
+</div>
+<br>
+<div>
+　もう手ごたえがなく、プレイヤー・キャラクターが最後の弱い敵を片付けているような場合は、戦闘が終わったと判断しても構わない。しかし、プレイヤーの中にまだ試してみたい創意工夫や面白いこと、あるいは集中して取り組んでいる呪文がある場合は、この方法は避けること。敵が降伏する、敵がヒット・ポイントを使い果たす前に死ぬ、あるいは単に戦闘が終わったと言って、PCが残った敵を簡単に退治する、などだ。この場合、プレイヤーに「戦闘を終了してもいい？」と聞いて、プレイヤーに納得してもらうとよいだろう。
+
+</div>
+<br>
+<div>
+　一方が降伏するのは、ほとんどすべてのメンバーが倒されたときか、呪文や技能で徹底的に戦意を喪失させられたときだ。降伏があったら、イニシアチブ順から外れ、短い交渉に入る。これらの会話は、勝者が敗者に慈悲を与えるか、それともただ殺すか、さもなければ処分するかについてのものである。降伏した側は通常このような場合、あまり影響力を持たないので、長時間のやりとりは避けること。
+
+</div>
+<h3 id="id_6a9eecef" class="entry-h"><a id="fleeing-enemies" class="anchor-alias"></a>逃亡する敵 <span class="en-name" lang="en">Fleeing Enemies</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2571" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 32ページ</i>
+<br>
+　ときどき、逃亡する敵はゲーム中に問題になることがある。プレイヤー・キャラクターは、逃げた敵を追いかけたくなることが多いのだが、これは敵が後で脅威として戻ってくるかもしれないと考えるからだ。ゲームは簡単に泥沼化し、すでに結末に至っていた遭遇は長引く。そのため、一手一手進めないようにしよう。すべての敵が逃げている場合、イニシアチブ順は無視し、各PCに逃げている敵1人を追撃する選択肢を与える。各PCは1アクション、呪文、その他の能力を宣言して、追いつくように努力することができる。そして、PCの移動速度と目標の移動速度とを比較し、追跡者の選んだ呪文や能力がどの程度役立つかを評価し、獲物が逃走を助けるような能力を持っていればそれを加味する。追跡者が追いついたと判断した場合、元のイニシアチブ順で戦闘に戻る。追いつかなければ、その獲物はひとまず逃亡する。
+
+</div>
+<h3 id="id_17b0bbbc" class="entry-h"><a id="total-party-kills" class="anchor-alias"></a>パーティーの全滅 <span class="en-name" lang="en">Total Party Kills</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2572" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 33ページ</i>
+<br>
+　ゲーム・セッションの結果の中で最も恐れられているのがパーティーの全滅で、冒険やキャンペーンの終わりを告げることになるかもしれない。全滅ではパーティーのメンバー全員が死亡する。他のプレイヤーたちとの話し合いの中で、全滅にどの程度耐えられるかを事前に予測する。これは、君が全滅をどのように扱うべきかだけでなく、プレイヤーたちが暗黙の内に期待している致死性のレベルについても、貴重な洞察を与えてくれるだろう。
+
+</div>
+<br>
+<div>
+　全滅が回避できないことはほとんどない。通常、セッションのある時点で全員に、あるいは君だけに災難が迫っていることが明らかになる。この洞察で何をするかはプレイヤー次第だが、全滅を回避するために、君は場を制御しやすくするための手段を講じられる。例えば、PCたちの敵が何かに気を取られる、あるいは味方が英雄たちを助けに現れる、敵役が英雄たちを殺す代わりに捕らえたりするかもしれない。最も簡単な方法は、PCたちが通ることのできる明確な逃げ道を用意することだ。恐らくはその途中で何人かのキャラクターが倒れたままとなるかもしれない。全滅を回避するのは君の責任ではないが、このような機会を提供することで、プレイヤーたちにキャラクターの運命についてより多くの発言する機会を与えられるだろう。
+
+</div>
+<br>
+<div>
+　それでも全滅が発生してしまった場合、どのようなゲーム運営を行っていたかによって、その状況への関わり方に影響を与えるはずだ。例えば、ダンジョンの探索を中心としたキャンペーンでは、全滅はあまり問題にならない。プレイヤーたちは新しい冒険者のパーティを結成し、死んだキャラクターの後を引き継ぐだけだ。しかし、悪役を倒す、町を救うなど、各PCが個人的な利害関係を持つような物語重視のゲームでは、全滅によって複数の筋書きを再構築する必要がある場合もある。例えば、プレイヤーの新しいキャラクターが先代の殺されたキャラクターの近縁で、そのためキャラクター2体の間での継続性を作り出し、新しいキャラクターは依然として悪訳を倒すことを運命つけられている、というように。
+
+</div>
+<br>
+<div>
+　ゲームを続けるのは、プレイヤーが望む場合のみであることに注意しよう。冒険やキャンペーンの早すぎる終了は、必ずしも悪いことではない。グループが次に進みたいと考えているのであれば、キャンペーンを終了して別のことを始めるのも良いだろう。
+</div>
+                                
+                            </div></main>
+<footer class="site-footer">p2rdj オフライン版／<a href="../license.html">出典・ライセンス</a>／データ取得日: 2026-12-18／版: p2rdj-offline-2026-12-18</footer>
+</div></div><button id="toc-tab" type="button" aria-expanded="false" aria-controls="outline-panel">TOC</button><nav class="outline-panel" id="outline-panel" aria-label="ページ内見出し"><div class="outline-head"><span class="outline-title">Re/GMC/ゲームの運営/遭遇の運営</span><button id="outline-close" type="button" aria-label="ページ内見出しを閉じる">×</button></div><ul><li class="lvl2"><a href="#id_5be683ff">遭遇の運営（Running Encounters）</a></li><li class="lvl2"><a href="#id_c5b20d48">遭遇の開始（Starting the Encounter）</a></li><li class="lvl3"><a href="#id_59820204">代替イニシアチブ技能（Alternative Initiative Skills）</a></li><li class="lvl3"><a href="#id_d2a3b84d">隠れた状態の敵とのイニシアチブ（Initiative with Hidden Enemies）</a></li><li class="lvl3"><a href="#id_27614392">一括イニシアチブ（Batch Initiative）</a></li><li class="lvl3"><a href="#id_2bbc5869">キャラクターのマップ配置（Placing Characters on the Map）</a></li><li class="lvl3"><a href="#id_34ede911">場面の設定（Setting the Scene）</a></li><li class="lvl2"><a href="#id_2ffa169b">具体的な遭遇の運営（Running the Encounter）</a></li><li class="lvl3"><a href="#id_1c26a775">敵のアクションの選択（Choosing Adversaries&#x27; Actions）</a></li><li class="lvl3"><a href="#id_5c26e7cb">プレイの速度（Speed of Play）</a></li><li class="lvl4"><a href="#id_8df4e5d4">ルールの参照（Looking up Rules）</a></li><li class="lvl4"><a href="#id_9e9df655">巻き戻し（Rewinding）</a></li><li class="lvl4"><a href="#id_94fb7e92">複雑なロール（Complex Rolls）</a></li><li class="lvl3"><a href="#id_d0c1d065">アクションの裁定（Adjudicating Actions）</a></li><li class="lvl4"><a href="#id_74ae242e">援護（Aid）</a></li><li class="lvl4"><a href="#id_0803a07e">待機（Ready）</a></li><li class="lvl4"><a href="#id_04b0332e">捜す（Seek）</a></li><li class="lvl4"><a href="#id_91d2034a">真意看破（Sense Motive）</a></li><li class="lvl4"><a href="#id_29190191">遮蔽をとる（Take Cover）</a></li><li class="lvl3"><a href="#id_14e6e2f4">臨時ボーナスとペナルティ（Ad Hoc Bonuses and Penalties）</a></li><li class="lvl3"><a href="#id_03024208">マップとミニチュア（Maps and Miniatures）</a></li><li class="lvl4"><a href="#id_e383b279">遮蔽（Cover）</a></li><li class="lvl4"><a href="#id_e1a3db35">移動の分割と結合（Splitting and Combining Movement）</a></li><li class="lvl3"><a href="#id_d984173b">特殊な戦闘と移動（Special Battles and Movement）</a></li><li class="lvl4"><a href="#id_01e82d91">騎乗戦闘（Mounted Combat）</a></li><li class="lvl4"><a href="#id_8c1bf422">空中戦闘（Aerial Combat）</a></li><li class="lvl4"><a href="#id_63dd8dc6">水中戦闘（Aquatic Combat）</a></li><li class="lvl3"><a href="#id_80eaa269">社交遭遇（Social Encounters）</a></li><li class="lvl4"><a href="#id_5b4bda43">戦闘でない場合におけるレベル（Non-Combat Level）</a></li><li class="lvl4"><a href="#id_a91345ee">イニシアチブとアクション（Initiative and Actions）</a></li><li class="lvl4"><a href="#id_9f0fc71a">成功と進行度の計測（Measuring Success and Progress）</a></li><li class="lvl4"><a href="#id_0f6cd2d1">結末（Consequences）</a></li><li class="lvl2"><a href="#id_3f39aca5">遭遇の終了（Ending Encounters）</a></li><li class="lvl3"><a href="#id_6a9eecef">逃亡する敵（Fleeing Enemies）</a></li><li class="lvl3"><a href="#id_17b0bbbc">パーティーの全滅（Total Party Kills）</a></li></ul></nav></body></html>

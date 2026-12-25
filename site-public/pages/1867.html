@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re/PC/キャラクター作成</title><link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/custom.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate icon" type="image/png" href="../assets/favicon.png">
+<script>window.P2RDJ_BASE="../";</script>
+<script src="../assets/common.js"></script>
+<script src="../assets/toc.js"></script></head><body>
+<header class="utility-bar"><a class="util-home" href="../index.html">p2rdj オフライン版</a>
+<nav><a href="../splash-index.html">見出し検索</a><a href="../search.html">全文検索</a>
+<a href="../subject-index.html">目的別索引</a><a href="../glossary.html">対訳表</a><a href="../index.html">総目次</a>
+<a href="../license.html">出典・ライセンス</a></nav>
+<span class="util-actions"><button id="toc-toggle" type="button">目次を開く</button>
+<button id="theme" type="button">明暗</button></span></header>
+<div class="layout">
+<aside class="sidebar"><form class="side-search" id="side-search-form" role="search"><input id="side-q" type="search" placeholder="見出し検索" autocomplete="off" aria-label="見出し検索"><div class="side-q-list" id="side-q-list"></div></form><div class="side-tabs"><a href="../search.html">全文検索</a><a href="../subject-index.html">目的別索引</a></div><p class="sidebar-title">目次</p><div id="toc-tree"><noscript><p class="muted">目次ツリーの表示にはJavaScriptが必要です。<a href="../index.html">総目次</a>をご覧ください。</p></noscript></div></aside>
+<div class="content"><nav class="breadcrumbs" aria-label="パンくず"><a href="../index.html">p2rdj オフライン版</a> — <a href="../index.html#toc-Re-PC">Player Core</a> § <span aria-current="page">キャラクター作成</span></nav><main><h1>Re/PC/キャラクター作成</h1><p class="meta">出典: <a class="external" href="https://w.atwiki.jp/p2rdj/pages/1867.html">https://w.atwiki.jp/p2rdj/pages/1867.html</a> ／ 更新: 2026年01月16日 00:00</p><div class="atwiki-contents" id="wikibody">
+                                <h2 id="id_e50d085b" class="entry-h"><a id="character-creation" class="anchor-alias"></a>キャラクター作成 <span class="en-name" lang="en">Character Creation</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2027" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 17ページ</i>
+<br>
+　君がGMでないのなら、パスファインダーをプレイする際に最初に必要なのは、キャラクターを作成することだ。キャラクターの過去の経験、人格、そして世界観を想像するのは君の自由である。そして、それがゲーム中に君のロールプレイの土台となる。君は君のキャラクターがさまざまな事を成し遂げたり、ゲーム中に使うことのできる特殊能力をゲームのシステムに基づいて決定する。
+
+</div>
+<br>
+<div>
+　この章では、最初に能力修正値を理解する助けとなる案内、そして次に、パスファインダーのルールを使ってキャラクターを作成するための各手順の指南が提示されている。能力修正値は君のキャラクターにとって重要な部分である。君は下記の手順の多くの段階で、能力修正値を決めるための選択を行うだろう。キャラクター作成の手順には推奨された順番があるが、君の好きな順で完了させてよい。
+
+</div>
+<br>
+<div>
+　18～27ページに示された手順の多くでは、キャラクター・シートの欄を埋めるよう指示している。キャラクター・シートは22～23ページに掲載されており、paizo.comに無料のPDFも提供されている。これは実際のプレイを簡単にするように作られているが、キャラクター作成は別の順番で行われる。したがって、キャラクター作成の過程では、キャラクター・シートを前後に行き来することになるだろう。加えて、キャラクター・シートにはさまざまな場面に対応できるよう、全てのキャラクターが記入するとは限らない欄も記載されている。もし、キャラクター・シートのある欄が君のキャラクターに不要であれば、その欄は空白にしておくこと。
+
+</div>
+<br>
+<div>
+　全てのキャラクター作成の手順は以下に詳細が示されている。それぞれには、22～23ページにあるサンプルのキャラクター・シートに対応する数字が記載されており、どこを見れば情報かあるかを示している。もし、記入する必要がある欄が、提示されていないキャラクター・シートの3番目か4番目のページにあるのなら、説明文にその旨が書かれている。
+
+</div>
+<br>
+<div>
+　もし、君が高レベルのキャラクターを作成しているのなら、ここの指示を見てから、29ページのキャラクターのレベル上昇の指示を見るのが良いだろう。
+
+</div>
+
+
+
+
+
+
+
+
+
+<h3 id="id_0250ba66" class="entry-h"><a id="step-1-create-a-concept" class="anchor-alias"></a>手順1：コンセプトの作成 <span class="en-name" lang="en">Step 1: Create a Concept</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2028" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 18ページ</i>
+<br>
+　君はどのような種類のヒーローをプレイしたいだろうか？　この質問への答えは「勇敢な戦士」のような単純なものから、「<a href="1880.html" title="Re/PC/種族/エルフ (273d)">エルフ</a>の放浪者の子だが、人間が多い都市で育てられ、太陽の女神である、サーレンレイを信仰している」といった複雑なものもある。キャラクターの人格を考え、その過去についての詳細を描き、どのように、なぜ、冒険するのかについて考えよう。パスファインダーで使用できる<a href="1870.html" title="Re/PC/種族 (235d)">種族</a>、<a href="1872.html" title="Re/PC/来歴 (984d)">来歴</a>、<a href="1874.html" title="Re/PC/クラス (691d)">クラス</a>について詳しく知りたくなってくるだろう。22～23ページに掲載されるサマリーは、君のコンセプトに基本的なルールの要素を合わせる助けとなるだろう。ゲームをはじめる前に、プレイヤー同士でが互いのことを話し合い、どのようにして冒険にともに取り組むのかを話し合っておくのも良いだろう。
+
+</div>
+<br>
+<div>
+　それぞれのプレイヤーはキャラクター作成に異なる手法を取る。キャラクターを物語に適合させたいと思う者もいれば、それぞれがルール的にかみ合うように能力を組み合わせたい者もいる。2つの方法を組み合わせる者もいる。間違った方法というものは存在しない！　
+
+</div>
+<br>
+<div>
+　プレイしたいと思うキャラクターの良いアイデアが浮かんだら、キャラクターの作成を始めるため、手順2に進もう。
+
+</div>
+<h4 id="id_16cf83e0" class="entry-h"><a id="ancestry-background-class-or-details" class="anchor-alias"></a>種族、来歴、クラス、詳細 <span class="en-name" lang="en">Ancestry, Background, Class, or Details</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2029" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 18ページ</i>
+<br>
+　もしパスファインダーのキャラクターの<a href="1870.html" title="Re/PC/種族 (235d)">種族</a>、<a href="1872.html" title="Re/PC/来歴 (984d)">来歴</a>、<a href="1874.html" title="Re/PC/クラス (691d)">クラス</a>の1つに興味が湧いたなら、これらの選択肢からキャラクターのコンセプトを決めるのは簡単である。20～21ページに掲載された<a href="1870.html" title="Re/PC/種族 (235d)">種族</a>と<a href="1874.html" title="Re/PC/クラス (691d)">クラス</a>のサマリーには、これらの選択肢の概略が記載されている（詳細は第2章と第3章にそれぞれ掲載されている）。それぞれの<a href="1870.html" title="Re/PC/種族 (235d)">種族</a>には、更にコンセプトを定義するいくつかの「出自」がある。それは例えば、フェイの魔法により強いつながりを持津ノームや地下からやってきたノーム、<a href="1880.html#arctic-elf" title="Re/PC/種族/エルフ (273d)">極地エルフ</a>や<a href="1880.html#woodland-elf" title="Re/PC/種族/エルフ (273d)">森エルフ</a>というようなものが挙げられる。多様なる出自と呼ばれる出自は、いかなる種族にも適用される。例えば、神格の影響を受けた定命のものは、ネフィリムとしていかなる種族にも生まれうる。加えて、本ゲームでは<a href="1872.html" title="Re/PC/来歴 (984d)">来歴</a>と呼ばれる、キャラクターの育ち、家族の生業、以前の職業といったものを表したものが多く存在する。<a href="1872.html" title="Re/PC/来歴 (984d)">来歴</a>は84ページから始まる第2章で詳細が示されている。
+
+</div>
+<br>
+<div>
+　特定の<a href="1870.html" title="Re/PC/種族 (235d)">種族</a>、<a href="1872.html" title="Re/PC/来歴 (984d)">来歴</a>、<a href="1874.html" title="Re/PC/クラス (691d)">クラス</a>に基づいてキャラクターを作ることは、世界の伝承と関わる楽しい方法である。君は一般的な<a href="1870.html" title="Re/PC/種族 (235d)">種族</a>や<a href="1874.html" title="Re/PC/クラス (691d)">クラス</a>の、いわば順当なキャラクターが好きだろうか、それとも自分の所属する世界から離れたキャラクターのほうが好みだろうか？　例えば、君は目を見張るような創造力と変化への熱意を持ったドワーフをプレイしても良いし、素晴らしく体術に長けていながら敵に忍び寄ることにはほとんど興味の無い<a href="1963.html" title="Re/PC/クラス/ローグ (99d)">ローグ</a>をプレイすることもできる。
+
+</div>
+<br>
+<div>
+　君はキャラクターの細部のあらゆる側面からコンセプトを引き出すことができる。ロールプレイは、パスファインダーという架空の世界の規範への挑戦のためだけではなく、現実世界の社会的規範への挑戦にも使うことができるのだ。君のキャラクターは性別に挑戦することも、文化的なアイデンティティを探求することも、障害を持つことも、これらの提案のあらゆる組み合わせに挑戦することもできる。君のキャラクターは、君の望むあらゆる人生を生きることができるのだ。
+
+</div>
+<h5 id="id_9c414f66" class="entry-h"><a id="faith" class="anchor-alias"></a>宗教 <span class="en-name" lang="en">Faith</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2030" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h5>
+<div>
+<b>出典</b> <i>Player Core 18ページ</i>
+<br>
+　パスファインダーは無数の信仰と哲学が広がる豊かな世界である。善良な心もつ冒険者である「酔いどれ英雄」カイデン・カイリーエン、夢と星を司る幸運の女神「天球の歌」デズナ、名誉、正義、統治の女神である「継承者」アイオメディなど、さまざまな神格が存在する。パスファインダーの主要な神格は35～39ページに掲載されている。君は自らのキャラクターが特定の信仰に強く惹かれ、その神格のクレリックだと決めるかもしれないし、宗教を日々の生活の教えにしているとか、単に信心深い両親を持つ子のような、名目上の信者である場合もあるだろう。
+
+</div>
+<h5 id="id_df2862cd" class="entry-h"><a id="you-allies" class="anchor-alias"></a>仲間 <span class="en-name" lang="en">You Allies</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2031" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h5>
+<div>
+<b>出典</b> <i>Player Core 22ページ</i>
+<br>
+　君はキャラクターのコンセプトを作るときに、他のプレイヤーと協力したいと思うかもしれない。君達のキャラクターは既に共通の要素を持っている可能性がある。彼らは親戚同士かもしれないし、同じ村出身の旅人かもしれないし、独自の来歴を持ち、別の冒険の間に互いに知り合ったのかもしれない。君は他のプレイヤーとルール的な側面を話し合い、戦闘能力を互いに補完し合えるキャラクターを作るかもしれない。そうした場合、ダメージを与えるキャラクター、ダメージを受けとめるキャラクター、治癒のできるキャラクターがいれば便利だろう。しかし、パスファインダーの<a href="1874.html" title="Re/PC/クラス (691d)">クラス</a>には多くの選択肢があり、それぞれの種別のキャラクターを作るための多くの選択肢がある。したがって、こういう大きな分類分けにこだわって決定を狭めるべきではない。
+
+</div>
+
+
+
+<h3 id="id_83a28d22" class="entry-h"><a id="step-2-start-building-attribute-modifiers" class="anchor-alias"></a>手順2：能力修正値の決定 <span class="en-name" lang="en">Step 2: Start Building Attribute Modifiers</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2032" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 22ページ</i>
+<br>
+　この時点で、君はキャラクターの能力修正値を決定するため、キャラクターの構築を始める必要がる。キャラクターのこれらの重要な側面や決定の仕方については、19ページの能力修正値の概略を参照すること。
+
+</div>
+<br>
+<div>
+　キャラクターの能力修正値はそれぞれ±0で始まり、<a href="1870.html" title="Re/PC/種族 (235d)">種族</a>、<a href="1872.html" title="Re/PC/来歴 (984d)">来歴</a>、<a href="1874.html" title="Re/PC/クラス (691d)">クラス</a>を選ぶ時に、能力修正値を1だけ上昇させる能力値増強と、能力修正値を1だけ減少させる能力値減少を適用する。この時点では、それぞれの能力修正値に±0と書き込み、19ページに掲載された能力値増強と能力値減少のルールに親しんでおくこと。これはまた、どの能力修正値が最も君のキャラクターに重要かを理解する良い機会である。たとえば、颯爽とした機敏な射手をプレイしたい場合は、【敏捷力】を高く（射程距離の長い武器が得意であることを確認するため）、【魅力】も少し持つ（捕まったときに当局に早口で話すため）キャラクターに焦点を当てることができる。19ページの6つの能力修正値と21ページの<a href="1874.html" title="Re/PC/クラス (691d)">クラス</a>のまとめを参照すること。
+
+</div>
+<h3 id="id_d4c85cc2" class="entry-h"><a id="step-3-select-an-ancestry" class="anchor-alias"></a>手順3：種族の選択 <span class="en-name" lang="en">Step 3: Select an Ancestry</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2033" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 23ページ</i>
+<br>
+　君のキャラクターの<a href="1870.html" title="Re/PC/種族 (235d)">種族</a>を選ぶ。<a href="1870.html" title="Re/PC/種族 (235d)">種族</a>のサマリーはパスファインダーの基本種族の選択肢に関する概要を提供している。<a href="1870.html" title="Re/PC/種族 (235d)">種族</a>は君のキャラクターのサイズ、基本移動速度、言語、そしてHPに加えるべき数値を決定する。それぞれの<a href="1870.html" title="Re/PC/種族 (235d)">種族</a>はまた、その<a href="1870.html" title="Re/PC/種族 (235d)">種族</a>の基本的な能力を表現するための能力値増強と能力値減少を提供する。
+
+</div>
+<br>
+<div>
+　キャラクターの<a href="1870.html" title="Re/PC/種族 (235d)">種族</a>を選ぶとき、以下の4点を決定する。
+
+</div>
+<ul><li> <a href="1870.html" title="Re/PC/種族 (235d)">種族</a>そのものを選ぶ。</li>
+<li> そのキャラクターが生まれ持った特徴を定義する、その<a href="1870.html" title="Re/PC/種族 (235d)">種族</a>で選択可能な「出自」を選択する。</li>
+<li> 任意能力値増強を割り当て、自発的な能力値減少を選択するかを決める。</li>
+<li> 若い頃に学んだ能力を表現する、種族特技を一つ選ぶ。</li></ul>
+<h3 id="id_0b997fd0" class="entry-h"><a id="step-4-pick-a-background" class="anchor-alias"></a>手順4：来歴の選択 <span class="en-name" lang="en">Step 4: Pick a Background</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2034" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 23ページ</i>
+<br>
+　キャラクターの<a href="1872.html" title="Re/PC/来歴 (984d)">来歴</a>はそれまでの教育、若い頃から磨いてきた特性、冒険者になる前の人生に由来する別の側面を表すだろう。<a href="1872.html" title="Re/PC/来歴 (984d)">来歴</a>は通常、2つの能力値増強（1つは指定された能力修正値2つのいずれかに、もう1つは任意の能力修正値に割り当てる）、特定の技能1つの修得、<a href="1877.html#lore" title="Re/PC/技能 (691d)">〈知識〉</a>技能1つの修得、そして特定の技能特技1つを提供する。
+
+</div>
+
+
+
+<h3 id="id_d76e750f" class="entry-h"><a id="step-5-choose-a-class" class="anchor-alias"></a>手順5：クラスの選択 <span class="en-name" lang="en">Step 5: Choose a Class</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2035" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 24ページ</i>
+<br>
+　この時点で、君はキャラクターの<a href="1874.html" title="Re/PC/クラス (691d)">クラス</a>を決定する必要がある。<a href="1874.html" title="Re/PC/クラス (691d)">クラス</a>はキャラクターにどれほど効率的に戦えるか、どれくらい有害な効果を振り払い避けることができるかを示す、一連の英雄的な能力を手に入れる。それぞれの<a href="1874.html" title="Re/PC/クラス (691d)">クラス</a>は3章に全て記載されているが、21ページのまとめはそれぞれの概略と、その<a href="1874.html" title="Re/PC/クラス (691d)">クラス</a>をプレイする時にどれ重要能力修正値かを示している。
+
+</div>
+<br>
+<div>
+　現時点で、キャラクターのクラス特徴すべてを書き出す必要はない。しかし、どの能力修正値が君のキャラクターにとって最も重要であるかを知るために、どの<a href="1874.html" title="Re/PC/クラス (691d)">クラス</a>をプレイしたいかを知っておく必要がある。
+
+</div>
+<h3 id="id_6205a544" class="entry-h"><a id="step-6-finish-attribute-modifiers" class="anchor-alias"></a>手順6：能力修正値の決定 <span class="en-name" lang="en">Step 6: Finish Attribute Modifiers</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2036" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 24ページ</i>
+<br>
+　さて、君はキャラクターのデータ的な選択を行ってきた。ついに能力修正値を確定させるときだ。以下の2点を行うこと。
+
+</div>
+<br>
+<ul><li> まず、これまでの手順でメモしておいた（<a href="1870.html" title="Re/PC/種族 (235d)">種族</a>、<a href="1872.html" title="Re/PC/来歴 (984d)">来歴</a>、<a href="1874.html" title="Re/PC/クラス (691d)">クラス</a>に由来する）全ての能力値増強と能力値減少を全て適用する。</li>
+<li> 次に、任意能力値増強4つを適用する。これはそれぞれ別の能力修正値に適用し、その数字を1ずつ上昇させる。</li></ul>
+<div>
+　それぞれの能力値は基本値である±0に、能力値増強であれば1を加え、能力値減少は1を減じることを忘れずに。－1より小さい能力修正値や＋4より大きい能力修正値を作ってはならない。
+
+</div>
+<h3 id="id_1ab44522" class="entry-h"><a id="step-7-record-class-details" class="anchor-alias"></a>手順7：クラスの詳細の記入 <span class="en-name" lang="en">Step 7: Record Class Details</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2037" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 24ページ</i>
+<br>
+　この手順では、選んだ<a href="1874.html" title="Re/PC/クラス (691d)">クラス</a>からキャラクターが得られる全ての利益とクラス特徴を記録する。既に能力修正値を記入し終えているなら、下記のクラス特徴を記入したか確認しよう。
+
+</div>
+<ul><li> キャラクターの開始時のHPを決定するために、<a href="1870.html" title="Re/PC/種族 (235d)">種族</a>から得たヒット・ポイント（手順3で選んだもの）と、<a href="1874.html" title="Re/PC/クラス (691d)">クラス</a>から得たヒット・ポイントを合計する。</li>
+<li> <a href="1874.html" title="Re/PC/クラス (691d)">クラス</a>の「開始時の習熟」項は、キャラクターの開始時における、多くの分野の習熟ランクを示している。キャラクターが修得の技能を選び、<a href="1874.html" title="Re/PC/クラス (691d)">クラス</a>によって設定されたものと共に記録すること。もし、<a href="1874.html" title="Re/PC/クラス (691d)">クラス</a>によって既に修得である（一般的には<a href="1872.html" title="Re/PC/来歴 (984d)">来歴</a>による）技能への習熟を既に持っているのなら、別の技能1つを選んでもよい。</li>
+<li> 既に<a href="1870.html" title="Re/PC/種族 (235d)">種族</a>と<a href="1872.html" title="Re/PC/来歴 (984d)">来歴</a>は選択済なので、今度は<a href="1874.html" title="Re/PC/クラス (691d)">クラス</a>の章にある「クラス成長表」を参照し、1レベルでキャラクターが得るクラス特徴を確認する。クラス特徴の中には、呪文のように更なる選択が必要になるものもある。</li></ul>
+<h3 id="id_728a45df" class="entry-h"><a id="step-8-buy-equipment" class="anchor-alias"></a>手順8：装備の購入 <span class="en-name" lang="en">Step 8: Buy Equipment</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2038" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 25ページ</i>
+<br>
+　1レベルの時点で、キャラクターは15gp（150sp）を持っており、鎧、武器、その他の基本的な装備を購入することができる。キャラクター・クラスによって、どの主の武器や鎧を習熟（修得、あるいはそれ以上かもしれない！）しているかがリストになっている。武器は戦闘でどの程度のダメージを与えられるかを決定し、鎧はACに影響を与える。これらの計算は手順10に詳細が書かれている。
+
+</div>
+<br>
+<div>
+　君にはロープや懐中電灯などの装備も必要だろうし、窮地に陥ったときのために、錬金術の治癒アイテムを1つか2つ持っておくのもいいかもしれない。使用可能な装備品とその市価については、第6章を参照のこと。また、268ページには各クラスの開始時の持ち物が掲載されているため、クラスごとに優先順位の高い装備品を簡単に選択できる。
+
+</div>
+<h3 id="id_937a0a06" class="entry-h"><a id="step-9-calculate-modifiers" class="anchor-alias"></a>手順9：修正値の算出 <span class="en-name" lang="en">Step 9: Calculate Modifiers</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2039" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 25ページ</i>
+<br>
+　これまでに、キャラクターの重要な部分は大部分が決定されている。そこでこの手順では、下記のステータスにおける修正値を算出しよう。ステータスの習熟ランクが修得、熟練、達人、伝説であるなら、得られるボーナスはキャラクター・レベルにそれぞれ2、4、6、8を加える。未修得であるなら、習熟ボーナスは±0である。
+
+</div>
+<h4 id="id_502a9fb7" class="entry-h"><a id="perception" class="anchor-alias"></a>知覚 <span class="en-name" lang="en">Perception</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2040" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 25ページ</i>
+<br>
+　君のキャラクターの知覚修正値は、どれくらい周囲の物事に気付くかを表している。この修正値は知覚の習熟ボーナスと【判】修正値の合計である。知覚の詳細については404ページを参照。
+
+</div>
+<h4 id="id_d313de15" class="entry-h"><a id="saving-throws" class="anchor-alias"></a>セーヴィング・スロー <span class="en-name" lang="en">Saving Throws</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2041" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 26ページ</i>
+<br>
+　セーヴィング・スローには頑健、反応、意志の3種類が存在する。この値は、それぞれの習熟ボーナスと、それぞれのセーヴに関連した能力修正値の合計から求められる。頑健セーヴには【耐】修正値を用いる。反応セーヴには【敏】修正値を用いる。意志セーヴには【判】修正値を用いる。能力修正値はボーナスでもペナルティでも、また、特技、アイテムによる修正等はすべて適用する。特定の状況においてのみ適用されるような修正、ボーナス、ペナルティはここでは適用しないこと。算出した数値をセーヴィング・スローの欄に記載すること。
+
+</div>
+<h4 id="id_4fb1051d" class="entry-h"><a id="melee-strikes-and-ranged-strikes" class="anchor-alias"></a>近接“打撃”と遠隔“打撃” <span class="en-name" lang="en">Melee Strikes and Ranged Strikes</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2042" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 26ページ</i>
+<br>
+　次に、近接武器および遠隔武器を記入し、それぞれの武器による打撃への修正とダメージ量を算出する。打撃への修正は武器への習熟ボーナスに能力修正値（近接“打撃”には【筋】、遠隔“打撃”には【敏】を適用）を加える。もしあれば、武器のアイテム・ボーナスなどの永続的なボーナスやペナルティを加算する。あわせて、武器の打撃がどれほどのダメージを与えるかを計算する必要がある。近接武器は通常ダメージ・ロールに【筋】修正値を加える。遠隔武器の場合は武器の特性により、武器の【筋】修正値のすべてを加えたり、一部を加えたりする。6章の武器の項目に詳細な情報が記載されている。
+
+</div>
+<h4 id="id_4ad22c8e" class="entry-h"><a id="skills" class="anchor-alias"></a>技能 <span class="en-name" lang="en">Skills</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2043" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 26ページ</i>
+<br>
+　キャラクター・シートの各技能名の右側の欄には、技能と関連する能力値が省略形で記載されている。君のキャラクターが修得の技能には、習熟ボーナス（1レベルのキャラクターなら通常＋3）が能力値修正に追加される。その他のボーナスやペナルティを加え、最終的な技能の修正値が決定される。未修得の技能も同様に計算するが、習熟ボーナスは±0となる。
+
+</div>
+<h3 id="id_ee647cf8" class="entry-h"><a id="step-10-finishing-details" class="anchor-alias"></a>手順10：詳細の仕上げ <span class="en-name" lang="en">Step 10: Finishing Details</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2044" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 26ページ</i>
+<br>
+　さて、キャラクターシートに以下の詳細を加えるとしよう。キャラクター・シートの3ページ目に指針と不義、神格、年齢、性別、呼称のボックスがある。
+
+</div>
+<h4 id="id_84339d10" class="entry-h"><a id="edicts-and-anathema" class="anchor-alias"></a>指針と不義 <span class="en-name" lang="en">Edicts and Anathema</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2045" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 26ページ</i>
+<br>
+　君は、君のキャラクターの信念を強化し、特定の状況で彼らがどのように反応するかを導くために、指針や不義を取ることを選択できる。指針とは、個人的な哲学や規範が奨励する行動のことだ。不義はその反対で、自分の意見に反する行動や、自分の個人的な規範の違反を指す。たとえば、探索したダンジョンの詳細な記録を残すようにとの指針に従うことを宣言したり、助けを必要としている友人を助けることを拒否することを不義とすることができる。
+
+</div>
+<br>
+<div>
+　ほとんどのキャラクターにおいてこれらは完全に任意で選択するものである。しかし、キャラクターを作成するときに、その考え方に磨きをかけるために、いくつかの選択肢を検討することを推奨する。神格に従うなら、35～39ページに記載される神格の指針や不義から閃きを得るかもしれない。種族の項目には、彼らの社会に広まる指針と不義が記載されている。
+
+</div>
+<h5 id="id_e8b3c4a5" class="entry-h"><a id="required-edicts-and-anathema" class="anchor-alias"></a>要求された指針と不義 <span class="en-name" lang="en">Required Edicts and Anathema</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2046" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h5>
+<div>
+<b>出典</b> <i>Player Core 26ページ</i>
+<br>
+　特定のクラスには不義を持つものがある。例えば、クレリックはその神格の指針と不義を得る。これらに違反すると、クラスで説明されているように、<i><a href="1921.html#atone" title="Re/PC/呪文/儀式 (831d)">アトーン</a></i>を受けるか償いをするまで、クラスの能力の一部を失うことがある。
+
+</div>
+<h5 id="id_12d91b10" class="entry-h"><a id="changing-edicts-and-anathema" class="anchor-alias"></a>指針と不義の変更 <span class="en-name" lang="en">Changing Edicts and Anathema</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2047" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h5>
+<div>
+<b>出典</b> <i>Player Core 26ページ</i>
+<br>
+　指針と不義は、キャラクターの信念が変化したり、キャラクターの行動が以前考えていたものとは異なる価値観を反映していることに気付いたりして、プレイ中に変化することがある。ほとんどの場合、関連する指針や不義を変更してプレイを続けることができる。
+
+</div>
+<h4 id="id_d00a329a" class="entry-h"><a id="deity" class="anchor-alias"></a>神格 <span class="en-name" lang="en">Deity</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2048" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 26ページ</i>
+<br>
+　キャラクターが信仰している神格があれば、それを記載する。クレリックは神格を信仰していなければならない。パスファインダーの神格については35～39ページにより多くの情報が示されている。
+
+</div>
+<h4 id="id_4920c515" class="entry-h"><a id="age" class="anchor-alias"></a>年齢 <span class="en-name" lang="en">Age</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2049" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 27ページ</i>
+<br>
+　キャラクターの年齢を決定したら、キャラクター・シートの3ページ目に記載する。<a href="1870.html" title="Re/PC/種族 (235d)">種族</a>の解説には、その<a href="1870.html" title="Re/PC/種族 (235d)">種族</a>の年齢範囲に関する解説が示される。ただし、それを踏まえた上で、君はキャラクターの年齢を好きに決めることができる。高齢であることを理由として、キャラクターを調整するルールはないが、開始時の能力修正値や来たるべき成長を考慮するなら、この調整を考えるべきだろう。特別に若いキャラクターはある種のトーンを変更してしまう場合があるので、少なくともキャラクターは青年以上の年齢であることが推奨される。
+
+</div>
+<h4 id="id_4cdf58b8" class="entry-h"><a id="gender-and-pronouns" class="anchor-alias"></a>性別と呼称 <span class="en-name" lang="en">Gender and Pronouns</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2050" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 27ページ</i>
+<br>
+　男女の別なく、誰であれ冒険者になることができるだろう。もし適切なものがあればキャラクターの性別を記入し、キャラクター・シートの3ページ目に呼称を記載する。
+
+</div>
+<h4 id="id_4ba341a0" class="entry-h"><a id="class-dc" class="anchor-alias"></a>クラスDC <span class="en-name" lang="en">Class DC</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2051" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 27ページ</i>
+<br>
+　クラスDCはキャラクターのクラスからもたらされる能力の難易度を示す。DCは10＋習熟ボーナス（ほとんどの1レベル・キャラクターは＋3だろう）＋クラスの重要能力値の能力修正値により決定される。
+
+</div>
+<h4 id="id_2db11328" class="entry-h"><a id="hero-points" class="anchor-alias"></a>ヒーロー・ポイント <span class="en-name" lang="en">Hero Points</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2052" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 27ページ</i>
+<br>
+　キャラクターは通常、セッションごとにヒーロー・ポイントを1ポイント得てゲームをスタートする。さらに、セッション中に英雄的な行動や賢い作戦をひねり出すたびに追加のポイントを得ることができる。ヒーロー・ポイントは死に至るのを避けたり、d20を振り直したりするのに使うことができる。ヒーロー・ポイントのさらなる情報については413ページを参照。
+
+</div>
+<h4 id="id_751f7561" class="entry-h"><a id="armor-class" class="anchor-alias"></a>アーマー・クラス（AC） <span class="en-name" lang="en">Armor Class (AC)</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2053" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 27ページ</i>
+<br>
+　キャラクターのACは、そのキャラクターにどれくらい攻撃を命中させるのが難しいかを示している。ACは10＋【敏】修正値（鎧の【敏】ボーナス上限値まで；271ページ参照）＋鎧への習熟ボーナス＋鎧のACへのアイテム・ボーナスに、その他のボーナスやペナルティを加えることで算出される。
+
+</div>
+<h4 id="id_c3c934fa" class="entry-h"><a id="bulk" class="anchor-alias"></a>バルク <span class="en-name" lang="en">Bulk</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2054" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 27ページ</i>
+<br>
+　キャラクターの最大荷重は、どれくらいまでの重さなら楽に持ち運びできるかを示す。バルクの総計が5＋【筋】修正値を超える量を運んでいるなら、そのキャラクターは<a href="1922.html#encumbered" title="Re/PC/状態 (235d)">過重状態</a>となる。キャラクターは10＋【筋】修正値を超えるバルクを持ち運びできない。キャラクターが運んでいるバルクは、所持しているアイテムの数による。軽バルクのアイテム10個で1バルクとなることを覚えておこう。バルクに関しては第6章により多くの情報がある。
+
+</div>
+<h3 id="id_23639ae8" class="entry-h"><a id="sample-character" class="anchor-alias"></a>キャラクターの例 <span class="en-name" lang="en">Sample Character</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2055" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 28ページ</i>
+<br>
+　ここで、パスファインダーでのキャラクター作成例を手順毎に見ていこう。
+
+</div>
+<h4 id="id_3e8a1fb1" class="entry-h"><a id="steps-1-and-2" class="anchor-alias"></a>手順1～2 <span class="en-name" lang="en">Steps 1 and 2</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2056" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 28ページ</i>
+<br>
+　アダムは最初のキャラクターを作ろうと思っている。彼はプレイ仲間と話し合って、ドワーフのドルイドを作ることに決めた。いくつかのアイデアをメモに書き込みつつ、6つの能力値それぞれに±0と記入した。
+
+</div>
+<h4 id="id_d9a76611" class="entry-h"><a id="step-3" class="anchor-alias"></a>手順3 <span class="en-name" lang="en">Step 3</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2057" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 28ページ</i>
+<br>
+　アダムはドワーフの項を確認する。彼は【耐】と【判】を能力値増強した（それぞれ＋1になった）。同時に【魅】を能力値減少した（－1になった）。任意能力値増強は防御力を上げるべく【敏】に割り当てることにした（＋1になった）。また、<a href="1870.html" title="Re/PC/種族 (235d)">種族</a>によるヒット・ポイントとして10と記入した。続いて、ドワーフとして得られるサイズ、移動速度、言語、暗視能力などを記入した。最後に、彼は出自として「<a href="1879.html#rock-dwarf" title="Re/PC/種族/ドワーフ (121d)">岩ドワーフ</a>」を選び、種族欄のドワーフと書いた横に並べて書いた。また、彼のキャラクターの石との強いつながりを示すために種族特技として<a href="1879.html#rock-runner" title="Re/PC/種族/ドワーフ (121d)">《岩走り》</a>を選んだ。
+
+</div>
+<h4 id="id_11c5a34a" class="entry-h"><a id="step-4" class="anchor-alias"></a>手順4 <span class="en-name" lang="en">Step 4</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2058" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 28ページ</i>
+<br>
+　<a href="1872.html" title="Re/PC/来歴 (984d)">来歴</a>について、アダムは「孤独を好むドワーフのドルイド」というアイデアが気に入っていたので、<a href="1872.html#nomad" title="Re/PC/来歴 (984d)">放浪の民</a>の<a href="1872.html" title="Re/PC/来歴 (984d)">来歴</a>に目をつけた。この<a href="1872.html" title="Re/PC/来歴 (984d)">来歴</a>から、彼は最初の能力値増強として【判】を、また任意能力値増強として【耐】を選択した。これによりこれらの能力修正値は＋2となる。また、2ページ目の技能特技の欄の<a href="1872.html" title="Re/PC/来歴 (984d)">来歴</a>の行に<a href="1878.html#assurance" title="Re/PC/特技 (956d)">《技能の保証：生存》</a>と書き入れた。最後に、最初のページに戻って最初の<a href="1877.html#lore" title="Re/PC/技能 (691d)">〈知識〉</a>技能の横に「洞窟」と記入し、<a href="1877.html#survival" title="Re/PC/技能 (691d)">〈生存〉</a>技能とともに「T」のボックスにチェックを入れた。
+
+</div>
+<h4 id="id_c86dfe64" class="entry-h"><a id="step-5" class="anchor-alias"></a>手順5 <span class="en-name" lang="en">Step 5</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2059" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 28ページ</i>
+<br>
+　アダムはクラスの項に「ドルイド」、レベル欄に1を書き入れる。ドルイドの重要能力修正値は【判】なので、能力値増強により【判】は＋3になる。
+
+</div>
+<h4 id="id_96abff03" class="entry-h"><a id="step-6" class="anchor-alias"></a>手順6 <span class="en-name" lang="en">Step 6</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2060" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 28ページ</i>
+<br>
+　アダムは開始時の能力値を確定させるため、4つの能力修正値に能力値増強を割り当てた。これにより、彼のクラスに最も重要な【判】は＋4に、また戦闘時に役立つ【筋】は＋1、【敏】は＋2、【耐】は＋3となった。彼はその最終的な能力修正値をキャラクター・シートに書き写す。
+
+</div>
+<h4 id="id_8f393f8f" class="entry-h"><a id="step-7" class="anchor-alias"></a>手順7 <span class="en-name" lang="en">Step 7</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2061" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 28ページ</i>
+<br>
+　アダムは<a href="1874.html" title="Re/PC/クラス (691d)">クラス</a>から得られるものをまとめる。まず、開始時に得られる習熟をすべて記入し、AC、セーヴ、武器習熟、呪文の攻撃修正値、呪文のDCの適切なボックスにチェックを入れる。技能は<a href="1877.html#nature" title="Re/PC/技能 (691d)">〈自然〉</a>を「修得」とし、かつてドルイド教団で学んだとメモする。彼は他にも教団で学んだ技能として、技能を2つ修得にすることができる（もし彼の【知】がもっと高ければ、得られる技能数はもっと増えていた）。そこで彼は<a href="1877.html#athletics" title="Re/PC/技能 (691d)">〈運動〉</a>と<a href="1877.html#medicine" title="Re/PC/技能 (691d)">〈医術〉</a>を選択し、その両方を「修得」にした。次に、ドルイド・クラスによるヒット・ポイント8と【耐】修正値である＋3をドワーフの種族ヒット・ポイントである10に加え、総ヒット・ポイントは21となった。
+
+</div>
+<br>
+<div>
+　クラス能力に移動し、アダムは自然の声から<a href="1953.html#animal-empathy" title="Re/PC/クラス/ドルイド (67d)">《野生動物との共感》</a>特技を選択し、ボーナス特技の箇所にこの特技と<a href="1878.html#shield-block" title="Re/PC/特技 (956d)">《盾防御》</a>特技を記載する。彼はドルイドにおける不義をメモし、言語の項にワイルドソングを記載する。次に、彼はドルイドの円環に目を通して<a href="1953.html#untamed" title="Re/PC/クラス/ドルイド (67d)">未開の円環</a>に決め、彼に最後の修得技能（<a href="1877.html#intimidation" title="Re/PC/技能 (691d)">〈威圧〉</a>）、動物に返信するための焦点化呪文<i><a href="1953.html#untamed-form-spell" title="Re/PC/クラス/ドルイド (67d)">アンテイムド・フォーム</a></i>を発動する能力を与える<a href="1953.html#untamed-form" title="Re/PC/クラス/ドルイド (67d)">《未開の姿》</a>を与える。彼はこれらの呪文をキャラクター・シートの焦点化呪文の項に記載する。彼は焦点化呪文を2つ持つため、これらの呪文の発動に使用する焦点化ポイントを2つ持つことに気をつける必要がある。
+
+</div>
+<br>
+<div>
+　最後に、ドルイドはいくつかの始原呪文を使用できる。呪文は毎朝入れ替えることができるが、好奇心旺盛なアダムは「第7章：呪文」の項を読んで、使いたい呪文を選んだ。彼はキャントリップ5つと1ランク呪文2つを準備したものとしてメモした。
+
+</div>
+<h4 id="id_e88bbaab" class="entry-h"><a id="step-8" class="anchor-alias"></a>手順8 <span class="en-name" lang="en">Step 8</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2062" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 28ページ</i>
+<br>
+　次に、アダムは第6章「装備品」に移る。彼は中層鎧の修得なので、ハイド・アーマーを選択する。武器はスピアに決めたが、最初のスピアを投擲したい場合を考慮して2つ買っておく。彼はこれらをすべてキャラクター・シートの表に記載した。アダムはスピアを近接攻撃と遠隔攻撃の両方に記載し、彼が呪文を何度も発動することになると確信しているため、彼の近接攻撃の下に彼の<i><a href="1953.html#untamed-shift" title="Re/PC/クラス/ドルイド (67d)">アンテイムド・シフト</a></i>から得る爪を記入する。彼は残りの装備品を2ページ目の在庫項に記載し、開始時の装備を購入した後に残った貨幣も書いておく。
+
+</div>
+<h4 id="id_1b4ff7f9" class="entry-h"><a id="step-9" class="anchor-alias"></a>手順9 <span class="en-name" lang="en">Step 9</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2063" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 28ページ</i>
+<br>
+　アダムは知覚、セーヴ、打撃、技能の各能力修正値欄に、適合する数値を入れていく。また、習熟欄に、それぞれの習熟ボーナスである＋3（レベルで＋1、修得により＋2）、または熟練であれば＋5を記入する。その後、各数値を合計する。
+
+</div>
+<h2 id="id_0b0101af" class="entry-h"><a id="step-10" class="anchor-alias"></a>手順10 <span class="en-name" lang="en">Step 10</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2064" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 28ページ</i>
+<br>
+　最後にアダムはキャラクターの最終的な細部を決定し、ACとバルク最大値を計算する。そして、最後にキャラクターの情報を少し追加し、名前を決めた。ドワーフのドルイド、ガーは、こうして彼の最初の冒険への準備を終えた！
+
+</div>
+<h2 id="id_0107c82c" class="entry-h"><a id="leveling-up" class="anchor-alias"></a>レベル上昇 <span class="en-name" lang="en">Leveling Up</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2065" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 29ページ</i>
+<br>
+　恐るべき獣や致命的な罠に困難を乗り越えるたび、キャラクターは経験点（XP）を獲得し、レベルを上げることができる。レベル上昇のたび、高度な技能、対応力、新しい能力を得て、キャラクターはより大きな課題に対処し、より大きな報酬を得ることができるようになる。
+
+</div>
+<br>
+<div>
+　キャラクターが1,000経験点を得るたびに、レベルが1ずつ上昇する。キャラクター・シートのクラス名の横にキャラクターの新しいレベルを記入し、XPの合計から1,000XPを差し引く。経験点の残りはキャラクター・シートに記録しておくこと。そのXPは君のキャラクターの次のレベル上昇に向けてのものであり、君が成長の途上にあることを示しているのだ！
+
+</div>
+<br>
+<div>
+　次に、キャラクターがレベル上昇した<a href="1874.html" title="Re/PC/クラス (691d)">クラス</a>の解説に戻る。キャラクターのヒット・ポイントの合計を、<a href="1874.html" title="Re/PC/クラス (691d)">クラス</a>ごとに決められている値だけ増やす。また、クラス成長表を確認し、キャラクターの新しいレベルにあたる行を探す。君のキャラクターは、そのレベルの欄に記載されているすべての能力を獲得する。これには、クラス固有の新しい能力と、レベルに応じてすべてのキャラクターが獲得する追加の能力が含まれる。たとえば、すべてのキャラクターは、5レベル時と、以降5レベル毎に4つの修正値値増強を獲得する。
+
+</div>
+<br>
+<div>
+<a href="1874.html" title="Re/PC/クラス (691d)">クラス</a>の解説には、クラス固有の新しい能力 (クラス特技を含む）がすべて含まれているが、クラス特技を使ってアーキタイプ（215ページ）を獲得することもできる。キャラクターのクラスの解説には、能力値増強をどう適用するかや、どの技能が増加するかについても解説されている。種族特技を得た場合には、第2小児掲載されたキャラクターの<a href="1870.html" title="Re/PC/種族 (235d)">種族</a>の選択肢の一覧から種族特技を選択する。技能が増加した場合は第4章を参照し、適用する技能を決定する。一般特技や技能特技を獲得した場合も、第5章のそれぞれの一覧から選択できる。呪文を発動できる場合は、<a href="1874.html" title="Re/PC/クラス (691d)">クラス</a>の章から、追加される呪文スロットや呪文の追加に関する解説を確認すること。同時に、第7小児掲載されたキャラクターの持っている呪文を見直して、高レベル化版が使用できるようになっていないか確認すると良いだろう。
+
+</div>
+<br>
+<div>
+　キャラクターの新しいレベルでの選択をすべて終えたら、キャラクター・シートを確認し、変更された値を調整する。少なくとも、レベル上昇に伴って、習熟ボーナスはすべて1増加する。したがって、AC、攻撃ロール、知覚、セーヴ、技能修正、呪文攻撃ロール、クラスDCは、いずれも1以上増加する。技能の増加、能力値増強、クラス特徴による習熟ランクの向上などに伴い、他の値の変更が必要となる場合もある。能力値増強により【耐】修正値が増加した場合、新しい【耐】修正値に従ってキャラクターの最大HPを再計算する（通常、レベル毎にHPを1増加する）。また、【知】修正値が増加した場合、技能と言語を追加で修得できる。<a href="1878.html#toughness" title="Re/PC/特技 (956d)">《追加HP》</a>のようにレベルに応じた利益を与える特技もあるが、これらはレベルが上がるたびに調整を行う。
+
+</div>
+<br>
+<div>
+　レベル上昇の手続きは任意の順序で行ってよい。例えば、10レベルになった時に技能特技である<a href="1878.html#intimidating-prowess" title="Re/PC/特技 (956d)">《腕力による威圧》</a>を得たいが【筋】が＋2しかなかった場合、まず、10レベルになった時に得られる能力値増強で【筋】を＋3にしてから、技能特技として<a href="1878.html#intimidating-prowess" title="Re/PC/特技 (956d)">《腕力による威圧》</a>を得ることができる。
+
+</div>
+
+
+
+
+                                
+                            </div></main>
+<footer class="site-footer">p2rdj オフライン版／<a href="../license.html">出典・ライセンス</a>／データ取得日: 2026-12-18／版: p2rdj-offline-2026-12-18</footer>
+</div></div><button id="toc-tab" type="button" aria-expanded="false" aria-controls="outline-panel">TOC</button><nav class="outline-panel" id="outline-panel" aria-label="ページ内見出し"><div class="outline-head"><span class="outline-title">Re/PC/キャラクター作成</span><button id="outline-close" type="button" aria-label="ページ内見出しを閉じる">×</button></div><ul><li class="lvl2"><a href="#id_e50d085b">キャラクター作成（Character Creation）</a></li><li class="lvl3"><a href="#id_0250ba66">手順1：コンセプトの作成（Step 1: Create a Concept）</a></li><li class="lvl4"><a href="#id_16cf83e0">種族、来歴、クラス、詳細（Ancestry, Background, Class, or Details）</a></li><li class="lvl5"><a href="#id_9c414f66">宗教（Faith）</a></li><li class="lvl5"><a href="#id_df2862cd">仲間（You Allies）</a></li><li class="lvl3"><a href="#id_83a28d22">手順2：能力修正値の決定（Step 2: Start Building Attribute Modifiers）</a></li><li class="lvl3"><a href="#id_d4c85cc2">手順3：種族の選択（Step 3: Select an Ancestry）</a></li><li class="lvl3"><a href="#id_0b997fd0">手順4：来歴の選択（Step 4: Pick a Background）</a></li><li class="lvl3"><a href="#id_d76e750f">手順5：クラスの選択（Step 5: Choose a Class）</a></li><li class="lvl3"><a href="#id_6205a544">手順6：能力修正値の決定（Step 6: Finish Attribute Modifiers）</a></li><li class="lvl3"><a href="#id_1ab44522">手順7：クラスの詳細の記入（Step 7: Record Class Details）</a></li><li class="lvl3"><a href="#id_728a45df">手順8：装備の購入（Step 8: Buy Equipment）</a></li><li class="lvl3"><a href="#id_937a0a06">手順9：修正値の算出（Step 9: Calculate Modifiers）</a></li><li class="lvl4"><a href="#id_502a9fb7">知覚（Perception）</a></li><li class="lvl4"><a href="#id_d313de15">セーヴィング・スロー（Saving Throws）</a></li><li class="lvl4"><a href="#id_4fb1051d">近接“打撃”と遠隔“打撃”（Melee Strikes and Ranged Strikes）</a></li><li class="lvl4"><a href="#id_4ad22c8e">技能（Skills）</a></li><li class="lvl3"><a href="#id_ee647cf8">手順10：詳細の仕上げ（Step 10: Finishing Details）</a></li><li class="lvl4"><a href="#id_84339d10">指針と不義（Edicts and Anathema）</a></li><li class="lvl5"><a href="#id_e8b3c4a5">要求された指針と不義（Required Edicts and Anathema）</a></li><li class="lvl5"><a href="#id_12d91b10">指針と不義の変更（Changing Edicts and Anathema）</a></li><li class="lvl4"><a href="#id_d00a329a">神格（Deity）</a></li><li class="lvl4"><a href="#id_4920c515">年齢（Age）</a></li><li class="lvl4"><a href="#id_4cdf58b8">性別と呼称（Gender and Pronouns）</a></li><li class="lvl4"><a href="#id_4ba341a0">クラスDC（Class DC）</a></li><li class="lvl4"><a href="#id_2db11328">ヒーロー・ポイント（Hero Points）</a></li><li class="lvl4"><a href="#id_751f7561">アーマー・クラス（AC）（Armor Class (AC)）</a></li><li class="lvl4"><a href="#id_c3c934fa">バルク（Bulk）</a></li><li class="lvl3"><a href="#id_23639ae8">キャラクターの例（Sample Character）</a></li><li class="lvl4"><a href="#id_3e8a1fb1">手順1～2（Steps 1 and 2）</a></li><li class="lvl4"><a href="#id_d9a76611">手順3（Step 3）</a></li><li class="lvl4"><a href="#id_11c5a34a">手順4（Step 4）</a></li><li class="lvl4"><a href="#id_c86dfe64">手順5（Step 5）</a></li><li class="lvl4"><a href="#id_96abff03">手順6（Step 6）</a></li><li class="lvl4"><a href="#id_8f393f8f">手順7（Step 7）</a></li><li class="lvl4"><a href="#id_e88bbaab">手順8（Step 8）</a></li><li class="lvl4"><a href="#id_1b4ff7f9">手順9（Step 9）</a></li><li class="lvl2"><a href="#id_0b0101af">手順10（Step 10）</a></li><li class="lvl2"><a href="#id_0107c82c">レベル上昇（Leveling Up）</a></li></ul></nav></body></html>

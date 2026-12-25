@@ -1,0 +1,1478 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re/PC/装備品/装備</title><link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/custom.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate icon" type="image/png" href="../assets/favicon.png">
+<script>window.P2RDJ_BASE="../";</script>
+<script src="../assets/common.js"></script>
+<script src="../assets/toc.js"></script></head><body>
+<header class="utility-bar"><a class="util-home" href="../index.html">p2rdj オフライン版</a>
+<nav><a href="../splash-index.html">見出し検索</a><a href="../search.html">全文検索</a>
+<a href="../subject-index.html">目的別索引</a><a href="../glossary.html">対訳表</a><a href="../index.html">総目次</a>
+<a href="../license.html">出典・ライセンス</a></nav>
+<span class="util-actions"><button id="toc-toggle" type="button">目次を開く</button>
+<button id="theme" type="button">明暗</button></span></header>
+<div class="layout">
+<aside class="sidebar"><form class="side-search" id="side-search-form" role="search"><input id="side-q" type="search" placeholder="見出し検索" autocomplete="off" aria-label="見出し検索"><div class="side-q-list" id="side-q-list"></div></form><div class="side-tabs"><a href="../search.html">全文検索</a><a href="../subject-index.html">目的別索引</a></div><p class="sidebar-title">目次</p><div id="toc-tree"><noscript><p class="muted">目次ツリーの表示にはJavaScriptが必要です。<a href="../index.html">総目次</a>をご覧ください。</p></noscript></div></aside>
+<div class="content"><nav class="breadcrumbs" aria-label="パンくず"><a href="../index.html">p2rdj オフライン版</a> — <a href="../index.html#toc-Re-PC">Player Core</a> › <a href="../pages/1886.html">装備品</a> § <span aria-current="page">装備</span></nav><main><h1>Re/PC/装備品/装備</h1><p class="meta">出典: <a class="external" href="https://w.atwiki.jp/p2rdj/pages/1890.html">https://w.atwiki.jp/p2rdj/pages/1890.html</a> ／ 更新: 2026年04月26日 12:42</p><div class="atwiki-contents" id="wikibody">
+                                <h2 id="id_f3fd3ee8" class="entry-h"><a id="gear" class="anchor-alias"></a>装備品 <span class="en-name" lang="en">Gear</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2204" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 287ページ</i>
+<br>
+　キャラクターは探索と余暇の両方で様々なアイテムが必要になる。それは保存食から登攀用具、おしゃれな洋服まで、状況に応じて様々だ。
+
+</div>
+<h3 id="id_66cc09f7" class="entry-h"><a id="gear-statistics" class="anchor-alias"></a>装備品のデータ <span class="en-name" lang="en">Gear Statistics</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2205" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 287ページ</i>
+<br>
+　291ページの表には、多様な装備品の市価とバルクが示されている。市価の後に数字が括弧付きで示されているものはその数量分の価格である。しかしそのようなアイテムであっても、バルクは1つ単位の値が書かれている。アイテム名の後に括弧付きで高いアイテム・レベルが記載されていない限り、本項の全てのアイテム・レベルは0である。
+
+</div>
+<h4 id="id_8156ccb6" class="entry-h"><a id="hands-2" class="anchor-alias"></a>手 <span class="en-name" lang="en">Hands</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2206" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 287ページ</i>
+<br>
+　そのアイテムを効果的に使用するために必要な手の数を示している。両手を必要とするアイテムのほとんどは片手で運搬できるが、そのアイテムを使用するためには“扱う”アクションで握り方を変えなければならない。GMは、そのアイテムが片手で持つには大きすぎると判断することがある。特に大きなアイテムの場合は両手ですら持てないと判断することもあるだろう。
+
+</div>
+<h4 id="id_95b40cdb" class="entry-h"><a id="wearing-toolkits" class="anchor-alias"></a>道具の着用 <span class="en-name" lang="en">Wearing Toolkits</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2207" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 287ページ</i>
+<br>
+　錬金術師道具や治療道具などの道具一式を着用することで、使いやすくすることができる。これによりアイテムを取り出すことなく、道具を使用するアクションの一部として、道具を取り出したり交換したりすることができる。この方法で装着できる道具は2バルクまで。それ以上の道具は収納するか、使用するために“扱う”アクションで取り出さなければならない。
+
+</div>
+<h3 id="id_b24a9b80" class="entry-h"><a id="adventuring-gear" class="anchor-alias"></a>冒険用装備 <span class="en-name" lang="en">Adventuring Gear</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2208" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 287ページ</i>
+<br>
+　これらのアイテムは特別なルールや要件に従う。以下に詳細を示す。
+
+</div>
+<br>
+<div>
+<b>表6-9：冒険用装備</b> <small>Adventure Gears</small>
+
+</div>
+<table>
+<thead><tr class="atwiki_tr_odd atwiki_tr_1">		<th>アイテム</th>
+		<th>市価</th>
+		<th>バルク</th>
+		<th>手</th></tr></thead>
+<tr class="atwiki_tr_even atwiki_tr_2">		<td>10フィートの棒</td>
+		<td>1cp</td>
+		<td>1</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_3">		<td>油（1パイント）</td>
+		<td>1cp</td>
+		<td>―</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_4">
+
+
+		<td colspan="4">衣服</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_5">		<td>　普通</td>
+		<td>1sp</td>
+		<td>―</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_6">		<td>　探検家</td>
+		<td>1sp</td>
+		<td>軽</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_7">		<td>　上質</td>
+		<td>2gp</td>
+		<td>軽</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_8">		<td>　おしゃれで上質（3レベル）</td>
+		<td>55gp</td>
+		<td>軽</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_9">		<td>　防寒</td>
+		<td>4sp</td>
+		<td>軽</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_10">		<td>隠蔽鞘（3レベル）</td>
+		<td>25gp</td>
+		<td>―</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_11">		<td>受け流しの鞘</td>
+		<td>5sp</td>
+		<td>軽</td>
+		<td>1</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_12">		<td>鏡</td>
+		<td>1gp</td>
+		<td>―</td>
+		<td>1</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_13">
+
+
+		<td colspan="4">枷</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_14">		<td>　粗悪な枷（0レベル）</td>
+		<td>3sp</td>
+		<td>―</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_15">		<td>　単純な枷（1レベル）</td>
+		<td>3gp</td>
+		<td>―</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_16">		<td>　平均的な枷（3レベル）</td>
+		<td>20gp</td>
+		<td>―</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_17">		<td>　良い枷（9レベル）</td>
+		<td>250gp</td>
+		<td>―</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_18">		<td>　素晴らしい枷（17レベル）</td>
+		<td>5,000gp</td>
+		<td>―</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_19">
+
+
+		<td colspan="4">楽器</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_20">		<td>　手持ち式</td>
+		<td>8sp</td>
+		<td>1</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_21">		<td>　手持ち式の名器（3レベル）</td>
+		<td>50gp</td>
+		<td>1</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_22">		<td>　大型</td>
+		<td>2gp</td>
+		<td>16</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_23">		<td>　大型の名器（3レベル）</td>
+		<td>100gp</td>
+		<td>16</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_24">		<td>金槌</td>
+		<td>1sp</td>
+		<td>軽</td>
+		<td>1</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_25">		<td>かなてこ</td>
+		<td>5sp</td>
+		<td>軽</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_26">		<td>　取っ手付きかなてこ（3レベル）</td>
+		<td>20gp</td>
+		<td>軽</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_27">		<td>鎖（10フィート）</td>
+		<td>4gp</td>
+		<td>1</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_28">		<td>鞍袋</td>
+		<td>2sp</td>
+		<td>軽</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_29">		<td>携帯用寝具</td>
+		<td>2cp</td>
+		<td>軽</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_30">		<td>決闘用ケープ</td>
+		<td>5sp</td>
+		<td>軽</td>
+		<td>1</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_31">		<td>小型望遠鏡</td>
+		<td>20gp</td>
+		<td>軽</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_32">		<td>　上質の小型望遠鏡（4レベル）</td>
+		<td>80gp</td>
+		<td>軽</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_33">		<td>作成指南書基礎編</td>
+		<td>1sp</td>
+		<td>軽</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_34">
+
+
+		<td colspan="4">宗教印</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_35">		<td>　木製</td>
+		<td>1sp</td>
+		<td>軽</td>
+		<td>1</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_36">		<td>　銀製</td>
+		<td>2gp</td>
+		<td>軽</td>
+		<td>1</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_37">		<td>宗教書</td>
+		<td>1gp</td>
+		<td>軽</td>
+		<td>1</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_38">		<td>修理用具</td>
+		<td>2gp</td>
+		<td>1</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_39">		<td>始原印</td>
+		<td>0</td>
+		<td>―</td>
+		<td>1</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_40">		<td>呪文書（白紙）</td>
+		<td>1gp</td>
+		<td>軽</td>
+		<td>1</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_41">		<td>商人の天秤</td>
+		<td>2sp</td>
+		<td>軽</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_42">
+
+
+		<td colspan="4">錠前</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_43">		<td>　粗悪な錠前（0レベル）</td>
+		<td>2sp</td>
+		<td>―</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_44">		<td>　単純な錠前（1レベル）</td>
+		<td>2gp</td>
+		<td>―</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_45">		<td>　平均的な錠前（3レベル）</td>
+		<td>15gp</td>
+		<td>―</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_46">		<td>　良い錠前（9レベル）</td>
+		<td>200gp</td>
+		<td>―</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_47">		<td>　素晴らしい錠前（17レベル）</td>
+		<td>4,500gp</td>
+		<td>―</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_48">		<td>職人道具</td>
+		<td>4gp</td>
+		<td>2</td>
+		<td>1～2<sup>*</sup></td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_49">		<td>　高級職人道具（3レベル）</td>
+		<td>50gp</td>
+		<td>2</td>
+		<td>1～2<sup>*</sup></td></tr>
+<tr class="atwiki_tr_even atwiki_tr_50">		<td>処方書（白紙）</td>
+		<td>1gp</td>
+		<td>軽</td>
+		<td>1</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_51">		<td>真鍮耳</td>
+		<td>1gp</td>
+		<td>―</td>
+		<td>1</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_52">		<td>ずだ袋</td>
+		<td>1cp</td>
+		<td>軽</td>
+		<td>1</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_53">		<td>砂時計</td>
+		<td>3gp</td>
+		<td>軽</td>
+		<td>1</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_54">		<td>背負い袋</td>
+		<td>1sp</td>
+		<td>―</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_55">		<td>石鹸</td>
+		<td>2cp</td>
+		<td>―</td>
+		<td>1</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_56">		<td>潜望鏡（2レベル）</td>
+		<td>25gp</td>
+		<td>軽</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_57">		<td>松明</td>
+		<td>1cp</td>
+		<td>軽</td>
+		<td>1</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_58">		<td>宝箱</td>
+		<td>6sp</td>
+		<td>2</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_59">		<td>探検家用具一式</td>
+		<td>15sp</td>
+		<td>1</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_60">		<td>探偵道具（3レベル）</td>
+		<td>25gp</td>
+		<td>1</td>
+		<td>1～2<sup>*</sup></td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_61">		<td>釣具</td>
+		<td>8sp</td>
+		<td>1</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_62">		<td>　専門家用釣具（3レベル）</td>
+		<td>20gp</td>
+		<td>1</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_63">		<td>調理道具</td>
+		<td>1gp</td>
+		<td>2</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_64">		<td>チョーク（10本）</td>
+		<td>1cp</td>
+		<td>―</td>
+		<td>1</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_65">		<td>治療道具</td>
+		<td>5gp</td>
+		<td>1</td>
+		<td>1～2<sup>*</sup></td></tr>
+<tr class="atwiki_tr_even atwiki_tr_66">		<td>　拡張版治療道具（3レベル）</td>
+		<td>50gp</td>
+		<td>1</td>
+		<td>1～2<sup>*</sup></td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_67">
+
+
+		<td colspan="4">テント</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_68">		<td>　小型</td>
+		<td>8sp</td>
+		<td>軽</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_69">		<td>　4人用</td>
+		<td>5gp</td>
+		<td>1</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_70">		<td>　大型（2レベル）</td>
+		<td>40gp</td>
+		<td>12</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_71">
+
+
+		<td colspan="4">道具</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_72">		<td>　長い道具</td>
+		<td>1gp</td>
+		<td>1</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_73">		<td>　短い道具</td>
+		<td>4sp</td>
+		<td>軽</td>
+		<td>1～2</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_74">		<td>盗賊道具</td>
+		<td>3gp</td>
+		<td>軽</td>
+		<td>1～2<sup>*</sup></td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_75">		<td>　交換用ピック</td>
+		<td>3sp</td>
+		<td>―</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_76">		<td>　潜入用盗賊道具（3レベル）</td>
+		<td>50gp</td>
+		<td>軽</td>
+		<td>1～2<sup>*</sup></td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_77">		<td>　潜入用ピック（3レベル）</td>
+		<td>3gp</td>
+		<td>―</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_78">		<td>登攀用具</td>
+		<td>5sp</td>
+		<td>1</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_79">		<td>　特別登攀用具（3レベル）</td>
+		<td>40gp</td>
+		<td>1</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_80">		<td>ネット</td>
+		<td>1gp</td>
+		<td>1</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_81">		<td>馬具一式</td>
+		<td>4gp</td>
+		<td>1</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_82">		<td>梯子（10フィート）</td>
+		<td>3cp</td>
+		<td>3</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_83">		<td>火打ち石と打ち金</td>
+		<td>5cp</td>
+		<td>―</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_84">		<td>ひっかけ鉤</td>
+		<td>1sp</td>
+		<td>軽</td>
+		<td>1</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_85">		<td>筆記用具一式</td>
+		<td>1gp</td>
+		<td>軽</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_86">		<td>　予備のインクと紙</td>
+		<td>1sp</td>
+		<td>―</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_87">		<td>ピトン</td>
+		<td>1cp</td>
+		<td>―</td>
+		<td>1</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_88">		<td>物質構成要素ポーチ</td>
+		<td>5sp</td>
+		<td>軽</td>
+		<td>1</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_89">		<td>変装用具</td>
+		<td>2gp</td>
+		<td>軽</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_90">		<td>　入れ替え用化粧品</td>
+		<td>1sp</td>
+		<td>―</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_91">		<td>　上級変装用具（3レベル）</td>
+		<td>40gp</td>
+		<td>軽</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_92">		<td>　上級化粧品（3レベル）</td>
+		<td>5sp</td>
+		<td>―</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_93">		<td>方位磁針</td>
+		<td>1gp</td>
+		<td>―</td>
+		<td>1</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_94">		<td>　高精度方位磁針（3レベル）</td>
+		<td>20gp</td>
+		<td>―</td>
+		<td>1</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_95">		<td>保存食（1週間）</td>
+		<td>4sp</td>
+		<td>軽</td>
+		<td>1</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_96">		<td>　上級修理用具（3レベル）</td>
+		<td>25gp</td>
+		<td>1</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_97">		<td>まきびし</td>
+		<td>3sp</td>
+		<td>軽</td>
+		<td>1</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_98">		<td>マグカップ</td>
+		<td>1cp</td>
+		<td>―</td>
+		<td>1</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_99">		<td>水袋</td>
+		<td>5cp</td>
+		<td>軽</td>
+		<td>1</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_100">		<td>虫眼鏡（3レベル）</td>
+		<td>40gp</td>
+		<td>―</td>
+		<td>1</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_101">		<td>呼子</td>
+		<td>8cp</td>
+		<td>―</td>
+		<td>1</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_102">
+
+
+		<td colspan="4">ランタン</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_103">		<td>　投光式</td>
+		<td>1gp</td>
+		<td>1</td>
+		<td>1</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_104">		<td>　覆い付き</td>
+		<td>7sp</td>
+		<td>軽</td>
+		<td>1</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_105">		<td>錬金術師道具</td>
+		<td>3gp</td>
+		<td>1</td>
+		<td>1～2<sup>*</sup></td></tr>
+<tr class="atwiki_tr_even atwiki_tr_106">		<td>錬金術実験器具</td>
+		<td>15gp</td>
+		<td>6</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_107">		<td>　拡張版錬金術実験器具（3レベル）</td>
+		<td>55gp</td>
+		<td>6</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_108">		<td>ろうそく（10本）</td>
+		<td>1cp</td>
+		<td>―</td>
+		<td>1</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_109">		<td>ロープ</td>
+		<td>5sp</td>
+		<td>軽</td>
+		<td>2</td></tr>
+</table>
+<div>
+<sup>*</sup> 君は道具を使用する際、着用している場合は1、保持している場合は2つの手を用いる。
+
+</div>
+<br>
+<div>
+<b>表6-10：<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a>の冒険用装備</b> <small>Uncommon Adventuring Gear</small>
+
+</div>
+<table>
+<thead><tr class="atwiki_tr_odd atwiki_tr_1">		<th>アイテム</th>
+		<th>市価</th>
+		<th>バルク</th>
+		<th>手</th></tr></thead>
+<tr class="atwiki_tr_even atwiki_tr_2">		<td>学術書（3レベル）</td>
+		<td>6gp</td>
+		<td>軽</td>
+		<td>1</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_3">		<td>　学術書集（3レベル）</td>
+		<td>30gp</td>
+		<td>軽</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_4">		<td>測量地図（3レベル）</td>
+		<td>10gp</td>
+		<td>軽</td>
+		<td>1</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_5">		<td>　測量地図帳（3レベル）</td>
+		<td>50gp</td>
+		<td>軽</td>
+		<td>2</td></tr>
+</table>
+<br>
+<div>
+　<b>10フィートの棒／Ten-Foot Pole</b>：この長い棒を装備している間、最大で10フィート離れたマスを調査するために“捜す”を行える。10フィートの棒は武器として使えるほど頑丈ではない。
+
+</div>
+<br>
+<div>
+　<b>油／Oil</b>：油はランタンの燃料として使用できるが、油1パイントに火をつけて投擲することもできる。まず“扱う”アクションで油を準備し、別のアクションで遠隔攻撃としてそれを投擲する。命中した場合、油はクリーチャーにかかるか、目標とした5フィート四方の範囲に飛散する。命中した油に火がつくかどうかは、DC10の平目判定に成功したかどうかで判断する。油が発火したなら、目標は1d6の［<a class="xref trait-ref" href="1862.html#id_cb78fc7d" data-tip="1862#id_cb78fc7d">火炎</a>］ダメージを受ける。
+
+</div>
+<br>
+<div>
+　<b>衣服／Clothing</b>：一般的な衣服は農民服、僧衣、作業着など、基本的な仕立てで機能的である。
+<br>
+　探検家の服は鎧ではないものの、身を守るために補強できる。最も一般的なものは、クレリックの衣服、モンクの服、ウィザードのローブである。これらの3クラスいずれも鎧の着用を避ける傾向がある。このデータの詳細は鎧の項の説明を参照すること。
+
+</div>
+<br>
+<div>
+　上質な衣服は貴族や王族にふさわしいもので、高価な生地や貴金属が使われ、複雑な模様で飾られている。おしゃれで上質な衣服を着用しているとき、貴族や上流階級の人々を“懐柔する”ための判定に＋1のアイテム・ボーナスを得る。
+
+</div>
+<br>
+<div>
+　<b>隠蔽鞘／Concealed Sheath</b>：この革製の鞘は、最大で軽バルクまでのアイテムを保持するのに十分な大きさで、通常ダガー、ワンド、盗賊道具、および同様のものに使用される。ブーツの内側や手甲や鞘の下など目立たない場所に貼り付けると、中のアイテムを隠したり見えないようにするための<a href="1877.html#stealth" title="Re/PC/技能 (683d)">〈隠密〉</a>判定やDCに＋1のアイテム・ボーナスを得る。
+
+</div>
+<br>
+<div>
+　<b>受け流しの鞘／Parrying Scabbard</b>：　この補強された鞘は、保持している武器を抜くのと同じ“扱う”アクションにより、片手で武器を、もう片方の手で鞘を装備できる。受け流しの鞘は、次のターン開始までACに＋1の状況ボーナスを得て、防御的に配置するためのアクションを費やすことができる、<a class="tchip tchip-link" href="1862.html#id_1dd10b9a" data-tip="1862#id_1dd10b9a">受け</a>の特性を持つ武器のように防御に使用できる。片手で装備できる剣種ならどれでも、対応する受け流しの鞘が存在する。
+
+</div>
+<br>
+<div>
+　<b>学術書／Scholarly Journal</b>：学術書は<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a>である。ヴァンパイアや特定の町あるいは地域の歴史など、非常に特殊な話題に関する冊子である。その話題に関する“知識の想起”の技能判定を行う前に1分かけて学術書を参照すると、その判定に＋1のアイテム・ボーナスを得られる。学術書集は、学術書1冊の5倍の市価であり、使用するのに両手が必要だ。学術書集には複数の学術書が含まれており、すべてのアンデッドや都市全体など、より広い話題に対してそのボーナスを得られる。どの場所でどのような学術誌が利用できるかは、GMが決定する。
+
+</div>
+<br>
+<div>
+　<i>PFS Note</i> 全てのキャラクターは学術書、学術書集、測量地図、測量地図帳への使用権を持つ。
+
+</div>
+<br>
+<div>
+　<b>枷／Manacles</b>：同意するもの、あるいは意のままになるものに枷をかけることができる。枷をかける行為はクリーチャーのサイズと手錠の数に応じて、10～30秒かかる探索行動となる。足を縛られた二本脚のクリーチャーはその速度に－15フィートの状況ペナルティを受け、手首を縛られた二本腕のクリーチャーは<a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a>アクションを使うたびにDC5の平目判定を行い、失敗するとそのアクションは失敗する。枷が手をどれだけ強く拘束しているかによって、DCが高くなることもある。静止した物体に縛られたクリーチャーは<a href="1922.html#immobilized" title="Re/PC/状態 (227d)">動けない状態</a>になる。手足の数の多少によって枷が及ぼす効果はGMが決定する。クリーチャーを粗悪な枷から解放するにはDC17の<a href="1877.html#thievery" title="Re/PC/技能 (683d)">〈盗賊〉</a>判定に2回成功する必要がある。単純な枷ならDC22で3回、平均的な枷ならDC27で4回、良い枷ならDC32で5回、そして素晴らしい枷ならDC42で6回成功する必要がある。
+
+</div>
+<br>
+<div>
+　<b>楽器／Musical Instrument</b>：手持ち式の楽器にはバグパイプ、チャイムの小さな組、小太鼓、ヴァイオリンやヴィオラ、フルートやリコーダー、小さなハープ、リュート、トランペット、それに類する大きさの楽器が含まれる。GMは特に大きな手持ち式の楽器はより高いバルクを持つと判断してもよい。大太鼓、チャイム一式、鍵盤楽器などの大型楽器は携帯性に劣り、一般に演奏中は静止している必要がある。
+
+</div>
+<br>
+<div>
+　名器とされる楽器は、その楽器を使用した<a href="1877.html#performance" title="Re/PC/技能 (683d)">〈芸能〉</a>判定に＋1のアイテム・ボーナスを与える。
+
+</div>
+<br>
+<div>
+　<b>かなてこ／Crowbar</b>：握りにくい物体への“こじ開け”にかなてこを使うことで、必要な力を容易にかけることができる。かなてこがない場合、何かを開く目的において、“こじ開け”のための<a href="1877.html#athletics" title="Re/PC/技能 (683d)">〈運動〉</a>判定に－2のアイテム・ペナルティを受ける。取っ手付きかなてこは開くことができるものに“こじ開け”を使用する際の<a href="1877.html#athletics" title="Re/PC/技能 (683d)">〈運動〉</a>判定に＋1のアイテム・ボーナスを与える。
+
+</div>
+<br>
+<div>
+　<b>鞍袋／Saddlebags</b>：鞍袋は2個一組だ。それぞれが最大で3バルクのアイテムを収納できる。鞍袋それぞれに入れられた最初の1バルクは乗騎のバルク上限に加えない。このバルク値は乗騎に装着された鞍袋のものだ。鞍袋を運搬したり収納したりする場合、軽バルクではなく1バルクとして扱う。
+
+</div>
+<br>
+<div>
+　<b>決闘用ケープ／Dueling Cape</b>：使用者は着用している決闘用ケープを“扱う”アクションで肩から引いて腕に巻くことができる。このように決闘用ケープを装備すると、ケープにその腕と手を使い、その手で他のものを持つことはできない。そうしている間、使用者は1アクションを使用して防御姿勢を取ることができる。そうするなら、次の使用者のターンの開始まで、使用者はACと“フェイント”のための<a href="1877.html#deception" title="Re/PC/技能 (683d)">〈ペテン〉</a>に＋1の状況ボーナスを得る。
+
+</div>
+<br>
+<div>
+　<b>小型望遠鏡／spyglass</b>：一般的な小型望遠鏡を使用すると、通常の8倍遠くを見通せるようになる。
+
+</div>
+<br>
+<div>
+　上質の小型望遠鏡は遠くにあるものの詳細に気付くための知覚判定に＋1のアイテム・ボーナスを与える。
+
+</div>
+<br>
+<div>
+　<b>作成指南書基礎編／Basic Crafter&#x27;s Book</b>：この本には本章に掲載された0レベルの<a class="tchip tchip-link" href="1862.html#id_6b7d923c" data-tip="1862#id_6b7d923c">コモン</a>アイテムの“作成”に用いる処方が全て収められている。
+
+</div>
+<br>
+<div>
+　<b>宗教印／Religious Symbol</b>：これは木あるいは銀のかけらに神格を表す絵を刻みつけたものだ。クレリックなどの信仰術者は特定の能力を使用するために宗教印を使用できる。宗教印は鎖やピンで体に着用することもできるし、保持することもできる。
+
+</div>
+<br>
+<div>
+　<b>宗教書／Religious Text</b>：これは特定の宗教の経典の写本だ。クレリックなどの信仰術者は特定の能力を使用するために宗教書を使用できる。使用する際、宗教書は片手で保持しなければならない。
+
+</div>
+<br>
+<div>
+　<b>修理用具／Repair Toolkit</b>：修理用具があれば、旅先でも簡単な修理を行える。これには携帯用の金床、トング、木工用具、砥石、革や木の手入れ用の油などが入っている。<a href="1877.html#crafting" title="Re/PC/技能 (683d)">〈製作〉</a>技能を用いたアイテムの“修理”に修理用具を使用する。修理道具を着用することで、君はこれらを使用するアクションの一部として取り出したり入れ替えたりすることができる。
+
+</div>
+<br>
+<div>
+　上級修理用具はこの判定に＋1のアイテム・ボーナスを与える。
+
+</div>
+<br>
+<div>
+　<b>始原印／Primal Symbol</b>：始原術者、特にドルイドは自然とのつながりを象徴する自然素材の装飾品を身につけることが多い。それは編んだ植物の輪や動物の体の一部から作られたお守り、ドルイドの円環や自然哲学に関する他の印などである。
+
+</div>
+<br>
+<div>
+　<b>呪文書（白紙）／Spellbook</b>：呪文書は様々な呪文を学び準備するのに必要な知識が書かれた書物である。ウィザードにとっての必需品で（通常、1冊無料で入手できる）、追加で呪文を学ぶ方法を探している他の術者にとっては便利な贅沢品だ。呪文書1冊には呪文が100個まで書き込める。記載された市価は白紙の呪文書のものだ。
+
+</div>
+<br>
+<div>
+　<b>錠前／Lock</b>：粗悪な錠前の解錠には、DC15の<a href="1877.html#thievery" title="Re/PC/技能 (683d)">〈盗賊〉</a>判定に2回成功する必要がある。単純な錠前の解錠には、DC20の<a href="1877.html#thievery" title="Re/PC/技能 (683d)">〈盗賊〉</a>判定に3回成功する必要がある。平均的な錠前の解錠には、DC25の<a href="1877.html#thievery" title="Re/PC/技能 (683d)">〈盗賊〉</a>判定に4回成功する必要がある。良い錠前の解錠には、DC30の<a href="1877.html#thievery" title="Re/PC/技能 (683d)">〈盗賊〉</a>判定に5回成功する必要がある。素晴らしい錠前の解錠には、DC40の<a href="1877.html#thievery" title="Re/PC/技能 (683d)">〈盗賊〉</a>判定に6回成功する必要がある。
+
+</div>
+<br>
+<div>
+　<b>職人道具／Artisan&#x27;s Toolkit</b>：<a href="1877.html#crafting" title="Re/PC/技能 (683d)">〈製作〉</a>技能で素材からアイテムを“作成”する際に必要な道具である。GMの判断に従うが、異なる道具は異なる作業用に必要なものだ。例えば、鍛冶屋用の道具と木工用の道具は異なる。職人道具を着用することで、君はこれらを使用するアクションの一部として取り出したり入れ替えたりすることができる。
+
+</div>
+<br>
+<div>
+　高級職人道具は、その判定に＋1のアイテム・ボーナスを与える。
+
+</div>
+<br>
+<div>
+　<b>処方書（白紙）／Formula Book (Blank)</b>：処方書は<a class="tchip tchip-link" href="1862.html#id_6b7d923c" data-tip="1862#id_6b7d923c">コモン</a>以外の装備品を作るために必要な処方を記したもので、通常、アルケミスト・クラスのキャラクターは無料で1冊を入手する。処方書1冊には100種類までのアイテムの処方を収めることができる。処方は羊皮紙や石版など、あらゆる媒体に記録される。手元において参照することができる限り、特定の書物に写し取る必要はない。
+
+</div>
+<br>
+<div>
+　<b>真鍮耳／Brass Ear</b>：真鍮耳は短い裾広がり管で、一方の端が外耳道に楽に収まるほど狭くなっている。真鍮耳を使って、扉や窓、薄い壁などの障害を通して聴く場合、障害によって通常なら向こう側の音を聴く際に知覚判定のDCが増加する場合でも、DCは通常の半分しか増加しない。一般的な聴力の改善には適しておらず、その目的であれば補聴器を用いるのが良いだろう。
+
+</div>
+<br>
+<div>
+　<b>ずだ袋／Sack</b>：ずだ袋1つには8バルクまでのアイテムを収納できる。2バルク以下市価収納されていないずだ袋は、ベルトに通すなどして体に装着できる。ずだ袋は片手で運搬できるがアイテムの出し入れには両手を使う必要がある。
+
+</div>
+<br>
+<div>
+　<b>背負い袋／Backpack</b>：背負い袋には、最大で4バルクのアイテムを収納できる。背負い袋に入れる最初の2バルクは、使用者のバルク上限に加えない。背負い袋を着用するのではなく、運搬したり収納したりする場合、そのバルクはなしではなく軽バルクになる。
+
+</div>
+<br>
+<div>
+　<b>潜望鏡／Periscope</b>：これは2フィートの長さの管で、両端に1つずつ角度のついた鏡が2つ付いている。鏡が正しく配置されていれば、使用者は遮蔽の後ろにいながら障害物の周囲を見回すことができる。これを用いても、使用者は角の先のクリーチャーを目標にするために十分な効果線を得られない。
+
+</div>
+<br>
+<div>
+　<b>測量地図／Survey Map</b>：測量地図は<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a>である。手に入る測量地図のほとんどは 単純だが機能的なものだ。測量地図は1つの場所を非常に詳しく説明している。このような測量地図は、その場所に関連する<a href="1877.html#survival" title="Re/PC/技能 (683d)">〈生存〉</a>判定と“知識の想起”の技能判定に＋1のアイテム・ボーナスを与える。測量地図は、同じ品質の地図が何枚も入っている測量地図帳になっていることもある。測量地図帳は測量地図1枚の5倍の市価で、使うには両手が必要だ。どの場所にどのような地図があるかはGMが決定する。
+
+</div>
+<br>
+<div>
+　<i>PFS Note</i> 全てのキャラクターは学術書、学術書集、測量地図、測量地図帳への使用権を持つ。
+
+</div>
+<br>
+<div>
+　<b>松明／Torch</b>：松明は明るい光を半径20フィート、薄暗い光をその先20フィートに放つ。代用武器として使用すると、松明は1d4の［殴打］ダメージと1の［<a class="xref trait-ref" href="1862.html#id_cb78fc7d" data-tip="1862#id_cb78fc7d">火炎</a>］ダメージを与える。
+
+</div>
+<br>
+<div>
+　<b>宝箱／Chest</b>：木製の宝箱は8バルクまでのアイテムを収納できる。
+
+</div>
+<br>
+<div>
+　<b>探検家用具一式／Adventurer&#x27;s Pack</b>：探検やサバイバルに必要なアイテムを集めた、探検者用の基本セットだ。バルク値は一式全体をまとめたものだが、必要に応じて個々のアイテムの説明を参照すること。この一式には背負い袋、携帯用寝具、チョーク10本、火打ち石と打ち金、ロープ50フィート、保存食2週間分、石鹸、松明5本、水袋が入っている。
+
+</div>
+<br>
+<div>
+　<b>探偵道具／Detective&#x27;s Kit</b>：この革製のかばんには、空の瓶、ピンセット、小さな麻の布、距離を測るための真鍮製のノギスと結び目のある紐のセット、チョーク数本、ペン、メモを取るための空白のノートが入っている。探偵道具のすべての構成要素は優れた品質なので、探偵道具は犯罪現場や手がかり、または同様の詳細を調査するための判定に＋1のアイテム・ボーナスを追加する。他の道具と同様、探偵道具は、道具を着用している場合は片手、着用していない場合は両手を使用する。
+
+</div>
+<br>
+<div>
+　<b>釣具／Fishing Tackle</b>：折りたたみ式の釣り竿、釣り針、釣り糸、疑似餌、釣り網をまとめたものだ。
+
+</div>
+<br>
+<div>
+　専門家用釣具は、釣りをするための判定に＋1のアイテム・ボーナスを与える。
+
+</div>
+<br>
+<div>
+　<b>治療道具／Healer&#x27;s Toolkit</b>：この包帯、薬草、縫合用具の一揃いは、“応急手当”、“病気の手当て”、“毒の手当て”、“傷の手当て”のための<a href="1877.html#medicine" title="Re/PC/技能 (683d)">〈医術〉</a>判定に必要となる。治療道具を着用することで、君はこれらを使用するアクションの一部として取り出したり入れ替えたりすることができる。
+
+</div>
+<br>
+<div>
+　拡張版治療道具は、これらの判定に＋1のアイテム・ボーナスを与える。
+
+</div>
+<br>
+<div>
+　<b>道具／Tool</b>：この項目は特定の冒険における目的を持たない、基本的な手工具をまとめたものだ。鋤、シャベル、金槌などは長い道具、ハンド・ドリル、氷用フック、こてなどは短い道具になる。道具は通常、代用武器として使用できる。短い道具なら1d4、長い道具なら1d6のダメージを与える。GMは適切なダメージ種別を決定し、必要ならダメージを調整する。
+
+</div>
+<br>
+<div>
+　<b>盗賊道具／Thieves&#x27; Toolkit</b>：<a href="1877.html#thievery" title="Re/PC/技能 (683d)">〈盗賊〉</a>技能で“解錠”や（ある種の）“装置無力化”を行うには盗賊道具が必要だ。盗賊道具が<a href="1922.html#broken" title="Re/PC/状態 (227d)">破損状態</a>になると、盗賊道具に対応した交換用ピックに鍵開けピックを置き換えることで修理できる。これには“修理”アクションは不要である。
+
+</div>
+<br>
+<div>
+　潜入用盗賊道具は“解錠”と“装置無力化”の判定に＋1のアイテム・ボーナスを与える。
+
+</div>
+<br>
+<div>
+　<b>登攀用具／Climbing Kit</b>：このかばんには、50フィートのロープ、滑車、12個のピトン、ハンマー、ひっかけ鉤、スパイク底1組が含まれる。登攀用具を使用すると、登っている壁に取り付き、通常の半分の速度（最低5フィート）で移動できる。加えて、落下を防ぐための判定に大失敗するたびに、DC5の平目判定を試みることができる。登攀用具一組には1人分しか入っていない。各自が自分専用の登攀用具を準備しなければならない。登攀用具を着用することで、君はこれらを使用するアクションの一部として取り出したり入れ替えたりすることができる。
+
+</div>
+<br>
+<div>
+　特別登攀用具を使用すると“登攀”における<a href="1877.html#athletics" title="Re/PC/技能 (683d)">〈運動〉</a>判定に＋1のアイテム・ボーナスを得る。
+
+</div>
+<br>
+<div>
+　<b>ネット／Net</b>：ネットは単体でもロープにつけても使用できる。ロープについでている場合、使用者は（隣接するクリーチャーだけではなく）最大10フィート離れた場所にいる中型サイズ以下のクリーチャーをネットを使って“組みつき”できる。目標が使用者から10フィート以内におり、ネットを保持し続ける限り、使用者は“組みつき”を続けて目標を保持できる。<a href="1922.html#grabbed" title="Re/PC/状態 (227d)">つかまれた状態</a>のクリーチャーは、使用者に隣接していない間は“脱出”に＋2の状況ボーナスを獲得する。また、目標はDC16の<a href="1877.html#athletics" title="Re/PC/技能 (683d)">〈運動〉</a>を試みることで、ネットを完全に“こじ開け”してしまうこともできる。一度目標が<a href="1922.html#grabbed" title="Re/PC/状態 (227d)">つかまれた状態</a>でなくなると、両手を必要とする<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a>アクションとして再度折り畳まれるまで、ネットは扱いにくくなる。折り畳む前に使用した場合、使用者はネットで行われた“組みつき”判定に－2のペナルティを受ける。
+
+</div>
+<br>
+<div>
+　ネットが収納されているなら、20フィート以内の中型サイズ以下のクリーチャー1体に対して、使用者は遠隔攻撃を試みることができる。命中すると目標は<a href="1922.html#off-guard" title="Re/PC/状態 (227d)">立ちすくみ状態</a>になり、“脱出”するまで移動速度に－10フィートの状況ペナルティを受け、クリティカル・ヒットの場合は“脱出”するまで<a href="1922.html#immobilized" title="Re/PC/状態 (227d)">動けない状態</a>になる。“脱出”DCは16。目標に隣接するクリーチャーは、“扱う”でネットを取り除くことができる。
+
+</div>
+<br>
+<div>
+　<b>馬具一式／Tack</b>：馬具一式は騎乗用の動物に必要な装備一揃いであり、鞍、はみ、くつわや手綱、必要ならばあぶみといったものが含まれている。特に大きな動物や代わった形をした動物には、特別な鞍が必要になることがある。GMの判断により、これらはより高価であったり見つけるのが難しかったりする。記載されたバルクはクリーチャーが着用した馬具一式のものだ。運搬時、バルクは2増加する。
+
+</div>
+<br>
+<div>
+　<b>火打ち石と打ち金／Flint and Steel</b>：火打ち石と打ち金は火花を捉えるのに十分な時間があれば火を熾すのに便利だが、時間がかかりすぎるために遭遇モードでは現実的な手段ではない。理想的な条件であっても、火打ち石と打ち金を用いて着火には3アクション以上かかり、多くの場合はそれよりも長い時間を要する。
+
+</div>
+<br>
+<div>
+　<b>ひっかけ鉤／Grappling Hook</b>：ロープが結ばれたひっかけ鉤を投げて、登りやすくすることができる。ひっかけ鉤を固定するには、目標に応じたDC（通常DC20以上）に対して、単純武器の習熟を用いた遠隔攻撃ロールを行う。この攻撃は<a class="tchip tchip-link" href="1862.html#id_8005605d" data-tip="1862#id_8005605d">非公開</a>の特性を持つ。成功すればひっかけ鉤はしっかりと固定される。大失敗をすると、ひっかけ鉤は固定されているように見えるが、実際には登っている途中で落下する。
+
+</div>
+<br>
+<div>
+　<b>筆記用具一式／Writing Set</b>：筆記用具一式を使用することで、手紙を記したり巻物を書いたりすることができる。一式には文房具、すなわち様々な紙や羊皮紙、インク、羽ペンないしインクペン、封蝋、簡易の印鑑が収められている。あまりにも多くの文章を書いたなら、予備のインクと紙を一式に補充することもできる。
+
+</div>
+<br>
+<div>
+　<b>ピトン／Piton</b>：この小さな杭を支えとして使用することで、登山を容易にできる。ピトンを打ち込むには、片方の手でピトンを保持し、もう片方の手で金槌を使って打ち込む必要がある。打ち込んだピトンにロープを取り付ければ、“登攀”中の大失敗で地面まで落ちないようにすることができる。
+
+</div>
+<br>
+<div>
+　<b>変装用具／Disguise Kit</b>：この小さな木箱には化粧品、つけ毛、ガム、簡単なかつらなどが入っている。通常、<a href="1877.html#deception" title="Re/PC/技能 (683d)">〈ペテン〉</a>技能で誰かに“なりすます”には変装用具が必要だ。多人数に変装を施した場合、変装用具の種別に応じた化粧品を補充する必要がある。
+
+</div>
+<br>
+<div>
+　上質変装用具は、関連する判定に＋1のアイテム・ボーナスを加える。
+
+</div>
+<br>
+<div>
+　<b>方位磁針／Compass</b>：地場が均一な場所であれば、方位磁針は自分の場所がわかることで“方向感覚”や道案内の助けになる。方位磁針がない場合、これらの判定には（粗悪品のアイテムを使用している場合と同様に）－2のアイテム・ペナルティを受ける。
+
+</div>
+<br>
+<div>
+　高精度方位磁針はこれらの判定に＋1のアイテム・ボーナスを与える。
+
+</div>
+<br>
+<div>
+　<b>まきびし／Caltrops</b>：この4本足の金属製のトゲは、クリーチャーの足にダメージを与えることができる。“扱う”アクションで、自分に隣接する誰にも占められていないマスにまきびしを撒くことができる。そのマスに最初に移動したクリーチャーは、DC14の<a href="1877.html#athletics" title="Re/PC/技能 (683d)">〈運動〉</a>判定を行わねばならず、失敗すると1d4の［刺突］ダメージと1の持続［出血］ダメージを受けてしまう。まきびしから持続［出血］ダメージを受けているクリーチャーは、その速度に－5フィートのペナルティを受ける。まきびしを摘出するために“扱う”アクションを消費すると、止血のためのDCが減少する。一度クリーチャーがまきびしからダメージを受けると、まきびしがある程度取り除かれ、そのマスに移動する他のクリーチャーは害を受けなくなる。配置されたまきびしは、それによってダメージを受けたクリーチャーがいなければ回収して再利用できる。ダメージを受けたクリーチャーがいる場合、十分な量のまきびしが破壊されて回収することはできなくなる。
+
+</div>
+<br>
+<div>
+　<b>水袋／Waterskin</b>：水袋は小型ないし中型のクリーチャーのおおよそ1日分の水を収納できる。
+
+</div>
+<br>
+<div>
+　<b>虫眼鏡／Magnifying Glass</b>：この質の良い携帯用のレンズを使用することで、書類や布などの細部に気付くために行う知覚判定に＋1のアイテム・ボーナスを得る。
+
+</div>
+<br>
+<div>
+　<b>呼子／Signal Whistle</b>：呼子を鳴らすと、開けた場所なら半マイル先まではっきりとその音が聞こえる。
+
+</div>
+<br>
+<div>
+　<b>ランタン／Lantern</b>：ランタンは明るい光を放ち、油1パイントで6時間機能する。投光用ランタンは60フィートの円錐形に光を（そしてさらに60フィート先に薄暗い光を）放つ。覆い付きランタンは半径30フィートに光を（そしてさらに30フィート先に薄暗い光を）放ち、付いている覆いを閉じると光を遮ることができる。覆いの開閉には1回の“扱う”アクションが必要だ。
+
+</div>
+<br>
+<div>
+　<b>錬金術師道具／Alchemist&#x27;s Toolkit</b>：これらの持ち運びできるビーカーや薬品の一式を使うことで、簡単な錬金術の作業をこなすことができる。錬金術師道具を着用することで、君はこれらを使用するアクションの一部として取り出したり入れ替えたりすることができる。
+
+</div>
+<br>
+<div>
+　<b>錬金術実験器具／Alchemist&#x27;s Lab</b>：余暇の間に錬金術アイテムの“作成”を行うには、錬金術実験器具が必要だ。
+
+</div>
+<br>
+<div>
+　拡張錬金術実験器具は、錬金術アイテムの“作成”における<a href="1877.html#crafting" title="Re/PC/技能 (683d)">〈製作〉</a>判定に＋1のアイテム・ボーナスを与える。
+
+</div>
+<br>
+<div>
+　<b>ろうそく／Candle</b>：火のついたろうそくは8時間の間、半径10フィートに薄明りを放つ。
+
+</div>
+<h3 id="id_12ca23af" class="entry-h"><a id="class-kits" class="anchor-alias"></a>クラス用具 <span class="en-name" lang="en">Class Kits</span></h3>
+<h4 id="id_29674a5b" class="entry-h"><a id="wizard-kit" class="anchor-alias"></a>ウィザード用具 <span class="en-name" lang="en">Wizard Kit</span><a class="aon" href="https://2e.aonprd.com/ClassKits.aspx?Class=39" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+　<b>出典</b> <i>Player Core 268ページ</i>
+<br>
+　<b>市価</b> 2 gp、6 sp；<b>バルク</b> 2バルク、2軽；<b>残金</b> 12 gp、4 sp
+<br>
+　<b>鎧</b> 探検家の服
+<br>
+　<b>武器</b> スタッフ
+<br>
+　<b>装備品</b> 探検家用具一式、筆記用具一式
+<br>
+　<b>追加の選択肢</b> クロスボウとボルト20本（3 gp、2 sp）
+
+</div>
+<h4 id="id_ef1c4010" class="entry-h"><a id="witch-kit" class="anchor-alias"></a>ウィッチ用具 <span class="en-name" lang="en">Witch Kit</span><a class="aon" href="https://2e.aonprd.com/ClassKits.aspx?Class=38" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+　<b>出典</b> <i>Player Core 268ページ</i>
+<br>
+　<b>市価</b> 1 gp、8 sp、2 cp；<b>バルク</b> 2バルク、5軽；<b>残金</b> 13 gp、1 sp、8 cp
+<br>
+　<b>鎧</b> 探検家の服、レザー・アーマー
+<br>
+　<b>武器</b> ダガー、ハンド・クロスボウとボルト20本、スリングとスリング・ブリット20本、スタッフ
+<br>
+　<b>装備品</b> 探検家用具一式
+<br>
+　<b>追加の選択肢</b> 調理用具（1 gp）、治療道具（5 gp）
+
+</div>
+<h4 id="id_f1e55b50" class="entry-h"><a id="cleric-kit" class="anchor-alias"></a>クレリック用具 <span class="en-name" lang="en">Cleric Kit</span><a class="aon" href="https://2e.aonprd.com/ClassKits.aspx?Class=33" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+　<b>出典</b> <i>Player Core 268ページ</i>
+<br>
+　<b>市価</b> 1 gp、7 sp；<b>バルク</b> 1バルク、2軽；<b>残金</b> 13 gp、3 sp
+<br>
+　<b>鎧</b> 探検家の服
+<br>
+　<b>装備品</b> 探検家用具一式、宗教印（木製）
+<br>
+　<b>追加の選択肢</b> 神格の好む武器（神格の項を参照；記載された市価を用いること）、チェイン・メイル（6 gp）、治療道具（5 gp）
+
+</div>
+<h4 id="id_51eb7bba" class="entry-h"><a id="druid-kit" class="anchor-alias"></a>ドルイド用具 <span class="en-name" lang="en">Druid Kit</span><a class="aon" href="https://2e.aonprd.com/ClassKits.aspx?Class=34" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+　<b>出典</b> <i>Player Core 268ページ</i>
+<br>
+　<b>市価</b> 4 gp；<b>バルク</b> 4バルク、4軽；<b>残金</b> 11 gp
+<br>
+　<b>鎧</b> ハイド・アーマー
+<br>
+　<b>武器</b> ダガー
+<br>
+　<b>装備品</b> 探検家用具一式、ひっかけ鍵
+<br>
+　<b>追加の選択肢</b> 治療道具（5 gp）
+
+</div>
+<h4 id="id_bb4f8fc3" class="entry-h"><a id="bard-kit" class="anchor-alias"></a>バード用具 <span class="en-name" lang="en">Bard Kit</span><a class="aon" href="https://2e.aonprd.com/ClassKits.aspx?Class=32" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+　<b>出典</b> <i>Player Core 268ページ</i>
+<br>
+　<b>市価</b> 7 gp、5 sp、2 cp；<b>バルク</b> 4バルク、4軽；<b>残金</b> 7 gp、4 sp、8 cp
+<br>
+　<b>鎧</b> スタデッド・レザー・アーマー；<b>武器</b> ダガー、レイピア、スリングとスリング・ブリット20個
+<br>
+　<b>装備品</b> 探検家用具一式、手持ち式の楽器
+
+</div>
+<h4 id="id_b512cdb0" class="entry-h"><a id="fighter-kit" class="anchor-alias"></a>ファイター用具 <span class="en-name" lang="en">Fighter Kit</span><a class="aon" href="https://2e.aonprd.com/ClassKits.aspx?Class=35" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+　<b>出典</b> <i>Player Core 268ページ</i>
+<br>
+　<b>市価</b> 5 gp、8 sp；<b>バルク</b> 2バルク、2軽；<b>残金</b> 9 gp、2 sp
+<br>
+　<b>鎧</b> スケイル・メイル
+<br>
+　<b>武器</b> ダガー
+<br>
+　<b>装備品</b> 探検家用具一式、ひっかけ鉤
+<br>
+　<b>追加の選択肢</b> グレートソード（2 gp）、ロングボウとアロー20本（6 gp、2 sp）、ロングソードと鋼鉄製シールド（3 gp）
+
+</div>
+<h4 id="id_69f82d71" class="entry-h"><a id="ranger-kit" class="anchor-alias"></a>レンジャー用具 <span class="en-name" lang="en">Ranger Kit</span><a class="aon" href="https://2e.aonprd.com/ClassKits.aspx?Class=36" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+　<b>出典</b> <i>Player Core 268ページ</i>
+<br>
+　<b>市価</b> 3 gp、7 sp；<b>バルク</b> 2バルク、1軽；<b>残金</b> 11 gp、3 sp
+<br>
+　<b>鎧</b> レザー・アーマー
+<br>
+　<b>武器</b> ダガー
+<br>
+　<b>装備品</b> 探検家用具一式
+<br>
+　<b>追加の選択肢</b> ロングボウとアロー20本（6 gp、2 sp）、ロングソードと鋼鉄製シールド（3 gp）、ショートソード2本（1 gp、8 sp）
+
+</div>
+<h4 id="id_b5fd7503" class="entry-h"><a id="rogue-kit" class="anchor-alias"></a>ローグ用具 <span class="en-name" lang="en">Rogue Kit</span><a class="aon" href="https://2e.aonprd.com/ClassKits.aspx?Class=37" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+　<b>出典</b> <i>Player Core 268ページ</i>
+<br>
+　<b>市価</b> 6 gp、2 sp；<b>バルク</b> 4バルク、1軽；<b>残金</b> 8 gp、8 sp
+<br>
+　<b>鎧</b> レザー・アーマー；<b>武器</b> ダガー、レイピア
+<br>
+　<b>装備品</b> 探検家用具一式、登攀用具
+<br>
+　<b>追加の選択肢</b> 盗賊道具（3 gp）
+
+</div>
+<h3 id="id_1b46cd8b" class="entry-h"><a id="alchemical-gear" class="anchor-alias"></a>錬金術装備 <span class="en-name" lang="en">Alchemical Gear</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2209" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 292ページ</i>
+<br>
+　表6-11に示したアイテムは、1レベルのキャラクターが入手しうる、ゴラリオンで最も一般的な錬金術アイテムである。以下の説明文は短い概要である。各アイテムの完全な情報は<i>GM Core</i>に掲載されている。GMは状況に応じて他の錬金術アイテムを持ってゲームを開始することを許可することもある。
+
+</div>
+<h4 id="id_09ca2a01" class="entry-h"><a id="alchemical-bombs" class="anchor-alias"></a>錬金術爆弾 <span class="en-name" lang="en">Alchemical Bombs</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2210" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 292ページ</i>
+<br>
+　錬金術爆弾はダメージを与えたり特殊な効果をもたらしたりする<a class="tchip tchip-link" href="1862.html#id_373ab98b" data-tip="1862#id_373ab98b">消耗品</a>の武器で、時に飛散ダメージを与える。使用者は遠隔“打撃”として爆弾を投擲する。これは射程単位20フィートの軍用遠隔武器である。爆弾はルーンから利益を得られず、<a class="tchip tchip-link" href="1862.html#id_a9d0de5f" data-tip="1862#id_a9d0de5f">投擲</a>武器であるにもかかわらずダメージに【筋力】修正値を加えない。
+
+</div>
+<br>
+<div>
+　失敗、成功、大成功の際、爆弾は目標に記載された飛散ダメージを与える。成功あるいは大成功の場合、目標から5フィート以内にいる他のすべてのクリーチャーにも飛散ダメージを与える。抵抗や弱点を適用する前にダメージを合算すること。飛散ダメージはクリティカル・ヒットで倍増しない。
+
+</div>
+<h4 id="id_090a8754" class="entry-h"><a id="elixirs" class="anchor-alias"></a>霊薬 <span class="en-name" lang="en">Elixirs</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2211" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 293ページ</i>
+<br>
+　霊薬は<a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a>特性を持つ単一アクションで飲むことで記載された利益を得られる錬金術アイテムだ。
+
+</div>
+<h4 id="id_c25706cc" class="entry-h"><a id="alchemical-tools" class="anchor-alias"></a>錬金術道具 <span class="en-name" lang="en">Alchemical Tools</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2212" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 293ページ</i>
+<br>
+　錬金術道具は飲んだり投げたりする以外の方法で使用する種別の錬金術アイテムを指す。これらは全て<a class="tchip tchip-link" href="1862.html#id_705a79b3" data-tip="1862#id_705a79b3">錬金術</a>と<a class="tchip tchip-link" href="1862.html#id_373ab98b" data-tip="1862#id_373ab98b">消耗品</a>の特性を持つ。
+
+</div>
+<h3 id="id_9fe68f1c" class="entry-h"><a id="assistive-items" class="anchor-alias"></a>補助アイテム <span class="en-name" lang="en">Assistive Items</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2213" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 293ページ</i>
+<br>
+　本項にはさまざまな障害のための補助アイテムが掲載されている。キャラクターが生まれたときから、または冒険に出発する前のかなりの期間、障害を持っている場合、背景の一部として必要な基本的な補助アイテムを持ってゲームを開始する。これらのアイテムは初期資金（25ページ）で購入する必要はなく、この方法で付与されたアイテムは売却時には価値を持たない。
+
+</div>
+<br>
+<table>
+<thead><tr class="atwiki_tr_odd atwiki_tr_1">		<th>名前</th>
+		<th>市価</th>
+		<th>バルク</th>
+		<th>手</th></tr></thead>
+<tr class="atwiki_tr_even atwiki_tr_2">		<td>車椅子</td>
+		<td>5sp</td>
+		<td>2</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_3">		<td>　旅人用車椅子</td>
+		<td>5gp</td>
+		<td>3</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_4">		<td>　椅子収納</td>
+		<td>1gp</td>
+		<td>―</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_5">		<td>人工器官</td>
+		<td>5sp</td>
+		<td>―</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_6">		<td>杖</td>
+		<td>5sp</td>
+		<td>軽</td>
+		<td>1</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_7">		<td>補正レンズ</td>
+		<td>5sp</td>
+		<td>―</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_8">		<td>補聴器</td>
+		<td>5sp</td>
+		<td>―</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_9">		<td>　魔法の補聴器</td>
+		<td>5gp</td>
+		<td>―</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_10">		<td>松葉杖</td>
+		<td>5sp</td>
+		<td>軽</td>
+		<td>1</td></tr>
+</table>
+<br>
+<div>
+　<b>車椅子／Wheelchair</b>：一般的な車椅子は日常的な使用には理想的だが、激しい運動には向いていない。車椅子は冒険者でないものの間で最も一般的なものだ。車椅子には、身長や体型に関係なく、すべての人に合うようにさまざまなサイズが存在する。
+
+</div>
+<br>
+<div>
+　旅人用車椅子は頻度の高い冒険や旅行に適している。デザインは流麗で流行に乗ったもので、快適性と支持に優れている。旅人用車椅子には小さな機構があり、木片、時計、またはその他の装置を連動させて作られている。これにより、この車椅子は階段を上り下りする際に追加の困難を伴うことなく移動でき（他のキャラクターと同じように、階段を上るのは依然として移動困難地形である）、はしごやでこぼこの地面などの追加の困難を伴うことなく他の一般的な冒険の地形を移動できる。
+
+</div>
+<br>
+<div>
+　椅子収納は購入してどの車椅子にも取り付けられる。これにより、背負い袋のように椅子に収納したアイテムの重量が軽減される。椅子に収納されているアイテムの最初の2バルクは、バルク制限に数えない。椅子と背負い袋の両方を同時に使用した場合、複数の背負い袋や同様のアイテムを同時に使用した場合と同様、バルク合計から2バルクだけをバルク制限から外す。
+
+</div>
+<br>
+<div>
+　<b>人工器官／Prosthesis</b>：人工器官は、欠損または損傷した身体部分の代わりとなる。一般的な人工器官には義足、義眼、義手、義肢などがあるが、人工器官はあらゆる身体部位の代替として設計できる。人工器官分野の進歩は、最も基本的な人工器官でさえ、失われた身体部分のためにあらゆる機能を提供できることを意味する。
+
+</div>
+<br>
+<div>
+　人工器官にはいくつかのベルトやカフが付いていて、体に固定される。“扱う”アクションとして、人工器官を取り付けたり取り外したりすることができる。
+
+</div>
+<br>
+<div>
+　<b>杖／Cane</b>：杖は、鈎の先端のような形をした、曲がった柄を持つ直線的な杖である。簡素なデザインでバランスをとりやすく、患部の反対側の脚の重量をわずかながら減らすのに役立つ。杖の長さは通常2～3フィートだが、必要に応じて長くあるいは短くすることができる。
+
+</div>
+<br>
+<div>
+　<b>補正レンズ／Corrective Lenses</b>：補正レンズ一組は、眼鏡や目を覆うように着用する専用のゴーグルの形をしていることがある。“扱う”アクションとして、補正レンズを装着したり取り外したりすることができる。
+
+</div>
+<br>
+<div>
+　<b>補聴器／Hearing Aid</b>：補聴器は耳の上に置かれ、彫刻された木や形をした金属、あるいは小さな時計細工の部品で作られている。この装置の形状は耳が遠い人を助け、聴力の低下に応じて1～2つ着用できる。“扱う”アクションにより、補聴器を取り付けたり取り外したりすることができる。
+
+</div>
+<br>
+<div>
+　魔法の補聴器は<a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a>特性を持つ。湾曲した形状をしており、上部に引っ掛けて耳の後ろに置き、受信器は耳の開口部に収まる。装置の外側の部分が音波を検出し、魔法を使って受信器を伝って耳に届く。聴覚の喪失状況に応じて1～2つの補聴器を着用でき、“扱う”アクションを使用して補聴器のオン／オフを切り替えられる。
+
+</div>
+<br>
+<div>
+　<b>松葉杖／Crutch</b>：松葉杖は、歩行時に支える必要性に応じて、一本で用いるものと二本で用いるものがある。脇の下に松葉杖を入れ、手と腕の振りを使って一緒に動かす。
+
+</div>
+<h2 id="id_dff74feb" class="entry-h"><a id="formulas" class="anchor-alias"></a>処方 <span class="en-name" lang="en">Formulas</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2214" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 294ページ</i>
+<br>
+　処方はアイテムを作るための定式化された説明書だ。その主要な目的は“作成”連続行動の開始時に必要な時間を削減することで、これによりアイテムをより頻繁に作成する助けになる。通常、書かれた言語を読めるなら処方を読み解けるが、そのアイテムを“作成”する技能が不足していても構わない。アルケミストや製作者組合は、同業者から処方を守るために、しばしば不明瞭な言語を使用したり、暗号を作ったりする。<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a>あるいはそれより稀少な処方を持っているなら、所有者はそのアイテムを“作成”する使用権を得る。このような処方はずっと高価だ――見つけることができればの話だが。
+
+</div>
+<br>
+<div>
+　表に記載された市価を支払うことで<a class="tchip tchip-link" href="1862.html#id_6b7d923c" data-tip="1862#id_6b7d923c">コモン</a>の処方を購入したり、NPCに頼んで処方を移させてもらったりすることができる。購入された処方は通常、軽バルクの丸めた羊皮紙に書かれた図解である。図解から自分の処方書に書き写すには、1時間を費やす必要がある。
+
+</div>
+<br>
+<div>
+　処方を持っていれば、<a href="1877.html#crafting" title="Re/PC/技能 (683d)">〈製作〉</a>技能を用いてその写しを“作成”できる。自分で所有しているアイテムから解析することで処方を“作成”することもできる。処方の市価とアイテムの“作成”DCを用いること。それにはアイテムを“作成”するための必要条件を満たしていなければならないが、GMが特に指定しない限り、そのアイテムへの使用権を有している必要はなく、アイテムのデータに書かれている特別な作成要件を満たす必要もない。
+
+</div>
+<br>
+<div>
+<b>表6-13：処方</b> <small>Formulas</small>
+
+</div>
+<table>
+<thead><tr class="atwiki_tr_odd atwiki_tr_1">		<th>アイテム・レベル</th>
+		<th>処方の市価</th></tr></thead>
+<tr class="atwiki_tr_even atwiki_tr_2">		<td>0<sup>*</sup></td>
+		<td>5 sp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_3">		<td>1</td>
+		<td>1 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_4">		<td>2</td>
+		<td>2 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_5">		<td>3</td>
+		<td>3 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_6">		<td>4</td>
+		<td>5 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_7">		<td>5</td>
+		<td>8 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_8">		<td>6</td>
+		<td>13 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_9">		<td>7</td>
+		<td>18 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_10">		<td>8</td>
+		<td>25 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_11">		<td>9</td>
+		<td>35 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_12">		<td>10</td>
+		<td>50 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_13">		<td>11</td>
+		<td>70 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_14">		<td>12</td>
+		<td>100 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_15">		<td>13</td>
+		<td>150 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_16">		<td>14</td>
+		<td>225 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_17">		<td>15</td>
+		<td>325 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_18">		<td>16</td>
+		<td>500 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_19">		<td>17</td>
+		<td>750 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_20">		<td>18</td>
+		<td>1,200 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_21">		<td>19</td>
+		<td>2,000 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_22">		<td>20</td>
+		<td>3,500 gp</td></tr>
+</table>
+<div>
+<sup>*</sup> 0レベルの<a class="tchip tchip-link" href="1862.html#id_6b7d923c" data-tip="1862#id_6b7d923c">コモン</a>アイテムの処方は、作成指南書基礎編でまとめて購入できる。
+
+</div>
+<h3 id="id_a32ab570" class="entry-h"><a id="services" class="anchor-alias"></a>サービス <span class="en-name" lang="en">Services</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2215" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 294ページ</i>
+<br>
+　「基礎的なサービスと料理」に記載されたサービスは旅の間や居住地に過ごす時間での支出を表している。
+
+</div>
+<br>
+<div>
+<b>基礎的なサービスと料理</b> <small>Basic Services and Cuisine</small>
+
+</div>
+<table>
+<thead><tr class="atwiki_tr_odd atwiki_tr_1">		<th>名前</th>
+		<th>市価</th>
+		<th>バルク</th></tr></thead>
+<tr class="atwiki_tr_even atwiki_tr_2">		<td>飲料（エール1杯）</td>
+		<td>1 cp</td>
+		<td>軽</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_3">		<td>飲料（エール1樽）</td>
+		<td>2 sp</td>
+		<td>2</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_4">		<td>飲料（コーヒーあるいは紅茶をポット1杯分）</td>
+		<td>2 cp</td>
+		<td>軽</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_5">		<td>飲料（ワインをボトル1本）</td>
+		<td>1 sp</td>
+		<td>軽</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_6">		<td>飲料（上質なワインをボトル1本）</td>
+		<td>1 gp</td>
+		<td>軽</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_7">		<td>宿泊（床）（1日毎）</td>
+		<td>3 cp</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_8">		<td>宿泊（ベッド、1人用）（1日毎）</td>
+		<td>1 sp</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_9">		<td>宿泊（個室、2人用）（1日毎）</td>
+		<td>8 sp</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_10">		<td>宿泊（豪華客室、6人用）（1日毎）</td>
+		<td>10 gp</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_11">		<td>食事（貧相）</td>
+		<td>1 cp</td>
+		<td>軽</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_12">		<td>食事（十分）</td>
+		<td>3 cp</td>
+		<td>軽</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_13">		<td>食事（上質な夕食）</td>
+		<td>1 gp</td>
+		<td>軽</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_14">		<td>馬屋（1泊）</td>
+		<td>2 cp</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_15">		<td>通行量</td>
+		<td>1 cp</td>
+		<td>―</td></tr>
+</table>
+<h4 id="id_f70855a5" class="entry-h"><a id="transportation" class="anchor-alias"></a>移動手段 <span class="en-name" lang="en">Transportation</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2216" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 295ページ</i>
+<br>
+　移動手段を雇う費用には快適な設備のない標準的な旅の費用が含まれている。ほとんどの公共交通機関は通常の睡眠環境を提供し、一部の公共交通機関は表に記載された料金で食事を提供する。危険な土地への輸送の手配にはより費用がかかったりそもそも手配できなかったりする。
+
+</div>
+<br>
+<div>
+<b>移動手段</b> <small>Transportation</small>
+
+</div>
+<table>
+<thead><tr class="atwiki_tr_odd atwiki_tr_1">		<th>名前</th>
+		<th>市価</th>
+		<th>バルク</th></tr></thead>
+<tr class="atwiki_tr_even atwiki_tr_2">		<td>幌馬車（5マイル毎）</td>
+		<td>3 cp</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_3">		<td>四輪馬車（5マイル毎）</td>
+		<td>2 sp</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_4">		<td>渡し船もしくは川船（5マイル毎）</td>
+		<td>4 cp</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_5">		<td>帆船（5マイル毎）</td>
+		<td>6 cp</td>
+		<td>―</td></tr>
+</table>
+<h4 id="id_5dc20728" class="entry-h"><a id="spellcasting" class="anchor-alias"></a>呪文発動 <span class="en-name" lang="en">Spellcasting</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2217" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 295ページ</i>
+<br>
+　呪文発動サービスは<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a>である。呪文を発動してもらうには、その呪文を知っていて発動に同意する術者を探す必要がある。レベルの高い呪文を発動できる人物を探すのは難しく、<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a>の呪文ならば費用は最低でも100％追加される。また、発動に1分以上時間のかかる呪文なら、通常、費用は25％以上高くなる。表に書かれた市価に加えて、呪文に記載されている費用を支払わなければならない。
+
+</div>
+<br>
+<div>
+<b>呪文発動サービス</b> <small>Spellcasting Services</small>
+
+</div>
+<table>
+<thead><tr class="atwiki_tr_odd atwiki_tr_1">		<th>呪文ランク</th>
+		<th>市価<sup>*</sup></th></tr></thead>
+<tr class="atwiki_tr_even atwiki_tr_2">		<td>1</td>
+		<td>3 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_3">		<td>2</td>
+		<td>7 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_4">		<td>3</td>
+		<td>18 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_5">		<td>4</td>
+		<td>40 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_6">		<td>5</td>
+		<td>80 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_7">		<td>6</td>
+		<td>160 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_8">		<td>7</td>
+		<td>360 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_9">		<td>8</td>
+		<td>720 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_10">		<td>9</td>
+		<td>1,800 gp</td></tr>
+</table>
+<div>
+<sup>*</sup> 特定の呪文を発動する際に必要なコストが追加で必要となる。
+
+</div>
+<h3 id="id_617f2409" class="entry-h"><a id="cost-of-living" class="anchor-alias"></a>生活費 <span class="en-name" lang="en">Cost of Living</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2218" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 295ページ</i>
+<br>
+　「表：生活費」には生活するのに必要な費用を示している。これは部屋代、会費、税金、その他の費用が含まれている。通常、余暇モードの間のみ、生活費を計算し支払う必要がある。
+
+</div>
+<br>
+<div>
+<b>表6-16：生活費</b> <small>Cost of Living</small>
+
+</div>
+<table>
+<thead><tr class="atwiki_tr_odd atwiki_tr_1">		<th>生活の程度</th>
+		<th>週あたり</th>
+		<th>月あたり</th>
+		<th>年あたり</th></tr></thead>
+<tr class="atwiki_tr_even atwiki_tr_2">		<td>最低限<sup>*</sup></td>
+		<td>4 sp</td>
+		<td>2 gp</td>
+		<td>24 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_3">		<td>快適</td>
+		<td>1 gp</td>
+		<td>4 gp</td>
+		<td>52 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_4">		<td>申し分ない</td>
+		<td>30 gp</td>
+		<td>130 gp</td>
+		<td>1,600 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_5">		<td>豪奢</td>
+		<td>100 gp</td>
+		<td>430 gp</td>
+		<td>5,200 gp</td></tr>
+</table>
+<div>
+<sup>*</sup> <a href="1877.html#society" title="Re/PC/技能 (683d)">〈社会〉</a>もしくは<a href="1877.html#survival" title="Re/PC/技能 (683d)">〈生存〉</a>を用いて、無料で“自活”を試みることができる。
+
+</div>
+<h3 id="id_14244245" class="entry-h"><a id="animals" class="anchor-alias"></a>動物 <span class="en-name" lang="en">Animals</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2219" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 295ページ</i>
+<br>
+　動物の市価には、賃借市価と購入市価の両方が記載されている。賃借料は通常前払いで、動物が危険にさらされる可能性があると業者が判断した場合、購入市価と同額の補償金を要求されることが多い。
+
+</div>
+<br>
+<div>
+　ほとんどの動物は戦闘中にパニックに陥る。戦闘が始まると、これらは<a href="1922.html#frightened" title="Re/PC/状態 (227d)">恐れ状態</a>4になり、<a href="1922.html#frightened" title="Re/PC/状態 (227d)">恐れ状態</a>である限り<a href="1922.html#fleeing" title="Re/PC/状態 (227d)">逃亡状態</a>となる。<a href="1877.html#nature" title="Re/PC/技能 (683d)">〈自然〉</a>を用いて“動物に命令する”（242ページ）に成功すればその動物の<a href="1922.html#fleeing" title="Re/PC/状態 (227d)">逃亡状態</a>を解除できるが、<a href="1922.html#frightened" title="Re/PC/状態 (227d)">恐れ状態</a>は解除できない。その動物が攻撃されたりダメージを受けたりすると、同様の例外を除いて<a href="1922.html#frightened" title="Re/PC/状態 (227d)">恐れ状態</a>4かつ<a href="1922.html#fleeing" title="Re/PC/状態 (227d)">逃亡状態</a>となる。
+
+</div>
+<br>
+<div>
+　ウォーホースとウォーポニーは戦闘訓練を受けている。これらは上記のような形で遭遇中に<a href="1922.html#frightened" title="Re/PC/状態 (227d)">恐れ状態</a>や<a href="1922.html#fleeing" title="Re/PC/状態 (227d)">逃亡状態</a>にはならない。
+
+</div>
+<br>
+<div>
+　動物のデータは<i>Monster Core</i>に掲載されている。
+
+</div>
+<br>
+<table>
+<thead><tr class="atwiki_tr_odd atwiki_tr_1">		<th>名前</th>
+		<th>種別</th>
+		<th>賃借市価<sup>*</sup>（1日あたり）</th>
+		<th>購入市価</th></tr></thead>
+<tr class="atwiki_tr_even atwiki_tr_2">		<td>ハンティング・イーグル</td>
+		<td>バード（鳥）</td>
+		<td>8sp</td>
+		<td>8 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_3">		<td>メッセンジャー・レイヴン</td>
+		<td>バード（鳥）</td>
+		<td>8cp</td>
+		<td>4 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_4">		<td>ガード・ドッグ（番犬）</td>
+		<td>ドッグ（犬）</td>
+		<td>1cp</td>
+		<td>2 sp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_5">		<td>ライディング・ドッグ（騎乗用の犬）</td>
+		<td>ドッグ（犬）</td>
+		<td>6cp</td>
+		<td>4 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_6">		<td>サーヴィス・ドッグ（飼い犬）</td>
+		<td>ドッグ（犬）</td>
+		<td>6cp</td>
+		<td>4 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_7">		<td>荷獣</td>
+		<td>ホース（馬）</td>
+		<td>2cp</td>
+		<td>2 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_8">		<td>ライディング・ホース（騎乗用の馬）</td>
+		<td>ホース（馬）</td>
+		<td>1sp</td>
+		<td>8 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_9">		<td>ウォーホース（軍馬）</td>
+		<td>ホース（馬）</td>
+		<td>1gp</td>
+		<td>30 gp（2レベル）</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_10">		<td>ライディング・ポニー（騎乗用のポニー）</td>
+		<td>ポニー</td>
+		<td>8cp</td>
+		<td>7 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_11">		<td>ウォーポニー（軍用ポニー）</td>
+		<td>ポニー</td>
+		<td>8sp</td>
+		<td>24 gp（2レベル）</td></tr>
+</table>
+<div>
+<sup>*</sup> 購入市価に等しい保証金が必要な場合がある。
+
+</div>
+<h4 id="id_8169905b" class="entry-h"><a id="barding" class="anchor-alias"></a>バーディング <span class="en-name" lang="en">Barding</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2220" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 295ページ</i>
+<br>
+　バーディングと呼ばれる、動物用の特別な鎧（「表：バーディング」に示す）を購入できる。すべての動物は軽装バーディングに修得の習熟ランクを持ち、戦闘訓練を受けた動物は重装バーディングの修得でもある。バーディングは鎧と同じルールを用いるが、以下の点が異なる。バーディングの市価とバルクは動物のサイズに従って決まる。バーディングは魔法のルーンを彫刻できないが、特別な魔法のバーディングは存在しうる。
+
+</div>
+<br>
+<div>
+<b>バーディング</b> <small>Barding</small>
+
+</div>
+<table>
+<thead><tr class="atwiki_tr_odd atwiki_tr_1">		<th>サイズ</th>
+		<th>バーディング</th>
+		<th>市価</th>
+		<th>ACボーナス</th>
+		<th>【敏】上限</th>
+		<th>判定ペナルティ</th>
+		<th>移動速度ペナルティ</th>
+		<th>バルク</th>
+		<th>【筋】</th></tr></thead>
+<tr class="atwiki_tr_even atwiki_tr_2">		<td rowspan="2">軽</td>
+		<td>小型あるいは中型</td>
+		<td>10 gp</td>
+		<td>＋1</td>
+		<td>＋5</td>
+		<td>－1</td>
+		<td>－5フィート</td>
+		<td>2</td>
+		<td>＋3</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_3">
+		<td>大型</td>
+		<td>20 gp</td>
+		<td>＋1</td>
+		<td>＋5</td>
+		<td>－1</td>
+		<td>－5フィート</td>
+		<td>4</td>
+		<td>＋3</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_4">		<td rowspan="2">重</td>
+		<td>小型あるいは中型（2レベル）</td>
+		<td>25 gp</td>
+		<td>＋3</td>
+		<td>＋3</td>
+		<td>－1</td>
+		<td>－10フィート</td>
+		<td>4</td>
+		<td>＋3</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_5">
+		<td>大型（3レベル）</td>
+		<td>50 gp</td>
+		<td>＋3</td>
+		<td>＋3</td>
+		<td>－1</td>
+		<td>－10フィート</td>
+		<td>4</td>
+		<td>＋3</td></tr>
+</table>
+                                
+                            </div></main>
+<footer class="site-footer">p2rdj オフライン版／<a href="../license.html">出典・ライセンス</a>／データ取得日: 2026-12-18／版: p2rdj-offline-2026-12-18</footer>
+</div></div><button id="toc-tab" type="button" aria-expanded="false" aria-controls="outline-panel">TOC</button><nav class="outline-panel" id="outline-panel" aria-label="ページ内見出し"><div class="outline-head"><span class="outline-title">Re/PC/装備品/装備</span><button id="outline-close" type="button" aria-label="ページ内見出しを閉じる">×</button></div><ul><li class="lvl2"><a href="#id_f3fd3ee8">装備品（Gear）</a></li><li class="lvl3"><a href="#id_66cc09f7">装備品のデータ（Gear Statistics）</a></li><li class="lvl4"><a href="#id_8156ccb6">手（Hands）</a></li><li class="lvl4"><a href="#id_95b40cdb">道具の着用（Wearing Toolkits）</a></li><li class="lvl3"><a href="#id_b24a9b80">冒険用装備（Adventuring Gear）</a></li><li class="lvl3"><a href="#id_12ca23af">クラス用具（Class Kits）</a></li><li class="lvl4"><a href="#id_29674a5b">ウィザード用具（Wizard Kit）</a></li><li class="lvl4"><a href="#id_ef1c4010">ウィッチ用具（Witch Kit）</a></li><li class="lvl4"><a href="#id_f1e55b50">クレリック用具（Cleric Kit）</a></li><li class="lvl4"><a href="#id_51eb7bba">ドルイド用具（Druid Kit）</a></li><li class="lvl4"><a href="#id_bb4f8fc3">バード用具（Bard Kit）</a></li><li class="lvl4"><a href="#id_b512cdb0">ファイター用具（Fighter Kit）</a></li><li class="lvl4"><a href="#id_69f82d71">レンジャー用具（Ranger Kit）</a></li><li class="lvl4"><a href="#id_b5fd7503">ローグ用具（Rogue Kit）</a></li><li class="lvl3"><a href="#id_1b46cd8b">錬金術装備（Alchemical Gear）</a></li><li class="lvl4"><a href="#id_09ca2a01">錬金術爆弾（Alchemical Bombs）</a></li><li class="lvl4"><a href="#id_090a8754">霊薬（Elixirs）</a></li><li class="lvl4"><a href="#id_c25706cc">錬金術道具（Alchemical Tools）</a></li><li class="lvl3"><a href="#id_9fe68f1c">補助アイテム（Assistive Items）</a></li><li class="lvl2"><a href="#id_dff74feb">処方（Formulas）</a></li><li class="lvl3"><a href="#id_a32ab570">サービス（Services）</a></li><li class="lvl4"><a href="#id_f70855a5">移動手段（Transportation）</a></li><li class="lvl4"><a href="#id_5dc20728">呪文発動（Spellcasting）</a></li><li class="lvl3"><a href="#id_617f2409">生活費（Cost of Living）</a></li><li class="lvl3"><a href="#id_14244245">動物（Animals）</a></li><li class="lvl4"><a href="#id_8169905b">バーディング（Barding）</a></li></ul></nav></body></html>

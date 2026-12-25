@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re/PC/ゲームの進行/移動</title><link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/custom.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate icon" type="image/png" href="../assets/favicon.png">
+<script>window.P2RDJ_BASE="../";</script>
+<script src="../assets/common.js"></script>
+<script src="../assets/toc.js"></script></head><body>
+<header class="utility-bar"><a class="util-home" href="../index.html">p2rdj オフライン版</a>
+<nav><a href="../splash-index.html">見出し検索</a><a href="../search.html">全文検索</a>
+<a href="../subject-index.html">目的別索引</a><a href="../glossary.html">対訳表</a><a href="../index.html">総目次</a>
+<a href="../license.html">出典・ライセンス</a></nav>
+<span class="util-actions"><button id="toc-toggle" type="button">目次を開く</button>
+<button id="theme" type="button">明暗</button></span></header>
+<div class="layout">
+<aside class="sidebar"><form class="side-search" id="side-search-form" role="search"><input id="side-q" type="search" placeholder="見出し検索" autocomplete="off" aria-label="見出し検索"><div class="side-q-list" id="side-q-list"></div></form><div class="side-tabs"><a href="../search.html">全文検索</a><a href="../subject-index.html">目的別索引</a></div><p class="sidebar-title">目次</p><div id="toc-tree"><noscript><p class="muted">目次ツリーの表示にはJavaScriptが必要です。<a href="../index.html">総目次</a>をご覧ください。</p></noscript></div></aside>
+<div class="content"><nav class="breadcrumbs" aria-label="パンくず"><a href="../index.html">p2rdj オフライン版</a> — <a href="../index.html#toc-Re-PC">Player Core</a> › <a href="../pages/1923.html">ゲームの進行</a> § <span aria-current="page">移動</span></nav><main><h1>Re/PC/ゲームの進行/移動</h1><p class="meta">出典: <a class="external" href="https://w.atwiki.jp/p2rdj/pages/1935.html">https://w.atwiki.jp/p2rdj/pages/1935.html</a> ／ 更新: 2026年02月20日 23:25</p><div class="atwiki-contents" id="wikibody">
+                                <h2 id="id_f6c39133" class="entry-h"><a id="Movement" class="anchor-alias"></a>移動 <span class="en-name" lang="en">Movement</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2345" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 420ページ</i>
+<br>
+　君の移動や位置によって、世界との関わり方が決定される。探索モードや余暇モードにおける移動は、比較的流動的で自由な形式である。対照的に遭遇モードでの移動は、<a href="#tactical-movement">戦術移動</a>（421ページ）で説明されているルールに従う。以下のルールは全てのモードに共通して適用される。
+
+</div>
+<h2 id="id_6ac38bd1" class="entry-h"><a id="movement-type" class="anchor-alias"></a>移動種別 <span class="en-name" lang="en">Movement Type</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2346" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 420ページ</i>
+<br>
+　パスファインダーに登場するクリーチャーは雲の中を飛び、切り立った崖を登り、足元にトンネルを掘る。ほとんどのクリーチャーは移動速度を持つ。これは地上をどれだけ速く移動できるかを表している。
+
+</div>
+<br>
+<div>
+　能力の中には空中や地下など、異なる移動方法を与えるものもある。これらの特定の移動種別には、それぞれ移動速度が定められている。多くのクリーチャーはこれらの移動速度を生まれながらにして持ち合わせている。例えば、鳥は飛行速度を持ち、魚は水泳速度を持つ。以下に、様々な移動種別を示す。“歩行”アクションは通常の移動速度でしか使用できないため、これらの移動種別を適用して移動するには特定のアクションを使用する必要があり、これらの移動種別を適用している間は“ステップ”を行えない。移動速度は地上での速度を示しており、特定の移動種別に関するルールには、それが適用される移動種別が記されている。移動速度は判定ではないが、アイテムや状況、状態によるボーナスやペナルティを受けることがある。特に記載されていない限り、ペナルティによって移動速度が5フィート未満になることはない。
+
+</div>
+<br>
+<div>
+　ある移動種別から別の移動種別に変更するには、最初の移動種別を用いるアクションを終了し、2番目の移動種別を用いるアクションを新たに使用する必要がある。例えば、崖の上まで10フィート“登攀”した場合、その後で“歩行”して10フィート前進できる。
+
+</div>
+<h3 id="id_06b5c0e0" class="entry-h"><a id="speed" class="anchor-alias"></a>移動速度 <span class="en-name" lang="en">Speed</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2347" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 420ページ</i>
+<br>
+　ほとんどのキャラクターやモンスターは地上をどれだけ速く移動できるかを示す移動速度の値（地上移動速度とも呼ばれる）を持つ。
+
+</div>
+<br>
+<div>
+　“歩行”アクションを使用すると、移動速度毎に1フィートだけ移動できる。その他にも“這い進む”や“跳躍”などの様々な能力があるが、そのほとんどが何らかの方法で移動速度に基づいている。ルール中に移動種別を指定せずに移動速度に言及する場合、それは地上移動速度を指す。
+
+</div>
+<h3 id="id_ef2ffd42" class="entry-h"><a id="burrow-speed" class="anchor-alias"></a>穴掘り速度 <span class="en-name" lang="en">Burrow Speed</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2348" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 420ページ</i>
+<br>
+　穴掘り速度があれば、地面にトンネルを掘ることができる。穴掘り速度があれば“穴掘り”アクション（419ページ）を使用できる。その能力に特に記載されていない限り、通常、“穴掘り”はトンネルを残さない。ほとんどのクリーチャーは“穴掘り”の際には息を止める必要があり、正確に移動するためには振動感知（433ページ）が必要になるだろう。
+
+</div>
+<h3 id="id_c7538381" class="entry-h"><a id="climb-speed" class="anchor-alias"></a>登攀速度 <span class="en-name" lang="en">Climb Speed</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2348" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 420ページ</i>
+<br>
+　登攀速度を使うことで、斜面や垂直な面を上り下りできる。登攀速度があれば“登攀”のために<a href="1877.html#athletics" title="Re/PC/技能 (689d)">〈運動〉</a>判定を試みる必要はなく、自動的に成功する。また、記載された距離ではなく、登攀速度まで移動できる。
+
+</div>
+<br>
+<div>
+　とはいえ、危険な状況下や非常に困難な表面での“登攀”、天井などの水平面を越えるためには<a href="1877.html#athletics" title="Re/PC/技能 (689d)">〈運動〉</a>判定を試みる必要があるかもしれない。また、“登攀”のための<a href="1877.html#athletics" title="Re/PC/技能 (689d)">〈運動〉</a>判定を自動的に成功させる代わりに、大成功を期待してロールしてもよい。登攀速度があれば、君は“登攀”における<a href="1877.html#athletics" title="Re/PC/技能 (689d)">〈運動〉</a>判定に＋4の状況ボーナスが与えられる。
+
+</div>
+<br>
+<div>
+　登攀速度があれば、“登攀”中であっても<a href="1922.html#off-guard" title="Re/PC/状態 (233d)">立ちすくみ状態</a>にならない。
+
+</div>
+<h3 id="id_534e378b" class="entry-h"><a id="fly-speed" class="anchor-alias"></a>飛行速度 <span class="en-name" lang="en">Fly Speed</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2350" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 420ページ</i>
+<br>
+　飛行速度があれば、“飛行”と“落下の軽減”のアクションを使用できる。また、<a href="1877.html#acrobatics" title="Re/PC/技能 (689d)">〈軽業〉</a>技能を修得していれば“飛行機動”を試みることもできる。
+
+</div>
+<br>
+<div>
+　風力は“飛行”アクションの使用に影響を与える。一般的に風に逆らって移動する場合、移動困難地形を通過する際のルールを使用する（上昇する場合は上級移動困難地形を使用する）。風に乗って移動する場合は、5フィート分移動する毎に10フィートだけ移動できる（真下方向に移動する場合は累積しない）。移動の消費についての詳細は421ページの<a href="#tactical-movement">「戦術移動」</a>を参照すること。
+
+</div>
+<br>
+<div>
+　上下方向への移動は、その場所の重力に関係している。無重力の場所であれば上下方向への移動も、水平方向に移動するのと変わらない。
+
+</div>
+<h3 id="id_cafd5645" class="entry-h"><a id="swim-speed" class="anchor-alias"></a>水泳速度 <span class="en-name" lang="en">Swim Speed</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2351" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 420ページ</i>
+<br>
+　水泳速度があれば、水中をほとんど障害なく進むことができる。“水泳”のための<a href="1877.html#athletics" title="Re/PC/技能 (689d)">〈運動〉</a>判定を試みる代わりに自動的に成功し、記載された距離ではなく水泳速度まで移動できる。上下方向への移動は移動困難地形を通過する際のルールを適用する。
+
+</div>
+<br>
+<div>
+　危険な状況下や、乱流を渡る場合には“水泳”に判定が必要になるかもしれない。また、<a href="1877.html#athletics" title="Re/PC/技能 (689d)">〈運動〉</a>判定を自動的に成功させる代わりに、大成功を期待してロールしてもよい。水泳速度があれば、君は“水泳”における<a href="1877.html#athletics" title="Re/PC/技能 (689d)">〈運動〉</a>判定に＋4の状況ボーナスが与えられる。
+
+</div>
+<br>
+<div>
+　水泳速度を持っていても水中で息ができるとは限らないため、水中では溺れないように息を止める必要があるかもしれない。
+
+</div>
+<h2 id="id_d4d13cae" class="entry-h"><a id="falling" class="anchor-alias"></a>落下 <span class="en-name" lang="en">Falling</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2352" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 421ページ</i>
+<br>
+　5フィートより長く落下した場合、君は着地時に、落下距離の半分に等しい［殴打］ダメージを受ける。1,500フィート以上落下した場合は、1,500フィートの場合と同様に扱う（750ダメージ）。落下によるダメージを受けた場合、君は<a href="1922.html#prone" title="Re/PC/状態 (233d)">伏せ状態</a>で着地する。落下の最初のラウンドでは約500フィート、その後は毎ラウンド約1,500フィートずつ落下する。
+
+</div>
+<br>
+<div>
+　リアクションとして“しがみつき”を行うことで、落下によるダメージの一部を軽減できる。また、飛行速度を持つなら“落下の軽減”を行うこともできる。さらに、水や雪、その他の比較的柔らかい物質の上に落下した場合は落下距離が20フィート短いものとして、意図的に飛び降りた場合は30フィート短いものとして扱う。ただし、この減少量はその深さを上回ることはない（つまり、10フィートの深さの水に意図的に飛び降りた場合でも、10フィート短くなったものとして扱われる）。
+
+</div>
+<h3 id="id_a47af418" class="entry-h"><a id="falling-on-a-creature" class="anchor-alias"></a>クリーチャー上への落下 <span class="en-name" lang="en">Falling on a Creature</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2353" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 421ページ</i>
+<br>
+　君がクリーチャーの上に着地した場合、落下先にいたクリーチャーはDC15の反応セーヴを試みなければならない。長い落下の後、意図的に正確にクリーチャーの上に着地することは、まず不可能である。
+
+</div>
+<br>
+<div>
+　<b>大成功</b> クリーチャーはダメージを受けない。
+<br>
+　<b>成功</b> クリーチャーは君が受けた落下ダメージの1／4に等しい［殴打］ダメージを受ける。
+<br>
+　<b>失敗</b> クリーチャーは君が受けた落下ダメージの1／2に等しい［殴打］ダメージを受ける。
+<br>
+　<b>大失敗</b> クリーチャーは君が受けた落下ダメージに等しい［殴打］ダメージを受ける。
+
+</div>
+<h4 id="id_64324f39" class="entry-h"><a id="falling-objects" class="anchor-alias"></a>物体の落下 <span class="en-name" lang="en">Falling Objects</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2354" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 421ページ</i>
+<br>
+　落下した物体は、落下するクリーチャーと同様のダメージを受ける。物体がクリーチャーの上に落ちた場合、そのクリーチャーは「<a href="#falling-on-a-creature">クリーチャー上への落下</a>」の場合と同様のルールに従い、反応セーヴを試みることができる。地滑りのような落下物を伴う障害や呪文には、クリーチャーとの相互作用や与えるダメージに関する個別のルールがある。
+
+</div>
+<h3 id="id_9855558a" class="entry-h"><a id="tactical-movement" class="anchor-alias"></a>戦術移動 <span class="en-name" lang="en">Tactical Movement</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2355" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 421ページ</i>
+<br>
+　遭遇モードや正確な移動が求められる状況での移動は使用するアクションやその他の能力によって変化する。“歩行”、“ステップ”、“水泳”、“登攀”のいずれの場合でも、移動できる最大距離は移動速度に基づいている。特技や魔法のアイテムによっては他の移動種別が与えられることがあり、素早く“穴掘り”や“登攀”、“飛行”、“水泳”を行うことができるかもしれない（420ページ）。
+
+</div>
+<br>
+<div>
+　ルール上で「移動コスト」または「移動の消費」と記載されていた場合、ある地点から別の地点に移動するために移動速度を何フィート使用しなければならないかを表している。通常、移動コストはグリッド上を移動する場合は1マスにつき5フィートを、グリッドを使用しない場合は移動したフィート数を消費する。しかし、移動困難地形（423ページ）などの理由で、一定の距離を移動するのが難しい場合もある。そのような場合には、ある場所から別の場所に移動するためには別の移動量を消費しなければならないかもしれない。
+
+</div>
+<h3 id="id_e481777d" class="entry-h"><a id="grid-movement" class="anchor-alias"></a>グリッド移動 <span class="en-name" lang="en">Grid Movement</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2356" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 421ページ</i>
+<br>
+　戦闘を伴う遭遇では、Pathfinder Flip-MatやFlip-Tileなどのグリッドを使って地形を示し、戦闘参加者を表すコマを使い、参加者の動きや相対的な位置を把握するのが良いだろう。キャラクターがグリッド上を移動する場合、プレイ・エリアの1インチ四方はゲームの世界では5フィート四方となる。従って、直線的に移動するクリーチャーはマップ上の1マスを移動する毎に5フィート分の移動を消費する。
+
+</div>
+<h4 id="id_4637a6ac" class="entry-h"><a id="diagonal-movement" class="anchor-alias"></a>斜め移動 <span class="en-name" lang="en">Diagonal Movement</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2357" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 421ページ</i>
+<br>
+　斜め移動では通常よりも多くの距離を通過するため、その移動コストの数え方が異なる。ターン中に斜めに移動した場合、最初のマスは5フィートと数えるが、2つ目のマスは10フィートと数え、以降はこの2つを交互に計上する。例えば、斜めに4マスを移動する場合、5フィート、10フィート、5フィート、10フィートの順に数え、合計30フィートとなる。斜め移動のコストはターン中の全ての斜め移動に適用するが、ターン終了時には斜め移動数をリセットする。
+
+</div>
+<h4 id="id_80825951" class="entry-h"><a id="3d-movement" class="anchor-alias"></a>3次元移動 <span class="en-name" lang="en">3D Movement</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2358" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 421ページ</i>
+<br>
+　ゲーム中のほとんどの移動は平面のマップで表現できる。クリーチャーが飛行、水泳、その他3次元空間を通過する場合、<a href="#special-battles">特殊な戦闘</a>項にある437ページの助言を参照すること。
+
+</div>
+<h3 id="id_30f4e041" class="entry-h"><a id="size-space-and-reach" class="anchor-alias"></a>サイズ、接敵面、間合い <span class="en-name" lang="en">Size, Space, and Reach</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2359" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 421ページ</i>
+<br>
+　異なるサイズのクリーチャーや物体は、異なるマス数の接敵面を専有する。表9-1：サイズと間合い（後述）には、サイズとグリッド上に占める接敵面が記載されている。また、表9-1には背の高いクリーチャー（ほとんどの二足動物）と体の長いクリーチャー（ほとんどの四足動物）のそれぞれのサイズ毎のクリーチャーの一般的な間合いも記載されている。間合いに関する詳細は426ページを参照すること。
+
+</div>
+<br>
+<div>
+　接敵面の項目にはクリーチャーの接敵面が一辺何フィートであるかが記載されている。大型サイズのクリーチャーは10フィート×10フィートの接敵面（グリッド上の4マス）を占有することになる。もし3次元の距離を知る必要がある場合、接敵面の高さまた10フィートである。ジャイアント・オクトパスが触手で君をつかんだ場合などにはクリーチャーの体の一部が接敵面をはみ出ることがある。通常このような場合、GMはクリーチャー本体に届かなくても、接敵面からはみ出た部分を攻撃することを認める。
+
+</div>
+<br>
+<div>
+<b>表9-1：サイズと間合い</b> <small>Size and Reach</small>
+
+</div>
+<table>
+<thead><tr class="atwiki_tr_odd atwiki_tr_1">		<th>サイズ</th>
+		<th>接敵面</th>
+		<th>間合い（縦長）</th>
+		<th>間合い（横長）</th></tr></thead>
+<tr class="atwiki_tr_even atwiki_tr_2">		<td>超小型</td>
+		<td>5フィート未満</td>
+		<td>0フィート</td>
+		<td>0フィート</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_3">		<td>小型</td>
+		<td>5フィート</td>
+		<td>5フィート</td>
+		<td>5フィート</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_4">		<td>中型</td>
+		<td>5フィート</td>
+		<td>5フィート</td>
+		<td>5フィート</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_5">		<td>大型</td>
+		<td>10フィート</td>
+		<td>10フィート</td>
+		<td>5フィート</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_6">		<td>超大型</td>
+		<td>15フィート</td>
+		<td>15フィート</td>
+		<td>10フィート</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_7">		<td>巨大</td>
+		<td>20フィート以上</td>
+		<td>20フィート</td>
+		<td>15フィート</td></tr>
+</table>
+<br>
+<div>
+　小型サイズ以上のクリーチャーや物体はグリッド上で少なくとも1マスを占有する。キャラクターが騎乗しているような状況を除き、通常、これらのサイズのクリーチャーは接敵面を共有できない。
+
+</div>
+<br>
+<div>
+　複数の超小型サイズのクリーチャーは同じマスに入ることができる。1つのマスに4体まで侵入可能だが、GMはさらに多くの数が侵入できると判断してもよい。超小型サイズのクリーチャーは小型サイズ以上のクリーチャーが占有しているマスにも侵入できる。間合いが0フィートであれば、攻撃するために接敵面に侵入しなければならない。
+
+</div>
+<h3 id="id_11a5991d" class="entry-h"><a id="moving-through-a-creature-s-space" class="anchor-alias"></a>クリーチャーの接敵面の通過 <span class="en-name" lang="en">Moving Through a Creature&#x27;s Space</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2360" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 422ページ</i>
+<br>
+　君は同意するクリーチャーの接敵面を通過できる。同意しないクリーチャーの接敵面を通過したい場合は、の“軽業移動”アクション（<a href="1877.html#acrobatics" title="Re/PC/技能 (689d)">〈軽業〉</a>技能）を使用して、そのクリーチャーの接敵面を通過できる。他のクリーチャーが占有しているマスでは自分のターンを終了できないが、そのマスで<a class="tchip tchip-link" href="1862.html#id_898a31d6" data-tip="1862#id_898a31d6">移動</a>アクションを終了することはできる。その際にはすぐに他の<a class="tchip tchip-link" href="1862.html#id_898a31d6" data-tip="1862#id_898a31d6">移動</a>アクションを使ってそのマスを離れなければならない。偶然クリーチャーが2体同じマスに入ってしまった場合、どちらがそのマスから強制的に押し出されるか（あるいはどちらかが倒れて<a href="1922.html#prone" title="Re/PC/状態 (233d)">伏せ状態</a>となるか）はGMが決定する。
+
+</div>
+<h4 id="id_685138e3" class="entry-h"><a id="prone-and-incapacitated-creatures" class="anchor-alias"></a>伏せ状態のクリーチャーと無力化されたクリーチャー <span class="en-name" lang="en">Prone and Incapacitated Creatures</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2361" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 422ページ</i>
+<br>
+　目標となるクリーチャーが同意しているか、<a href="1922.html#unconscious" title="Re/PC/状態 (233d)">気絶状態</a>か、死亡しているかのいずれかで、かつ君のサイズ以下の場合、君は<a href="1922.html#prone" title="Re/PC/状態 (233d)">伏せ状態</a>のクリーチャーとマスを共有できる。GMは状況によって、死亡しているか<a href="1922.html#unconscious" title="Re/PC/状態 (233d)">気絶状態</a>にある、自分より大きいクリーチャーの身体の上に登ることを認めるかもしれない。<a href="1922.html#prone" title="Re/PC/状態 (233d)">伏せ状態</a>のクリーチャーは、誰かが自分のマスを占有している間は立ち上がることができないが、立ち上がれるマスまで“這い進む”ことはでき、他のクリーチャーを“突き飛ばし”アクションでマスの外へ押しやることもできる。
+
+</div>
+<h4 id="id_37ec1397" class="entry-h"><a id="creatures-of-different-sizes" class="anchor-alias"></a>サイズの異なるクリーチャー <span class="en-name" lang="en">Creatures of Different Sizes</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2362" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 422ページ</i>
+<br>
+　ほとんどの場合、君は自分より3サイズ以上大きいクリーチャーの接敵面を通過できる。つまり、中型クリーチャーは巨大クリーチャーの接敵面を、小型クリーチャーは超大型クリーチャーの接敵面を通過できる。同様に、クリーチャーは自分より3サイズ以上小さなクリーチャーの接敵面を通過できる。ただし、クリーチャーが占有している接敵面の中で移動を終えることはできない。
+
+</div>
+<br>
+<div>
+　超小型クリーチャーは例外である。彼らはサイズに関わらずクリーチャーの接敵面を通過でき、接敵面の中で移動を終えられる。
+
+</div>
+<br>
+<div>
+　同様に、他のクリーチャーは超小型クリーチャーの接敵面を通過でき、その接敵面の中で移動を終えられる。
+
+</div>
+<h4 id="id_adea4df8" class="entry-h"><a id="objects" class="anchor-alias"></a>物体 <span class="en-name" lang="en">Objects</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2363" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 422ページ</i>
+<br>
+　物体はクリーチャーのように移動できないため、接敵面を埋めてしまう可能性が高い。つまり、クリーチャーが占有している接敵面を通過するように、物体の接敵面を移動できるとは限らない。君は自分と同じサイズの像と同じマスを占有できるかもしれないが、幅の広い柱と共有することはできない。物体のあるマスに普通に移動できるか、特別なルールが適用されるか、あるいは全く移動できないのかはGMが決定する。
+
+</div>
+<h3 id="id_544aa753" class="entry-h"><a id="forced-movement" class="anchor-alias"></a>強制移動 <span class="en-name" lang="en">Forced Movement</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2364" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 422ページ</i>
+<br>
+　効果によって強制的に移動させられたり落下し始めたりした場合、移動距離は君の移動速度ではなく、移動の要因となった効果によって決定される。移動するために行動したわけではないので、強制移動はリアクションのトリガーとはならない。君の移動が自発的なものか強制されたものかはっきりしない場合、GMが判断する。
+
+</div>
+<br>
+<div>
+　障害物があったり移動に必要な移動種別を持たなかったりして、強制移動によって侵入できないマスに移動してしまう場合、侵入できる最後のマスで移動を止める。
+
+</div>
+<br>
+<div>
+　通常、移動を強制するクリーチャーや効果が目標者の進路を選択する。押しやられるか引き寄せられた場合、通常は岩棚に押しやられるなどで障害地形を通過することもある。他の何らかの方法で位置を変える能力は、特に指定がない限り障害地形には進入させることはできない。いずれの場合も強制移動によってクリーチャーを移動させることができる場所について疑問がある場合は、GMが最終的な判断を下す。
+
+</div>
+<br>
+<div>
+　能力の中には、クリーチャーが別のクリーチャーを連れて移動できるものもある。これは、運ばれたクリーチャーに対する強制移動である。特に明記されていない限り、その間は両方とも同じ経路を移動する。例えば、危険を回避している間は、運んでいるクリーチャーが犠牲者を危険の中に引きずり込むことはできない。
+
+</div>
+<h2 id="id_9cc87e45" class="entry-h"><a id="terrain" class="anchor-alias"></a>地形 <span class="en-name" lang="en">Terrain</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2365" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 423ページ</i>
+<br>
+　地形の種類によっては、通過する者の動きを鈍らせたり、ダメージを与えたり、危険に晒したり、といったように移動が複雑になることがある。これらの地形種別をうまく選ぶのは難しいが、それにより君は敵よりも優位に立つことができる。
+
+</div>
+<h3 id="id_72d54855" class="entry-h"><a id="difficult-terrain" class="anchor-alias"></a>移動困難地形 <span class="en-name" lang="en">Difficult Terrain</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2366" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 423ページ</i>
+<br>
+　移動困難地形とは移動の妨げとなる地形のことで、特に荒れた場所や不安定な場所、厚く覆われた地面や数多くの障害物がある地形である。移動困難地形のマスに移動する（グリッドを使用していない場合、移動困難地形のエリア内に5フィート移動する）と、5フィート余分に移動コストが必要となる。上級移動困難地形に移動する場合には10フィート余分に移動コストが必要となるが、この追加コストは斜め移動を行う場合にさらに増加することはない。また、移動困難地形に向けて“ステップ”することはできない。
+
+</div>
+<br>
+<div>
+　“跳躍”による移動は飛び越える区間の地形を無視する。一部の能力（飛行や非実体化など）は、一部の移動困難地形による移動速度の減少を回避できる。
+
+</div>
+<h4 id="id_67a56fe0" class="entry-h"><a id="ignore-difficult-terrain" class="anchor-alias"></a>移動困難地形の無視 <span class="en-name" lang="en">Ignore Difficult Terrain</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2367" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 423ページ</i>
+<br>
+　能力の中には移動困難地形を無視するものもある。そのような能力においては上級移動困難地形を通常の移動困難地形の移動コストで通過できる。能力に特別の記載がない限り、上級移動困難地形を無視することはできない。
+
+</div>
+<h3 id="id_330ad723" class="entry-h"><a id="hazardous-terrain" class="anchor-alias"></a>障害地形 <span class="en-name" lang="en">Hazardous Terrain</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2368" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 423ページ</i>
+<br>
+　障害地形は通過するたびにダメージを受ける。障害地形の例としては強酸溜まりや燃え盛る炎の穴などが挙げられる。ダメージ量や種別は個々の障害地形によって異なる。
+
+</div>
+<h3 id="id_4f6e5853" class="entry-h"><a id="narrow-surfaces" class="anchor-alias"></a>狭い足場 <span class="en-name" lang="en">Narrow Surfaces</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2369" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 423ページ</i>
+<br>
+　狭い足場は非常に不安定であり、“平衡感覚”（233ページの<a href="1877.html#acrobatics" title="Re/PC/技能 (689d)">〈軽業〉</a>を参照）を使用しなければ落下する危険がある。成功した場合でも狭い足場では<a href="1922.html#off-guard" title="Re/PC/状態 (233d)">立ちすくみ状態</a>となる。狭い足場で攻撃を受けたりまたはセーヴに失敗したりするたびに、君は反応セーヴ（“平衡感覚”を使用するための<a href="1877.html#acrobatics" title="Re/PC/技能 (689d)">〈軽業〉</a>判定と同じDC）を行わねばならず、失敗すると落下する。
+
+</div>
+<h3 id="id_c5231001" class="entry-h"><a id="uneven-ground" class="anchor-alias"></a>でこぼこの地面 <span class="en-name" lang="en">Uneven Ground</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2370" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 423ページ</i>
+<br>
+　でこぼこの地面は“平衡感覚”（233ページの<a href="1877.html#acrobatics" title="Re/PC/技能 (689d)">〈軽業〉</a>を参照）を使用しなければならないほど不安定な場所のことを指し、地面の状況によっては転倒して傷を負う危険性がある。でこぼこの地面では<a href="1922.html#off-guard" title="Re/PC/状態 (233d)">立ちすくみ状態</a>となる。でこぼこの地面で攻撃を受けたりまたはセーヴに失敗したりするたびに、君は反応セーヴ（“平衡感覚”を使用するための<a href="1877.html#acrobatics" title="Re/PC/技能 (689d)">〈軽業〉</a>判定と同じDC）を行わねばならず、失敗すると倒れて<a href="1922.html#prone" title="Re/PC/状態 (233d)">伏せ状態</a>になる。
+
+</div>
+<h3 id="id_5430f9d9" class="entry-h"><a id="inclines" class="anchor-alias"></a>傾斜 <span class="en-name" lang="en">Inclines</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2371" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 423ページ</i>
+<br>
+　傾斜とは急勾配の斜面を指し、上に登るためには<a href="1877.html#athletics" title="Re/PC/技能 (689d)">〈運動〉</a>技能の“登攀”を使用する必要がある。傾斜を登っている際は<a href="1922.html#off-guard" title="Re/PC/状態 (233d)">立ちすくみ状態</a>となる。
+
+</div>
+<h2 id="id_0cf2dd36" class="entry-h"><a id="cover" class="anchor-alias"></a>遮蔽 <span class="en-name" lang="en">Cover</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2372" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 424ページ</i>
+<br>
+　武器を防いだり、爆発から身を守ったり、発見されにくくなったりする障害物の背後にいる場合、君は遮蔽を得ている。標準的な遮蔽はAC、範囲効果に対する反応セーヴ、“隠れ身”や“忍び歩き”などの発見を回避するための<a href="1877.html#stealth" title="Re/PC/技能 (689d)">〈隠密〉</a>判定に＋2の状況ボーナスをもたらす。“遮蔽をとる”基本アクション（418ページ）を使用すれば、この状況ボーナスを＋4に増加させることができる。通常、クリーチャーによって提供される場合など、遮蔽がさほどでもない場合、その遮蔽は下級遮蔽となり、ACに＋1の状況ボーナスをもたらす。標準の遮蔽または上級遮蔽を得たクリーチャーは<a href="1877.html#stealth" title="Re/PC/技能 (689d)">〈隠密〉</a>の“隠れ身”の使用を試みられるが、下級遮蔽の場合は試みられない。
+
+</div>
+<br>
+<div>
+<b>遮蔽</b> <small>Cover</small>
+
+</div>
+<table>
+<thead><tr class="atwiki_tr_odd atwiki_tr_1">		<th>遮蔽の種別</th>
+		<th>ボーナス</th>
+		<th>“隠れ身”の可否</th></tr></thead>
+<tr class="atwiki_tr_even atwiki_tr_2">		<td>下級遮蔽</td>
+		<td>ACに＋1</td>
+		<td>不可</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_3">		<td>標準の遮蔽</td>
+		<td>ACと反応セーヴと<a href="1877.html#stealth" title="Re/PC/技能 (689d)">〈隠密〉</a>に＋2</td>
+		<td>可能</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_4">		<td>上級遮蔽</td>
+		<td>ACと反応セーヴと<a href="1877.html#stealth" title="Re/PC/技能 (689d)">〈隠密〉</a>に＋4</td>
+		<td>可能</td></tr>
+</table>
+<br>
+<div>
+　遮蔽は相対的なものである。あるクリーチャーは遮蔽を得ているが、別のクリーチャーは遮蔽を得ていないということもある。遮蔽は君と目標とを結ぶ線が部分的に遮られている場合にのみ適用される。クリーチャーが完全に壁などの背後にいる場合は効果線（426ページ）が遮られるため、通常はそのようなクリーチャーを目標とすることはできない。
+
+</div>
+<br>
+<div>
+　通常、目標が遮蔽を得ているかどうかはGMがすぐに判断できる。不確かな場合や、より正確に判断する必要がある場合は、自分の接敵面の中心から目標の接敵面の中心まで線を結ぶ。その線が遮蔽物のある地形や物体を通過していれば、目標は標準の遮蔽を得ている（障害物が十分に大きい場合や、目標が“遮蔽をとる”を使用している場合は上級遮蔽を得ている）。そうではなく結んだ線がクリーチャーを通過していた場合は、目標は下級遮蔽を得ている。範囲効果に対する遮蔽を判断する場合、効果の起点からクリーチャーの接敵面の中心まで線を結ぶ。例として示す図を参照のこと。
+
+</div>
+<br>
+<div>
+　明確化：遮蔽が適用される攻撃やそのほかの効果の経路内にいる場合、超小型クリーチャーであっても遮蔽を提供する。接敵面を共有する場合であっても、自動的に遮蔽が提供されるわけではない。
+
+</div>
+<h3 id="id_0fcda3be" class="entry-h"><a id="cover-and-large-creatures" class="anchor-alias"></a>遮蔽と大型クリーチャー <span class="en-name" lang="en">Cover and Large Creatures</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2373" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 424ページ</i>
+<br>
+　君と目標の間にいるクリーチャーが、君と目標の両方よりも2サイズ以上大きい場合、そのクリーチャーの接敵面は十分な遮蔽を提供できるため、下級遮蔽ではなく標準の遮蔽をもたらす。また、GMはクリーチャーが著しく大きい場合、地形からは遮蔽を得られないと判断することもある。例えば超大型サイズの竜は幅1フィートの柱の後ろにいても何の恩恵も得られないだろう。
+
+</div>
+<h3 id="id_a8e5ed41" class="entry-h"><a id="Special Circumstances" class="anchor-alias"></a>特殊な状況 <span class="en-name" lang="en">Special Circumstances</span></h3>
+<div>
+<b>出典</b> <i>Player Core 424ページ</i>
+<br>
+　GMは特定の状況において、目標の遮蔽を無視できると判断しても良い。もし君が矢狭間のすぐ側にいた場合、君はペナルティなしで矢を放つことができるが、遠くから君に向かって矢を放つ者に対しては上級遮蔽を得ている。GMの判断により、壁から身を乗り出して射撃する場合などで遮蔽がより弱いものであるとか遮蔽はないとか判断される場合もある。また、GMは接敵面の中心ではなく、端や角から遮蔽を判断するかもしれない。
+
+</div>
+<h3 id="id_d18ee382" class="entry-h"><a id="3d-flanking" class="anchor-alias"></a>3次元の挟撃 <span class="en-name" lang="en">3D Flanking</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2376" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 425ページ</i>
+<br>
+　戦闘グリッドは2次元であることが多いが、ゲーム世界はそうではない！　ときに君は挟撃のために、クリーチャーの接敵面を立方体で視覚化する必要があるかもしれない。例えば、ヴァレロスが飛行するスフィンクスの足元におり、リニがスフィンクスの上を飛行している場合、戦闘グリッド上で奇妙に積まれていたとしても挟撃しているかもしれない。ヴァレロスがホースに騎乗している場合、通常よりも地面から離れたところから挟撃を判断することになるかもしれない。
+
+</div>
+<br>
+<div>
+　これらの場合、3次元で詳細な計測を行うよりも、GMが誰が挟撃しているかを確認してもらうほうが通常は適している。
+
+</div>
+<h2 id="id_e89248fc" class="entry-h"><a id="flanking" class="anchor-alias"></a>挟撃 <span class="en-name" lang="en">Flanking</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2375" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 425ページ</i>
+<br>
+　君と味方が敵を挟撃している場合、敵は君に対して防御しにくくなる。クリーチャーは挟撃を行っているクリーチャーからの近接攻撃に対して<a href="1922.html#off-guard" title="Re/PC/状態 (233d)">立ちすくみ状態</a>（ACに－2の状況ペナルティを受ける）となる。
+
+</div>
+<br>
+<div>
+　敵を挟撃するには君と味方がクリーチャーを挟んだ反対側にいなければならない。君の接敵面の中心と味方の接敵面の中心とを結ぶ線が、敵の接敵面の反対側の辺または反対側の角を通過していなければならない。さらに君と味方の両方が行動可能であること、近接武器を手にしているか素手攻撃が可能であること、攻撃を妨げる効果を受けていないこと、両方が敵を間合いに収めていることが条件となる。間合いの長い武器を使用している場合は、挟撃ではその武器の間合いを用いる。
+
+</div>
+
+
+
+
+
+
+
+                                
+                            </div></main>
+<footer class="site-footer">p2rdj オフライン版／<a href="../license.html">出典・ライセンス</a>／データ取得日: 2026-12-18／版: p2rdj-offline-2026-12-18</footer>
+</div></div><button id="toc-tab" type="button" aria-expanded="false" aria-controls="outline-panel">TOC</button><nav class="outline-panel" id="outline-panel" aria-label="ページ内見出し"><div class="outline-head"><span class="outline-title">Re/PC/ゲームの進行/移動</span><button id="outline-close" type="button" aria-label="ページ内見出しを閉じる">×</button></div><ul><li class="lvl2"><a href="#id_f6c39133">移動（Movement）</a></li><li class="lvl2"><a href="#id_6ac38bd1">移動種別（Movement Type）</a></li><li class="lvl3"><a href="#id_06b5c0e0">移動速度（Speed）</a></li><li class="lvl3"><a href="#id_ef2ffd42">穴掘り速度（Burrow Speed）</a></li><li class="lvl3"><a href="#id_c7538381">登攀速度（Climb Speed）</a></li><li class="lvl3"><a href="#id_534e378b">飛行速度（Fly Speed）</a></li><li class="lvl3"><a href="#id_cafd5645">水泳速度（Swim Speed）</a></li><li class="lvl2"><a href="#id_d4d13cae">落下（Falling）</a></li><li class="lvl3"><a href="#id_a47af418">クリーチャー上への落下（Falling on a Creature）</a></li><li class="lvl4"><a href="#id_64324f39">物体の落下（Falling Objects）</a></li><li class="lvl3"><a href="#id_9855558a">戦術移動（Tactical Movement）</a></li><li class="lvl3"><a href="#id_e481777d">グリッド移動（Grid Movement）</a></li><li class="lvl4"><a href="#id_4637a6ac">斜め移動（Diagonal Movement）</a></li><li class="lvl4"><a href="#id_80825951">3次元移動（3D Movement）</a></li><li class="lvl3"><a href="#id_30f4e041">サイズ、接敵面、間合い（Size, Space, and Reach）</a></li><li class="lvl3"><a href="#id_11a5991d">クリーチャーの接敵面の通過（Moving Through a Creature&#x27;s Space）</a></li><li class="lvl4"><a href="#id_685138e3">伏せ状態のクリーチャーと無力化されたクリーチャー（Prone and Incapacitated Creatures）</a></li><li class="lvl4"><a href="#id_37ec1397">サイズの異なるクリーチャー（Creatures of Different Sizes）</a></li><li class="lvl4"><a href="#id_adea4df8">物体（Objects）</a></li><li class="lvl3"><a href="#id_544aa753">強制移動（Forced Movement）</a></li><li class="lvl2"><a href="#id_9cc87e45">地形（Terrain）</a></li><li class="lvl3"><a href="#id_72d54855">移動困難地形（Difficult Terrain）</a></li><li class="lvl4"><a href="#id_67a56fe0">移動困難地形の無視（Ignore Difficult Terrain）</a></li><li class="lvl3"><a href="#id_330ad723">障害地形（Hazardous Terrain）</a></li><li class="lvl3"><a href="#id_4f6e5853">狭い足場（Narrow Surfaces）</a></li><li class="lvl3"><a href="#id_c5231001">でこぼこの地面（Uneven Ground）</a></li><li class="lvl3"><a href="#id_5430f9d9">傾斜（Inclines）</a></li><li class="lvl2"><a href="#id_0cf2dd36">遮蔽（Cover）</a></li><li class="lvl3"><a href="#id_0fcda3be">遮蔽と大型クリーチャー（Cover and Large Creatures）</a></li><li class="lvl3"><a href="#id_a8e5ed41">特殊な状況（Special Circumstances）</a></li><li class="lvl3"><a href="#id_d18ee382">3次元の挟撃（3D Flanking）</a></li><li class="lvl2"><a href="#id_e89248fc">挟撃（Flanking）</a></li></ul></nav></body></html>

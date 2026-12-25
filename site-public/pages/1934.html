@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re/PC/ゲームの進行/アクション</title><link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/custom.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate icon" type="image/png" href="../assets/favicon.png">
+<script>window.P2RDJ_BASE="../";</script>
+<script src="../assets/common.js"></script>
+<script src="../assets/toc.js"></script></head><body>
+<header class="utility-bar"><a class="util-home" href="../index.html">p2rdj オフライン版</a>
+<nav><a href="../splash-index.html">見出し検索</a><a href="../search.html">全文検索</a>
+<a href="../subject-index.html">目的別索引</a><a href="../glossary.html">対訳表</a><a href="../index.html">総目次</a>
+<a href="../license.html">出典・ライセンス</a></nav>
+<span class="util-actions"><button id="toc-toggle" type="button">目次を開く</button>
+<button id="theme" type="button">明暗</button></span></header>
+<div class="layout">
+<aside class="sidebar"><form class="side-search" id="side-search-form" role="search"><input id="side-q" type="search" placeholder="見出し検索" autocomplete="off" aria-label="見出し検索"><div class="side-q-list" id="side-q-list"></div></form><div class="side-tabs"><a href="../search.html">全文検索</a><a href="../subject-index.html">目的別索引</a></div><p class="sidebar-title">目次</p><div id="toc-tree"><noscript><p class="muted">目次ツリーの表示にはJavaScriptが必要です。<a href="../index.html">総目次</a>をご覧ください。</p></noscript></div></aside>
+<div class="content"><nav class="breadcrumbs" aria-label="パンくず"><a href="../index.html">p2rdj オフライン版</a> — <a href="../index.html#toc-Re-PC">Player Core</a> › <a href="../pages/1923.html">ゲームの進行</a> § <span aria-current="page">アクション</span></nav><main><h1>Re/PC/ゲームの進行/アクション</h1><p class="meta">出典: <a class="external" href="https://w.atwiki.jp/p2rdj/pages/1934.html">https://w.atwiki.jp/p2rdj/pages/1934.html</a> ／ 更新: 2026年02月20日 23:21</p><div class="atwiki-contents" id="wikibody">
+                                <h2 id="id_e7e966a6" class="entry-h"><a id="actions" class="anchor-alias"></a>アクション <span class="en-name" lang="en">Actions</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2335" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 414ページ</i>
+<br>
+　君は主にアクションを用いて周囲の世界に影響を与え、それによって効果を生み出す。アクションは遭遇モードのプレイ中に最も厳密に評価され、制約されるが、アクションを厳密に記録する必要がない場合でもゲーム世界との相互作用の手段として使用される。
+
+</div>
+<br>
+<div>
+　遭遇モードでは、アクションを注意して管理する必要がある。遭遇における君の各ターンの開始時、君はそのラウンドで消費するアクション3つとリアクション1つを回復する（アクションの回復についての詳細は435ページに掲載されている）。君は様々な異なる用法でアクションを消費できる。
+
+</div>
+<br>
+<div>
+　アクションには単一アクション、連続行動、リアクション、フリー・アクションの4種類がある。
+
+</div>
+<br>
+<div>
+　<b>単一アクション</b>は非常に短い時間で完了する。単一アクションはそれ単一で完結したもので、その効果はその単一アクション中に発生する。
+
+</div>
+<br>
+<div>
+　<b>連続行動</b>は通常ではある程度の時間を要し、複数回のアクションを連続で使用する必要がある。“歩行”は単一アクションだが、<a href="1957.html#sudden-charge" title="Re/PC/クラス/ファイター (273d)">《急突撃》</a>は“歩行”と“打撃”の両方のアクションを使用して効果を発揮する連続行動である。
+
+</div>
+<br>
+<div>
+　<b>リアクション</b>にはトリガーがあり、トリガーの条件が満たされない限りはリアクションを使用できない。リアクションは自分のターンであるかどうかに関わらず、トリガーの条件が満たされていればいつでも使用できる。遭遇以外の場面ではリアクションの使用方法はより柔軟にGMの判断によって運用できる。リアクションは通常、クリーチャーや君が制御できない出来事をトリガーとする。
+
+</div>
+<br>
+<div>
+　<b>フリー・アクション</b>はターン毎に得られるアクションやリアクションの回数を必要としない。トリガーを持たないフリー・アクションは単一アクションと同じルールに従う（ただし、アクションの回数を必要としない）。トリガーを持つフリー・アクションはリアクションと同じルールに従う（ただし、リアクションの回数を必要としない）。フリー・アクションはトリガーが満たされるたびに何度でも使用できる。
+
+</div>
+<h3 id="id_d39e2227" class="entry-h"><a id="action-icon-key" class="anchor-alias"></a>アクション・アイコン <span class="en-name" lang="en">Action Icon Key</span></h3>
+<div>
+　これらのアイコンはアイコンの種類を省略するものとしてデータに現れる。プレイヤーの場合、君はアクション（基本アクション、技能アクション、特技、呪文など）の見出しにこれらのアイコンを頻繁に見ることになるだろう。クリーチャーのデータや他の利益に加えて新しいアクションを与える特技では、これらのアイコンは説明文の中に登場する。例としては、15ページに掲載されているルールのフォーマットを参照すること。
+<br>
+<span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> 単一アクション
+<br>
+<span class="pf-act" role="img" title="2アクション" aria-label="2アクション"><svg viewBox="0 0 1600 1024" aria-hidden="true" focusable="false"><path d="M183 329L366 512L183 695L0 512ZM1018 512L507 1L261 248L525 512L261 776L507 1023ZM1600 504L1152 56L935 272L1167 504L935 736L1152 953Z"/></svg><span class="pf-act-txt">◆◆</span></span> 2アクションの連続行動
+<br>
+<span class="pf-act" role="img" title="3アクション" aria-label="3アクション"><svg viewBox="0 0 2128 1024" aria-hidden="true" focusable="false"><path d="M188 329L371 512L188 695L5 512ZM1025 512L513 0L266 247L531 512L266 777L513 1024ZM1615 504L1166 55L948 272L1181 504L948 737L1166 954ZM2123 502L1763 142L1588 316L1775 502L1588 689L1763 863Z"/></svg><span class="pf-act-txt">◆◆◆</span></span> 3アクションの連続行動
+<br>
+<span class="pf-act" role="img" title="リアクション" aria-label="リアクション"><svg viewBox="0 0 1035 1024" aria-hidden="true" focusable="false"><path d="M1013 377Q990 306 931 249Q871 192 788 155Q704 118 603 105Q502 91 396 106Q321 117 256 141Q191 165 140 199Q89 233 53 276Q17 318 0 365Q21 339 50 317Q79 294 115 276Q150 258 191 245Q233 232 279 225Q364 213 445 224Q526 235 594 264Q661 294 709 340Q757 386 775 443Q793 501 777 556Q760 611 717 657Q673 702 605 735Q538 767 453 779Q425 783 398 784Q370 786 343 785Q406 799 475 802Q543 805 612 795Q718 780 802 739Q886 699 940 642Q994 586 1015 517Q1035 449 1013 377Z"/><path d="M152 823L641 926L532 777L588 562Z"/></svg><span class="pf-act-txt">↻</span></span> リアクション
+<br>
+<span class="pf-act" role="img" title="フリーアクション" aria-label="フリーアクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M516 0L1024 509L509 1024L0 518Z M297 387L406 496L297 605L188 496Z M875 501L516 142L392 266L637 512L386 763L499 876Z"/></svg><span class="pf-act-txt">◇</span></span> フリー・アクション
+
+</div>
+<h2 id="id_097f41c1" class="entry-h"><a id="activities" class="anchor-alias"></a>連続行動 <span class="en-name" lang="en">Activities</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2336" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 414ページ</i>
+<br>
+　連続行動は通常、複数のアクションにより単一アクションで得られるよりも大きな効果を生み出したり、複数の単一アクションを組み合わせて単なるアクションの合計だけではない効果を生み出したりする。場合によっては呪文発動のように、連続行動は1アクション、1リアクション、あるいは1フリー・アクションのみで構成されることもある。
+
+</div>
+<br>
+<div>
+　連続行動の中で特定のアクションを使用する場合があるが、その特定のアクションを実行するために追加のアクションを費やす必要はない（415ページの<a href="#subordinate-actions">「下位アクション」</a>を参照）。
+
+</div>
+<br>
+<div>
+　連続行動の効果を得るためには、一度に全てのアクションを消費する必要がある。遭遇では自分のターン中に完了しなければならない。遭遇時に連続行動が中断された場合（415ページを参照）、その連続行動に使用したアクションは全て失われる。
+
+</div>
+<h3 id="id_a8ae8ca7" class="entry-h"><a id="exploration-and-downtime-activities" class="anchor-alias"></a>探索と余暇の連続行動 <span class="en-name" lang="en">Exploration and Downtime Activities</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2337" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 414ページ</i>
+<br>
+　遭遇時以外の連続行動には数分から数時間、あるいは数日を要することもある。これらの連続行動には通常、<a class="tchip tchip-link" href="1862.html#id_5d3334e1" data-tip="1862#id_5d3334e1">探索</a>あるいは<a class="tchip tchip-link" href="1862.html#id_05ae7c38" data-tip="1862#id_05ae7c38">余暇</a>の特性があり、各進行モードで使用することを意味している。これらの連続行動を行う際には、それ自体が重要な連続行動でない限りは他のことを行っても構わない。例えばアイテムを“修理”している途中で足を伸ばしたり、簡単な打ち合わせなどを行ったりすることはできるが、同時に“解読”を行うことはできない。
+
+</div>
+<br>
+<div>
+　415ページの<a href="#disrupting-action">「アクションの妨害」</a>に記載されているように、遭遇時以外で発生した連続行動が妨害された場合、通常では費やした時間は失われるが、追加の時間は発生しない。
+
+</div>
+<h3 id="id_b0d53b6e" class="entry-h"><a id="actions-with-triggers" class="anchor-alias"></a>トリガーを持つアクション <span class="en-name" lang="en">Actions with Triggers</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2339" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 414ページ</i>
+<br>
+　君は特定の出来事にのみ反応するトリガーやリアクションを持つフリー・アクションを使用できる。このようなリアクションやフリー・アクションには、それを実行するために必要なトリガーが記載されている。そのトリガーの条件が満たされた場合に限り、それらのリアクションやフリー・アクションを使用できるが、アクションを温存したい場合などは使う必要はない。
+
+</div>
+<br>
+<div>
+　全てのキャラクターが使用できる基本的なリアクションやフリー・アクションはほんのわずかしかない。クラスや特技、魔法のアイテムなどのトリガーを通してこれらを得ることが多くなるだろう。
+
+</div>
+<h4 id="id_9a7fcfdc" class="entry-h"><a id="limitations-on-triggers" class="anchor-alias"></a>トリガーの制限 <span class="en-name" lang="en">Limitation on Triggers</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2339" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 414ページ</i>
+<br>
+　リアクションや一部のフリー・アクションのデータに記載されているトリガーは、それらのアクションを使用できる機会を制限している。あるトリガーに対して使用できるアクションは1つだけとなる。例えば、リアクションとフリー・アクションの両方が「君のターン開始時」というトリガーを持っていた場合、君はターン開始時にどちらか一方を使用することができるが、両方を使用することはできない。2つのトリガーが同一ではなく類似している場合、GMはトリガーに対して1つのアクションを使用できるかどうか、あるいはトリガーが事実上同じものであるかどうかを判断する。通常、この判断は物語の中で起こっていることに基づいて行われる。
+
+</div>
+<br>
+<div>
+　1つのトリガーに対して1回のアクションという制限はクリーチャー単位のものだ。複数のクリーチャーが、与えられたトリガー1つに対してリアクションやフリー・アクションを使用できる。複数のアクションが同時に行われ、発生した順番がはっきりしない場合、GMが物語に基づいてその順番を決定する。
+
+</div>
+<h2 id="id_02618477" class="entry-h"><a id="other-actions" class="anchor-alias"></a>その他のアクション <span class="en-name" lang="en">Other Actions</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2340" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 415ページ</i>
+<br>
+　ゲーム内で定義されているアクションでは対応しきれないことを試みねばならないこともあるだろう。このような場合、ルールではアクションを幾つ消費する必要があるか、また、そのアクションが持つべき特性が示される。例えば目標を切り替えることができる呪文の場合、「<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a>特性を持つ単一アクションを使用する」ことで可能になると記されている。ゲーム・マスターはキャラクターがルールに記載されていないことを試みる際にも、この方法を使うことができる。
+
+</div>
+<h3 id="id_05e7b0c5" class="entry-h"><a id="gaining-and-losing-actions" class="anchor-alias"></a>アクションの獲得と喪失 <span class="en-name" lang="en">Gaining and Losing Actions</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2341" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 415ページ</i>
+<br>
+　状態によって自分のターンで使用できるアクション数や、アクションを使用できるかどうかが変化する。例えば<a href="1922.html#slowed" title="Re/PC/状態 (234d)">減速状態</a>ではアクション数が減少し、<a href="1922.html#quickened" title="Re/PC/状態 (234d)">加速状態</a>では増加する。状態の詳細は付録の442～447ページに記載されている。状態によるものかどうかの理由を問わずアクション数が喪失される場合には、両者に違いがある場合はどちらを喪失させるかを選択する。例えば、<i><a href="1999.html#haste" title="Re/PC/呪文/呪文 (794d)">ヘイスト</a></i>呪文は君を<a href="1922.html#quickened" title="Re/PC/状態 (234d)">加速状態</a>にするが、この呪文により追加されたアクションには制限がある。もし君が<i><a href="1999.html#haste" title="Re/PC/呪文/呪文 (794d)">ヘイスト</a></i>の発動中にアクションを喪失した場合、<i><a href="1999.html#haste" title="Re/PC/呪文/呪文 (794d)">ヘイスト</a></i>によるアクションは通常の状態よりも制限があることから、先に<i><a href="1999.html#haste" title="Re/PC/呪文/呪文 (794d)">ヘイスト</a></i>によるアクションを喪失させたいと思うかもしれない。
+
+</div>
+<br>
+<div>
+　一部の効果はさらに強い制限を持つ。ある能力は使用できるアクション数を変更する代わりに、あるいはそれに加えてリアクションを使用できないことを明確に示している。アクションを制限する効果の中で最も厳しいものは、行動できないことを効果に示すものだ。行動ができないとは、アクションを使用することはおろか、話すことさえできないことを意味する。行動できない場合でも、（<a href="1922.html#stunned" title="Re/PC/状態 (234d)">朦朧状態</a>のように）状態が妨げない限りアクション数は回復する。
+
+</div>
+<h3 id="id_c734ae52" class="entry-h"><a id="disrupting-actions" class="anchor-alias"></a>アクションの妨害 <span class="en-name" lang="en">Disrupting Actions</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2342" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 415ページ</i>
+<br>
+　“機会攻撃”のような様々な能力や状態によって、アクションを妨害することができる。アクションが妨害された場合、君は自分が行ったアクションやリアクションをそのまま使用してコストも消費されるが、そのアクションの効果は発生しない。連続行動の場合は通常、そのターンの終わりまでに連続行動のために費やしたすべてのアクションが失われる。例えば、3つのアクションを必要とする連続行動の呪文発動を開始し、最初のアクションが妨害された場合、その連続行動に使用した3つのアクションをすべて失うことになる。
+
+</div>
+<br>
+<div>
+　妨害されたアクションから発生するはずだった効果を単に発生させないだけでなく、妨害がどのような効果をもたらすかはGMが決定する。例えば、“跳躍”が途中で妨害された場合は“跳躍”の開始地点に戻ることはできず、アイテムの受け渡しが妨害された場合はアイテムを渡そうとしたクリーチャーの手を離れて地面に落ちてしまうかもしれない。
+
+</div>
+<h2 id="id_262c03a4" class="entry-h"><a id="basic-actions" class="anchor-alias"></a>基本アクション <span class="en-name" lang="en">Basic Actions</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2343" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 416ページ</i>
+<br>
+　基本アクションは移動したり攻撃したり、他人を助けたりといった一般的な行動を表す。そのため、極端な状況下に置かれた場合を除けば全てのクリーチャーは基本アクションを使用でき、その多くは頻繁に使用される。特に“扱う”、“ステップ”、“歩行”、“打撃”などは多用されるだろう。多くの特技やその他のアクションは基本アクションのいずれかを使用するか、またはそれらを変更して異なる効果を生み出すことを求める。例えば、より複雑なアクションでは“歩行”を2回行わせるかもしれないし、多くの連続行動には“打撃”が含まれる。君の移動速度の半分まで“歩行”させるものなど、アクションや連続行動には基本アクションを変更するものもある。
+
+</div>
+<br>
+<div>
+　使用頻度は低いもののほとんどのクリーチャーが利用できるアクションは、418ページの「専門基本アクション」に掲載されている。これらのアクションには通常、盾の装備や穴掘り速度など、全てのキャラクターが満たすわけではない必要条件を持つ。
+<br>
+　この2項に掲載されたアクションに加え、呪文発動に関するアクションは299〜300ページに、魔法のアイテムの使用に関するアクションは<i>GM Core</i>の220ページに記載されている。
+
+</div>
+<br>
+<div>
+　<b>“行動遅延”と“待機”／Delay and Ready</b>：君がアクションをするタイミングを変更したい場合、2つの基本アクションによりそれを実現できる。“行動遅延”はそのラウンドでターン全てを後にずらし、“待機”は君が選択したトリガーが満たされたときに特定のアクション1つを行えるように準備する。
+
+</div>
+<h3 id="id_497d99be" class="entry-h"><a id="aid" class="anchor-alias"></a>“援護” <span class="pf-act" role="img" title="リアクション" aria-label="リアクション"><svg viewBox="0 0 1035 1024" aria-hidden="true" focusable="false"><path d="M1013 377Q990 306 931 249Q871 192 788 155Q704 118 603 105Q502 91 396 106Q321 117 256 141Q191 165 140 199Q89 233 53 276Q17 318 0 365Q21 339 50 317Q79 294 115 276Q150 258 191 245Q233 232 279 225Q364 213 445 224Q526 235 594 264Q661 294 709 340Q757 386 775 443Q793 501 777 556Q760 611 717 657Q673 702 605 735Q538 767 453 779Q425 783 398 784Q370 786 343 785Q406 799 475 802Q543 805 612 795Q718 780 802 739Q886 699 940 642Q994 586 1015 517Q1035 449 1013 377Z"/><path d="M152 823L641 926L532 777L588 562Z"/></svg><span class="pf-act-txt">↻</span></span> <span class="en-name" lang="en">Aid</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2292" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 416ページ</i>
+<br>
+<b>トリガー</b> 味方が技能判定または攻撃ロールを必要とするアクションを使用しようとする。
+<br>
+<b>必要条件</b> 味方が君の援護を同意して受け入れ、君は助力の準備を行った（後述）。
+</div></div>
+
+<div>
+　君は味方の行動の援護を試みる。このリアクションを使用するには、まず自分のターン中に1アクションを使用して助力の準備を行わなければならない。君はGMにどのように助けようとしているのかを正確に説明しなければならない。GMは君が味方を“援護”できるかどうかを判断する。
+
+</div>
+<br>
+<div>
+　“援護”リアクションを使用する際、君がGMが決定した種類の技能判定または攻撃ロールを試みる。一般的なDCは15だが、その作業が特に難しかったり簡単だったりする場合、GMがこのDCを調整することがある。GMは状況に応じて、準備のためのアクションまたは“援護”リアクションに関連する特性を追加したり、技能判定または攻撃ロール以外の援護判定を許可したりしてもよい。
+
+</div>
+<br>
+<div>
+　<b>大成功</b> 味方のトリガーとなった判定に＋2の状況ボーナスを与える。君が試みた判定の達人ならばボーナスは＋3、伝説ならば＋4となる。
+<br>
+　<b>成功</b> 味方のトリガーとなった判定に＋1の状況ボーナスを与える。
+<br>
+　<b>大失敗</b> 味方のトリガーとなった判定に－1の状況ペナルティを与える。
+
+</div>
+<h3 id="id_0fdafe8e" class="entry-h"><a id="crawl" class="anchor-alias"></a>“這い進む” <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Crawl</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2293" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_898a31d6" data-tip="1862#id_898a31d6">移動</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 416ページ</i>
+<br>
+<b>必要条件</b> 君が<a href="1922.html#prone" title="Re/PC/状態 (236d)">伏せ状態</a>であり、君の移動速度が10フィート以上である。
+</div></div>
+
+<div>
+　君は<a href="1922.html#prone" title="Re/PC/状態 (234d)">伏せ状態</a>のまま、這って5フィート移動する。
+
+</div>
+<h3 id="id_1509337e" class="entry-h"><a id="delay" class="anchor-alias"></a>“行動遅延” <span class="pf-act" role="img" title="フリーアクション" aria-label="フリーアクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M516 0L1024 509L509 1024L0 518Z M297 387L406 496L297 605L188 496Z M875 501L516 142L392 266L637 512L386 763L499 876Z"/></svg><span class="pf-act-txt">◇</span></span> <span class="en-name" lang="en">Delay</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2294" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 416ページ</i>
+<br>
+<b>トリガー</b> 君のターンが開始される。
+</div></div>
+
+<div>
+　君は自分が行動するタイミングを待つ。君のターンの残りの部分はまだ発生せず、君はイニシアチブ順から除外される。君は他のクリーチャーのターン終了時にトリガーされるフリー・アクションとして、イニシアチブ順に戻ることができる。これにより、君のイニシアチブは永続的に新しい位置に変更される。イニシアチブ順に戻るまで、君はリアクションを使用できない。イニシアチブ順に戻らずに丸々1ラウンド“行動遅延”した場合、“行動遅延”したターンのアクションは失われるが君のイニシアチブは変化せず、君は元のイニシアチブ順の位置で自分のターンを得る。
+
+</div>
+<br>
+<div>
+　“行動遅延”を行った場合、通常ならターン開始時または終了時に発生する持続ダメージやその他の不利益を与える効果は、君が“行動遅延”アクションを使用した時点で発生する。また、君のターン中の任意の時点で終了する有益な効果も終了する。GMは“行動遅延”時に他の効果も同様に終了すると判断することもある。基本的に君のターンに発生するであろう不利益を及ぼす結果を回避するためや、君のターンで終了する有益な効果を延長するために“行動遅延”できない。
+
+</div>
+<h3 id="id_fa7b5dde" class="entry-h"><a id="drop-prone" class="anchor-alias"></a>“伏せる” <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Drop Prone</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2295" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_898a31d6" data-tip="1862#id_898a31d6">移動</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 416ページ</i>
+</div></div>
+
+<div>
+　君は<a href="1922.html#prone" title="Re/PC/状態 (234d)">伏せ状態</a>になる。
+
+</div>
+<h3 id="id_74c1b667" class="entry-h"><a id="escape" class="anchor-alias"></a>“脱出” <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Escape</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2296" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_75965604" data-tip="1862#id_75965604">攻撃</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 416ページ</i>
+</div></div>
+
+<div>
+　君は<a href="1922.html#grabbed" title="Re/PC/状態 (234d)">つかまれた状態</a>、<a href="1922.html#immobilized" title="Re/PC/状態 (234d)">動けない状態</a>、<a href="1922.html#restrained" title="Re/PC/状態 (234d)">拘束状態</a>から逃れようとする。これらの状態を与えているクリーチャー、物体、呪文の効果、障害、その他の妨害を1つ選択する。その効果のDCに対し、自分の素手攻撃の修正値を用いて判定を試みる。DCは通常、君を<a href="1922.html#grabbed" title="Re/PC/状態 (234d)">つかまれた状態</a>にしているクリーチャーの<a href="1877.html#athletics" title="Re/PC/技能 (690d)">〈運動〉</a>DC、君を<a href="1922.html#restrained" title="Re/PC/状態 (234d)">拘束状態</a>にしているクリーチャーの<a href="1877.html#thievery" title="Re/PC/技能 (690d)">〈盗賊〉</a>DC、呪文効果の呪文DC、物体や障害あるいはその他の妨害に記載された脱出DCのいずれかとなる。君が望むなら、君は攻撃修正値を使用する代わりに<a href="1877.html#athletics" title="Re/PC/技能 (690d)">〈運動〉</a>または<a href="1877.html#acrobatics" title="Re/PC/技能 (690d)">〈軽業〉</a>判定を試みてもよい。そうした場合でも、このアクションは<a class="tchip tchip-link" href="1862.html#id_75965604" data-tip="1862#id_75965604">攻撃</a>特性を持つ。
+
+</div>
+<br>
+<div>
+　<b>大成功</b> 君は解放され、選択した目標による<a href="1922.html#grabbed" title="Re/PC/状態 (234d)">つかまれた状態</a>、<a href="1922.html#immobilized" title="Re/PC/状態 (234d)">動けない状態</a>、<a href="1922.html#restrained" title="Re/PC/状態 (234d)">拘束状態</a>を解除する。その後、君は5フィートまでの“歩行”を行ってもよい。
+<br>
+　<b>成功</b> 君は解放され、選択した目標による<a href="1922.html#grabbed" title="Re/PC/状態 (234d)">つかまれた状態</a>、<a href="1922.html#immobilized" title="Re/PC/状態 (234d)">動けない状態</a>、<a href="1922.html#restrained" title="Re/PC/状態 (234d)">拘束状態</a>を解除する。
+<br>
+　<b>大失敗</b> 君は解放されず、次のターンまで再び“脱出”を試みることができない。
+
+</div>
+<h3 id="id_b0a2112b" class="entry-h"><a id="interact" class="anchor-alias"></a>“扱う” <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Interact</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2297" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 416ページ</i>
+</div></div>
+
+<div>
+　君は手を使って、物体や地形を操作する。誰も手にしていない物体や収納されている物体をつかむ、武器を抜く、保持アイテムを他のものに入れ替える、あるいは同様の効果を及ぼすことができる。珍しい状況ではあるが、“扱う”アクションの成否を判断するために、君は技能判定を試みる必要があることもある。
+
+</div>
+<h3 id="id_e1836ade" class="entry-h"><a id="leap" class="anchor-alias"></a>“跳躍” <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Leap</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2298" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_898a31d6" data-tip="1862#id_898a31d6">移動</a>
+</div></div>
+
+<div>
+<b>出典</b> <i>Player Core 417ページ</i>
+<br>
+　君は垂直方向あるいは水平方向に短い跳躍を行う。より長い距離を跳ぶには、<a href="1877.html#athletics" title="Re/PC/技能 (690d)">〈運動〉</a>技能を使用する必要がある。
+
+</div>
+<br>
+<ul><li> <b>水平方向へ跳ぶ</b>場合、君の移動速度が15フィート以上ならば水平方向に10フィートまで、30フィート以上ならば水平方向に15フィートまで跳躍できる。君は跳躍を終えた地点に着地する（通常では5フィートの裂け目を、移動速度が30フィート以上の場合は10フィートの裂け目を飛び越えることができる）。移動速度が15フィート未満の場合、君は水平方向に“跳躍”することはできない。</li>
+<li> <b>垂直方向に跳ぶ</b>場合、君は垂直方向に最大3フィート、水平方向に最大5フィートまで移動できる。</li></ul>
+<h3 id="id_8a079cdb" class="entry-h"><a id="ready" class="anchor-alias"></a>“待機” <span class="pf-act" role="img" title="2アクション" aria-label="2アクション"><svg viewBox="0 0 1600 1024" aria-hidden="true" focusable="false"><path d="M183 329L366 512L183 695L0 512ZM1018 512L507 1L261 248L525 512L261 776L507 1023ZM1600 504L1152 56L935 272L1167 504L935 736L1152 953Z"/></svg><span class="pf-act-txt">◆◆</span></span> <span class="en-name" lang="en">Ready</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=82" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 417ページ</i>
+</div></div>
+
+<div>
+　君は自分のターン以外に行うアクションを1つ使用する準備をする。君が使用できる単一アクションまたはフリー・アクションを1つ選択し、そのトリガーを1つ指定する。その後、君のターンは終了する。君の次のターンの開始時までに指定したトリガーが発生した場合、君は選択したアクションをリアクションとして使用できる（ただし、その時点で選択したアクションの前提条件を満たしていなければならない）。既にトリガーを満たしているフリー・アクションを“待機”で選択することはできない。
+
+</div>
+<br>
+<div>
+　複数回攻撃ペナルティを受けており、なおかつ“待機”したアクションが<a class="tchip tchip-link" href="1862.html#id_75965604" data-tip="1862#id_75965604">攻撃</a>アクションの場合、“待機”した攻撃は“待機”アクションを使用した時点で受けていた複数回攻撃ペナルティを受ける。これは、自分のターンでないときに複数回攻撃ペナルティが適用される数少ない例だ。
+
+</div>
+<h3 id="id_f0cdeb3c" class="entry-h"><a id="release" class="anchor-alias"></a>“手放す” <span class="pf-act" role="img" title="フリーアクション" aria-label="フリーアクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M516 0L1024 509L509 1024L0 518Z M297 387L406 496L297 605L188 496Z M875 501L516 142L392 266L637 512L386 763L499 876Z"/></svg><span class="pf-act-txt">◇</span></span> <span class="en-name" lang="en">Release</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=83" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 417ページ</i>
+</div></div>
+
+<div>
+　君は手に持っているものを離す。これにはアイテム1つを落とす、武器から片手を離してもう一方の手で保持し続ける、シャンデリアを吊るしているロープを離すといった動作を実行することを意味する。ほとんどの<a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a>アクションとは異なり、“手放す”アクションは“機会攻撃”などのような、<a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a>特性を持つアクションでトリガーされるリアクションのトリガーにならない。
+
+</div>
+<br>
+<div>
+　自分のターン以外で何かを“手放す”ために準備を行いたい場合は、“待機”連続行動を使用する。
+
+</div>
+<h3 id="id_4c0ff95b" class="entry-h"><a id="seek" class="anchor-alias"></a>“捜す” <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Seek</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=84" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a><a class="tchip tchip-link" href="1862.html#id_8005605d" data-tip="1862#id_8005605d">非公開</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 417ページ</i>
+</div></div>
+
+<div>
+　君は隠し扉や障害など、クリーチャーや物体の痕跡がないか範囲内を調べる。調べる範囲を選択する。GMは、1回の“捜す”アクションで調べられる範囲を決定する。ほとんどの場合、どの方向に対しても30フィート内である。GMは、自分から遠く離れた場所を調べたり、特に散らかった範囲を調べるために必要なアクション数を調整したり、ペナルティを課したりしてもよい。
+
+</div>
+<br>
+<div>
+　GMは非公開の知覚判定を1回試み、その結果をその場にいる<a href="1922.html#undetected" title="Re/PC/状態 (234d)">未探知状態</a>または<a href="1922.html#hidden" title="Re/PC/状態 (234d)">隠れた状態</a>のクリーチャーの<a href="1877.html#stealth" title="Re/PC/技能 (690d)">〈隠密〉</a>DC、またはその場にある各物体を発見するDC（GMまたは物体を隠したものが決定する）と比較する。君に不明瞭な感覚が適用されている場合や<i><a href="1999.html#invisibility" title="Re/PC/呪文/呪文 (794d)">インヴィジビリティ</a></i>などの効果によって目標が探知できない場合、君が発見したクリーチャーは<a href="1922.html#observed" title="Re/PC/状態 (234d)">可視状態</a>にならず、<a href="1922.html#hidden" title="Re/PC/状態 (234d)">隠れた状態</a>のままになることもある。
+
+</div>
+<br>
+<div>
+　<b>大成功</b> 君が大成功した<a href="1922.html#undetected" title="Re/PC/状態 (234d)">未探知状態</a>または<a href="1922.html#hidden" title="Re/PC/状態 (234d)">隠れた状態</a>のクリーチャーは、君にとって<a href="1922.html#observed" title="Re/PC/状態 (234d)">可視状態</a>になる。物体を捜していた場合はその位置を探知できる。
+<br>
+　<b>成功</b> 君が成功した<a href="1922.html#undetected" title="Re/PC/状態 (234d)">未探知状態</a>のクリーチャーは<a href="1922.html#hidden" title="Re/PC/状態 (234d)">隠れた状態</a>に、<a href="1922.html#hidden" title="Re/PC/状態 (234d)">隠れた状態</a>のクリーチャーは<a href="1922.html#observed" title="Re/PC/状態 (234d)">可視状態</a>になる。物体を捜していた場合、GMの判断によりその位置を知る、またはその場所の手掛かりを得ることができる。
+
+</div>
+<h3 id="id_9a2ab180" class="entry-h"><a id="sense-motive" class="anchor-alias"></a>“真意看破” <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Sense Motive</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2302" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a><a class="tchip tchip-link" href="1862.html#id_8005605d" data-tip="1862#id_8005605d">非公開</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 417ページ</i>
+</div></div>
+
+<div>
+　君はクリーチャーの行動が異常であるかどうかを見極めようと試みる。クリーチャーを1体選択し、奇妙な身振りや緊張の兆候、誰かを騙そうとしている可能性のある兆候を推し量る。GMは非公開の知覚判定を1回試み、その結果をクリーチャーの<a href="1877.html#deception" title="Re/PC/技能 (690d)">〈ペテン〉</a>DC、クリーチャーの精神状態に影響を与える呪文のDC、あるいはGMが決定するその他の適切なDCと比較する。通常、状況が大きく変化しない限りは、同じクリーチャーに対して再度“真意看破”を行うことはできない。
+
+</div>
+<br>
+<div>
+　<b>大成功</b> 君はクリーチャーの正確な意図を判断し、そのクリーチャーに影響を与えている<a class="tchip tchip-link" href="1862.html#id_81730f76" data-tip="1862#id_81730f76">精神</a>魔法についても把握できる。
+<br>
+　<b>成功</b> 君はクリーチャーの行動が正常かどうかを判断できるが、その正確な意図やどんな魔法が影響しているかは把握できない。
+<br>
+　<b>失敗</b> 君は意図的に欺こうとするクリーチャーが君に信じさせようとしていることをその通りに受け取る。意図的に欺こうとしていない場合、君は相手が普通に行動していると信じる。
+<br>
+　<b>大失敗</b> 君はクリーチャーの意図を間違って理解してしまう。
+
+</div>
+<h3 id="id_381f1de5" class="entry-h"><a id="stand" class="anchor-alias"></a>“立ち上がる” <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Stand</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2303" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_898a31d6" data-tip="1862#id_898a31d6">移動</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 471ページ</i>
+</div></div>
+
+<div>
+　君は<a href="1922.html#prone" title="Re/PC/状態 (234d)">伏せ状態</a>から立ち上がる。
+
+</div>
+<h3 id="id_fc2ba730" class="entry-h"><a id="step" class="anchor-alias"></a>“ステップ” <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Step</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2304" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_898a31d6" data-tip="1862#id_898a31d6">移動</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 4171ページ</i>
+<br>
+<b>必要条件</b> 君の移動速度が10フィート以上である。
+</div></div>
+
+<div>
+　君は慎重に5フィート移動する。他の<a class="tchip tchip-link" href="1862.html#id_898a31d6" data-tip="1862#id_898a31d6">移動</a>とは異なり、“ステップ”は“機会攻撃”のような、<a class="tchip tchip-link" href="1862.html#id_898a31d6" data-tip="1862#id_898a31d6">移動</a>アクションやマスからの出入りをトリガーとするリアクションのトリガーとならない。
+
+</div>
+<br>
+<div>
+　君は“ステップ”により移動困難地形に入ることはできず、“ステップ”に地上移動速度以外の移動速度を用いることもできない。
+
+</div>
+<h3 id="id_f94b4a90" class="entry-h"><a id="stride" class="anchor-alias"></a>“歩行” <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Stride</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2305" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_898a31d6" data-tip="1862#id_898a31d6">移動</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 418ページ</i>
+</div></div>
+
+<div>
+　君は移動速度まで移動する。
+
+</div>
+<h3 id="id_9ba72c16" class="entry-h"><a id="strike" class="anchor-alias"></a>“打撃” <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Strike</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=89" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_75965604" data-tip="1862#id_75965604">攻撃</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 418ページ</i>
+</div></div>
+
+<div>
+　君は装備している武器1つまたは素手攻撃1つを用いて、間合いの範囲内（近接攻撃の場合）または射程内（遠距離攻撃の場合）のクリーチャー1体を目標として攻撃する。使用している武器または素手攻撃に対応した攻撃修正値を用いて攻撃ロールを行い、その結果を目標のクリーチャーのACと比較して効果を決定する。
+
+</div>
+<br>
+<div>
+　<b>大成功</b> 武器や素手攻撃に応じたダメージ・ロールを行い、2倍のダメージを与える（<a href="#doubling-and-halving-damage">ダメージの倍増と半減</a>を参照）。
+<br>
+　<b>成功</b> 武器や素手攻撃に応じたダメージ・ロールを行い、そのダメージを与える。
+
+</div>
+<h4 id="id_9edf1843" class="entry-h">“打撃”のデータ <span class="en-name" lang="en">Strike Statistics</span></h4>
+<div>
+　攻撃ロールとダメージ・ロールの算出の詳細については<a href="#attack-rolls">攻撃ロール</a>と<a href="#damage-rolls">ダメージ・ロール</a>を参照。“打撃”のダメージ・ロールには武器あるいは素手攻撃のダメージ・ダイスを用い、それに君が有する、ダメージに影響する修正値、ボーナス、ペナルティを加算する。君が“打撃”以外の攻撃種別を用いている場合（呪文攻撃や“組みつき”アクションなど）、ダメージは異なる形で計算される（全くダメージがない場合もある）。
+
+</div>
+<h3 id="id_84725670" class="entry-h"><a id="take-cover" class="anchor-alias"></a>“遮蔽をとる” <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Take Cover</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2307" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 418ページ</i>
+<br>
+<b>必要条件</b> 君は標準的な遮蔽による利益を受けているか、遮蔽をとることができる要素の近くにいるか、<a href="1922.html#prone" title="Re/PC/状態 (236d)">伏せ状態</a>かのいずれかである。
+</div></div>
+
+<div>
+　君は壁に体を押し付けたり、障害物の後ろに身を隠すなどして遮蔽を有効に活用する（424ページ）。標準的な遮蔽を得ていた場合、君は代わりに上級遮蔽を得て、AC、範囲に影響する効果に対する反応セーヴ、“隠れ身”や“忍び歩き”、その他の発見されないようにするための<a href="1877.html#stealth" title="Re/PC/技能 (690d)">〈隠密〉</a>判定に＋4の状況ボーナスを得る。それ以外の場合、君は標準的な遮蔽の利益を得ることができる（代わりに状況ボーナスは＋2となる）。君が<a href="1922.html#prone" title="Re/PC/状態 (234d)">伏せ状態</a>の場合、君は遠隔攻撃に対する上級遮蔽を得る。この効果は君が現在の場所から移動するか、<a class="tchip tchip-link" href="1862.html#id_75965604" data-tip="1862#id_75965604">攻撃</a>アクションを使用するか、<a href="1922.html#unconscious" title="Re/PC/状態 (234d)">気絶状態</a>になるか、フリー・アクションでこの効果を終了するかするまで続く。
+
+</div>
+<h2 id="id_6970868a" class="entry-h"><a id="specialty-basic-actions" class="anchor-alias"></a>専門基本アクション <span class="en-name" lang="en">Specialty Basic Actions</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2344" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Playre Core 418ページ</i>
+<br>
+　専門基本アクションは特定の状況下で有効なものだ。“落下の軽減”、“穴掘り”、“飛行”アクションは特別な移動種別（420ページ）を持たなければ使用できない。登攀速度と水泳速度は<a href="1877.html#athletics" title="Re/PC/技能 (690d)">〈運動〉</a>技能による対応するアクションで使用する（234～235ページ）。
+
+</div>
+<h3 id="id_6c3aacbb" class="entry-h"><a id="arrest-a-fall" class="anchor-alias"></a>“落下の軽減” <span class="pf-act" role="img" title="リアクション" aria-label="リアクション"><svg viewBox="0 0 1035 1024" aria-hidden="true" focusable="false"><path d="M1013 377Q990 306 931 249Q871 192 788 155Q704 118 603 105Q502 91 396 106Q321 117 256 141Q191 165 140 199Q89 233 53 276Q17 318 0 365Q21 339 50 317Q79 294 115 276Q150 258 191 245Q233 232 279 225Q364 213 445 224Q526 235 594 264Q661 294 709 340Q757 386 775 443Q793 501 777 556Q760 611 717 657Q673 702 605 735Q538 767 453 779Q425 783 398 784Q370 786 343 785Q406 799 475 802Q543 805 612 795Q718 780 802 739Q886 699 940 642Q994 586 1015 517Q1035 449 1013 377Z"/><path d="M152 823L641 926L532 777L588 562Z"/></svg><span class="pf-act-txt">↻</span></span> <span class="en-name" lang="en">Arrest a Fall</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2308" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 419ページ</i>
+<br>
+<b>トリガー</b> 君が落下する。
+<br>
+<b>必要条件</b> 君は飛行速度を持つ。
+</div></div>
+
+<div>
+　君は落下を遅らせるために<a href="1877.html#acrobatics" title="Re/PC/技能 (690d)">〈軽業〉</a>判定を試みる。DCは通常15だが、乱気流やその他の状況により高くなる可能性がある。
+
+</div>
+<br>
+<div>
+　<b>成功</b> 君は緩やかに落下し、落下によるダメージを受けない。
+
+</div>
+<h3 id="id_281b3add" class="entry-h"><a id="avert-gaze" class="anchor-alias"></a>“目をそらす” <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Avert Gaze</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=92" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 419ページ</i>
+</div></div>
+
+<div>
+　君はメドゥサの凝視などの危険から視線をそらす。メドゥサの石化の凝視のように、クリーチャー1体や物体1つを目視する必要のある<a class="tchip tchip-link" href="1862.html#id_99e73241" data-tip="1862#id_99e73241">視覚</a>能力に対するセーヴに、君は＋2の状況ボーナスを得る。次のターンの開始時まで、君は目をそらしたままでいることができる。
+
+</div>
+<h3 id="id_b50e87de" class="entry-h"><a id="burrow" class="anchor-alias"></a>“穴掘り” <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Burrow</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2310" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_898a31d6" data-tip="1862#id_898a31d6">移動</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 419ページ</i>
+<br>
+<b>必要条件</b> 君は穴掘り速度を持つ。
+</div></div>
+
+<div>
+　土や砂などの柔らかい物質を、自分の穴掘り速度に応じた速さで掘り進む。それを可能にする能力を持たない限り、土よりも密度の高い岩などを掘り進むことはできない。
+
+</div>
+<h3 id="id_f1ba072b" class="entry-h"><a id="dismiss" class="anchor-alias"></a>“解除” <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Dismiss</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2311" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 305ページ</i>
+</div></div>
+
+<div>
+　君が“解除”できる効果1つを終了させる。特別な記述がない限り、“解除”はその効果を全て終了させる。
+
+</div>
+<h3 id="id_de2ab1a0" class="entry-h"><a id="fly" class="anchor-alias"></a>“飛行” <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Fly</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2312" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_898a31d6" data-tip="1862#id_898a31d6">移動</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 472ページ</i>
+<br>
+<b>必要条件</b> 飛行速度を持っている。
+</div></div>
+
+<div>
+　君は飛行速度を上限に空中で移動する。上方への移動（真上または斜め上方）の際には、移動困難地形の移動ルールを用いる。また、5フィート分の移動速度で下方に10フィートまで移動できる。地面まで飛行しても落下ダメージは受けない。アクションを使用して0フィート“飛行”すると、その場で空中に静止できる。ラウンド中に“飛行”アクションを使用しなかった場合、ターン終了時に空中にいたなら君は落下する。
+
+</div>
+<h3 id="id_dae253d8" class="entry-h"><a id="grab-an-edge" class="anchor-alias"></a>“しがみつき” <span class="pf-act" role="img" title="リアクション" aria-label="リアクション"><svg viewBox="0 0 1035 1024" aria-hidden="true" focusable="false"><path d="M1013 377Q990 306 931 249Q871 192 788 155Q704 118 603 105Q502 91 396 106Q321 117 256 141Q191 165 140 199Q89 233 53 276Q17 318 0 365Q21 339 50 317Q79 294 115 276Q150 258 191 245Q233 232 279 225Q364 213 445 224Q526 235 594 264Q661 294 709 340Q757 386 775 443Q793 501 777 556Q760 611 717 657Q673 702 605 735Q538 767 453 779Q425 783 398 784Q370 786 343 785Q406 799 475 802Q543 805 612 795Q718 780 802 739Q886 699 940 642Q994 586 1015 517Q1035 449 1013 377Z"/><path d="M152 823L641 926L532 777L588 562Z"/></svg><span class="pf-act-txt">↻</span></span> <span class="en-name" lang="en">Grab an Edge</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2313" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 419ページ</i>
+<br>
+<b>トリガー</b> 縁や手掛かりから落下、またはそれらの近くを通り過ぎる。
+<br>
+<b>必要条件</b> 手を後ろで縛られたり、その他の方法で<a href="1922.html#restrained" title="Re/PC/状態 (236d)">拘束状態</a>になっていない。
+</div></div>
+
+<div>
+　縁やその他の手掛かりから落ちるかその近くを通り過ぎるかした際、君はそれをつかんで落下を止められる可能性がある。このとき、通常は登攀DCに対する<a href="1877.html#acrobatics" title="Re/PC/技能 (690d)">〈軽業〉</a>あるいは反応セーヴ（君が選択する）に成功しなければならない。縁や手掛かりをつかむことができたなら、その後<a href="1877.html#athletics" title="Re/PC/技能 (690d)">〈運動〉</a>を使って“登攀”することができる。
+
+</div>
+<br>
+<div>
+　<b>大成功</b> 手が空いているかどうかに関わらず、君は縁や手掛かりをつかむ。通常は保持している適切なアイテムを用いてしがみつく（例えばバトルアックスを出っ張りに引っ掛けるなど）。それまでに落下した距離分のダメージは受けるが、落下距離が30フィート短かったものとして扱う。
+<br>
+　<b>成功</b> 少なくとも片方の手が空いていれば、君は縁や手掛かりをつかみ、落下を止めることができる。これまでに落下した距離分のダメージは受けるが、落下距離が20フィート短かったものとして扱う。手が空いていないなら、君は判定に失敗したときと同様に落下を続ける。
+<br>
+　<b>大失敗</b> 君は落下を続ける。このリアクションを使用する前に20フィート以上落下していた場合、衝撃から20フィート落ちる毎に10の［殴打］ダメージを受ける。
+
+</div>
+<h3 id="id_cd720e94" class="entry-h"><a id="mount" class="anchor-alias"></a>“騎乗” <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Mount</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2314" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_898a31d6" data-tip="1862#id_898a31d6">移動</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 419ページ</i>
+<br>
+<b>必要条件</b> 自分より1サイズ以上大きいクリーチャーに隣接しており、目標が乗騎になることに同意している。
+</div></div>
+
+<div>
+　君は目標となったクリーチャーの上に移動し、騎乗する。すでに騎乗している場合は、代わりにこのアクションを使用して降り、乗騎の隣接する空間に移動する。
+
+</div>
+<h3 id="id_100b1c3d" class="entry-h"><a id="point-out" class="anchor-alias"></a>“指し示す” <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Point Out</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2315" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_0a1849a2" data-tip="1862#id_0a1849a2">聴覚</a><a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a><a class="tchip tchip-link" href="1862.html#id_99e73241" data-tip="1862#id_99e73241">視覚</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 419ページ</i>
+<br>
+<b>必要条件</b> 目標のクリーチャーが君の味方1人以上にとって<a href="1922.html#undetected" title="Re/PC/状態 (236d)">未探知状態</a>だが、君にとって<a href="1922.html#undetected" title="Re/PC/状態 (236d)">未探知状態</a>ではない。
+</div></div>
+
+<div>
+　君は視認できるクリーチャーを1人以上の味方に指定し、身振りと口頭で方向と距離を指し示す。目標のクリーチャーは君の味方にとって<a href="1922.html#undetected" title="Re/PC/状態 (234d)">未探知状態</a>ではなく<a href="1922.html#hidden" title="Re/PC/状態 (234d)">隠れた状態</a>となる。これは君が視認でき、目標を発見できる可能性のある位置にいる味方にのみ効果がある。味方が君の声を聞いたり理解したりできない場合、クリーチャーの<a href="1877.html#stealth" title="Re/PC/技能 (690d)">〈隠密〉</a>DCに対する知覚判定に成功しなければ、誤解して目標が別の場所にいると思い込んでしまう。
+
+</div>
+<h3 id="id_09829cfc" class="entry-h"><a id="raise-a-shield" class="anchor-alias"></a>“盾を掲げる” <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Raise a Shield</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2316" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 419ページ</i>
+<br>
+<b>必要条件</b> 君が盾を装備している。
+</div></div>
+
+<div>
+　君は自分の身を守るために盾を掲げる。“盾を掲げる”をしている間、君はACに盾に記載された状況ボーナスを得る。盾は次ターンの開始時まで掲げたままとなる。
+
+</div>
+<h3 id="id_5b60081b" class="entry-h"><a id="sustain" class="anchor-alias"></a>“維持” <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Sustain</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2317" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 419ページ</i>
+</div></div>
+
+<div>
+　持続時間が「維持」である、もしくは“維持”すると特別な利益があると記載された効果を1つ選択する。そのような効果のほとんどは呪文あるいは魔法のアイテムの軌道によってもたらされたものだ。この効果が「維持」の持続時間を持つものなら、その持続時間は次の君のターンの終了時に延長される（同一のターンに複数回“維持”しても、それ以降のターンへと持続時間が延長されることはない）。“維持”できるが持続時間の記載がない場合、それは10分まで“維持”できる。
+
+</div>
+<br>
+<div>
+　その効果の説明に“維持”による追加の利益が記載されていることがある。この場合、持続時間が「維持」でないこともある。この効果が特別な利益と「維持」の持続時間の両方を持つ場合、“維持”アクションにより持続時間が伸び、特別な利益も同時にもたらされる。
+
+</div>
+<br>
+<div>
+　“維持”アクションが妨害されると、その能力は直ちに終了する。
+</div>
+                                
+                            </div></main>
+<footer class="site-footer">p2rdj オフライン版／<a href="../license.html">出典・ライセンス</a>／データ取得日: 2026-12-18／版: p2rdj-offline-2026-12-18</footer>
+</div></div><button id="toc-tab" type="button" aria-expanded="false" aria-controls="outline-panel">TOC</button><nav class="outline-panel" id="outline-panel" aria-label="ページ内見出し"><div class="outline-head"><span class="outline-title">Re/PC/ゲームの進行/アクション</span><button id="outline-close" type="button" aria-label="ページ内見出しを閉じる">×</button></div><ul><li class="lvl2"><a href="#id_e7e966a6">アクション（Actions）</a></li><li class="lvl3"><a href="#id_d39e2227">アクション・アイコン（Action Icon Key）</a></li><li class="lvl2"><a href="#id_097f41c1">連続行動（Activities）</a></li><li class="lvl3"><a href="#id_a8ae8ca7">探索と余暇の連続行動（Exploration and Downtime Activities）</a></li><li class="lvl3"><a href="#id_b0d53b6e">トリガーを持つアクション（Actions with Triggers）</a></li><li class="lvl4"><a href="#id_9a7fcfdc">トリガーの制限（Limitation on Triggers）</a></li><li class="lvl2"><a href="#id_02618477">その他のアクション（Other Actions）</a></li><li class="lvl3"><a href="#id_05e7b0c5">アクションの獲得と喪失（Gaining and Losing Actions）</a></li><li class="lvl3"><a href="#id_c734ae52">アクションの妨害（Disrupting Actions）</a></li><li class="lvl2"><a href="#id_262c03a4">基本アクション（Basic Actions）</a></li><li class="lvl3"><a href="#id_497d99be">“援護”（Aid）</a></li><li class="lvl3"><a href="#id_0fdafe8e">“這い進む”（Crawl）</a></li><li class="lvl3"><a href="#id_1509337e">“行動遅延”（Delay）</a></li><li class="lvl3"><a href="#id_fa7b5dde">“伏せる”（Drop Prone）</a></li><li class="lvl3"><a href="#id_74c1b667">“脱出”（Escape）</a></li><li class="lvl3"><a href="#id_b0a2112b">“扱う”（Interact）</a></li><li class="lvl3"><a href="#id_e1836ade">“跳躍”（Leap）</a></li><li class="lvl3"><a href="#id_8a079cdb">“待機”（Ready）</a></li><li class="lvl3"><a href="#id_f0cdeb3c">“手放す”（Release）</a></li><li class="lvl3"><a href="#id_4c0ff95b">“捜す”（Seek）</a></li><li class="lvl3"><a href="#id_9a2ab180">“真意看破”（Sense Motive）</a></li><li class="lvl3"><a href="#id_381f1de5">“立ち上がる”（Stand）</a></li><li class="lvl3"><a href="#id_fc2ba730">“ステップ”（Step）</a></li><li class="lvl3"><a href="#id_f94b4a90">“歩行”（Stride）</a></li><li class="lvl3"><a href="#id_9ba72c16">“打撃”（Strike）</a></li><li class="lvl4"><a href="#id_9edf1843">“打撃”のデータ（Strike Statistics）</a></li><li class="lvl3"><a href="#id_84725670">“遮蔽をとる”（Take Cover）</a></li><li class="lvl2"><a href="#id_6970868a">専門基本アクション（Specialty Basic Actions）</a></li><li class="lvl3"><a href="#id_6c3aacbb">“落下の軽減”（Arrest a Fall）</a></li><li class="lvl3"><a href="#id_281b3add">“目をそらす”（Avert Gaze）</a></li><li class="lvl3"><a href="#id_b50e87de">“穴掘り”（Burrow）</a></li><li class="lvl3"><a href="#id_f1ba072b">“解除”（Dismiss）</a></li><li class="lvl3"><a href="#id_de2ab1a0">“飛行”（Fly）</a></li><li class="lvl3"><a href="#id_dae253d8">“しがみつき”（Grab an Edge）</a></li><li class="lvl3"><a href="#id_cd720e94">“騎乗”（Mount）</a></li><li class="lvl3"><a href="#id_100b1c3d">“指し示す”（Point Out）</a></li><li class="lvl3"><a href="#id_09829cfc">“盾を掲げる”（Raise a Shield）</a></li><li class="lvl3"><a href="#id_5b60081b">“維持”（Sustain）</a></li></ul></nav></body></html>

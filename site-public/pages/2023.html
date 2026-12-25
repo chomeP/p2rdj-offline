@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re/GMC/サブシステム/勝利ポイント</title><link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/custom.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate icon" type="image/png" href="../assets/favicon.png">
+<script>window.P2RDJ_BASE="../";</script>
+<script src="../assets/common.js"></script>
+<script src="../assets/toc.js"></script></head><body>
+<header class="utility-bar"><a class="util-home" href="../index.html">p2rdj オフライン版</a>
+<nav><a href="../splash-index.html">見出し検索</a><a href="../search.html">全文検索</a>
+<a href="../subject-index.html">目的別索引</a><a href="../glossary.html">対訳表</a><a href="../index.html">総目次</a>
+<a href="../license.html">出典・ライセンス</a></nav>
+<span class="util-actions"><button id="toc-toggle" type="button">目次を開く</button>
+<button id="theme" type="button">明暗</button></span></header>
+<div class="layout">
+<aside class="sidebar"><form class="side-search" id="side-search-form" role="search"><input id="side-q" type="search" placeholder="見出し検索" autocomplete="off" aria-label="見出し検索"><div class="side-q-list" id="side-q-list"></div></form><div class="side-tabs"><a href="../search.html">全文検索</a><a href="../subject-index.html">目的別索引</a></div><p class="sidebar-title">目次</p><div id="toc-tree"><noscript><p class="muted">目次ツリーの表示にはJavaScriptが必要です。<a href="../index.html">総目次</a>をご覧ください。</p></noscript></div></aside>
+<div class="content"><nav class="breadcrumbs" aria-label="パンくず"><a href="../index.html">p2rdj オフライン版</a> — <a href="../index.html#toc-Re-GMC">GM Core</a> › <a href="../pages/2019.html">サブシステム</a> § <span aria-current="page">勝利ポイント</span></nav><main><h1>Re/GMC/サブシステム/勝利ポイント</h1><p class="meta">出典: <a class="external" href="https://w.atwiki.jp/p2rdj/pages/2023.html">https://w.atwiki.jp/p2rdj/pages/2023.html</a> ／ 更新: 2024年11月10日 15:58</p><div class="atwiki-contents" id="wikibody">
+                                <h2 id="id_2a50bdd0" class="entry-h"><a id="victroy-points" class="anchor-alias"></a>勝利ポイント <span class="en-name" lang="en">Victory Points</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=3028" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>GM Core 184ページ</i>
+<br>
+　ゲームにおいては、目的に向かっての進捗を追跡する方法を使うことで頭の中だけですべてを管理する必要がなくなることがよくある。本項では、勝利ポイントによって成功を追跡するための独自のサブシステムを構築する方法を説明する。この章に掲載された他の多くのサブシステムも、別の名前で使われることが多いものの、同様に勝利ポイントを用いる。
+
+</div>
+<br>
+<div>
+　勝利ポイント（VP）はGMの強力な武器であり、1回の判定の結果だけでなく、サブシステムを使ってPCの進歩を追跡できる。勝利ポイントは汎用性があり、一遭遇の中で追跡して解決することもできるし、キャンペーン全体を通して集めて物語の結末を決定することもできる。
+
+</div>
+<h3 id="id_f9db355b" class="entry-h"><a id="naming-your-victory-points" class="anchor-alias"></a>勝利ポイントの命名 <span class="en-name" lang="en">Naming Your Victory Points</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=3029" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 184ページ</i>
+<br>
+　勝利ポイントの名称を変更し、そのサブシステムをより反映したものにするのもよいだろう。勝利ポイントという名称は具体性に欠けるので、冒険の主題に合った名称をつけ、プレイヤーがそのサブシステムが表す活動に参加しているように感じられるようにする。VPの名前を変えた例としては、感化ポイント（187ページ）、潜入ポイント （196ページ）、研究ポイント（190ページ）、評判ポイント（200ページ）などがある。名称は代表的なものでなければならず、PCにその名称が何を指しているのかを理解させなければならない。本項では、勝利ポイントの使用方法を説明する際に、「ポイント」という単語を残すことが多いが、望むなら「ポイント」という単語を省いても構わない。
+
+</div>
+<h3 id="id_8ba785c7" class="entry-h"><a id="victory-point-subsystem-structures" class="anchor-alias"></a>勝利ポイントサブシステムの構造 <span class="en-name" lang="en">Victory Point Subsystem Structures</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=3030" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 184ページ</i>
+<br>
+　勝利ポイントを追跡するための一般的な構造がいくつかあり、それを新しいサブシステムに使用できる。以下に挙げるサブシステムのいずれかを基準として構成を考えてもよいし、もし君のゲーム運営方法に合致するものがなければ、まったく別の構造を独自に作成してもよい。最も重要なことは、PCやその対戦相手がどのようにして様々な形の勝利点を得たり失ったりするかを考えることだ。
+
+</div>
+<h4 id="id_dbe9aec6" class="entry-h"><a id="accumulating-victory-points" class="anchor-alias"></a>累積型勝利ポイント <span class="en-name" lang="en">Accumulating Victory Points</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=3031" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 184ページ</i>
+<br>
+　最も一般的な構成は、勝利ポイントを累計していき、成功の閾値に達したら止めるか、一定時間内にできるだけ多くの勝利ポイントを集め、その結果を様々な閾値に照らして測定するものだ。187ページの感化サブシステムは、この仕組みの好例である。各PCは様々なNPCに影響を与える機会を一定数持っており、あるNPCとの勝利ポイントが特定の閾値に達すると、PCはそのNPCを説得したことになる。
+
+</div>
+<br>
+<div>
+　この構造の類型として、PCの敵対者も勝利ポイントを蓄積でき、PCは敵対者よりも先に目的に到達するか、あるいは与えられた時間枠の終了時に敵対者よりも多くの勝利ポイントを獲得するかという移動目標を得られる。これはPCが敵対勢力と対峙する状況において、PCが勝利ポイントを貯めつつ敵対勢力が勝利ポイントを減らしていくよりも、劇的で膠着状態に陥る危険性が低いため、非常に有効な構成となる。
+
+</div>
+<br>
+<div>
+　困難な目標を達成したり特定の決断を下したりした場合にPCに勝利ポイントを与えることで、君はサブシステムの追跡を冒険やキャンペーンのように、より大きな規模で行える。このようなサブシステムは通常、PCに蓄積された勝利ポイントをいくつかのランクと比較させる。通常、これらの結果は勝利ポイントを多く獲得するほどPCにとってプラスになるが、時には完全に成功しすぎると、労働者を説得して暴徒を激怒させるほど徹底的に反乱を支持させるなど、意図しない結果を招くこともある。もし君が独自のサブシステムを作成するのであれば、これらのランクを完全に定義するのではなく、最後に君の最善の推測を用いるだけでよいだろう。
+
+</div>
+<h5 id="id_59c107cd" class="entry-h"><a id="accumulating-rolls" class="anchor-alias"></a>累積型のロール <span class="en-name" lang="en">Accumulating Rolls</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=3032" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h5>
+<div>
+<b>出典</b> <i>GM Core 184ページ</i>
+<br>
+　勝利ポイントを得るためにPCが判定する必要がある場合、成功の度合いに応じて得られるポイントは君に委ねられている。ほとんどの場合、以下に詳述する標準となる規模が有効である。
+<br>
+　<b>大成功</b> PCは2勝利ポイントを得る。
+<br>
+　<b>成功</b> PCは1勝利ポイントを得る。
+<br>
+　<b>大失敗</b> PCは1勝利ポイントを失う。
+
+</div>
+<br>
+<div>
+　つまり、PCの判定の結果、パーティが得られる勝利ポイントは通常1か0のいずれかだ。しかし、特化したPCはパーティに2勝利ポイントを与える可能性が高く、無謀な計画は1勝利ポイントを失う可能性が高い。
+
+</div>
+<h4 id="id_28a7193c" class="entry-h"><a id="diminishing-victory-points" class="anchor-alias"></a>減少型勝利ポイント <span class="en-name" lang="en">Diminishing Victory Points</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=3033" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 184ページ</i>
+<br>
+　この方法を用いると、PCは一定数の勝利ポイントを持って開始し、それを貯めるのではなく、失わないようにしようとする。おそらくPCは竜の卵が割れないようにしたり、ダメージや損失、危険を最小限に抑えようとしているのだろう。この類型はあまり一般的ではないが、PCがポイントを失っていく状況の緊急性を伝えるには最適である。時にはこのサブシステムで緊張感を加える必要がある！　通常、PCが勝利ポイントを全て失うと、不利益を与えるイベントが発生する。時間制限がある場合、最終的な結果は、時間切れになる前により多くのポイントを保持するほど良くなるかもしれない。
+
+</div>
+<h5 id="id_84fef419" class="entry-h"><a id="diminishing-rolls" class="anchor-alias"></a>減少型のロール <span class="en-name" lang="en">Diminishing Rolls</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=3034" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h5>
+<div>
+<b>出典</b> <i>GM Core 185ページ</i>
+<br>
+　この構成を用いると、PCは通常判定に失敗した結果として勝利ポイントを失うが、特に間違った判断をしたり無謀な行動をとったりした場合にも失うことがある。ここでもまた、理にかなった規模の結果を使用できるが、標準的な成功段階は以下の通りだ。
+<br>
+　<b>大成功</b> 回復可能なら、PCは1勝利ポイントを得る。そうでない場合は、成功と同様。
+<br>
+　<b>成功</b> PCは勝利ポイントの喪失を免れる。
+<br>
+　<b>失敗</b> PCは1勝利ポイントを失う。
+<br>
+　<b>大失敗</b> PCは2勝利ポイントを失う。
+
+</div>
+<h4 id="id_78e2038c" class="entry-h"><a id="multiple-point-subsystems" class="anchor-alias"></a>複数ポイント型サブシステム <span class="en-name" lang="en">Multiple Point Subsystems</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=3035" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 185ページ</i>
+<br>
+　複数ポイント型サブシステムでは、複数のポイントの体系があり、それぞれが異なる何かを測定する。例えば、長距離レースでは、PCと対戦相手の双方が自分のマラソン・ポイントを獲得しようとし、先に10ポイントを獲得した方が勝利する！
+
+</div>
+<br>
+<div>
+　196ページの潜入では、複数種別のポイントを持つ勝利ポイントサブシステムの異なる例を示している。PCはある場所への潜入を成功させるために、一定の潜入ポイントを獲得し、失敗によって敵に警戒ポイントを与えないようにする。
+
+</div>
+<br>
+<div>
+　潜入のように、複数のポイントを時間的な要素と組み合わせて、時間経過とともに、PCが自動的にゆっくりと警戒ポイントを獲得することを検討する。
+
+</div>
+<h3 id="id_32c184b2" class="entry-h"><a id="obstacles-and-dcs" class="anchor-alias"></a>障害物とDC <span class="en-name" lang="en">Obstacles and DCs</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=3036" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 185ページ</i>
+<br>
+　サブシステムを準備する際には、PCが直面する可能性のある障害や、サブシステムに関与する際に利用できる手段を考えること。事前にDCを設定し、DCを設定するための通常のシステムを使用する。それ以外のことは、その場で即興で行える。全体的にDCが高くなると思われる場合、必要なポイントを設定する際に、低い値を選択するように（下記の「規模の設定」を参照）。
+
+</div>
+<br>
+<div>
+　極めて容易な場合と、極めて困難の場合を考えてみよう。PCが対抗している相手は誰で、その対抗者にはPCが利用できる弱点がどのようにあるだろうか？　それらのDCを低く設定するか、克服することでより多くのVPを得られるようにする。リサーチを行ったり、巧妙な戦略を考え出したPCは、挑戦を克服するのが容易になるはずだ。
+
+</div>
+<h3 id="id_7c40f740" class="entry-h"><a id="setting-your-scale" class="anchor-alias"></a>規模の設定 <span class="en-name" lang="en">Setting Your Scale</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=3037" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 185ページ</i>
+<br>
+　目標に到達するために必要なポイントの数は、プレイ中にサブシステムがどのように感じるかに大きく影響する。サブシステムを強力なNPCとの交渉のような単一のシーンで使用する場合は、ゲーム・セッションのほとんどまたはすべてを占めることを意図している場合よりも、数を低く設定しよう。表：勝利ポイントの規模（186ページ）は、勝利ポイントの規模の可能な値を示している。「冒険全体」の規模は、遭遇単体で用いるものではなく、PCが全体の遭遇やダンジョンを克服したときに勝利ポイントを付与する、より大きな物語の一部であるサブシステムのためのものだ。
+
+</div>
+<br>
+<div>
+　この大きな規模は、パーティの焦点を多く占めるサブシステムを対象としている。冒険中に背景で動作するサブシステムは、より小さな規模を使用する必要がある。これは通常、「冒険全体、副次」の値である。さらに低くなる可能性がある。例えばダンジョンを基準とした冒険があり、コボルドの部族とやり取りして小さな利益を得る機会がいくつかある場合などだ。冒険全体に登場するにもかかわらず、VPを獲得することは物語の小さな部分であるため、より低い値を使用する。実際、VPサブシステムをまったく使用しないことを選択するかもしれない。
+
+</div>
+<br>
+<div>
+　表には、1つ以上の閾値の数値も掲載されている。これらは、PCが部分的な利益を得る（または、減少型サブシステムの場合は、不利益を受ける）ポイントである。PCが特定の閾値に達したときに部分的な利益を与えるか、サブシステムにひねりを加えて、時間が経つにつれて引き続き関与し、報われていると感じられるようにするべきである。
+
+</div>
+<br>
+<div>
+<b>表3-1：勝利ポイントの規模</b> <small>Victory Point Scales</small>
+
+</div>
+<table>
+<thead><tr class="atwiki_tr_odd atwiki_tr_1">		<th>試練の期間</th>
+		<th>終了時のVP</th>
+		<th>VP閾値</th></tr></thead>
+<tr class="atwiki_tr_even atwiki_tr_2">		<td>すぐに終わる遭遇</td>
+		<td>3～5</td>
+		<td>―</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_3">		<td>長時間の遭遇</td>
+		<td>7～10</td>
+		<td>4</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_4">		<td>セッション1つのほとんど</td>
+		<td>15～25</td>
+		<td>5、10、15</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_5">		<td>冒険規模、副次</td>
+		<td>15～20</td>
+		<td>5、10、15</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_6">		<td>冒険規模、中核</td>
+		<td>25～50</td>
+		<td>10、20、30、40</td></tr>
+</table>
+<br>
+<div>
+　値はさまざまな要因にも依存する。これには、DC、PCが勝利ポイントを獲得するための機会の数、PCが自分自身を展開する方法の柔軟性（たとえば、PCが未修得で試みることを強制されると、大失敗を引き起こす可能性がある）などが含まれる場合がある。また、勝利ポイントを直接獲得しない作業にPCが費やす必要がある努力の程度（たとえば、感化サブシステムを使用してNPCに関する情報を発見するための判定など）も含まれるかもしれない。使用したい最終ポイントを決定する際には、これらすべてを考慮すること。
+
+</div>
+<h3 id="id_9d1f83c3" class="entry-h"><a id="running-your-subsystem" class="anchor-alias"></a>独自のサブシステムの運用 <span class="en-name" lang="en">Running your Subsystem</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=3038" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 186ページ</i>
+<br>
+　新しいサブシステムを実行する際は、さまざまな異なる技能や選択しを使用して創造性と協力を促すことで、課題を新鮮に保つことを忘れないようにしよう。同じ判定を何度も繰り返すのではなく、PCが期待する見返りが減少することを避けるためだ。また、時間制限を使用して各PCが参加するよう促したり、同じPCが繰り返し判定を試みることにペナルティを設定するなど、各PCが参加することを直接促すルールも作成できる。
+
+</div>
+<br>
+<div>
+　すべてのPCが参加する必要がある課題を設定することもできる。たとえば、パーティの主催者が各来賓を個別に歓迎している場合、各PCは自分の方法で印象を与える必要があるかもしれない。また、潜入中には、各PCが“なりすます”や“忍び足”の能力を試す必要があるかもしれない。課題に適している場合は自動成功と見なされる対処がある一方で、実現不可能なアイデアには自動失敗が適用されることもあるだろう。
+
+</div>
+<h3 id="id_f733f7e6" class="entry-h"><a id="rewards" class="anchor-alias"></a>報酬 <span class="en-name" lang="en">Rewards</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=3039" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 186ページ</i>
+<br>
+　サブシステムの報酬の構造は、その範囲によって大きく異なる。単一のセッションで解決されるサブシステムは、特に要求が厳しくない限り、通常は達成経験値（XP）を与える。その場合、遭遇丸々1つと見なされる場合もある。一方、複数のセッションやキャンペーン全体にわたるサブシステムは、途中の重要な節目で意味のある達成XPを与えることがある。比較的目立ちにくく裏方にあたる、または成功を必須としないサブシステム（例えば、PCの決定に基づいてPCの出資者がどのような支配者になるかを追跡するサブシステム）を持っている場合、サブシステムから直接XPを与えないこともある。その場合、「成功」は定義されていないからだ。
+</div>
+                                
+                            </div></main>
+<footer class="site-footer">p2rdj オフライン版／<a href="../license.html">出典・ライセンス</a>／データ取得日: 2026-12-18／版: p2rdj-offline-2026-12-18</footer>
+</div></div><button id="toc-tab" type="button" aria-expanded="false" aria-controls="outline-panel">TOC</button><nav class="outline-panel" id="outline-panel" aria-label="ページ内見出し"><div class="outline-head"><span class="outline-title">Re/GMC/サブシステム/勝利ポイント</span><button id="outline-close" type="button" aria-label="ページ内見出しを閉じる">×</button></div><ul><li class="lvl2"><a href="#id_2a50bdd0">勝利ポイント（Victory Points）</a></li><li class="lvl3"><a href="#id_f9db355b">勝利ポイントの命名（Naming Your Victory Points）</a></li><li class="lvl3"><a href="#id_8ba785c7">勝利ポイントサブシステムの構造（Victory Point Subsystem Structures）</a></li><li class="lvl4"><a href="#id_dbe9aec6">累積型勝利ポイント（Accumulating Victory Points）</a></li><li class="lvl5"><a href="#id_59c107cd">累積型のロール（Accumulating Rolls）</a></li><li class="lvl4"><a href="#id_28a7193c">減少型勝利ポイント（Diminishing Victory Points）</a></li><li class="lvl5"><a href="#id_84fef419">減少型のロール（Diminishing Rolls）</a></li><li class="lvl4"><a href="#id_78e2038c">複数ポイント型サブシステム（Multiple Point Subsystems）</a></li><li class="lvl3"><a href="#id_32c184b2">障害物とDC（Obstacles and DCs）</a></li><li class="lvl3"><a href="#id_7c40f740">規模の設定（Setting Your Scale）</a></li><li class="lvl3"><a href="#id_9d1f83c3">独自のサブシステムの運用（Running your Subsystem）</a></li><li class="lvl3"><a href="#id_f733f7e6">報酬（Rewards）</a></li></ul></nav></body></html>

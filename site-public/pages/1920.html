@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re/PC/呪文</title><link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/custom.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate icon" type="image/png" href="../assets/favicon.png">
+<script>window.P2RDJ_BASE="../";</script>
+<script src="../assets/common.js"></script>
+<script src="../assets/toc.js"></script></head><body>
+<header class="utility-bar"><a class="util-home" href="../index.html">p2rdj オフライン版</a>
+<nav><a href="../splash-index.html">見出し検索</a><a href="../search.html">全文検索</a>
+<a href="../subject-index.html">目的別索引</a><a href="../glossary.html">対訳表</a><a href="../index.html">総目次</a>
+<a href="../license.html">出典・ライセンス</a></nav>
+<span class="util-actions"><button id="toc-toggle" type="button">目次を開く</button>
+<button id="theme" type="button">明暗</button></span></header>
+<div class="layout">
+<aside class="sidebar"><form class="side-search" id="side-search-form" role="search"><input id="side-q" type="search" placeholder="見出し検索" autocomplete="off" aria-label="見出し検索"><div class="side-q-list" id="side-q-list"></div></form><div class="side-tabs"><a href="../search.html">全文検索</a><a href="../subject-index.html">目的別索引</a></div><p class="sidebar-title">目次</p><div id="toc-tree"><noscript><p class="muted">目次ツリーの表示にはJavaScriptが必要です。<a href="../index.html">総目次</a>をご覧ください。</p></noscript></div></aside>
+<div class="content"><nav class="breadcrumbs" aria-label="パンくず"><a href="../index.html">p2rdj オフライン版</a> — <a href="../index.html#toc-Re-PC">Player Core</a> § <span aria-current="page">呪文</span></nav><main><h1>Re/PC/呪文</h1><p class="meta">出典: <a class="external" href="https://w.atwiki.jp/p2rdj/pages/1920.html">https://w.atwiki.jp/p2rdj/pages/1920.html</a> ／ 更新: 2026年02月20日 22:34</p><div class="atwiki-contents" id="wikibody">
+                                <h2 id="id_5ced55c1" class="entry-h"><a id="spell" class="anchor-alias"></a>呪文 <span class="en-name" lang="en">Spells</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2221" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 297ページ</i>
+<br>
+　神秘的なアーティファクト、神秘的なクリーチャー、そして魔法使いが織り成す不可思議な呪文など、魔法はパスファインダーに幻想と驚きをもたらす。この章では、呪文がどのように作用するのか、また呪文を発動する者がどのように準備して発動するのかを説明する。
+<br>
+　特別な動作や詠唱で、呪文使いは神秘的なエネルギーを呼び出したり、心を歪めたり、危険から身を守ったり、あるいは無から有を生み出したりすることもできる。呪文の修得方法、準備の仕方、詠唱方法はクラスごとに異なり、それぞれの呪文には特定の効果があるため、新しい呪文を学ぶことで、目的を達成するための選択肢が増えていく。
+
+</div>
+<h2 id="id_ae2a0464" class="entry-h"><a id="spell-slots" class="anchor-alias"></a>呪文スロット <span class="en-name" lang="en">Spell Slots</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2222" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 297ページ</i>
+<br>
+　呪文を発動するクラスのキャラクターは、1日に一定数の呪文を発動できる。1日に発動することのできる呪文のことを、呪文スロットと呼ぶ。1レベルの時点では1日に使える1ランクの呪文スロットの数は少ないが、レベルが上がるにつれて呪文スロットの数が増え、高ランク呪文のための新しいスロットを獲得していく。呪文のランクはその全体的な力を示しており、1から10まで存在する。
+
+</div>
+<h3 id="id_1ead530a" class="entry-h"><a id="prepared-spells" class="anchor-alias"></a>準備型の呪文 <span class="en-name" lang="en">Prepared Spells</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2223" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 297ページ</i>
+<br>
+　クレリック、ドルイド、ウィッチ、ウィザードのような準備型の術者は、毎日その日に使う呪文の準備に時間を費やさなければならない。日毎の準備の開始時に、キャラクター・レベルとクラスに応じて、異なる呪文ランクの呪文をいくつか選択する。準備した呪文は、君が発動するまで、あるいは、君が再び呪文を準備するまで、準備されたままになる。
+<br>
+　準備した呪文は1回発動すると消費されるので、特定の呪文を1日に何度も発動したい場合は、その呪文を複数個準備する必要がある。このルールの例外は、<a class="tchip tchip-link" href="1862.html#id_c75cb83c" data-tip="1862#id_c75cb83c">キャントリップ</a>の特性を持つ呪文である。一度<a class="tchip tchip-link" href="1862.html#id_c75cb83c" data-tip="1862#id_c75cb83c">キャントリップ</a>を準備すると、次に呪文を準備するまで何度でも発動できる。<a href="#cantrips">キャントリップ</a>の項を参照すること。
+<br>
+　準備した呪文を交換したり、一日のうちの別の時間に呪文の準備を行なうことができる能力を得る場合もあるが、次に呪文の準備を行うときまで効果が持続するものについては、一日の準備分のみが目標となる。
+
+</div>
+<h3 id="id_4d5b065d" class="entry-h"><a id="spontaneous-spells" class="anchor-alias"></a>任意発動型の呪文 <span class="en-name" lang="en">Spontaneous Spells</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2224" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 297ページ</i>
+<br>
+　バードのような任意発動型の術者の場合、どの呪文スロットを使うかは、呪文を発動することを決めた時点で選択する。これにより呪文の自由度は高まるが、キャラクター・レベルとクラスによって決定される呪文のレパートリーは少なくなる。日毎の準備の際にはすべての呪文のスロットが更新されるが、呪文のレパートリーを変更することはできない。
+
+</div>
+<h3 id="id_3cd32c76" class="entry-h"><a id="heightened-spells" class="anchor-alias"></a>高ランク化呪文 <span class="en-name" lang="en">Heightened Spells</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2225" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 297ページ</i>
+<br>
+　準備型術者も任意発動型術者も、その呪文に記載されている呪文ランクよりも高い呪文ランクで呪文を発動できる。
+<br>
+　これを「<b>高ランク化呪文</b>」と呼ぶ。準備型術者は、通常の呪文ランクよりも高いランクのスロットで準備することで、呪文を高ランク化することができる。一方、任意発動型術者は、その呪文を、より高いランクの呪文スロットを使い、かつ、そのランクの呪文として修得している場合、呪文を高ランク化できる（下記の<a href="#Heightened_Spontaneous_Spells">任意発動型呪文の高ランク化</a>を参照）。呪文を高ランク化させると、その呪文のランクは、準備した呪文スロットや任意発動に使った呪文スロットのランクに合わせて上昇する。<a href="#counteracting">無効化</a>などの一部の効果は、呪文のレベルに依存するため、これはどんな呪文にも有効である。
+<br>
+　さらに、多くの呪文は、ダメージの増加など、高ランク化したときに特定の効果が追加される。これらの追加効果は、その呪文のデータ項目の最後に記述されている。高ランク化の項目には、さらなる追加効果を得るために、その呪文を準備したり、任意発動したりしなければならない1つ以上のレベルが指定されているものもある。これらの高ランク化の項目には、そのランクで、呪文のどの部分が変化するかが具体的に書かれている。任意発動、もしくは準備している呪文のランクに合わせて、この項目を読むように。その呪文の高ランク化の項目に、より低いレベルの高ランク化の効果が含まれている場合は、その項目にはその効果も織り込み済みだ。
+<br>
+　その他の高ランク化の項目では、プラス記号（＋）の後に数字が示されている場合、高ランク化すると、複数のレベルに渡って、特別な利点が得られることを示している。記載されている効果は、その呪文が最低呪文ランクよりも高くなった増加ランク毎に適用され、その効果は累積される。例えば、<i><a href="1999.html#fireball" title="Re/PC/呪文/呪文 (783d)">ファイアーボール</a></i>には「<b>高ランク化（＋1）</b> ダメージが2d6ポイント上昇する。」と書かれている。すなわち、3ランクの<i><a href="1999.html#fireball" title="Re/PC/呪文/呪文 (783d)">ファイアーボール</a></i>は6d6点の［<a class="xref trait-ref" href="1862.html#id_cb78fc7d" data-tip="1862#id_cb78fc7d">火炎</a>］ダメージを与え、4ランクの<i><a href="1999.html#fireball" title="Re/PC/呪文/呪文 (783d)">ファイアーボール</a></i>は8d6点の［<a class="xref trait-ref" href="1862.html#id_cb78fc7d" data-tip="1862#id_cb78fc7d">火炎</a>］ダメージ、5ランクの<i><a href="1999.html#fireball" title="Re/PC/呪文/呪文 (783d)">ファイアーボール</a></i>は、10d6点の［<a class="xref trait-ref" href="1862.html#id_cb78fc7d" data-tip="1862#id_cb78fc7d">火炎</a>］ダメージを与えるようになる。
+
+</div>
+<h4 id="id_851be0bc" class="entry-h"><a id="heightened-spontaneous-spells" class="anchor-alias"></a>任意発動型呪文の高ランク化 <span class="en-name" lang="en">Heightened Spontaneous Spells</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2226" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 297ページ</i>
+<br>
+　任意発動型術者の場合、その呪文を高ランク化したい場合には、発動したいランクで呪文を修得している必要がある。自分の呪文のレパートリーに、1つ以上のランクの呪文を加えることで、発動する際の選択肢を増やすことができる。例えば、<i><a href="1999.html#fireball" title="Re/PC/呪文/呪文 (783d)">ファイアーボール</a></i>を3ランク呪文として追加し、さらに5ランク呪文として追加した場合、3ランク呪文または5ランク呪文として発動できるが、4ランク呪文としては発動できない。
+<br>
+　多くの任意発動型呪文のクラスは、署名呪文のクラス特徴のような能力を持っている。これは、たとえその呪文を1つのランクでしか修得していなくても、限られた数の呪文を高ランク化して発動できる能力である。
+<br>
+　任意発動型術者として、通常より高いランクの呪文スロットを使用して、低ランクの呪文を発動することを選択してもよい。これは、より高いスロットのランクではなく、術者が呪文を身につけたランクで呪文を発動する。この呪文には強化された効果がないので、非常に特殊な状況以外では、通常はあまり効率的に魔法を使うことはできない。例えば、パーティが<a href="1922.html#invisible" title="Re/PC/状態 (224d)">不可視状態</a>の敵と問題を抱えているときに、君のレパートリーに<i><a href="1999.html#revealing-light" title="Re/PC/呪文/呪文 (783d)">リヴィリング・ライト</a></i>があるが、すでに2ランク呪文スロットをすべて使ってしまっている場合、たとえそれが高ランクにおける利益を持たないとしても、呪文発動のために3ランク呪文スロットを使う価値があるかもしれない。
+
+</div>
+<h2 id="id_d0a9f2d9" class="entry-h"><a id="cantrips" class="anchor-alias"></a>キャントリップ <span class="en-name" lang="en">Cantrips</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2227" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 298ページ</i>
+<br>
+　キャントリップとは、他の呪文に比べて弱いものの、より自由で柔軟な使い方ができる特殊な呪文のことである。
+<br>
+　キャントリップのデータ項目には、呪文ではなく、キャントリップと示されている。キャントリップを発動しても呪文スロットは消費されないので、一日に何回でも発動できる。準備型術者であれば、毎日決まった数のキャントリップを準備できる。他のスロットにキャントリップを準備することはできない。
+<br>
+　キャントリップは、常に自動的に君のレベルの半分（端数切り上げ）まで高ランク化される。一般的な術者の場合、そのランクは君が持っている最高ランクの呪文スロットと同じになる。
+
+</div>
+<h2 id="id_f7a7d66c" class="entry-h"><a id="focus-spells" class="anchor-alias"></a>焦点化呪文 <span class="en-name" lang="en">Focus Spells</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2228" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 298ページ</i>
+<br>
+　焦点化呪文は学習や神、あるいは、他の特定の源から直接得た、特殊な種類の呪文である。焦点化呪文は呪文リストから選ぶのではなく、特別なクラス特徴や特技によってのみ習得できる。さらに、特別な焦点化ポイントのプールを使って、焦点化呪文を発動する。呪文スロットに準備したり、呪文スロットを使用して、焦点化呪文を発動することはできない。同時に、焦点化呪文ではない呪文を焦点化ポイントを使用して発動することはできない。レンジャーなど、通常は呪文を発動できないクラスでも焦点化呪文を得られることがある。焦点化呪文のデータのタイトルには「呪文」ではなく「焦点化」と書かれており、呪文は<a class="tchip tchip-link" href="1862.html#id_ec45300a" data-tip="1862#id_ec45300a">焦点化</a>の特性を持つ。
+<br>
+　キャントリップと同様、焦点化呪文は自動的に術者のレベルの半分（端数切り上げ）に高ランク化される。もし、焦点化呪文の最低ランクが、切り上げた自分のレベルの半分よりも大きい場合、たとえ何らかの方法で手に入れたとしても、その焦点化呪文を発動することはできない。
+<br>
+　焦点化呪文を発動するには、1焦点化ポイントを消費する。焦点化呪文を得る能力を初めて得たとき、君は自動的に焦点化プールに1焦点化ポイントを得る。焦点化ポイントの最大数は君が身に着けた焦点化呪文の数あるいは3のいずれか低い方である。このとき、発動の際に焦点化ポイントを消費する呪文のみを数えること。例えば、バードの奏演キャントリップは焦点化プールのサイズを考慮する際に焦点化呪文として数えない。
+<br>
+　君は日毎の準備中に、プール内のすべての焦点化ポイントを回復する。また、“再焦点化”の連続行動を行ない、祈り、学習、瞑想、あるいは、その他の方法で、自分の焦点化魔法の源に自分を再調整し、焦点化ポイントを回復することができる。君は“再焦点化”を複数回使用することができるが、焦点化プールの上限までしか回復しない。
+
+</div>
+<h3 id="id_c5c28b4b" class="entry-h"><a id="spellcasters-with-focus-spells" class="anchor-alias"></a>焦点化呪文を持つ術者 <span class="en-name" lang="en">Spellcasters with Focus Spells</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2229" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 298ページ</i>
+<br>
+　君が術者である場合、君の焦点化呪文は君に焦点化呪文を与えたクラスと同じ体系の呪文である。バードは伝承、クレリックは信仰、ドルイドは始原、ウィザードは秘術、そしてウィッチは守護者によって決まる。
+
+</div>
+<h3 id="id_49626b67" class="entry-h"><a id="non-spellcasters-with-focus-spells" class="anchor-alias"></a>焦点化呪文を持つ術者でないキャラクター <span class="en-name" lang="en">Non-Spellcasters with Focus Spells</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2230" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 298ページ</i>
+<br>
+　呪文能力を持たないクラスや、その他の源から焦点化呪文を得た場合（例えば《気打撃》の特技を持つモンクなど）、焦点化呪文を得た能力は呪文攻撃ロールや呪文DCに習熟ランクを与え、同時に焦点化呪文の魔法体系も与える。君は“呪文発動”を行い、焦点化呪文を発動するために必要な呪文の発動アクションを使用する能力を得る（下記参照）。ただし、術者であることを必要とする特技やその他のルールの適用を受けられるようにはならない。
+
+</div>
+<h3 id="id_bfb9a9c4" class="entry-h"><a id="focus-points-from-multiple-sources" class="anchor-alias"></a>複数の要因からの焦点化ポイント <span class="en-name" lang="en">Focus Points From Multiple Sources</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2231" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 298ページ</i>
+<br>
+　特にアーキタイプでは、複数の要因から焦点化呪文や焦点化ポイントを得ることがある。この場合、焦点化プールは1つだけで、焦点化プールのポイント数を決定する際、すべての焦点化呪文を数える。君はどの焦点化呪文に対しても焦点化ポイントを使用できる。同様に、“再焦点化”を行う際、焦点化呪文を与える能力の指針に従う限り、そのポイントを回復できる。複数の要因から焦点化ポイントを持ったとしても、君の呪文の体系は変更されない。君がクレリックの領域呪文とドルイドの円環呪文の両方を持つ場合、領域呪文は信仰であり、円環呪文は始原である。同様に君は焦点化呪文の要因によって決定される能力修正値を使用する必要がある。
+
+</div>
+<h2 id="id_359db414" class="entry-h"><a id="innate-spells" class="anchor-alias"></a>生得呪文 <span class="en-name" lang="en">Innate Spells</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2232" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 298ページ</i>
+<br>
+　ある種の呪文はキャラクターにとって自然なもので、通常は種族や魔法のアイテムに由来するものである。これらは生得呪文と呼ばれる。生得呪文は君が術者であることが必要能力の条件を満たすことはない――それらには、君が呪文スロットを有していることが必要になる。生得呪文を与える能力は、その呪文を発動できる頻度（通常は1日1回）と、その魔法体系を教えてくれる。生得呪文は日毎の準備の際に回復する。生得キャントリップは、特に指定がない限り、通常のキャントリップ（298ページ）と同様に何度でも発動でき、自動的に高ランク化される。
+<br>
+　呪文攻撃ロールや呪文DCの修得でなくとも、生得呪文については、常に呪文攻撃ロールや呪文DCの修得である。呪文攻撃ロールや呪文DCの習熟が熟練以上であれば、その習熟を生得呪文にも適用する。特に指定がない限り、生得呪文の呪文発動能力値には【魅力】を使用する。
+<br>
+　生得呪文があれば、それが自身の通常発動できる呪文ランクでなくてもその呪文を発動できる。これは、特にモンスターによく見られる現象で、同レベルのキャラクターが使用できるランクをはるかに超える生得呪文を発動できるかもしれない。
+<br>
+　呪文スロットを使って生得呪文を発動することはできないが、生得呪文を持っていても、クラスによって同じ呪文を準備したり発動したりすることができるかもしれない。また、生得呪文を高ランク化することはできないが、生得呪文を付与する能力の中には、基本ランクよりも高いランクの呪文を付与したり、呪文を発動するランクを変更したりするものもある。
+
+</div>
+<h2 id="id_4ae844ed" class="entry-h"><a id="casting-spells" class="anchor-alias"></a>呪文の発動 <span class="en-name" lang="en">Casting Spells</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2233" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 298ページ</i>
+<br>
+　呪文の発動は、一瞬の効果を生み出す魔法の力の単純な言葉から何時間もかけて発動して長期的な効果を生み出す複雑な手続きまで、多種多様である。呪文の発動には、身振りをして呪文を唱える必要があるため、声を出せないとほとんどの術者は呪文発動できなくなる。（<i>GM Core</i>で説明されているように）キャラクターが声を出せない、または会話が困難になるといった長期的な障害を持っている場合、GMと協力して、杖で符号を打ち鳴らしたり口笛を吹いたりするなど、呪文発動における類似の方法を決定する。
+
+</div>
+<br>
+<div>
+　呪文発動は明るい光、パチパチとした音、集合魔法の鋭い匂いなど、明確な感覚的表現を生み出す。ほぼすべての呪文には呪文の特徴が現れる。これは、魔法のルーン文字による色とりどりの輝く輪で、通常は手の周りの虚空に現れる。ただし、これは術者の種類によって異なる。大学のウィザードは通常、整然とした秩序だった呪文の印を持つが、ドルイドの場合はより有機的で、クレリックの場合は神格に影響を受けたものかもしれない。呪文発動がどのように見えるかは、呪文発動の体系やクラスによって、あるいは人によっても異なる。君は自分のキャラクターの魔法に自由に味付けを行って構わない。
+
+</div>
+<br>
+<div>
+　呪文はそのデータに示されているように、必要とするアクション数が変化することがある。君は同じ処理にしたがってキャントリップ、呪文スロットからの呪文、および焦点化呪文を呪文発動するが、呪文スロットから呪文発動するときにはその呪文を消費しなければならず、焦点化呪文を発動するためには1焦点化ポイントを消費しなければならない。一部のルールは、「次に使用するアクションが“呪文発動”の場合」など、“呪文発動”連続行動を参照する。すべての呪文は“呪文発動”連続行動として扱われ、呪文のすべての特性は発動しようとする特定の呪文の特性を用いる。
+
+</div>
+
+
+
+<h3 id="id_a8cdedf5" class="entry-h"><a id="costs-and-Loci" class="anchor-alias"></a>コストと焦点具 <span class="en-name" lang="en">Costs and Loci</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2234" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 300ページ</i>
+<br>
+　一部の呪文では、コストを支払うか、焦点具を提供する必要がある。呪文にコストが記載されている場合は、呪文発動するために記載されている貨幣、価値のある材料、または他の資源（宝石や魔法の試薬など）を持っていなければならず、それらは呪文発動中に消費される。
+
+</div>
+<br>
+<div>
+　焦点具とは呪文の魔法のエネルギーを注ぐか、または方向付ける物質だが、呪文発動の際に消費されない。呪文発動の一部として、術者は焦点具（必要に応じて、自由な手があれば）を回収し、望むなら再びそれを収納してもよい。焦点具は高価なものが多く、呪文発動するためには事前に手に入れる必要があるが、コストのように消費されることはない。特に明記しない限り、焦点具のバルクは無視できる。
+
+</div>
+<h3 id="id_c6d77b96" class="entry-h"><a id="long-casting-times" class="anchor-alias"></a>長い詠唱時間 <span class="en-name" lang="en">Long Casting Times</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2235" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 300ページ</i>
+<br>
+　一部の呪文は発動に数分から数時間かかる。このような呪文を発動している間は、他のアクションやリアクションを使えないが、GMの判断により、いくらかの文章を話せるかもしれない。長時間を要する他の連続行動と同様に、これらの呪文には<a class="tchip tchip-link" href="1862.html#id_5d3334e1" data-tip="1862#id_5d3334e1">探索</a>特性があり、遭遇時には発動できない。これらを発動している間に戦闘が勃発したなら、この呪文は妨害される（後述の<a href="#disrupted-and-lost-spells">妨害された呪文と失われた呪文</a>を参照）。
+
+</div>
+<h3 id="id_b2063ed8" class="entry-h"><a id="disrupted-and-lost-spells" class="anchor-alias"></a>妨害された呪文と失われた呪文 <span class="en-name" lang="en">Disrupted and Lost Spells</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2236" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 300ページ</i>
+<br>
+　能力や呪文の中には、呪文を妨害して効果を失わせるものもある。呪文を失ったとき、術者はすでに呪文スロットを消費し、呪文のコストとアクションを消費している。“維持”アクション中に魔法が妨害されると、その呪文は即座に終了する。妨害するアクションの完全なルールについては、415ページを参照のこと。
+
+</div>
+<h2 id="id_c709b05a" class="entry-h"><a id="ranges-areas-and-targets" class="anchor-alias"></a>距離、範囲、目標 <span class="en-name" lang="en">Ranges, Areas, and Targets</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=286" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 300ページ</i>
+<br>
+　範囲を持つ魔法は、目標に影響を与えたり、範囲を作ったり、その範囲内でのみ物を出現させたりすることができる。ほとんどの呪文の範囲はフィート単位だが、中には数マイルに及ぶものや、ゴラリオン上のどこにでも到達できるものなど、さらに広範囲に及ぶものもある。
+
+</div>
+<h3 id="id_fff4330f" class="entry-h"><a id="touch-range" class="anchor-alias"></a>距離：接触 <span class="en-name" lang="en">Touch Range</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2238" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 300ページ</i>
+<br>
+　距離が接触の呪文は、目標に物理的に触れる必要がある。クリーチャーに触れることができるかどうかは、君の素手の間合いを使って判断する。通常は、自動的に接触することができるが、目標がセーヴィング・スローを試みるか、呪文攻撃ロールを試みなければならないと呪文が指定している場合もある。能力が接触呪文の範囲を広げる場合、0フィートから始めて、そこから増やしていく。
+
+</div>
+<h3 id="id_11423a28" class="entry-h"><a id="areas" class="anchor-alias"></a>範囲 <span class="en-name" lang="en">Areas</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2239" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 300ページ</i>
+<br>
+　呪文には、爆発、円錐形、放射、直線状などの範囲がある（428～429ページ）。呪文が君の位置から発せられたものであれば、その呪文は範囲しか持たないが、君が呪文の範囲を君から遠く離れたところに出現させることができるのであれば、その呪文は、距離と範囲の両方を持つ。
+
+</div>
+<h3 id="id_6649a916" class="entry-h"><a id="targets" class="anchor-alias"></a>目標 <span class="en-name" lang="en">Targets</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2240" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 300ページ</i>
+<br>
+　呪文の中には、クリーチャーや物体、もしくは、より特定の区分に当てはまるものを直接目標にとるものがある。目標は、その呪文の範囲内にいなければならず、通常の目標とするためには、その目標を視認することができなければならない（あるいは正確な感覚で認識しなければならない）。GMの判断により、「クリーチャーの探知」で説明しているように、見えないクリーチャーを目標にしようとすることもできる。特定のクリーチャーを目標とすることに失敗しても、その呪文が持つ他の目標への影響は変わらない。
+<br>
+　例えば、ヴァンパイアを生きているクリーチャーだと思って、生きているクリーチャーしか目標にできない呪文で目標にした場合など、有効でない目標を選んだ場合、その呪文はそのクリーチャーを目標にできない。最初は、有効な目標であったクリーチャーが、呪文の効果時間中に有効でなくなった場合、通常はその呪文は終了するが、状況によってはGMの判断でそうでない場合もある。呪文の中には、同意する目標に限定するものもある。プレイヤーはターン順やキャラクターの状態（<a href="1922.html#paralyzed" title="Re/PC/状態 (224d)">麻痺状態</a>、<a href="1922.html#unconscious" title="Re/PC/状態 (224d)">気絶状態</a>、死亡など）に関わらず、いつでも自分のキャラクターを同意する目標にするか、同意しない目標にするかを宣言することができる。
+<br>
+　範囲内の複数のクリーチャーに影響を与える呪文は、範囲の項目と、目標の項目の両方を持っている。範囲の記載があっても目標の記載がない呪文は、通常、その領域内のすべてのクリーチャーに無差別に影響を与える。
+
+</div>
+<h3 id="id_8941e034" class="entry-h"><a id="line-of-effect" class="anchor-alias"></a>効果線 <span class="en-name" lang="en">Line of Effect</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2241" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 302ページ</i>
+<br>
+　呪文の目標、範囲の起点、あるいは呪文で何かを作り出す場所への遮るもののない経路が必要である。
+
+</div>
+<h2 id="id_8a5b17f1" class="entry-h"><a id="durations" class="anchor-alias"></a>持続時間 <span class="en-name" lang="en">Durations</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2242" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 302ページ</i>
+<br>
+　呪文の持続時間は、呪文の効果がどれだけ続くかを表している。一瞬よりも長く持続する呪文には、持続時間の項目がある。呪文の効果は、ターンの開始時や終了時まで、何ラウンドか、何分か、あるいはそれ以上続くことがある。呪文の持続時間がラウンド数で示されている場合、呪文を発動する人の各ターンの開始時に残りのラウンド数が1ずつ減り、持続時間が0になった時点で終了する。
+<br>
+　呪文の中には、その呪文の魔力がなくなった後も、効果が残るものがある。呪文の持続時間に含まれていない継続する効果は、魔法とはみなされない。例えば、持続時間のない大きな音を出す呪文は、一時的に、あるいは永久に誰かの耳を聞こえなくするかもしれない。この聴覚障害は、それ自体が魔法ではないため無効化できない（ただし、<i><a href="1999.html#sound-body" title="Re/PC/呪文/呪文 (783d)">サウンド・ボディ</a></i>等の魔法で治すことはできるだろう）。
+<br>
+　術者が呪文の持続時間中に死亡したり、能力を失ったりした場合、呪文は、その持続時間が終了するまで効果を維持する。呪文の持続時間を管理するために、行動できなくなった後の術者のイニシアチブを記録しておく必要があるだろう。
+
+</div>
+<h3 id="id_68799bf2" class="entry-h"><a id="sustaining-spells" class="anchor-alias"></a>呪文の維持 <span class="en-name" lang="en">Sustaining Spells</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2243" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 302ページ</i>
+<br>
+　呪文の効果時間に「維持」と書かれている場合、その呪文の効果時間は、君がそのターンに“維持”アクション（419ページ）を使って、効果時間を延長しない限り、君の次のターンの終了時まで持続する。
+
+</div>
+<h3 id="id_676cfc6d" class="entry-h"><a id="long-durations" class="anchor-alias"></a>長い持続時間 <span class="en-name" lang="en">Long Durations</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2244" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 302ページ</i>
+<br>
+　呪文の効果時間が次の日毎の準備までとなっている場合、次の日にその呪文のスロットに新しい呪文を準備することを控えることができる。(君が任意発動型術者であれば、代わりに準備の間に呪文スロットを消費することができる)。そうすることで、その呪文の持続時間は次の日毎の準備まで延長される。これにより、長期間にわたって効果的に呪文を持続させることができる。
+<br>
+　そのスロットで新たな呪文を準備した場合（あるいは呪文スロットを消費しなかった場合）、その呪文は終了する。呪文が君の呪文スロットから作られたものでない場合、この処理はできない。“呪文発動”した時、または最後に効果時間を延長した時から24時間が経過した時点で、君が死亡しているか、またはその他の理由で無効化されている場合、その呪文は終了する。持続時間が無制限の呪文は、無効化か、“解除”されるまで続く。これらの呪文のために、呪文スロットを空けておく必要はない。
+
+</div>
+<h3 id="id_3b9d95bb" class="entry-h"><a id="dismissing" class="anchor-alias"></a>解除 <span class="en-name" lang="en">Dismissing</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2245" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 302ページ</i>
+<br>
+　いくつかの呪文は、持続時間を早めに終了させることができる。これには、術者か目標者が“解呪”アクション（419ページ）を使用する必要がある。
+
+</div>
+<h2 id="id_1b71ff33" class="entry-h"><a id="defenses" class="anchor-alias"></a>防御 <span class="en-name" lang="en">Defenses</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2246" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 302ページ</i>
+<br>
+　呪文に対して目標がセーヴィング・スローを試たり、ACを使用して防御したりすることができる場合、防御種別がデータに記載されている。セーヴの特定の結果とタイミングに関する詳細は、項目で標準ルールに従った基本セーヴィング・スローを指定していない限り、文中に表されている。呪文が特定の状況下または特定の時間にのみ防御を許可する場合、本文ではそれをより詳細に説明する必要があるため、防御項は省略される。呪文がセーヴィング・スローを認めるときはいつでも、そのセーヴは術者の呪文DCを使用し、防御としてACを可能にするものは通常、呪文攻撃を必要とする。呪文DCと呪文攻撃修正値の計算方法の詳細については、403ページを参照のこと。
+
+</div>
+<h3 id="id_e6fe1161" class="entry-h"><a id="basic-saving-throws" class="anchor-alias"></a>基本セーヴィング・スロー <span class="en-name" lang="en">Basic Saving Throws</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2247" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 302ページ</i>
+<br>
+　呪文のセーヴィング・スローの項目に「基本セーヴィング・スロー」が指定されている場合、その呪文の潜在的な効果は、すべて呪文の説明に記載されているダメージに関連している。大成功ではダメージを受けず、成功では半分のダメージ、失敗では全てのダメージ、大失敗では2倍のダメージを受ける。
+
+</div>
+<h2 id="id_732d4035" class="entry-h"><a id="spell-attacks" class="anchor-alias"></a>呪文攻撃 <span class="en-name" lang="en">Spell Attacks</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2248" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 303ページ</i>
+<br>
+　呪文の中には、目標に影響を与えるために、呪文攻撃ロールに成功しなければならないものがある。これは通常、光線を正確に当てたり、正確な攻撃を行なう必要があるためである。呪文攻撃ロールは、目標者のACと比較する。呪文攻撃ロールには、複数回攻撃ペナルティを含む、攻撃ロールへのボーナスやペナルティが適用されるが、武器や素手攻撃に適用されるような特別なボーナスやペナルティは適用されない。呪文による攻撃は、呪文の説明に書かれている以上のダメージを与えることはない。まれに、呪文が武器による“打撃”などの他の攻撃をさせる場合がある。このような攻撃には、その攻撃の種類に応じた、通常のルールと攻撃ボーナスが使用される。
+
+</div>
+<h2 id="id_a9183135" class="entry-h"><a id="identifying-spells" class="anchor-alias"></a>呪文の識別 <span class="en-name" lang="en">Identifying Spells</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2249" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 303ページ</i>
+<br>
+　呪文の効果がすぐに判別できない場合などには、その呪文を確認する必要がある。呪文が発動できているのに気付いた上で、その呪文を準備していたり、レパートリーに入れている場合、自動的にその呪文が何であるか、またその呪文がどのレベルまで高ランク化されているかを知ることができる。
+<br>
+　呪文を識別したいが、その呪文を準備していない、あるいはレパートリーに入れていない場合は、自分のターンにアクションを消費して<a href="1877.html#recall-knowledge" title="Re/PC/技能 (680d)">“知識の想起”</a>を使って、その呪文を識別しなければならない。通常、視覚的な発現を目視したり、音声要素を聞いたりすることで、呪文が何であるかに気付く。既に発動している持続時間のある呪文を識別するには<a href="1877.html#recall-knowledge" title="Re/PC/技能 (680d)">“知識の想起”</a>ではなく、<a href="1877.html#identify-magic" title="Re/PC/技能 (680d)">“魔法の識別”</a>を行う必要がある。なぜなら、呪文の発動を見ることができたという優位性が無いためである。
+
+</div>
+<h2 id="id_16a4f8ce" class="entry-h"><a id="counteracting" class="anchor-alias"></a>無効化 <span class="en-name" lang="en">Counteracting</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2250" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 303ページ</i>
+<br>
+　<i><a href="1999.html#dispel-magic" title="Re/PC/呪文/呪文 (783d)">ディスペル・マジック</a></i>等の一部の魔法は、他の魔法の効果を消すために使うことができる。君の呪文の効果が及ぶ範囲内に、無効化しようとしている呪文の目標である、クリーチャー、物体、あるいは、その現象が少なくとも1つは、存在していなければならない。自分の呪文能力修正値と呪文攻撃ロールの習熟ボーナスを使って、無効化判定を試みる。
+
+</div>
+
+
+
+<h2 id="id_d242fe73" class="entry-h"><a id="hostile-actions" class="anchor-alias"></a>敵対的なアクション <span class="en-name" lang="en">Hostile Actions</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2251" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 303ページ</i>
+<br>
+　呪文の効果によって、目標が敵対的なアクションをとるのを防ぐことができたり、クリーチャーが敵対的なアクションをとると呪文が終了することがある。敵対的なアクションとは、直接的であれ間接的であれ、他のクリーチャーに危害を加えたりダメージを与えたりするものだが、クリーチャーが危害を加えることを知らないものは含まない。
+<br>
+　例えば、群衆に向けて火の玉を投げ込むことは敵対的なアクションだが、ドアを開けて誤って恐ろしい怪物を解放してしまうことは敵対的なアクションではない。何をもって敵対的なアクションとするかは、GMが最終的に判断する。
+
+</div>
+<h2 id="id_2e0e77e3" class="entry-h"><a id="setting-triggers" class="anchor-alias"></a>トリガーの設定 <span class="en-name" lang="en">Setting Triggers</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2252" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 303ページ</i>
+<br>
+　<i><a href="1999.html#magic-mouth" title="Re/PC/呪文/呪文 (783d)">マジック・マウス</a></i>のように、特定のイベントや条件でのみ反応するような呪文の場合、トリガーを設定する必要がある。これは、呪文を発動させるための簡単な感覚的な手がかりである。呪文は、呪文の感覚器官がトリガーに適合する何かを観察したときのリアクションとして起動する。呪文によっては、「赤毛のドワーフの女性」のように、クリーチャーの種類の存在がトリガーとなる場合もあれば、「誰かが呪文の範囲に入ってきたとき」のように観察された行動がトリガーとなる場合もある。
+<br>
+　変装や幻術は、その特徴と一致しているように見える限り、呪文を誤魔化すことができる。呪文が視覚的に何かを検知するためには、呪文の発動点に視線が通っていなければならない。暗闇はこれを妨げないが、<a href="1922.html#invisible" title="Re/PC/状態 (224d)">不可視状態</a>では妨げられる。また、“隠れ身”するための<a href="1877.html#stealth" title="Re/PC/技能 (680d)">〈隠密〉</a>判定に成功した場合も同様である（DCは呪文DCに等しい）。聴覚による発見の場合、視線は必要ないが、呪文の発動点で音が聞こえる必要がある。“忍び歩き”による<a href="1877.html#stealth" title="Re/PC/技能 (680d)">〈隠密〉</a>判定で、感覚器官を欺くことができる。
+
+</div>
+<h2 id="id_4bb008ed" class="entry-h"><a id="walls" class="anchor-alias"></a>壁 <span class="en-name" lang="en">Walls</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2253" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 303ページ</i>
+<br>
+　壁を作る魔法には、壁の深さ、長さ、高さが記載されており、どのように配置するかも指定されている。壁の中には、形を変えられるものもある。壁を直線以外の形にして、その連続した経路を1マスごとに選ぶことができる。整形された壁の経路は、同じ空間に複数回入ることはできないが、壁のある部分と別の部分が隣接するように二重に戻ることができる。
+
+</div>
+<h2 id="id_08b5cedc" class="entry-h"><a id="reading-spells" class="anchor-alias"></a>呪文の読み方 <span class="en-name" lang="en">Reading Spells</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2254" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 303ページ</i>
+<br>
+　各呪文は、以下の形式で書かれている。すべての呪文にここに書かれている項目があるわけではないため、該当する場合のみ記載する。キャントリップや焦点化呪文の場合はレベルが、呪文の名前の行には、呪文の種類が記載されている。
+
+</div>
+<h3 id="id_bc5006f2" class="entry-h">呪文名 呪文［ランク］ <span class="en-name" lang="en">Spell Name</span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<span class="tchip">特性</span>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>体系</b> この項目には、その呪文が属している魔法体系が記されている。特技やその他の能力によっては、リストにある体系に従っていなくても、その呪文を呪文リストに加えることがある。
+<br>
+<b>発動</b> 呪文発動をするために必要なアクションの数がここに記載されている。1ターンの間に発動できる呪文には、適切なアイコンが表示され、フリー・アクションやリアクションで発動できる呪文にも同様のアイコンが表示される。発動するのに時間がかかる呪文には、1分、のように必要な時間が記載されている。この後に、呪文構成要素が記載されている。コストには、呪文を発動するために消費しなければならない金銭、貴重な材料、その他の資源が含まれる。
+<br>
+<b>距離、範囲、目標</b> この項目には、呪文の範囲、影響を与える範囲、影響を与えることができる目標がある場合には、その目標が記載されている。これらの項目が存在しない場合、その呪文の効果は、術者のみに及ぶ。
+<br>
+<b>セーヴィング・スローと持続時間</b> 呪文によって目標がセーヴィング・スローを試みることができる場合、その種類がここに表示される。基本セーヴィング・スローが指定されていない限り、セーヴィングの結果やタイミングなどの詳細は本文に記載される。呪文が特定の状況下や特定のタイミングでのみセーヴを必要とする場合には、本文でより詳しく説明する必要があるため、この項目は省略する。持続時間が記載されていない呪文は、瞬間的に発生し、その呪文によって作られたものは、呪文の後も持続する。
+</div></div>
+
+<div>
+　セーヴィング・スローと持続時間の後ろには横線が引かれ、この線の後に呪文の効果が記述されている。このセクションでは、セーヴィング・スローの結果として、大成功、成功、失敗、大失敗の4つの可能性についても記述する。
+
+</div>
+
+<div class="atwiki_plugin_divclass heightened"><div>
+<b>高ランク化 (レベル)</b> 高ランク化できる場合、高ランク化の効果は、データ項目の最後に示される。
+</div></div>
+
+                                
+                            </div></main>
+<footer class="site-footer">p2rdj オフライン版／<a href="../license.html">出典・ライセンス</a>／データ取得日: 2026-12-18／版: p2rdj-offline-2026-12-18</footer>
+</div></div><button id="toc-tab" type="button" aria-expanded="false" aria-controls="outline-panel">TOC</button><nav class="outline-panel" id="outline-panel" aria-label="ページ内見出し"><div class="outline-head"><span class="outline-title">Re/PC/呪文</span><button id="outline-close" type="button" aria-label="ページ内見出しを閉じる">×</button></div><ul><li class="lvl2"><a href="#id_5ced55c1">呪文（Spells）</a></li><li class="lvl2"><a href="#id_ae2a0464">呪文スロット（Spell Slots）</a></li><li class="lvl3"><a href="#id_1ead530a">準備型の呪文（Prepared Spells）</a></li><li class="lvl3"><a href="#id_4d5b065d">任意発動型の呪文（Spontaneous Spells）</a></li><li class="lvl3"><a href="#id_3cd32c76">高ランク化呪文（Heightened Spells）</a></li><li class="lvl4"><a href="#id_851be0bc">任意発動型呪文の高ランク化（Heightened Spontaneous Spells）</a></li><li class="lvl2"><a href="#id_d0a9f2d9">キャントリップ（Cantrips）</a></li><li class="lvl2"><a href="#id_f7a7d66c">焦点化呪文（Focus Spells）</a></li><li class="lvl3"><a href="#id_c5c28b4b">焦点化呪文を持つ術者（Spellcasters with Focus Spells）</a></li><li class="lvl3"><a href="#id_49626b67">焦点化呪文を持つ術者でないキャラクター（Non-Spellcasters with Focus Spells）</a></li><li class="lvl3"><a href="#id_bfb9a9c4">複数の要因からの焦点化ポイント（Focus Points From Multiple Sources）</a></li><li class="lvl2"><a href="#id_359db414">生得呪文（Innate Spells）</a></li><li class="lvl2"><a href="#id_4ae844ed">呪文の発動（Casting Spells）</a></li><li class="lvl3"><a href="#id_a8cdedf5">コストと焦点具（Costs and Loci）</a></li><li class="lvl3"><a href="#id_c6d77b96">長い詠唱時間（Long Casting Times）</a></li><li class="lvl3"><a href="#id_b2063ed8">妨害された呪文と失われた呪文（Disrupted and Lost Spells）</a></li><li class="lvl2"><a href="#id_c709b05a">距離、範囲、目標（Ranges, Areas, and Targets）</a></li><li class="lvl3"><a href="#id_fff4330f">距離：接触（Touch Range）</a></li><li class="lvl3"><a href="#id_11423a28">範囲（Areas）</a></li><li class="lvl3"><a href="#id_6649a916">目標（Targets）</a></li><li class="lvl3"><a href="#id_8941e034">効果線（Line of Effect）</a></li><li class="lvl2"><a href="#id_8a5b17f1">持続時間（Durations）</a></li><li class="lvl3"><a href="#id_68799bf2">呪文の維持（Sustaining Spells）</a></li><li class="lvl3"><a href="#id_676cfc6d">長い持続時間（Long Durations）</a></li><li class="lvl3"><a href="#id_3b9d95bb">解除（Dismissing）</a></li><li class="lvl2"><a href="#id_1b71ff33">防御（Defenses）</a></li><li class="lvl3"><a href="#id_e6fe1161">基本セーヴィング・スロー（Basic Saving Throws）</a></li><li class="lvl2"><a href="#id_732d4035">呪文攻撃（Spell Attacks）</a></li><li class="lvl2"><a href="#id_a9183135">呪文の識別（Identifying Spells）</a></li><li class="lvl2"><a href="#id_16a4f8ce">無効化（Counteracting）</a></li><li class="lvl2"><a href="#id_d242fe73">敵対的なアクション（Hostile Actions）</a></li><li class="lvl2"><a href="#id_2e0e77e3">トリガーの設定（Setting Triggers）</a></li><li class="lvl2"><a href="#id_4bb008ed">壁（Walls）</a></li><li class="lvl2"><a href="#id_08b5cedc">呪文の読み方（Reading Spells）</a></li><li class="lvl3"><a href="#id_bc5006f2">呪文名 呪文［ランク］（Spell Name）</a></li></ul></nav></body></html>

@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re/PC/クラス/レンジャー/守人呪文</title><link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/custom.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate icon" type="image/png" href="../assets/favicon.png">
+<script>window.P2RDJ_BASE="../";</script>
+<script src="../assets/common.js"></script>
+<script src="../assets/toc.js"></script></head><body>
+<header class="utility-bar"><a class="util-home" href="../index.html">p2rdj オフライン版</a>
+<nav><a href="../splash-index.html">見出し検索</a><a href="../search.html">全文検索</a>
+<a href="../subject-index.html">目的別索引</a><a href="../glossary.html">対訳表</a><a href="../index.html">総目次</a>
+<a href="../license.html">出典・ライセンス</a></nav>
+<span class="util-actions"><button id="toc-toggle" type="button">目次を開く</button>
+<button id="theme" type="button">明暗</button></span></header>
+<div class="layout">
+<aside class="sidebar"><form class="side-search" id="side-search-form" role="search"><input id="side-q" type="search" placeholder="見出し検索" autocomplete="off" aria-label="見出し検索"><div class="side-q-list" id="side-q-list"></div></form><div class="side-tabs"><a href="../search.html">全文検索</a><a href="../subject-index.html">目的別索引</a></div><p class="sidebar-title">目次</p><div id="toc-tree"><noscript><p class="muted">目次ツリーの表示にはJavaScriptが必要です。<a href="../index.html">総目次</a>をご覧ください。</p></noscript></div></aside>
+<div class="content"><nav class="breadcrumbs" aria-label="パンくず"><a href="../index.html">p2rdj オフライン版</a> — <a href="../index.html#toc-Re-PC">Player Core</a> › <a href="../pages/1874.html">クラス</a> › <a href="../pages/1959.html">レンジャー</a> § <span aria-current="page">守人呪文</span></nav><main><h1>Re/PC/クラス/レンジャー/守人呪文</h1><p class="meta">出典: <a class="external" href="https://w.atwiki.jp/p2rdj/pages/1962.html">https://w.atwiki.jp/p2rdj/pages/1962.html</a> ／ 更新: 2024年07月21日 22:50</p><div class="atwiki-contents" id="wikibody">
+                                <h2 id="id_7f663680" class="entry-h">守人呪文 <span class="en-name" lang="en">Warden Spells</span></h2>
+<h3 id="id_785bd205" class="entry-h">一覧</h3>
+<h4 id="id_66ecf9df" class="entry-h"><a id="initiate-warden-spell" class="anchor-alias"></a>入門 <span class="en-name" lang="en">Initiate</span></h4>
+<div>
+<b><a href="#gravity-weapon-spell">グラヴィティ・ウェポン</a></b>：術者は重力の力を構築し武器に込める。そうして刃や弓といった攻撃をより強力にする。
+<br>
+<b><a href="#heal-companion-spell">ヒール・コンパニオン</a></b>：術者は自分の動物の相棒の傷を癒す。
+<br>
+<b><a href="#magic-hide-spell">マジック・ハイド</a></b>：術者の動物の相棒は分厚い革、密度の高い毛皮、硬い殻を成長させ、ACに＋1の状態ボーナスを得る。
+
+</div>
+<h4 id="id_d0e57120" class="entry-h"><a id="advanced-warden-spell" class="anchor-alias"></a>高度 <span class="en-name" lang="en">Advanced</span></h4>
+<div>
+<b><a href="#animal-feature-spell">アニマル・フィーチャー</a></b>：体を完全に変化させることなく、君は動物の特徴を1つ得る。この特徴はこの呪文の“呪文発動”のたびに一覧から選択する。
+<br>
+<b><a href="#enlarge-companion-spell">エンラージ・コンパニオン</a></b>：術者の動物の相棒はより大きく、戦場で敵を見下ろすほどになる。
+<br>
+<b><a href="#soothing-mist">スージング・ミスト</a></b>：術者はクリーチャー1体を包み込む魔法の霧を喚び降ろす。
+<br>
+<b><a href="#hunter-s-luck-spell">ハンターズ・ラック</a></b>：術者は敵の詳細を思い出すための超自然的な能力を持つ。
+
+</div>
+<h4 id="id_1924862b" class="entry-h"><a id="master-warden-spell" class="anchor-alias"></a>秀抜 <span class="en-name" lang="en">Master</span></h4>
+<div>
+<b><a href="#ephemeral-tracking-spell">エフェメラル・トラッキング</a></b>：術者は空気中および水中の流れを観察し、地上と同じように痕跡を見て追跡できるようになる。
+<br>
+<b><a href="#ranger-s-bramble-spell">レンジャーズ・ブランブル</a></b>：術者は植物相を動かして範囲内の商物を敵に絡みつかせる。
+
+</div>
+<h4 id="id_a9b42eb0" class="entry-h"><a id="perrless-warden-spell" class="anchor-alias"></a>無比 <span class="en-name" lang="en">Peerless</span></h4>
+<div>
+<b><a href="#terain-transposition-spell">テレイン・トランスポジション</a></b>：術者は現在の場所から別の場所へと奇妙な転送を行う。
+<br>
+<b><a href="#hunter-s-vision-spell">ハンターズ・ヴィジョン</a></b>：術者の目標は術者とその指示に従うものにのみ見える魔法のオーラで輝く。
+
+</div>
+<h3 id="id_7556f26c" class="entry-h"><a id="initiate" class="anchor-alias"></a>入門 <span class="en-name" lang="en">Initiate</span></h3>
+<h4 id="id_5758e04a" class="entry-h"><a id="gravity-weapon-spell" class="anchor-alias"></a>グラヴィティ・ウェポン <span class="en-name" lang="en">Gravity Weapon</span><a class="aon" href="https://2e.aonprd.com/Spells.aspx?ID=1863" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">焦点化1</span></span></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_ec45300a" data-tip="1862#id_ec45300a">焦点化</a><a class="tchip tchip-link" href="1862.html#id_e7bf2272" data-tip="1862#id_e7bf2272">レンジャー</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Cpre 383ページ</i>
+<br>
+<b>発動</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span>
+<br>
+<b>持続時間</b> 1分
+</div></div>
+
+<div>
+　術者は重力の力を集めて自分の攻撃に集め、刃と弓の両方で通常より強力な攻撃を行えるようになる。各ラウンドの最初の武器“打撃”において、術者は武器ダメージ・ダイス数の2倍に等しい状態ボーナスをダメージに対して得る。
+
+</div>
+<h4 id="id_c87a5fb0" class="entry-h"><a id="heal-companion-spell" class="anchor-alias"></a>ヒール・コンパニオン <span class="en-name" lang="en">Heal Companion</span><a class="aon" href="https://2e.aonprd.com/Spells.aspx?ID=1864" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">焦点化1</span></span></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_ec45300a" data-tip="1862#id_ec45300a">焦点化</a><span class="tchip">治療</span><a class="tchip tchip-link" href="1862.html#id_e7bf2272" data-tip="1862#id_e7bf2272">レンジャー</a><a class="tchip tchip-link" href="1862.html#id_5674ebc8" data-tip="1862#id_5674ebc8">活力</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 383ページ</i>
+<br>
+<b>発動</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span>～<span class="pf-act" role="img" title="2アクション" aria-label="2アクション"><svg viewBox="0 0 1600 1024" aria-hidden="true" focusable="false"><path d="M183 329L366 512L183 695L0 512ZM1018 512L507 1L261 248L525 512L261 776L507 1023ZM1600 504L1152 56L935 272L1167 504L935 736L1152 953Z"/></svg><span class="pf-act-txt">◆◆</span></span> 
+<br>
+<b>距離</b> 接触もしくは30フィート；<b>目標</b> 術者の動物の相棒
+</div></div>
+
+<div>
+　術者は自身の動物の相棒の傷を癒やす。術者は自分の動物の相棒のヒット・ポイントを1d10だけ回復する。術者が“呪文発動”に費やしたアクション数にしたがって、距離と他のパラメータが決定される。
+<br>
+　<span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span>（<a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a>）この呪文の距離は接触。
+<br>
+　<span class="pf-act" role="img" title="2アクション" aria-label="2アクション"><svg viewBox="0 0 1600 1024" aria-hidden="true" focusable="false"><path d="M183 329L366 512L183 695L0 512ZM1018 512L507 1L261 248L525 512L261 776L507 1023ZM1600 504L1152 56L935 272L1167 504L935 736L1152 953Z"/></svg><span class="pf-act-txt">◆◆</span></span> （<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a>、<a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a>）この呪文の距離は30フィートであり、目標のヒット・ポイントを8だけ追加で回復する。
+
+</div>
+
+<div class="atwiki_plugin_divclass heighten"><div>
+　<b>高レベル化（＋1）</b> 回復量が1d10ずつ、2アクション版の追加の回復が8ずつ増加する。
+</div></div>
+
+<h4 id="id_4653ee47" class="entry-h"><a id="magic-hide-spell" class="anchor-alias"></a>マジック・ハイド <span class="en-name" lang="en">Magic Hide</span><a class="aon" href="https://2e.aonprd.com/Spells.aspx?ID=1865" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">焦点化1</span></span></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_ec45300a" data-tip="1862#id_ec45300a">焦点化</a><a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a><a class="tchip tchip-link" href="1862.html#id_e7bf2272" data-tip="1862#id_e7bf2272">レンジャー</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 383ページ</i>
+<br>
+<b>発動</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span>
+<br>
+<b>距離</b> 30フィート；<b>目標</b> 術者の動物の相棒
+<br>
+<b>持続時間</b> 1分
+</div></div>
+
+<div>
+　術者の動物の相棒は分厚い革、密度の高い毛皮、硬い殻を成長させ、ACに＋1の状態ボーナスを得る。
+
+</div>
+<h3 id="id_05f51666" class="entry-h"><a id="advanced" class="anchor-alias"></a>高度 <span class="en-name" lang="en">Advanced</span></h3>
+<h4 id="id_4e3f042b" class="entry-h"><a id="animal-feature-spell" class="anchor-alias"></a>アニマル・フィーチャー <span class="en-name" lang="en">Animal Feature</span><a class="aon" href="https://2e.aonprd.com/Spells.aspx?ID=1866" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">焦点化2</span></span></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a><a class="tchip tchip-link" href="1862.html#id_ec45300a" data-tip="1862#id_ec45300a">焦点化</a><a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a><a class="tchip tchip-link" href="1862.html#id_81ba5e45" data-tip="1862#id_81ba5e45">部分変身</a><a class="tchip tchip-link" href="1862.html#id_e7bf2272" data-tip="1862#id_e7bf2272">レンジャー</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 383ページ</i>
+<br>
+<b>発動</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span>
+<br>
+<b>持続時間</b> 1分
+</div></div>
+
+<div>
+　その体を完全に変化させることなく、術者は動物の特徴を1つ得る。術者は“呪文発動”のたびに、以下の一覧から1つを選択する。
+
+</div>
+<ul><li> <b>猫目</b> 術者は夜目を得る。</li>
+<li> <b>爪</b> 術者は1d6の［斬撃］ダメージを与え、<a class="tchip tchip-link" href="1862.html#id_4a13f1ac" data-tip="1862#id_4a13f1ac">機敏</a>、<a class="tchip tchip-link" href="1862.html#id_517d1f09" data-tip="1862#id_517d1f09">巧技</a>、<a class="tchip tchip-link" href="1862.html#id_5c1368fe" data-tip="1862#id_5c1368fe">素手</a>の特性を持つ爪攻撃を得る。</li>
+<li> <b>顎</b> 術者は1d8の［刺突］ダメージを与え、<a class="tchip tchip-link" href="1862.html#id_5c1368fe" data-tip="1862#id_5c1368fe">素手</a>の特性を持つ顎攻撃を得る。</li></ul>
+
+<div class="atwiki_plugin_divclass heighten"><div>
+　<b>高レベル化（4レベル）</b> 一覧に以下の選択肢を追加する。
+
+</div>
+<ul><li> <b>魚の尾</b> 術者は自分の地上移動速度に等しい水泳移動速度を得る。</li>
+<li> <b>梟の目</b> 術者は暗視を得る。</li>
+<li> <b>翼</b> 術者は自分の地上移動速度に等しい飛行移動速度を得る。</li></ul></div>
+
+<h4 id="id_d904a1c6" class="entry-h"><a id="enlarge-companion-spell" class="anchor-alias"></a>エンラージ・コンパニオン <span class="en-name" lang="en">Enlarge Companion</span><a class="aon" href="https://2e.aonprd.com/Spells.aspx?ID=1867" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">焦点化4</span></span></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a><a class="tchip tchip-link" href="1862.html#id_ec45300a" data-tip="1862#id_ec45300a">焦点化</a><a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a><a class="tchip tchip-link" href="1862.html#id_77810278" data-tip="1862#id_77810278">完全変身</a><a class="tchip tchip-link" href="1862.html#id_e7bf2272" data-tip="1862#id_e7bf2272">レンジャー</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 383ページ</i>
+<br>
+<b>発動</b> <span class="pf-act" role="img" title="2アクション" aria-label="2アクション"><svg viewBox="0 0 1600 1024" aria-hidden="true" focusable="false"><path d="M183 329L366 512L183 695L0 512ZM1018 512L507 1L261 248L525 512L261 776L507 1023ZM1600 504L1152 56L935 272L1167 504L935 736L1152 953Z"/></svg><span class="pf-act-txt">◆◆</span></span>
+<br>
+<b>距離</b> 30フィート；<b>目標</b> 術者の動物の相棒
+<br>
+<b>持続時間</b> 1分
+</div></div>
+
+<div>
+　術者の動物の相棒はより大きく成長し、戦場で敵を見下ろすほどになる。術者の動物の相棒は2ランクの<i><a href="1999.html#enlarge" title="Re/PC/呪文/呪文 (790d)">エンラージ</a></i>呪文の効果を得て、大型になる。
+
+</div>
+
+<div class="atwiki_plugin_divclass heighten"><div>
+　<b>高レベル化（4レベル）</b> 術者の動物の相棒は4ランクの<i><a href="1999.html#enlarge" title="Re/PC/呪文/呪文 (795d)">エンラージ</a></i>呪文の効果を得て、超大型になる。
+</div></div>
+
+<h4 id="id_4001f38a" class="entry-h"><a id="soothing-mist-spell" class="anchor-alias"></a>スージング・ミスト <span class="en-name" lang="en">Soothing Mist</span><a class="aon" href="https://2e.aonprd.com/Spells.aspx?ID=1869" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">焦点化2</span></span></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a><a class="tchip tchip-link" href="1862.html#id_ec45300a" data-tip="1862#id_ec45300a">焦点化</a><span class="tchip">治療</span><a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a><a class="tchip tchip-link" href="1862.html#id_e7bf2272" data-tip="1862#id_e7bf2272">レンジャー</a><a class="tchip tchip-link" href="1862.html#id_5674ebc8" data-tip="1862#id_5674ebc8">活力</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 383ページ</i>
+<br>
+<b>発動</b> <span class="pf-act" role="img" title="2アクション" aria-label="2アクション"><svg viewBox="0 0 1600 1024" aria-hidden="true" focusable="false"><path d="M183 329L366 512L183 695L0 512ZM1018 512L507 1L261 248L525 512L261 776L507 1023ZM1600 504L1152 56L935 272L1167 504L935 736L1152 953Z"/></svg><span class="pf-act-txt">◆◆</span></span>
+<br>
+<b>距離</b> 30フィート；<b>目標</b> 同意する生きているクリーチャー1体もしくは<a class="tchip tchip-link" href="1862.html#id_05581b90" data-tip="1862#id_05581b90">アンデッド</a>クリーチャー1体
+</div></div>
+
+<div>
+　術者はクリーチャーを包む活力による魔法の霧を呼び下ろす。この霧は目標の生きているクリーチャーのヒット・ポイントを2d8だけ回復し、そのクリーチャーに影響を及ぼしている［<a class="xref trait-ref" href="1862.html#id_cb78fc7d" data-tip="1862#id_cb78fc7d">火炎</a>］、［<a class="xref trait-ref" href="1862.html#id_6d37d758" data-tip="1862#id_6d37d758">虚無</a>］、［<a class="xref trait-ref" href="1862.html#id_440d3d6d" data-tip="1862#id_440d3d6d">強酸</a>］、［出血］、［<a class="xref trait-ref" href="1862.html#id_ea94640a" data-tip="1862#id_ea94640a">毒</a>］の持続ダメージの要因を1つ終了させる。クリーチャーが複数の要因から持続ダメージを受けている場合、術者が取り除く1つを選択する。<a class="tchip tchip-link" href="1862.html#id_05581b90" data-tip="1862#id_05581b90">アンデッド</a>の目標に対しては、術者は2d8の［<a class="xref trait-ref" href="1862.html#id_5674ebc8" data-tip="1862#id_5674ebc8">活力</a>］ダメージを与える（基本頑健セーヴ）。セーヴに失敗すると、目標はさらに2の持続［<a class="xref trait-ref" href="1862.html#id_5674ebc8" data-tip="1862#id_5674ebc8">活力</a>］ダメージを受ける。
+
+</div>
+
+<div class="atwiki_plugin_divclass heighten"><div>
+　<b>高レベル化（＋1）</b> 回復量（アンデッドの目標に対するダメージ量）は1d8ずつ、<a class="tchip tchip-link" href="1862.html#id_05581b90" data-tip="1862#id_05581b90">アンデッド</a>クリーチャーに対する持続［<a class="xref trait-ref" href="1862.html#id_5674ebc8" data-tip="1862#id_5674ebc8">活力</a>］ダメージは1ずつ増加する。
+</div></div>
+
+<h4 id="id_996ea738" class="entry-h"><a id="hunter-s-luck-spell" class="anchor-alias"></a>ハンターズ・ラック <span class="en-name" lang="en">Hunter&#x27;s Luck</span><a class="aon" href="https://2e.aonprd.com/Spells.aspx?ID=1868" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">焦点化2</span></span></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a><a class="tchip tchip-link" href="1862.html#id_ec45300a" data-tip="1862#id_ec45300a">焦点化</a><a class="tchip tchip-link" href="1862.html#id_a8978e9a" data-tip="1862#id_a8978e9a">幸運</a><a class="tchip tchip-link" href="1862.html#id_e7bf2272" data-tip="1862#id_e7bf2272">レンジャー</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 383ページ</i>
+<br>
+<b>発動</b> <span class="pf-act" role="img" title="フリーアクション" aria-label="フリーアクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M516 0L1024 509L509 1024L0 518Z M297 387L406 496L297 605L188 496Z M875 501L516 142L392 266L637 512L386 763L499 876Z"/></svg><span class="pf-act-txt">◇</span></span> 音声；<b>トリガー</b> 術者がクリーチャー1体に対して“知識の想起”のための判定を試みるが、まだロールしていない。
+</div></div>
+
+<div>
+　術者は敵の詳細を思い出す超能力を持つ。トリガーとなった判定を2回ロールし、より良い出目を使用する。
+
+</div>
+<h3 id="id_7e9a03f9" class="entry-h"><a id="master" class="anchor-alias"></a>秀抜 <span class="en-name" lang="en">Master</span></h3>
+<h4 id="id_032dff14" class="entry-h"><a id="ephemeral-tracking-spell" class="anchor-alias"></a>エフェメラル・トラッキング <span class="en-name" lang="en">Ephemeral Tracking</span><a class="aon" href="https://2e.aonprd.com/Spells.aspx?ID=1870" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">焦点化3</span></span></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a><a class="tchip tchip-link" href="1862.html#id_ec45300a" data-tip="1862#id_ec45300a">焦点化</a><a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a><a class="tchip tchip-link" href="1862.html#id_e7bf2272" data-tip="1862#id_e7bf2272">レンジャー</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 384ページ</i>
+<br>
+<b>発動</b> <span class="pf-act" role="img" title="2アクション" aria-label="2アクション"><svg viewBox="0 0 1600 1024" aria-hidden="true" focusable="false"><path d="M183 329L366 512L183 695L0 512ZM1018 512L507 1L261 248L525 512L261 776L507 1023ZM1600 504L1152 56L935 272L1167 504L935 736L1152 953Z"/></svg><span class="pf-act-txt">◆◆</span></span>
+<br>
+<b>持続時間</b> 1時間
+</div></div>
+
+<div>
+　術者は空気と水の流れを見ることができ、地上と同じように追跡できる痕跡を観察できるようになる。術者は空中と水中で“追跡”するために<a href="1877.html#survival" title="Re/PC/技能 (687d)">〈生存〉</a>を使用でき、過去1時間に知覚を通過した全てのクリーチャーの空中ないし水中の「足跡」に気づくことができる。この方法での“追跡”は通常より難しい。空中あるいは水中での“追跡”のDCは最低でも30で、降雨や風（空中）、激しい潮流や水流（水中）の後ではより高くなる。この呪文に対抗するために“足跡を隠す”ことはできるが、クリーチャーはそうする必要に気づかないかもしれない。
+
+</div>
+<h4 id="id_c02d3a86" class="entry-h"><a id="ranger-s-bramble-spell" class="anchor-alias"></a>レンジャーズ・ブランブル <span class="en-name" lang="en">Ranger&#x27;s Bramble</span><a class="aon" href="https://2e.aonprd.com/Spells.aspx?ID=1871" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">焦点化3</span></span></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a><a class="tchip tchip-link" href="1862.html#id_ec45300a" data-tip="1862#id_ec45300a">焦点化</a><a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a><a class="tchip tchip-link" href="1862.html#id_099fc0ec" data-tip="1862#id_099fc0ec">植物</a><a class="tchip tchip-link" href="1862.html#id_e7bf2272" data-tip="1862#id_e7bf2272">レンジャー</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Advanced Player&#x27;s Guide 235ページ</i>
+<br>
+<b>発動</b> <span class="pf-act" role="img" title="2アクション" aria-label="2アクション"><svg viewBox="0 0 1600 1024" aria-hidden="true" focusable="false"><path d="M183 329L366 512L183 695L0 512ZM1018 512L507 1L261 248L525 512L261 776L507 1023ZM1600 504L1152 56L935 272L1167 504L935 736L1152 953Z"/></svg><span class="pf-act-txt">◆◆</span></span>
+<br>
+<b>距離</b> 100フィート；<b>効果範囲</b> 5フィート爆発内の区画で、すべてのマスに植物を含んでいること。
+<br>
+<b>持続時間</b> 1分
+</div></div>
+
+<div>
+　術者は範囲内の植物に敵を絡みつかせる。これは<i><a href="1999.html#entangle" title="Re/PC/呪文/呪文 (790d)">エンタングル</a></i>の効果を持つ。セーヴに大失敗したクリーチャーは、<a href="1922.html#immobilized" title="Re/PC/状態 (231d)">動けない状態</a>になることに加えて2d4の持続［出血］ダメージを受ける。いばらからの“脱出”によって［出血］ダメージは終了しない。
+
+</div>
+
+<div class="atwiki_plugin_divclass heighten"><div>
+　<b>高レベル化（＋1）</b> 大失敗時の［出血］ダメージは1d4ずつ増加する。
+</div></div>
+
+<h3 id="id_1d079e37" class="entry-h"><a id="perrless" class="anchor-alias"></a>無比 <span class="en-name" lang="en">Peerless</span></h3>
+<h4 id="id_be6a6c6b" class="entry-h"><a id="hunter-s-vision-spell" class="anchor-alias"></a>ハンターズ・ヴィジョン <span class="en-name" lang="en">Hunter&#x27;s Vision</span><a class="aon" href="https://2e.aonprd.com/Spells.aspx?ID=1872" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">焦点化5</span></span></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a><a class="tchip tchip-link" href="1862.html#id_ec45300a" data-tip="1862#id_ec45300a">焦点化</a><a class="tchip tchip-link" href="1862.html#id_e7bf2272" data-tip="1862#id_e7bf2272">レンジャー</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 384ページ</i>
+<br>
+<b>発動</b> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> 音声
+<br>
+<b>距離</b> 30フィート；<b>目標</b> <a href="#hunt-prey-action">“獲物狙い”</a>の目標1体
+<br>
+<b>持続時間</b> 10分
+</div></div>
+
+<div>
+　術者の目標は術者とその指示に従うものに対してのみ、視覚的に魔法のオーラで輝いて見える。証明条件や<a href="1922.html#concealed" title="Re/PC/状態 (231d)">視認困難状態</a>あるいは<a href="1922.html#invisible" title="Re/PC/状態 (231d)">不可視状態</a>等によって通常は見えない場合でも、目標は術者と術者の<a href="#hunt-prey-action">“獲物狙い”</a>を共有しているものにとって見ることができる。とはいえ、不透明な物体による遮蔽は、依然として術者の視界を遮る。術者は目標に対する<a href="1922.html#concealed" title="Re/PC/状態 (231d)">視認困難状態</a>による平目判定を無視し、目標は暗闇や<a href="1922.html#invisible" title="Re/PC/状態 (231d)">不可視状態</a>であることによって、自動的に術者に対して<a href="1922.html#hidden" title="Re/PC/状態 (231d)">隠れた状態</a>にならない。
+
+</div>
+<h4 id="id_6c4c661f" class="entry-h"><a id="terrain-transposition-spell" class="anchor-alias"></a>テレイン・トランスポジション <span class="en-name" lang="en">Terrain Transposition</span><a class="aon" href="https://2e.aonprd.com/Spells.aspx?ID=778" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">焦点化5</span></span></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a><a class="tchip tchip-link" href="1862.html#id_ec45300a" data-tip="1862#id_ec45300a">焦点化</a><a class="tchip tchip-link" href="1862.html#id_f9bd8e88" data-tip="1862#id_f9bd8e88">操作</a><a class="tchip tchip-link" href="1862.html#id_e7bf2272" data-tip="1862#id_e7bf2272">レンジャー</a><a class="tchip tchip-link" href="1862.html#id_f8cd61f0" data-tip="1862#id_f8cd61f0">瞬間移動</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 384ページ</i>
+<br>
+<b>発動</b> <span class="pf-act" role="img" title="2アクション" aria-label="2アクション"><svg viewBox="0 0 1600 1024" aria-hidden="true" focusable="false"><path d="M183 329L366 512L183 695L0 512ZM1018 512L507 1L261 248L525 512L261 776L507 1023ZM1600 504L1152 56L935 272L1167 504L935 736L1152 953Z"/></svg><span class="pf-act-txt">◆◆</span></span>
+<br>
+<b>距離</b> 90フィート
+</div></div>
+
+<div>
+　術者は謎めいた方法で自分の現在の位置を別の場所へと転移させる。自然環境の中にいる間、術者は自分と保持しているアイテムを距離内にあって術者が見ることのできる開かれた空間へと転位させる。術者が<a href="#favored-terrain">《得意な地形》</a>を持ち開始と終了の場所が得意な地形であれば、距離は180フィートに増加する。術者が動物の相棒を持ち術者に隣接しているなら、術者は隣接している誰もいないマスに相棒を術者とともに転位させる。この呪文がそれ以外のクリーチャーを運ぼうとする場合、それが<a class="tchip tchip-link" href="1862.html#id_2e16f0bd" data-tip="1862#id_2e16f0bd">異次元</a>の容器に入っていたとしても、この呪文は失われる。
+</div>
+                                
+                            </div></main>
+<footer class="site-footer">p2rdj オフライン版／<a href="../license.html">出典・ライセンス</a>／データ取得日: 2026-12-18／版: p2rdj-offline-2026-12-18</footer>
+</div></div><button id="toc-tab" type="button" aria-expanded="false" aria-controls="outline-panel">TOC</button><nav class="outline-panel" id="outline-panel" aria-label="ページ内見出し"><div class="outline-head"><span class="outline-title">Re/PC/クラス/レンジャー/守人呪文</span><button id="outline-close" type="button" aria-label="ページ内見出しを閉じる">×</button></div><ul><li class="lvl2"><a href="#id_7f663680">守人呪文（Warden Spells）</a></li><li class="lvl3"><a href="#id_785bd205">一覧</a></li><li class="lvl4"><a href="#id_66ecf9df">入門（Initiate）</a></li><li class="lvl4"><a href="#id_d0e57120">高度（Advanced）</a></li><li class="lvl4"><a href="#id_1924862b">秀抜（Master）</a></li><li class="lvl4"><a href="#id_a9b42eb0">無比（Peerless）</a></li><li class="lvl3"><a href="#id_7556f26c">入門（Initiate）</a></li><li class="lvl4"><a href="#id_5758e04a">グラヴィティ・ウェポン（Gravity Weapon）</a></li><li class="lvl4"><a href="#id_c87a5fb0">ヒール・コンパニオン（Heal Companion）</a></li><li class="lvl4"><a href="#id_4653ee47">マジック・ハイド（Magic Hide）</a></li><li class="lvl3"><a href="#id_05f51666">高度（Advanced）</a></li><li class="lvl4"><a href="#id_4e3f042b">アニマル・フィーチャー（Animal Feature）</a></li><li class="lvl4"><a href="#id_d904a1c6">エンラージ・コンパニオン（Enlarge Companion）</a></li><li class="lvl4"><a href="#id_4001f38a">スージング・ミスト（Soothing Mist）</a></li><li class="lvl4"><a href="#id_996ea738">ハンターズ・ラック（Hunter&#x27;s Luck）</a></li><li class="lvl3"><a href="#id_7e9a03f9">秀抜（Master）</a></li><li class="lvl4"><a href="#id_032dff14">エフェメラル・トラッキング（Ephemeral Tracking）</a></li><li class="lvl4"><a href="#id_c02d3a86">レンジャーズ・ブランブル（Ranger&#x27;s Bramble）</a></li><li class="lvl3"><a href="#id_1d079e37">無比（Peerless）</a></li><li class="lvl4"><a href="#id_be6a6c6b">ハンターズ・ヴィジョン（Hunter&#x27;s Vision）</a></li><li class="lvl4"><a href="#id_6c4c661f">テレイン・トランスポジション（Terrain Transposition）</a></li></ul></nav></body></html>

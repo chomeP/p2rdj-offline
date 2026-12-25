@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re/PC/ゲームの進行/探索モード</title><link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/custom.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate icon" type="image/png" href="../assets/favicon.png">
+<script>window.P2RDJ_BASE="../";</script>
+<script src="../assets/common.js"></script>
+<script src="../assets/toc.js"></script></head><body>
+<header class="utility-bar"><a class="util-home" href="../index.html">p2rdj オフライン版</a>
+<nav><a href="../splash-index.html">見出し検索</a><a href="../search.html">全文検索</a>
+<a href="../subject-index.html">目的別索引</a><a href="../glossary.html">対訳表</a><a href="../index.html">総目次</a>
+<a href="../license.html">出典・ライセンス</a></nav>
+<span class="util-actions"><button id="toc-toggle" type="button">目次を開く</button>
+<button id="theme" type="button">明暗</button></span></header>
+<div class="layout">
+<aside class="sidebar"><form class="side-search" id="side-search-form" role="search"><input id="side-q" type="search" placeholder="見出し検索" autocomplete="off" aria-label="見出し検索"><div class="side-q-list" id="side-q-list"></div></form><div class="side-tabs"><a href="../search.html">全文検索</a><a href="../subject-index.html">目的別索引</a></div><p class="sidebar-title">目次</p><div id="toc-tree"><noscript><p class="muted">目次ツリーの表示にはJavaScriptが必要です。<a href="../index.html">総目次</a>をご覧ください。</p></noscript></div></aside>
+<div class="content"><nav class="breadcrumbs" aria-label="パンくず"><a href="../index.html">p2rdj オフライン版</a> — <a href="../index.html#toc-Re-PC">Player Core</a> › <a href="../pages/1923.html">ゲームの進行</a> § <span aria-current="page">探索モード</span></nav><main><h1>Re/PC/ゲームの進行/探索モード</h1><p class="meta">出典: <a class="external" href="https://w.atwiki.jp/p2rdj/pages/1931.html">https://w.atwiki.jp/p2rdj/pages/1931.html</a> ／ 更新: 2025年01月25日 17:40</p><div class="atwiki-contents" id="wikibody">
+                                <h2 id="id_2df9ac6a" class="entry-h"><a id="exploration-mode" class="anchor-alias"></a>探索モード <span class="en-name" lang="en">Exploration Mode</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2440" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 438ページ</i>
+<br>
+　遭遇モードがラウンドを用いた戦闘であるのに対し、探索モードはより自由な形式である。この時間の流れを決定するのはGMで、馬に乗って岩の多いごつごつした高地の移動や商人との交渉をしたり、危険や財宝を求めてダンジョンを探検したりすることができる。探索モードでは、遭遇モードのような直接的な危険性はないが、それなりの挑戦が待っている。
+
+</div>
+<br>
+<div>
+　探索モードでは移動とロールプレイが多く含まれる。ある町から別の町へと移動し、途中にある前哨基地で商人たちと会話をしたり、目的地では街中で目を光らせている衛兵と素っ気ない会話をしたりするかもしれない。ラウンド毎に5フィート四方のマス目で移動速度を計測する代わりに、旅程速度を使って1分、1時間、1日あたりの移動距離をフィートまたはマイルで計測する。ターン毎に行動を決めるのではなく探索連続行動をおこない、通常は毎日、一定の時間を休息や日毎の準備に費やす。
+
+</div>
+<h3 id="id_56529012" class="entry-h"><a id="travel-speed" class="anchor-alias"></a>旅程速度 <span class="en-name" lang="en">Travel Speed</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2441" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 438ページ</i>
+<br>
+　GMが移動をどのように把握するのかにもよるが、キャラクターの移動速度と該当する移動種別に基づいて、フィートまたはマイル単位で移動を行う。代表的な速度を以下の表に示す。
+
+</div>
+<br>
+<div>
+<b>表：旅程速度</b> <small>Travel Speed</small>
+
+</div>
+<table>
+<thead><tr class="atwiki_tr_odd atwiki_tr_1">		<th>移動速度</th>
+		<th>1分毎の移動距離（フィート）</th>
+		<th>1時間毎の移動距離（マイル）</th>
+		<th>1日毎の移動距離（マイル）</th></tr></thead>
+<tr class="atwiki_tr_even atwiki_tr_2">		<td>10フィート</td>
+		<td>100</td>
+		<td>1</td>
+		<td>8</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_3">		<td>15フィート</td>
+		<td>150</td>
+		<td>1.5</td>
+		<td>12</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_4">		<td>20フィート</td>
+		<td>200</td>
+		<td>2</td>
+		<td>16</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_5">		<td>25フィート</td>
+		<td>250</td>
+		<td>2.5</td>
+		<td>20</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_6">		<td>30フィート</td>
+		<td>300</td>
+		<td>3</td>
+		<td>24</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_7">		<td>35フィート</td>
+		<td>350</td>
+		<td>3.5</td>
+		<td>28</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_8">		<td>40フィート</td>
+		<td>400</td>
+		<td>4</td>
+		<td>32</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_9">		<td>50フィート</td>
+		<td>500</td>
+		<td>5</td>
+		<td>40</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_10">		<td>60フィート</td>
+		<td>600</td>
+		<td>6</td>
+		<td>48</td></tr>
+</table>
+<br>
+<div>
+　表の旅程速度は、平坦で見通しの良い地形を一定の速度で、疲労しない程度に移動することを想定している。移動困難地形を移動する場合は、記載されている移動速度は半分になる。上級移動困難地形では、移動速度は表の1／3になる。山を登る際や泳ぐ際などで移動に技能判定が必要となる場合、GMが1時間毎に判定を求め、その結果と上の表を用いて進行状況を判断することもある。
+
+</div>
+<h3 id="id_6788edca" class="entry-h"><a id="exploration-activities" class="anchor-alias"></a>探索連続行動 <span class="en-name" lang="en">Exploration Activities</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2442" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 438ページ</i>
+<br>
+　旅や探索をしている間、君はGMに道中でどのようにしたいかを伝えること。目的に向かってひたすら進むだけであれば、表9-2の旅程速度通りに移動できる。
+
+</div>
+<br>
+<div>
+　単に旅をするだけでなく、何かをしたい時には何をしようとしているのかを説明する。「自分のダガーを使って扉を動かし、巧妙な罠がないか確認する」などのように過度に詳細な説明をする必要はない。代わりに、「この地域に危険がないか探す」で十分である。GMは君の説明に適合する最適な探索連続行動を見つけ、その効果を説明する。探索連続行動によっては移動速度や効果が制限されることもある。
+
+</div>
+<br>
+<div>
+　以下に最も一般的な探索連続行動を示す。
+
+</div>
+<h4 id="id_80fbb0de" class="entry-h"><a id="avoid-notice" class="anchor-alias"></a>“隠行” <span class="en-name" lang="en">Avoid Notice</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=511" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_5d3334e1" data-tip="1862#id_5d3334e1">探索</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 479ページ</i>
+</div></div>
+
+<div>
+　半分の移動速度で移動している間、気付かれないために<a href="1877.html#stealth" title="Re/PC/技能 (689d)">〈隠密〉</a>判定を試みる。<a href="1878.html#swift-sneak" title="Re/PC/特技 (955d)">《素早い忍び足》</a>特技を所持している場合、半分の移動速度ではなく通常の速度で移動できるが、その間に別の探索連続行動を行うことはできない。<a href="1878.html#legendary-sneak" title="Re/PC/特技 (955d)">《伝説の忍び歩き》</a>特技を所持している場合、通常の速度で移動しながら2つ目の探索連続行動を行える。戦闘開始時に“隠行”を行っている場合、通常は知覚判定の代わりに<a href="1877.html#stealth" title="Re/PC/技能 (689d)">〈隠密〉</a>判定により自分のイニシアチブを決定し、併せて敵が君に気付いているかどうかを確認する（イニシアチブ判定の結果に関わらず、“忍び歩き”の場合は通常通り知覚DCに基づいて決定する）。
+
+</div>
+<h4 id="id_2886f3c1" class="entry-h"><a id="hustle" class="anchor-alias"></a>“強行軍” <span class="en-name" lang="en">Hustle</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=515" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_5d3334e1" data-tip="1862#id_5d3334e1">探索</a><a class="tchip tchip-link" href="1862.html#id_898a31d6" data-tip="1862#id_898a31d6">移動</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 480ページ</i>
+</div></div>
+
+<div>
+　自分の体に負担をかけながら、旅程速度の2倍で移動する。“強行軍”を行えるのは、君の【耐久力】修正値×10分（最低10分）までに限られる。もし君が“強行軍”を行っている集団の中にいる場合、全員の中で最も低い【耐久力】修正値を用いて、その集団が一緒に“強行軍”できる速度を決定する。
+
+</div>
+<h4 id="id_8bee4da4" class="entry-h"><a id="scout" class="anchor-alias"></a>“索敵” <span class="en-name" lang="en">Scout</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=518" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a><a class="tchip tchip-link" href="1862.html#id_5d3334e1" data-tip="1862#id_5d3334e1">探索</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 480ページ</i>
+</div></div>
+
+<div>
+　君は半分の移動速度で移動しながら、集団の前方や後方を偵察して危険がないか監視する。次の遭遇の開始時に、君のパーティの全てのクリーチャーはそのイニシアチブ・ロールに＋1の状況ボーナスを得る。
+
+</div>
+<h4 id="id_0de22ce5" class="entry-h"><a id="repeat-a-spell" class="anchor-alias"></a>“呪文の継続” <span class="en-name" lang="en">Repeat a Spell</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=517" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a><a class="tchip tchip-link" href="1862.html#id_5d3334e1" data-tip="1862#id_5d3334e1">探索</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 480ページ</i>
+</div></div>
+
+<div>
+　君は半分の移動速度で移動しながら、同じ呪文を繰り返し発動する。通常、この呪文は戦闘が発生した際に効果を得ておきたいキャントリップで、2アクション以内で発動できるものでなければならない。何度も発動することによる疲労を防ぐため、通常とは異なる事態が発生した時にのみ、この連続行動を行うことになるだろう。
+
+</div>
+<br>
+<div>
+　この探索連続行動を使うことで、持続時間のある呪文やアイテムを“呪文の維持”ないし“起動の維持”をすることができる。ほとんどの呪文やアイテムの効果は10分間持続するが、中には異なる持続時間が指定されたものも存在する。
+
+</div>
+<h4 id="id_97bd3da9" class="entry-h"><a id="follow-the-expert" class="anchor-alias"></a>“専門家にならう” <span class="en-name" lang="en">Follow the Expert</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=514" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_0a1849a2" data-tip="1862#id_0a1849a2">聴覚</a><a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a><a class="tchip tchip-link" href="1862.html#id_5d3334e1" data-tip="1862#id_5d3334e1">探索</a><a class="tchip tchip-link" href="1862.html#id_99e73241" data-tip="1862#id_99e73241">視覚</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 479ページ</i>
+</div></div>
+
+<div>
+　“登攀”など探索中に繰り返し技能判定を試みたり、“隠行”など別の探索戦術を行う味方を1人選ぶ。その味方は、その技能の習熟ランクが熟練以上でなければならず、また援助を提供する意志がなければならない。“専門家にならう”の間中、君は味方の行動に合わせ、同様の技能判定を試みる。味方の協力により、君はその技能に未修得であっても、関連する技能判定に君のレベルに等しい習熟ボーナスを加えることができる。さらに、味方の習熟ランクに応じた状況ボーナス（熟練なら＋2、達人なら＋3、伝説なら＋4）をその技能判定に得る。
+
+</div>
+<h4 id="id_35b3ea90" class="entry-h"><a id="search" class="anchor-alias"></a>“捜索” <span class="en-name" lang="en">Search</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=519" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a><a class="tchip tchip-link" href="1862.html#id_5d3334e1" data-tip="1862#id_5d3334e1">探索</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 480ページ</i>
+</div></div>
+
+<div>
+　君は隠し扉がないか、隠れた障害がないかなどを細心の注意を払って“捜す”。通常、半分の移動速度で移動することで、経験を活かしてどの場所を確認するのが最適かを推測することができる。しかし、徹底的に全てを確認したい場合は、毎分300フィート以下の速度で移動する必要がある。全てを確認してから先へ進むには毎分150フィート以下の移動速度となる。“捜索”中はより遅い速度で移動することで、より詳細な情報を得られる。<a href="1878.html#expeditious-search" title="Re/PC/特技 (955d)">《手早い捜索》</a>特技を使用すれば、“捜索”の最大速度を上げられる。“捜索”中に隠し扉やアイテムや障害に遭遇した場合、GMは君が隠された物体や危険に気付くかどうかを確認するために、“捜す”アクションの非公開判定を試みる。捜索対象が多い場所では、徹底的に確認するために立ち止まって長い時間を掛ける必要がある。
+
+</div>
+<h4 id="id_1a677ccc" class="entry-h"><a id="investigate" class="anchor-alias"></a>“調査” <span class="en-name" lang="en">Investigate</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=516" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a><a class="tchip tchip-link" href="1862.html#id_5d3334e1" data-tip="1862#id_5d3334e1">探索</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"></div>
+
+<div>
+{
+<br>
+<b>出典</b> <i></i>{Player Core 480ページ
+<br>
+}
+<br>
+　君は半分の移動速度で移動しながら、周囲の状況を調査する。旅の途中で目にしたり関わったりする様々なものの中から手掛かりを見つけるため、非公開判定で“知識の想起”を使用する。“調査”中は、“知識の想起”アクションを持つ任意の技能を使用できるが、その技能が発見可能な手掛かりに関連しているかどうかはGMが判断する。
+
+</div>
+<h4 id="id_a6b93f0f" class="entry-h"><a id="defend" class="anchor-alias"></a>“防護” <span class="en-name" lang="en">Defend</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=512" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_5d3334e1" data-tip="1862#id_5d3334e1">探索</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 479ページ</i>
+</div></div>
+
+<div>
+　盾を掲げたまま旅程速度の半分で移動する。戦闘が始まった場合、最初のターンが始まる前に“盾を掲げる”の利益を得る。
+
+</div>
+
+
+
+<h4 id="id_ce6c44f8" class="entry-h"><a id="detect-magic" class="anchor-alias"></a>“魔法探知” <span class="en-name" lang="en">Detect Magic</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=513" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a><a class="tchip tchip-link" href="1862.html#id_5d3334e1" data-tip="1862#id_5d3334e1">探索</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 479ページ</i>
+</div></div>
+
+<div>
+　一定時間毎に<i><a href="1999.html#detect-magic" title="Re/PC/呪文/呪文 (793d)">ディテクト・マジック</a></i>を使用する。旅程速度の半分以下で移動する。毎分300フィート以下の移動速度であれば、誤って魔法のオーラを見落とすことはない。しかし、パーティが魔法のオーラの中に入る前に識別するには、毎分150フィート以下の移動速度でなければならない。
+
+</div>
+<h4 id="id_88c0b490" class="entry-h"><a id="sustain-an-effect" class="anchor-alias"></a>効果の“維持” <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Sustain an Effect</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2631" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a><a class="tchip tchip-link" href="1862.html#id_5d3334e1" data-tip="1862#id_5d3334e1">探索</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 439ページ</i>
+<br>
+<b>必要条件</b> 君が維持できる魔法のアイテムの起動を1つ以上持ち、君が<a href="1922.html#fatigued" title="Re/PC/状態 (236d)">疲労状態</a>でないこと。
+</div></div>
+
+<div>
+　君は半分の移動速度で移動しながら、持続時間が維持の効果1つを維持する。このような効果のほとんどは10分間持続するが、中には異なる持続時間が示されているものもある。<i><a href="1999.html#spiritual-armament" title="Re/PC/呪文/呪文 (793d)">スピリチュアル・アーマメント</a></i>など、複雑な判断を必要とする効果を“維持”する場合、GMの判断によっては<a href="1922.html#fatigued" title="Re/PC/状態 (233d)">疲労状態</a>になることもある。
+
+</div>
+<h3 id="id_d78f7157" class="entry-h"><a id="rest-and-daily-preparation" class="anchor-alias"></a>休息と日毎の準備 <span class="en-name" lang="en">Rest and Daily Preparation</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2443" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 439ページ</i>
+<br>
+　十分な休息と準備の時間を取ることで、能力を最大限に発揮することができる。24時間に一度、君は休息時間（通常は8時間）を取ることができる。休息を取った後、君は自分の【耐久力】修正値（最低1）×自分のレベルに等しいヒット・ポイントを回復し、特定の状態を回復したり改善したりすることができる。鎧を着たまま寝ると、十分に休めず<a href="1922.html#fatigued" title="Re/PC/状態 (233d)">疲労状態</a>となる。16時間以上休息期間を取らなかった場合、君は<a href="1922.html#fatigued" title="Re/PC/状態 (233d)">疲労状態</a>となる（最低でも連続6時間休息しなければ回復しない）。
+
+</div>
+<br>
+<div>
+　休息後、概ね1時間程度をかけて日毎の準備を行う。日毎の準備は休息の後、1日1回だけ行える。日毎の準備では以下のことを行う。
+
+</div>
+<br>
+<ul><li> 術者は呪文スロットを回復し、準備型の術者はその日に使用できる呪文を選択する。</li>
+<li> 焦点化ポイント、準備中に更新される能力、魔法のアイテムの使用といった、1日に一定回数しか使用できない能力を回復させる。</li>
+<li> 鎧を身につけ、武器やその他の道具を使える状態にする。</li>
+<li> 着用する魔法のアイテムを最大10個まで充填し、その日の間それらから利益を得られる（<i>GM Core</i>にて説明される通り）。</li></ul>
+                                
+                            </div></main>
+<footer class="site-footer">p2rdj オフライン版／<a href="../license.html">出典・ライセンス</a>／データ取得日: 2026-12-18／版: p2rdj-offline-2026-12-18</footer>
+</div></div><button id="toc-tab" type="button" aria-expanded="false" aria-controls="outline-panel">TOC</button><nav class="outline-panel" id="outline-panel" aria-label="ページ内見出し"><div class="outline-head"><span class="outline-title">Re/PC/ゲームの進行/探索モード</span><button id="outline-close" type="button" aria-label="ページ内見出しを閉じる">×</button></div><ul><li class="lvl2"><a href="#id_2df9ac6a">探索モード（Exploration Mode）</a></li><li class="lvl3"><a href="#id_56529012">旅程速度（Travel Speed）</a></li><li class="lvl3"><a href="#id_6788edca">探索連続行動（Exploration Activities）</a></li><li class="lvl4"><a href="#id_80fbb0de">“隠行”（Avoid Notice）</a></li><li class="lvl4"><a href="#id_2886f3c1">“強行軍”（Hustle）</a></li><li class="lvl4"><a href="#id_8bee4da4">“索敵”（Scout）</a></li><li class="lvl4"><a href="#id_0de22ce5">“呪文の継続”（Repeat a Spell）</a></li><li class="lvl4"><a href="#id_97bd3da9">“専門家にならう”（Follow the Expert）</a></li><li class="lvl4"><a href="#id_35b3ea90">“捜索”（Search）</a></li><li class="lvl4"><a href="#id_1a677ccc">“調査”（Investigate）</a></li><li class="lvl4"><a href="#id_a6b93f0f">“防護”（Defend）</a></li><li class="lvl4"><a href="#id_ce6c44f8">“魔法探知”（Detect Magic）</a></li><li class="lvl4"><a href="#id_88c0b490">効果の“維持”（Sustain an Effect）</a></li><li class="lvl3"><a href="#id_d78f7157">休息と日毎の準備（Rest and Daily Preparation）</a></li></ul></nav></body></html>

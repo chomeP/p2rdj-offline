@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re/GMC/ゲームの構築/障害</title><link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/custom.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate icon" type="image/png" href="../assets/favicon.png">
+<script>window.P2RDJ_BASE="../";</script>
+<script src="../assets/common.js"></script>
+<script src="../assets/toc.js"></script></head><body>
+<header class="utility-bar"><a class="util-home" href="../index.html">p2rdj オフライン版</a>
+<nav><a href="../splash-index.html">見出し検索</a><a href="../search.html">全文検索</a>
+<a href="../subject-index.html">目的別索引</a><a href="../glossary.html">対訳表</a><a href="../index.html">総目次</a>
+<a href="../license.html">出典・ライセンス</a></nav>
+<span class="util-actions"><button id="toc-toggle" type="button">目次を開く</button>
+<button id="theme" type="button">明暗</button></span></header>
+<div class="layout">
+<aside class="sidebar"><form class="side-search" id="side-search-form" role="search"><input id="side-q" type="search" placeholder="見出し検索" autocomplete="off" aria-label="見出し検索"><div class="side-q-list" id="side-q-list"></div></form><div class="side-tabs"><a href="../search.html">全文検索</a><a href="../subject-index.html">目的別索引</a></div><p class="sidebar-title">目次</p><div id="toc-tree"><noscript><p class="muted">目次ツリーの表示にはJavaScriptが必要です。<a href="../index.html">総目次</a>をご覧ください。</p></noscript></div></aside>
+<div class="content"><nav class="breadcrumbs" aria-label="パンくず"><a href="../index.html">p2rdj オフライン版</a> — <a href="../index.html#toc-Re-GMC">GM Core</a> › <a href="../pages/2058.html">ゲームの構築</a> § <span aria-current="page">障害</span></nav><main><h1>Re/GMC/ゲームの構築/障害</h1><p class="meta">出典: <a class="external" href="https://w.atwiki.jp/p2rdj/pages/2059.html">https://w.atwiki.jp/p2rdj/pages/2059.html</a> ／ 更新: 2026年10月15日 22:10</p><div class="atwiki-contents" id="wikibody">
+                                <h2 id="id_a2fd4bcd" class="entry-h"><a id="hazards" class="anchor-alias"></a>障害 <span class="en-name" lang="en">Hazards</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2846" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>GM Core 98ページ</i>
+<br>
+　ダンジョンには、財宝を守るための巧妙な罠が数多く存在する。ダーツを発射したり重い瓦礫を落としたりする機械仕掛けのものから、爆発して炎を出す魔法のルーンまで、さまざまな罠が存在する。また、罠以外にも、自然災害や奇妙な霊障など、さまざまな危険に遭遇する可能性がある。
+
+</div>
+<h3 id="id_39315b45" class="entry-h"><a id="detecting-a-hazard" class="anchor-alias"></a>障害の探知 <span class="en-name" lang="en">Detecting a Hazard</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2847" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 98ページ</i>
+<br>
+　あらゆる障害には、その危険を引き起こす何らかのトリガーがある。罠であれば足かけ紐や感圧板などの機構が、環境障害や霊障であれば単純に近づくことがトリガーとなる。キャラクターが障害に近づいたとき、障害が発動する前に、発動する場所や仕掛けを見つけられる可能性がある。障害が最低習熟度を必要とするものでない限り、キャラクターは自動的に障害を探知する判定を行える。
+
+</div>
+<br>
+<div>
+　探索モードでは、PCが最初に障害の出現する一般区域に入ったときに、パーティが障害を検出するかどうかを判断する。障害に最低習熟度の記載がない場合、各PCについて、障害の<a href="1877.html#stealth" title="Re/PC/技能 (690d)">〈隠密〉</a>DCに対する非公開の知覚判定を行なう。最低習熟度ランクが設定されている障害については、誰かが自発的に捜索している（探索モードで“捜索”連続行動を使用するか、遭遇時に“捜す”アクションを使用するか）場合、かつ習熟度がそのランク以上である場合にのみロールする。成功した者はその危険を認識し、その者が気づいたことが説明される。
+
+</div>
+<br>
+<div>
+　最低習熟度ランクを持たない<a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a>の障害は<i><a href="1999.html#detect-magic" title="Re/PC/呪文/呪文 (794d)">ディテクト・マジック</a></i>を使用することで発見できる。ただし、この呪文は障害を理解したり無効化したりするのに十分な情報を提供するものではなく、障害の存在を明らかにするだけだ。
+
+</div>
+<br>
+<div>
+　<a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a>の障害の性質を完全に把握して無効にするには、より強力な魔法を使うか、“魔法の識別”あるいは“知識の想起”による技能判定に成功する必要がある。最低習熟度ランクを持つ<a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a>の障害は<i><a href="1999.html#detect-magic" title="Re/PC/呪文/呪文 (794d)">ディテクト・マジック</a></i>では発見できない。
+
+</div>
+<h3 id="id_26339454" class="entry-h"><a id="triggering-a-hazard" class="anchor-alias"></a>障害のトリガー <span class="en-name" lang="en">Triggering a Hazard</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2848" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 98ページ</i>
+<br>
+　一行が障害を検出できず、障害のトリガーが通常の移動（床板を踏む、歩きながら魔法センサーを通過するなど）であった場合、障害のリアクションが発生する。誰かが直接環境を操作したときにのみ発生する障害（例えば扉を開けるなど）は、PCが明示的にその行動を取った場合にのみリアクションが発生する。
+
+</div>
+<h4 id="id_da098188" class="entry-h"><a id="reaction-or-free-action" class="anchor-alias"></a>リアクションあるいはフリー・アクション <span class="en-name" lang="en">Reaction or Free Action</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2849" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 98ページ</i>
+<br>
+　ほとんどの障害には、トリガーされたときに起こるリアクションがある。単純な障害の場合、このリアクションがその障害の効果の全てとなる。<span class="tchip">複合</span>障害の場合、そのリアクションで障害がイニシアチブをロールし、戦闘を開始するか、既に進行中の戦闘に参加して、障害は複数ラウンドに渡って脅威を与え続ける。障害の中にはリアクションの代わりにフリー・アクションを誘発させるものもある。例えば、流砂は1ラウンドに複数のクリーチャーを吸い込むことができる。
+
+</div>
+<h4 id="id_d9acdf46" class="entry-h"><a id="routine" class="anchor-alias"></a>定期処理 <span class="en-name" lang="en">Routine</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2850" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 98ページ</i>
+<br>
+　<span class="tchip">複合</span>障害は通常、定期処理と呼ばれる、あらかじめプログラムされた一連のアクションに従う。誘発されると、障害はまず最初のリアクションを行う。次に、PCがまだ遭遇モードになっていなければ、イニシアチブをロールする。この場合、障害はその<a href="1877.html#stealth" title="Re/PC/技能 (690d)">〈隠密〉</a>修正値を用いてイニシアチブをロールする。
+
+</div>
+<br>
+<div>
+　この後、その障害は毎ラウンド、そのイニシアチブで定期処理を行う。障害が毎ラウンド行なえる行動の回数やその用途は、障害によって異なる。
+
+</div>
+<h4 id="id_b317c369" class="entry-h"><a id="resetting-a-hazard" class="anchor-alias"></a>障害の再設置 <span class="en-name" lang="en">Resetting a Hazard</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2851" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 98ページ</i>
+<br>
+　障害の中には、再設置することで再びトリガーを満たせるようになるものもある。これは、流砂のように24時間後に自動的に再設置されるものと、罠の扉を閉めなければ再び隠れることができない隠し穴のように、手動で行われるものがある。
+
+</div>
+<h3 id="id_84e33251" class="entry-h"><a id="disabling-a-hazard" class="anchor-alias"></a>障害の解除 <span class="en-name" lang="en">Disabling a Hazard</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2852" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 98ページ</i>
+<br>
+　罠を解除する最も汎用性の高い方法は、<a href="1877.html#thievery" title="Re/PC/技能 (690d)">〈盗賊〉</a>技能の“装置無力化”アクションだが、ほとんどの<a class="tchip tchip-link" href="1862.html#id_8d18928e" data-tip="1862#id_8d18928e">機械式</a>の罠は単に壊すこともできるし、<a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a>の罠も大抵は打ち消すことができる。環境障害は<a href="1877.html#nature" title="Re/PC/技能 (690d)">〈自然〉</a>や<a href="1877.html#survival" title="Re/PC/技能 (690d)">〈生存〉</a>で、霊障は<a href="1877.html#occultism" title="Re/PC/技能 (690d)">〈伝承学〉</a>や<a href="1877.html#religion" title="Re/PC/技能 (690d)">〈宗教〉</a>で克服できることが多い。障害を無効にするために必要な技能とDCは、障害のデータに記載されている。“装置無力化”を使用するのと同様、これらの技能を用いた罠の解除は2アクションの連続行動で同じ成功段階を用いるが、その連続行動はGMが決めた異なる特性を持つかもしれない。障害の探知と同様、障害の解除にはその技能の習熟ランクが必要となる場合がある。
+
+</div>
+<br>
+<div>
+　障害の解除には、まず障害を検知する（あるいは指摘される）必要がある。障害の解除は、それがすでに作動しているかどうかにかかわらず試みることができる。しかし障害によっては、一旦リアクションが起きると（特にそれを再設置する方法がない場合は）もはや危険をもたらさないものもある。
+
+</div>
+<br>
+<div>
+　ほとんどの障害では、データに記載されたDCに対する技能判定に成功すると、障害をトリガーすることなく無効化することができる。障害を解除する他の手段は障害のデータに記載されており、適切に無効化するために必要な追加の手順も併記されている。障害を解除するためのロールに大失敗すると（<a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a>の障害を無力化するためのロールに大失敗した場合も含む）、その障害が発動する。
+
+</div>
+<br>
+<div>
+　障害の中には解除するために複数回の判定を必要とするものがあるが、これは特に複雑な構成要素を持っていたり、いくつかの独立した部分を持っていたりするためである。複雑な構成要素を持つ障害では、障害を無効にするための判定で大成功すると、1つの構成要素に対して成功2回と扱われる。
+
+</div>
+<h4 id="id_3a87e196" class="entry-h"><a id="damaging-a-hazard" class="anchor-alias"></a>障害へのダメージ <span class="en-name" lang="en">Damaging a Hazard</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2853" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 99ページ</i>
+<br>
+　キャラクターは障害を慎重に無効化しようとするのではなく、ただ叩き割るかもしれない。<a class="tchip tchip-link" href="1862.html#id_8d18928e" data-tip="1862#id_8d18928e">機械式</a>の<a class="tchip tchip-link" href="1862.html#id_06285757" data-tip="1862#id_06285757">罠</a>やその他の物理的な障害にダメージを与えることは、物体にダメージを与えるのと同じように機能する。ほとんどの場合、後述する「障害への攻撃」で説明するように、障害を攻撃すると障害はトリガーされる。障害のHPがBT以下になると、その障害は<a href="1922.html#broken" title="Re/PC/状態 (234d)">破損状態</a>となってトリガーされなくなるが、修理できる。HPが0になると破壊され、修理できなくなる（物体へのダメージについては<i>Player Core</i> 269ページを参照）。
+
+</div>
+<br>
+<div>
+　障害のAC、適用可能なセーヴィング・スロー修正値、硬度、HP、BTはそのデータに記載されている。これらのデータが記載されていない障害は、そのデータを対象とした何かの影響を受けることはできない。例えば、HPはあるがBTはない障害は<a href="1922.html#broken" title="Re/PC/状態 (234d)">破損状態</a>にすることはできないが、破壊はできる。特に断りのない限り、障害は物体が完全耐性を持つものに対して完全耐性を持ち、物体を対象としないもので障害を対象とすることはできない。障害の中には、抵抗や弱点だけでなく、追加の完全耐性を持っているものもある。
+
+</div>
+<h5 id="id_b6b39b6a" class="entry-h"><a id="attacking-a-hazard" class="anchor-alias"></a>障害への攻撃 <span class="en-name" lang="en">Attacking a Hazard</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2854" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h5>
+<div>
+<b>出典</b> <i>GM Core 99ページ</i>
+<br>
+　障害に攻撃を命中させると――特にそれが<a class="tchip tchip-link" href="1862.html#id_8d18928e" data-tip="1862#id_8d18928e">機械式</a>の<a class="tchip tchip-link" href="1862.html#id_06285757" data-tip="1862#id_06285757">罠</a>であれば――通常はトリガーを満たすが、そうでないと判断される場合もある。障害を破壊する攻撃は、状況によっては障害の発生を阻止することができる。障害が複数のパーツで構成されている場合、1つのパーツを破壊しただけで罠がトリガーされることもある。例えば、ある場所に仕掛け線があり、別の場所から攻撃を仕掛ける罠の場合、仕掛け線を切断すると攻撃がトリガーされる可能性がある。一回の攻撃で罠を破壊することはほとんどない。また、これらのルールは攻撃だけでなく、ダメージを与える呪文やその他の効果にも適用される。
+
+</div>
+
+
+
+<h5 id="id_9653ad92" class="entry-h"><a id="repairing-a-hazard" class="anchor-alias"></a>障害の修理 <span class="en-name" lang="en">Repairing a Hazard</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2855" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h5>
+<div>
+<b>出典</b> <i>GM Core 99ページ</i>
+<br>
+　キャラクターが破損した障害を修理して機能を回復させることができることもある。これは罠によって異なるので、GMが詳細を決定すること。罠の修理に散乱した部品を集める必要がある場合など、“修理”アクションだけでは不十分な場合がある。「再設置」の項目がある場合は、ダメージの修理に加えて、そこに記載されていることを行う必要がある。
+
+</div>
+<h4 id="id_97af1b73" class="entry-h"><a id="counteracting-a-magical-hazard" class="anchor-alias"></a>魔法の障害の無効化 <span class="en-name" lang="en">Counteracting a Magical Hazard</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2856" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 99ページ</i>
+<br>
+　<a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a>の障害の中には、<i><a href="1999.html#dispel-magic" title="Re/PC/呪文/呪文 (794d)">ディスペル・マジック</a></i>と無効化のルールを使って無効化できるものがある（<i>Player Core</i>330ページ）。これらの障害の呪文ランクと無効化DCは、そのデータに記載されている。障害の無効化は、技能判定で障害を解除する場合と同様に処理する。
+
+</div>
+<h3 id="id_be95b6f5" class="entry-h"><a id="hazard-experience" class="anchor-alias"></a>障害の経験点 <span class="en-name" lang="en">Hazard Experience</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2857" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 99ページ</i>
+<br>
+　キャラクターは、障害を解除したり、回避したり、単にその攻撃に耐えるなど、障害を克服することで経験点を得る。後で同じ障害が発生した場合、その障害に対するXPは再び得られない。<span class="tchip">複合</span>障害のXPは同レベルのモンスターのXPと等しく、単純な障害のXPはその1／5である。パーティ・レベル－4より低いレベルの障害は些細なものであり、XPは与えられない。
+
+</div>
+<br>
+<div>
+<b>表10-14：障害のXP</b> <small>Hazard XP</small>
+
+</div>
+<table>
+<thead><tr class="atwiki_tr_odd atwiki_tr_1">		<th rowspan="2">レベル</th>
+
+		<th colspan="2">XP報酬</th></tr><tr class="atwiki_tr_even atwiki_tr_2">
+		<th>単純な障害</th>
+		<th><span class="tchip">複合</span>障害</th></tr></thead>
+<tr class="atwiki_tr_odd atwiki_tr_3">		<td>パーティ・レベル－4</td>
+		<td>2 XP</td>
+		<td>10 XP</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_4">		<td>パーティ・レベル－3</td>
+		<td>3 XP</td>
+		<td>15 XP</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_5">		<td>パーティ・レベル－2</td>
+		<td>4 XP</td>
+		<td>20 XP</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_6">		<td>パーティ・レベル－1</td>
+		<td>6 XP</td>
+		<td>30 XP</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_7">		<td>パーティ・レベル</td>
+		<td>8 XP</td>
+		<td>40 XP</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_8">		<td>パーティ・レベル＋1</td>
+		<td>12 XP</td>
+		<td>60 XP</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_9">		<td>パーティ・レベル＋2</td>
+		<td>16 XP</td>
+		<td>80 XP</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_10">		<td>パーティ・レベル＋3</td>
+		<td>24 XP</td>
+		<td>120 XP</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_11">		<td>パーティ・レベル＋4</td>
+		<td>30 XP</td>
+		<td>150 XP</td></tr>
+</table>
+<h3 id="id_b6abf6f5" class="entry-h"><a id="hazard-format" class="anchor-alias"></a>障害のデータ書式 <span class="en-name" lang="en">Hazard Format</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2858" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 99ページ</i>
+<br>
+　障害はモンスターと同じデータ書式で現される。データの例に続けて、書式に関するいくつかの補足が書かれている。
+
+</div>
+<h4 id="id_199c84a9" class="entry-h">障害名 障害［レベル］ <span class="en-name" lang="en">Hazard Name</span></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<span class="tchip">特性</span>
+</div></div>
+
+<div>
+<b><a href="1877.html#stealth" title="Re/PC/技能 (690d)">〈隠密〉</a></b> この項目には、<span class="tchip">複合</span>障害のイニシアチブに用いる<a href="1877.html#stealth" title="Re/PC/技能 (690d)">〈隠密〉</a>修正値、または単純な危険を検知するための<a href="1877.html#stealth" title="Re/PC/技能 (690d)">〈隠密〉</a>DCが記載されている。危険を検知するための最低習熟度があれば、括弧内に記載している。<i><a href="1999.html#detect-magic" title="Re/PC/呪文/呪文 (794d)">ディテクト・マジック</a></i>で障害を探知できる場合は、その情報もここに記載する。
+<br>
+<b>説明</b> ここは障害がどのようなものかを説明するもので、特別なルールが含まれている場合もある。
+<br>
+<b>解除</b> 障害を解除するのに必要な技能判定のDCがここに記載されている。障害が無効化できるなら、呪文レベルと無効化DCが括弧内に記載される。
+<br>
+<b>AC</b> 障害のAC。；<b>セーヴィング・スロー</b> 障害のセーヴ。通常、<a class="tchip tchip-link" href="1865.html#id_c9515a4a" data-tip="1865#id_c9515a4a">霊障</a>のみが意志セーヴの対象になる。
+<br>
+<b>硬度</b> 障害の硬度；<b>HP</b> 障害のHP、括弧内にBT；<b>完全耐性</b> 障害の完全耐性；<b>弱点</b> あれば障害の弱点；<b>抵抗</b> あれば障害の抵抗
+<br>
+<b>アクション種別</b> <span class="pf-act" role="img" title="リアクション" aria-label="リアクション"><svg viewBox="0 0 1035 1024" aria-hidden="true" focusable="false"><path d="M1013 377Q990 306 931 249Q871 192 788 155Q704 118 603 105Q502 91 396 106Q321 117 256 141Q191 165 140 199Q89 233 53 276Q17 318 0 365Q21 339 50 317Q79 294 115 276Q150 258 191 245Q233 232 279 225Q364 213 445 224Q526 235 594 264Q661 294 709 340Q757 386 775 443Q793 501 777 556Q760 611 717 657Q673 702 605 735Q538 767 453 779Q425 783 398 784Q370 786 343 785Q406 799 475 802Q543 805 612 795Q718 780 802 739Q886 699 940 642Q994 586 1015 517Q1035 449 1013 377Z"/><path d="M152 823L641 926L532 777L588 562Z"/></svg><span class="pf-act-txt">↻</span></span> あるいは <span class="pf-act" role="img" title="フリーアクション" aria-label="フリーアクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M516 0L1024 509L509 1024L0 518Z M297 387L406 496L297 605L188 496Z M875 501L516 142L392 266L637 512L386 763L499 876Z"/></svg><span class="pf-act-txt">◇</span></span> 障害が使用するリアクションもしくはフリー・アクション；<b>トリガー</b> 障害を発生させるトリガーがここに示される；<b>効果</b> 単純な障害の場合、ここに記載された効果だけで終わることが多い。<span class="tchip">複合</span>障害の場合、これによって障害がイニシアチブをロールすることもあるだろう。
+<br>
+<b>定期処理</b> この項目では、<span class="tchip">複合</span>障害が遭遇時の各ターンで何を行うかを説明している。「定期処理」の後の括弧内の数字は、その障害がターン毎に使用できるアクション数を示している。単純な障害にはこの項目はない。
+<br>
+<b>アクション</b> 障害が使用できるアクションが全てここに示される。通常、近接攻撃もしくは遠隔攻撃がこれに当たる。
+<br>
+<b>再設置</b> 障害が再設置可能な場合、その情報が個々に示される。
+
+</div>
+<h4 id="id_8c8bcda2" class="entry-h"><a id="level" class="anchor-alias"></a>レベル <span class="en-name" lang="en">Level</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2859" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 100ページ</i>
+<br>
+　障害のレベルは、それがどのレベルのパーティに適しているかを示している。毒や呪いなど、呪文以外のものが含まれている場合、そのレベルが障害のレベルとなる。
+
+</div>
+<h4 id="id_c0205c5d" class="entry-h"><a id="traits" class="anchor-alias"></a>特性 <span class="en-name" lang="en">Traits</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2860" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 100ページ</i>
+<br>
+　代表的な障害の特性には、<a class="tchip tchip-link" href="1862.html#id_06285757" data-tip="1862#id_06285757">罠</a>（侵入者に危害を加える構造）、<a class="tchip tchip-link" href="1865.html#id_40ecaf63" data-tip="1865#id_40ecaf63">環境</a>（自然の障害）、<a class="tchip tchip-link" href="1865.html#id_c9515a4a" data-tip="1865#id_c9515a4a">霊障</a>（霊による現象）が挙げられる。<a class="tchip tchip-link" href="1862.html#id_06285757" data-tip="1862#id_06285757">罠</a>には、<a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a>によるものか<a class="tchip tchip-link" href="1862.html#id_8d18928e" data-tip="1862#id_8d18928e">機械式</a>かを示す特性がある。イニシアチブと定期処理を持つ障害には、<span class="tchip">複合</span>の特性がある。
+
+</div>
+<h4 id="id_b03ec3fd" class="entry-h"><a id="stealth-or-stealth-dc" class="anchor-alias"></a>〈隠密〉もしくは〈隠密〉DC <span class="en-name" lang="en">Stealth or Stealth DC</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2861" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>GM Core 100ページ</i>
+<br>
+　<span class="tchip">複合</span>障害には<a href="1877.html#stealth" title="Re/PC/技能 (690d)">〈隠密〉</a>DCではなく、イニシアチブに使用する<a href="1877.html#stealth" title="Re/PC/技能 (690d)">〈隠密〉</a>修正値が書かれている。DCが必要な場合、DCはこの修正値＋10に等しい。
+
+</div>
+<h3 id="id_36611df9" class="entry-h"><a id="Hazards By Name" class="anchor-alias"></a>名前順に並べた障害 <span class="en-name" lang="en">Hazards By Name</span></h3>
+<div>
+　障害は、レベルと複雑さによって並べられる。名前から障害を調べる必要がある場合は、次の表を使用すること。
+
+</div>
+<table>
+<thead><tr class="atwiki_tr_odd atwiki_tr_1">		<th>障害名</th>
+		<th>レベル</th>
+		<th>複雑度</th></tr></thead>
+<tr class="atwiki_tr_even atwiki_tr_2">		<td><a href="#darkside-mirror">闇面鏡</a></td>
+		<td>14</td>
+		<td>複合</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_3">		<td><a href="#yellow-mold">イエロー・モールド</a></td>
+		<td>8</td>
+		<td>単純</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_4">		<td><a href="#drowning-pit">溺れ穴</a></td>
+		<td>3</td>
+		<td>複合</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_5">		<td><a href="#spinning-blade-pillar">回転刃の柱</a></td>
+		<td>4</td>
+		<td>複合</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_6">		<td><a href="#fireball-rune">火球のルーン</a></td>
+		<td>5</td>
+		<td>単純</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_7">		<td><a href="#hidden-pit">隠した穴</a></td>
+		<td>0</td>
+		<td>単純</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_8">		<td><a href="#scythe-blades">鎌の刃</a></td>
+		<td>4</td>
+		<td>単純</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_9">		<td><a href="#hammer-of-forbiddance">禁忌の槌</a></td>
+		<td>11</td>
+		<td>単純</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_10">		<td><a href="#hallucination-powder-trap">幻覚粉の罠</a></td>
+		<td>6</td>
+		<td>単純</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_11">		<td><a href="#vorpal-executioner">斬首執行機</a></td>
+		<td>19</td>
+		<td>単純</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_12">		<td><a href="#planar-rift">次元界の裂け目</a></td>
+		<td>13</td>
+		<td>単純</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_13">		<td><a href="#armageddon-orb">終末戦争のオーブ</a></td>
+		<td>23</td>
+		<td>単純</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_14">		<td><a href="#summoning-rune">招来ルーン</a></td>
+		<td>1</td>
+		<td>複合</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_15">		<td><a href="#bottomless-pit">底なしの落とし穴</a></td>
+		<td>9</td>
+		<td>単純</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_16">		<td><a href="#electric-latch-rune">帯電掛け金のルーン</a></td>
+		<td>3</td>
+		<td>単純</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_17">		<td><a href="#slamming-door">叩きつける扉</a></td>
+		<td>1</td>
+		<td>単純</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_18">		<td><a href="#bloodthirsty-urge">血に飢えた衝動</a></td>
+		<td>10</td>
+		<td>単純</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_19">		<td><a href="#frozen-moment">凍結の刹那</a></td>
+		<td>17</td>
+		<td>単純</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_20">		<td><a href="#poisoned-dart-gallery">毒ダーツの廊下</a></td>
+		<td>8</td>
+		<td>複合</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_21">		<td><a href="#poisoned-lock">毒の鍵</a></td>
+		<td>1</td>
+		<td>単純</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_22">		<td><a href="#telekinetic-swarm-trap">念動力による群衆の罠</a></td>
+		<td>12</td>
+		<td>複合</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_23">		<td><a href="#banshees-symphony">バンシーの交響曲</a></td>
+		<td>18</td>
+		<td>複合</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_24">		<td><a href="#wheel-of-misery">悲嘆の車輪</a></td>
+		<td>6</td>
+		<td>複合</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_25">		<td><a href="#pharaohs-ward">ファラオの防護</a></td>
+		<td>7</td>
+		<td>単純</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_26">		<td><a href="#polymorph-trap">変身の罠</a></td>
+		<td>12</td>
+		<td>単純</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_27">		<td><a href="#second-chance">やり直し</a></td>
+		<td>21</td>
+		<td>単純</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_28">		<td><a href="#spear-launcher">槍の射出装置</a></td>
+		<td>2</td>
+		<td>単純</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_29">		<td><a href="#lava-flume-tube">溶岩路</a></td>
+		<td>10</td>
+		<td>複合</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_30">		<td><a href="#quicksand">流砂</a></td>
+		<td>3</td>
+		<td>複合</td></tr>
+</table>
+<h3 id="id_6d0eecf9" class="entry-h"><a id="simple-hazards" class="anchor-alias"></a>単純な障害 <span class="en-name" lang="en">Simple Hazards</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2862" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 100ページ</i>
+<br>
+　単純な障害は一度だけリアクションし、その後再設置されない限り脅威はなくなる。
+
+</div>
+<h2 id="id_86795c32" class="entry-h"><a id="complex-hazards" class="anchor-alias"></a>複合障害 <span class="en-name" lang="en">Complex Hazards</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2863" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>GM Core 105ページ</i>
+<br>
+　<span class="tchip">複合</span>障害は遭遇モードでモンスターと同様に振る舞い、イニシアチブをロールしアクションを行う。しかし通常、定期処理として自動化された振る舞いをする。<span class="tchip">複合</span>障害は同じレベルのクリーチャーの代わりに遭遇として用いることができ、その場合は同様のXPに値する（57ページを参照）。
+
+</div>
+<br>
+
+
+
+
+
+                                
+                            </div></main>
+<footer class="site-footer">p2rdj オフライン版／<a href="../license.html">出典・ライセンス</a>／データ取得日: 2026-12-18／版: p2rdj-offline-2026-12-18</footer>
+</div></div><button id="toc-tab" type="button" aria-expanded="false" aria-controls="outline-panel">TOC</button><nav class="outline-panel" id="outline-panel" aria-label="ページ内見出し"><div class="outline-head"><span class="outline-title">Re/GMC/ゲームの構築/障害</span><button id="outline-close" type="button" aria-label="ページ内見出しを閉じる">×</button></div><ul><li class="lvl2"><a href="#id_a2fd4bcd">障害（Hazards）</a></li><li class="lvl3"><a href="#id_39315b45">障害の探知（Detecting a Hazard）</a></li><li class="lvl3"><a href="#id_26339454">障害のトリガー（Triggering a Hazard）</a></li><li class="lvl4"><a href="#id_da098188">リアクションあるいはフリー・アクション（Reaction or Free Action）</a></li><li class="lvl4"><a href="#id_d9acdf46">定期処理（Routine）</a></li><li class="lvl4"><a href="#id_b317c369">障害の再設置（Resetting a Hazard）</a></li><li class="lvl3"><a href="#id_84e33251">障害の解除（Disabling a Hazard）</a></li><li class="lvl4"><a href="#id_3a87e196">障害へのダメージ（Damaging a Hazard）</a></li><li class="lvl5"><a href="#id_b6b39b6a">障害への攻撃（Attacking a Hazard）</a></li><li class="lvl5"><a href="#id_9653ad92">障害の修理（Repairing a Hazard）</a></li><li class="lvl4"><a href="#id_97af1b73">魔法の障害の無効化（Counteracting a Magical Hazard）</a></li><li class="lvl3"><a href="#id_be95b6f5">障害の経験点（Hazard Experience）</a></li><li class="lvl3"><a href="#id_b6abf6f5">障害のデータ書式（Hazard Format）</a></li><li class="lvl4"><a href="#id_199c84a9">障害名 障害［レベル］（Hazard Name）</a></li><li class="lvl4"><a href="#id_8c8bcda2">レベル（Level）</a></li><li class="lvl4"><a href="#id_c0205c5d">特性（Traits）</a></li><li class="lvl4"><a href="#id_b03ec3fd">〈隠密〉もしくは〈隠密〉DC（Stealth or Stealth DC）</a></li><li class="lvl3"><a href="#id_36611df9">名前順に並べた障害（Hazards By Name）</a></li><li class="lvl3"><a href="#id_6d0eecf9">単純な障害（Simple Hazards）</a></li><li class="lvl2"><a href="#id_86795c32">複合障害（Complex Hazards）</a></li></ul></nav></body></html>

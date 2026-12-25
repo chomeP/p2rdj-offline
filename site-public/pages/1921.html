@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re/PC/呪文/儀式</title><link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/custom.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate icon" type="image/png" href="../assets/favicon.png">
+<script>window.P2RDJ_BASE="../";</script>
+<script src="../assets/common.js"></script>
+<script src="../assets/toc.js"></script></head><body>
+<header class="utility-bar"><a class="util-home" href="../index.html">p2rdj オフライン版</a>
+<nav><a href="../splash-index.html">見出し検索</a><a href="../search.html">全文検索</a>
+<a href="../subject-index.html">目的別索引</a><a href="../glossary.html">対訳表</a><a href="../index.html">総目次</a>
+<a href="../license.html">出典・ライセンス</a></nav>
+<span class="util-actions"><button id="toc-toggle" type="button">目次を開く</button>
+<button id="theme" type="button">明暗</button></span></header>
+<div class="layout">
+<aside class="sidebar"><form class="side-search" id="side-search-form" role="search"><input id="side-q" type="search" placeholder="見出し検索" autocomplete="off" aria-label="見出し検索"><div class="side-q-list" id="side-q-list"></div></form><div class="side-tabs"><a href="../search.html">全文検索</a><a href="../subject-index.html">目的別索引</a></div><p class="sidebar-title">目次</p><div id="toc-tree"><noscript><p class="muted">目次ツリーの表示にはJavaScriptが必要です。<a href="../index.html">総目次</a>をご覧ください。</p></noscript></div></aside>
+<div class="content"><nav class="breadcrumbs" aria-label="パンくず"><a href="../index.html">p2rdj オフライン版</a> — <a href="../index.html#toc-Re-PC">Player Core</a> › <a href="../pages/1920.html">呪文</a> § <span aria-current="page">儀式</span></nav><main><h1>Re/PC/呪文/儀式</h1><p class="meta">出典: <a class="external" href="https://w.atwiki.jp/p2rdj/pages/1921.html">https://w.atwiki.jp/p2rdj/pages/1921.html</a> ／ 更新: 2024年09月07日 11:57</p><div class="atwiki-contents" id="wikibody">
+                                <h2 id="id_7784b9f5" class="entry-h"><a id="rituals" class="anchor-alias"></a>儀式 <span class="en-name" lang="en">Rituals</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2255" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 389ページ</i>
+<br>
+　儀式は難解で複雑な呪文だが、誰でも発動できる。儀式の執行には通常の呪文よりも遥かに時間がかかるが、儀式は呪文よりも強力な効果を持つ。
+
+</div>
+<h2 id="id_44fabe0f" class="entry-h"><a id="casting-rituals" class="anchor-alias"></a>儀式の発動 <span class="en-name" lang="en">Casting Rituals</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2256" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 389ページ</i>
+<br>
+　君が儀式を担当する場合、君は主要術者であり、君を支援する他のものは副次術者となる。君が呪文を発動できない場合でさえ、儀式では主要術者になることができる。君は儀式を修得していなければならず、儀式の呪文ランクは、最大で君のレベルの半分（端数切り上げ）である。加えて、君は儀式の主要判定（後述の「判定」を参照）に用いる技能に要求される習熟ランクを有していなければならない。また、主要術者として君はこの技能判定を行い、儀式の効果を決定しなければならない。主要技能判定は体系によって決まる。儀式の発動は呪文スロットを必要としない。君は自分のレベルの半分（端数切り上げ）まで儀式を高レベル化できる。高レベル化するかどうかは儀式を開始する際に決定する。儀式は常に執行に1時間以上かかり、1時間より長いことが多い。儀式は余暇連続行動だが、十分に割り込まれない時間があれば探索中に儀式を行うこともできる――危険ではあるが。儀式の発動時間は通常日数で示される。発動する日には、それぞれ儀式に参加するすべての術者が8時間参加する必要があるが、複数実に渡る儀式では休息を取ることもできる。他の術者が休息している間、別の術者が複数日の儀式を継続することもできる。すべての儀式には発動時間中、物質要素、動作要素、音声要素が必要となる。
+
+</div>
+<h3 id="id_46c7a5bc" class="entry-h"><a id="learning-rituals" class="anchor-alias"></a>儀式の修得 <span class="en-name" lang="en">Learning Rituals</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2257" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 389ページ</i>
+<br>
+　儀式の修得は呪文のレパートリーやその他の呪文発動能力に一切の制限を及ぼさない。儀式は決して<a class="tchip tchip-link" href="1862.html#id_6b7d923c" data-tip="1862#id_6b7d923c">コモン</a>ではないが、必死に探せば、君に<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a>の儀式を執行する人を見つけられるかもしれない。とは言え、彼らが君にその儀式を教えることに同意してくれないこともある。
+
+</div>
+<h3 id="id_de8f6a6f" class="entry-h"><a id="cost" class="anchor-alias"></a>コスト <span class="en-name" lang="en">Cost</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2258" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 389ページ</i>
+<br>
+　儀式の「コスト」項にはその儀式の発動に必要な費用のかかる構成要素が示されている。儀式がそのような構成要素を持たない場合、「コスト」項は存在しない。コストは主要技能判定を試みる際に消費される。コストには基本コストに目標のレベル、ときに呪文のレベルを乗じたものが示されることが多い。目標のレベルが1より低い場合、代わりにコストに1を乗じる。基本コストが増加する高レベル版は、目標のレベルあるいは適切な他の値を乗じる。<i>クリエイト・アンデッド</i>など、永続的なクリーチャーを作成する儀式のほとんどは、390ページの「表：クリーチャーの作成する儀式」に示される、クリーチャーのレベルに基づくコストを使用する。
+
+</div>
+<br>
+<div>
+<b>表：クリーチャー作成儀式</b> <small>Creature Creation Rituals</small>
+
+</div>
+<table>
+<thead><tr class="atwiki_tr_odd atwiki_tr_1">		<th>クリーチャーのレベル</th>
+		<th>必要な儀式ランク</th>
+		<th>コスト</th></tr></thead>
+<tr class="atwiki_tr_even atwiki_tr_2">		<td>－1～0</td>
+		<td>2</td>
+		<td>15 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_3">		<td>1</td>
+		<td>2</td>
+		<td>60 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_4">		<td>2</td>
+		<td>3</td>
+		<td>105 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_5">		<td>3</td>
+		<td>3</td>
+		<td>180 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_6">		<td>4</td>
+		<td>4</td>
+		<td>300 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_7">		<td>5</td>
+		<td>4</td>
+		<td>480 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_8">		<td>6</td>
+		<td>5</td>
+		<td>750 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_9">		<td>7</td>
+		<td>5</td>
+		<td>1,080 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_10">		<td>8</td>
+		<td>6</td>
+		<td>1,500 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_11">		<td>9</td>
+		<td>6</td>
+		<td>2,100 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_12">		<td>10</td>
+		<td>7</td>
+		<td>3,000 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_13">		<td>11</td>
+		<td>7</td>
+		<td>4,200 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_14">		<td>12</td>
+		<td>8</td>
+		<td>6,000 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_15">		<td>13</td>
+		<td>8</td>
+		<td>9,000 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_16">		<td>14</td>
+		<td>9</td>
+		<td>13,500 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_17">		<td>15</td>
+		<td>9</td>
+		<td>19,500 gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_18">		<td>16</td>
+		<td>10</td>
+		<td>30,000 gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_19">		<td>17</td>
+		<td>10</td>
+		<td>45,000 gp</td></tr>
+</table>
+<h3 id="id_77abd80f" class="entry-h"><a id="secondary-casters" class="anchor-alias"></a>副次術者 <span class="en-name" lang="en">Secondary Casters</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2259" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 389ページ</i>
+<br>
+　多くの儀式には追加の副次術者が必要だ。彼らもまた、呪文を発動する能力を保つ必要はない。主要術者とは異なり、副次術者には最低レベルや技能への習熟を必要としない。「副次術者」項が存在する場合、そこに必要な副次術者の最低人数が示されている。
+
+</div>
+<h3 id="id_cbeb7e59" class="entry-h"><a id="checks" class="anchor-alias"></a>判定 <span class="en-name" lang="en">Checks</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2260" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 389ページ</i>
+<br>
+　儀式の最終点において、君は「主要判定」項に示された技能判定を試み、儀式の結果を決定しなければならない。主要判定は通常、その儀式の呪文ランクの2倍の「とても困難」なDCを持つ。他の余暇連続行動と同様、<a class="tchip tchip-link" href="1862.html#id_a8978e9a" data-tip="1862#id_a8978e9a">幸運</a>効果や<a class="tchip tchip-link" href="1862.html#id_03693b0c" data-tip="1862#id_03693b0c">不運</a>効果は儀式の判定を修正しないし、その過程を通して有効でないボーナスやペナルティも機能しない。GMは特定の状況に合うように儀式のDCを調整したり、主要判定や副次判定を追加ないし変更したり、必要条件を免除したりすることができる。例えば、新月の夜にレイ・ラインが集中する場所で儀式を行えば、通常は困難な儀式が劇的に簡単になるかもしれない。
+
+</div>
+<h4 id="id_4e5d2043" class="entry-h"><a id="secondary-checks" class="anchor-alias"></a>副次判定 <span class="en-name" lang="en">Secondary Checks</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2261" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 389ページ</i>
+<br>
+　しばしば、儀式はその発動の側面を表現する副次判定を必要とする。通常は儀式の呪文ランクの2倍の「標準」DCを用いる。それぞれの副次判定は異なる副次術者が試みなければならない。副次術者が判定よりも多い場合、それらの副次術者は判定を試みない。副次術者は主要判定の前にこれらの判定を試みる。その結果にかかわらず、儀式は主要判定に進む。副次判定はその結果に従って、主要判定に影響を与える。
+<br>
+　<b>大成功</b> 君は主要判定に＋2の状況ボーナスを得る。
+<br>
+　<b>成功</b> ボーナスもペナルティも得られない。
+<br>
+　<b>失敗</b> 君は主要判定に－4の状況ペナルティを受ける。
+<br>
+　<b>大失敗</b> 失敗と同様。加えて、君は主要技能判定の成功段階を1段階下げる。
+
+</div>
+<h3 id="id_6a36a30a" class="entry-h"><a id="effect" class="anchor-alias"></a>効果 <span class="en-name" lang="en">Effect</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2262" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 389ページ</i>
+<br>
+　儀式の効果は主要判定の結果に従って決まる。効果にセーヴDCが指定されている場合、儀式の魔法体系の呪文DC（君が呪文DCを持たない場合、12＋君のレベル＋君の最も高い精神能力修正値）を用いる。
+
+</div>
+<br>
+
+<div class="plugin_include"><h2 id="id_d572a250" class="entry-h">儀式の詳細</h2>
+<h3 id="id_301e0295" class="entry-h"><a id="awaken-animal" class="anchor-alias"></a>アウェイクン・アニマル <span class="en-name" lang="en">Awaken Animal</span><a class="aon" href="https://2e.aonprd.com/Rituals.aspx?ID=108" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">儀式6</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_81730f76" data-tip="1862#id_81730f76">精神</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 390ページ</i>
+<br>
+<b>発動</b> 1日；<b>コスト</b> 香草、表：クリーチャー作成儀式の価格の1／5；<b>副次術者</b> 3
+<br>
+<b>主要判定</b> <a href="1877.html#nature" title="Re/PC/技能 (692d)">〈自然〉</a>（達人）；<b>副次判定</b> <a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：なんでも〉</a>、<a href="1877.html#society" title="Re/PC/技能 (692d)">〈社会〉</a>、<a href="1877.html#survival" title="Re/PC/技能 (692d)">〈生存〉</a>
+<br>
+<b>距離</b> 10フィート；<b>目標</b> 表：クリーチャー作成儀式のレベルまでの動物1体
+</div></div>
+
+<div>
+　主要術者は目標に知性を与え、魔獣に変化させる。それまで動物の相棒や<a class="tchip tchip-link" href="1862.html#id_2fcf4b7a" data-tip="1862#id_2fcf4b7a">手下</a>だった場合、もうその役割を果たせなくなる。
+
+</div>
+<br>
+<div>
+　<b>大成功</b> 目標の【知力】、【判断力】、【魅力】の修正値は＋2未満なら＋2へと増加し、覚醒させたことで主要術者に対して<a href="1922.html#helpful" title="Re/PC/状態 (228d)">協力的状態</a>になる。
+<br>
+　<b>成功</b> 目標の【知力】、【判断力】、【魅力】の修正値は±0未満なら±0へと増加し、覚醒させたことで主要術者に対して<a href="1922.html#friendly" title="Re/PC/状態 (228d)">友好的状態</a>になる。
+<br>
+　<b>失敗</b> 目標を覚醒させることに失敗する。
+<br>
+　<b>大失敗</b> 誤って、主要術者に対する純粋な獣のような憎しみを持つ目標として覚醒させてしまう。目標の【知力】、【判断力】、【魅力】は－2未満なら－2になる。目標は術者に対して<a href="1922.html#hostile" title="Re/PC/状態 (228d)">敵対的状態</a>になり、術者を破壊しようとする。
+
+</div>
+<h3 id="id_00f1ddc1" class="entry-h"><a id="atone" class="anchor-alias"></a>アトーン <span class="en-name" lang="en">Atone</span><a class="aon" href="https://2e.aonprd.com/Rituals.aspx?ID=108" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">儀式4</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 390ページ</i>
+<br>
+<b>発動</b> 1日；<b>コスト</b> 合計で20gp×目標のレベルに等しい価値の貴重な香と捧げ物；<b>副次術者</b> 1、儀式の目標でなければならない
+<br>
+<b>主要判定</b> <a href="1877.html#nature" title="Re/PC/技能 (692d)">〈自然〉</a>もしくは<a href="1877.html#religion" title="Re/PC/技能 (692d)">〈宗教〉</a>（熟練）；<b>副次判定</b> <a href="1877.html#nature" title="Re/PC/技能 (692d)">〈自然〉</a>もしくは<a href="1877.html#religion" title="Re/PC/技能 (692d)">〈宗教〉</a>（主要判定で使用されたもの）
+<br>
+<b>距離</b> 10フィート；<b>目標</b> 主要術者と同じ神格か哲学を信仰する8レベル以下の別のクリーチャー1体
+<br>
+<b>協会メモ</b> すべてのクリーチャーは<i><a href="1921.html#atone" title="Re/PC/呪文/儀式 (832d)">アトーン</a></i>を使用できる
+</div></div>
+
+<div>
+　主要術者は本当に懺悔するクリーチャーが自分の不義を償うのを助けようと試みる。そのクリーチャーが真に懺悔していない場合、結果は常に大失敗になる。この儀式は目標がドルイドなら<a href="1877.html#nature" title="Re/PC/技能 (684d)">〈自然〉</a>、それ以外の場合は<a href="1877.html#religion" title="Re/PC/技能 (684d)">〈宗教〉</a>を使用する。
+
+</div>
+<br>
+<div>
+　<b>大成功</b> クリーチャーはその悪行に対する赦しを受け、主要術者の神格との関係を回復できる。クリーチャーは失われた能力を全て取り戻す。贖罪が完了する前に、そのクリーチャーは主要術者が選んだ、その悪行に見合った特別な試練やその他の任務を遂行しなければならない。良か中に終わる場合、その氏名は1ヶ月以上かかるべきだ。1ヶ月の間、主要術者が神格に対する不義を行おうとする直前に、目標は神格による洞察を得る。
+<br>
+　<b>成功</b> 大成功と同様だが、クリーチャーは以降のアクションに関する特別な洞察を得ない。
+<br>
+　<b>失敗</b> クリーチャーは赦しを得られず、瞑想を続け、悪行を正さなければならない。同じ悪行に対する以降の<i><a href="1921.html#atone" title="Re/PC/呪文/儀式 (824d)">アトーン</a></i>儀式の費用は半分になり、主要判定と副次判定に＋4の洞察ボーナスを得られる。
+<br>
+　<b>大失敗</b> そのクリーチャーは主要術者の神格に背き、その進行から永久に追放される。そのクリーチャーはより直接的な介入がない限り、主要術者の宗教に再び加わることはできない。
+
+</div>
+
+<div class="atwiki_plugin_divclass heighten"><div>
+<b>高レベル化（＋1）</b> 目標の最大レベルは2ずつ、基本コストは20gpずつ増加する。
+</div></div>
+
+<h3 id="id_943f00ae" class="entry-h"><a id="animate-object" class="anchor-alias"></a>アニメイト・オブジェクト <span class="en-name" lang="en">Animate Object</span><a class="aon" href="https://2e.aonprd.com/Rituals.aspx?ID=107" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">儀式2</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><span class="tchip">変成術</span>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 390ページ</i>
+<br>
+<b>発動</b> 1日；<b>コスト</b> 貴重な油、表：クリーチャー作成儀式を参照；<b>副次術者</b> 1
+<br>
+<b>主要判定</b> <a href="1877.html#arcana" title="Re/PC/技能 (692d)">〈秘術〉</a>（熟練）；<b>副次判定</b> <a href="1877.html#crafting" title="Re/PC/技能 (692d)">〈製作〉</a>
+<br>
+<b>距離</b> 10フィート；<b>目標</b> 物体1つ
+</div></div>
+
+<div>
+　術者は目標をアニメイト・オブジェクトに変化させる。表：クリーチャー作成儀式で認められたレベル以下で、その物体に対応する種別でなければならない。例えば、ほうきはアニメイテッド・ブルームになるだろう。
+
+</div>
+<br>
+<div>
+　<b>大成功</b> 目標は適切な種別のアニメイト・オブジェクトになる。そのレベルが主要術者よりも4レベル以上低い場合、主要術者は目標を手下にすることができる。これにより目標は<a class="tchip tchip-link" href="1862.html#id_2fcf4b7a" data-tip="1862#id_2fcf4b7a">手下</a>特性を得て、主要術者が命令すると2アクションを使用できるようになる。この命令は<a class="tchip tchip-link" href="1862.html#id_0a1849a2" data-tip="1862#id_0a1849a2">聴覚</a>と<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a>の特性を持つ単一アクションである。主要術者は自分の制御下に手下を4体まで持つことができる。手下にしない場合、術者は目標に単純な命令を1つ与えることができる。目標はその目的を一心不乱に達成しようとし、それ以降の命令には一切従わない。
+<br>
+　<b>成功</b> 大成功と同様だが、手下にならなかったアニメイテッド・オブジェクトはその場にとどまり、主要術者の命令に従うのではなく、自分を攻撃したり奪ったり動かそうとするものを誰であれ攻撃する。
+<br>
+　<b>失敗</b> アニメイテッド・オブジェクトの作成に失敗する。
+<br>
+　<b>大失敗</b> アニメイテッド・オブジェクトを作成するが、それは暴走して主要術者を破壊しようとする。
+
+</div>
+<h3 id="id_c392d59e" class="entry-h"><a id="wish" class="anchor-alias"></a>ウィッシュ <span class="en-name" lang="en">Wish</span><a class="aon" href="https://2e.aonprd.com/Rituals.aspx?ID=125" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">儀式10</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-rare tchip-link" href="1862.html#id_15c12361" data-tip="1862#id_15c12361">レア</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 395ページ</i>
+<br>
+<b>発動</b> 1日；<b>コスト</b> 合計100,000gpの価値がある、細かい灰、魔力の吹き込まれた顔料、マーキーズ・カットの宝石；<b>副次術者</b> 2
+<br>
+<b>主要判定</b> <a href="1877.html#nature" title="Re/PC/技能 (692d)">〈自然〉</a>（伝説）、<a href="1877.html#religion" title="Re/PC/技能 (692d)">〈宗教〉</a>（伝説）、<a href="1877.html#occultism" title="Re/PC/技能 (692d)">〈伝承学〉</a>（伝説）、<a href="1877.html#arcana" title="Re/PC/技能 (692d)">〈秘術〉</a>（伝説）のいずれか；<b>副次判定</b> <a href="1877.html#diplomacy" title="Re/PC/技能 (692d)">〈交渉〉</a>、<a href="1877.html#crafting" title="Re/PC/技能 (692d)">〈製作〉</a>
+<br>
+<b>距離</b> 10フィート；<b>目標</b> クリーチャー1体
+</div></div>
+
+<div>
+　主要術者は目標の最大の願望をかなえるために、現実そのものの糸を編む。目標は儀式の開始時と終了時に、大きな声で願いを宣言する。目標の願いは、莫大な富や特定の呪文ないし儀式の発動といった単純なものから、王国全体の破壊や神への昇格などの圧倒的なものまで、なんであってもよい。GMはその願いが神格や他の強力なクリーチャーの興味を引くと判断して、儀式を妨害したり、願いを元に戻そうとしたりする可能性がある。儀式の力は現実を大きく変えるため、神格でさえその願いを完全に元に戻すことはできない。しかし、例えば、新たに手に入れた富を奪うために御使いを送るといった形で、その願いに反応することがある。
+
+</div>
+<br>
+<div>
+　<b>大成功</b> 願いは制限や代償なく叶えられる。
+<br>
+　<b>成功</b> 願いは叶えられるが、予期せぬ結果や副作用を伴う。それは例えば、よく知られた犯罪者から大金を受け取るとか、傷ついた王国を戦争に駆り立てるとか、敵対する神々を怒らせたり、といった形である。
+<br>
+　<b>失敗</b> 願いは失敗し何の結果も得られない。GMは願いは部分的に叶えられたが、目標にとって満足のいかない程度のものだった、としてもよい。
+<br>
+　<b>大失敗</b> 願いは穢され、残酷な形で成就される。GMがすべての結果を決定するが、富に満ちた地下宝物庫に閉じ込められたり、滅亡した王国に運ばれたり、誰も触れられない擬似次元界の中で神性を得たり、といったある種の皮肉を込めたものになる。
+
+</div>
+<h3 id="id_ac4dcdf8" class="entry-h"><a id="geas" class="anchor-alias"></a>ギアス <span class="en-name" lang="en">Geas</span><a class="aon" href="https://2e.aonprd.com/Rituals.aspx?ID=118" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">儀式3</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_e0942b72" data-tip="1862#id_e0942b72">呪い</a><span class="tchip">心術</span><a class="tchip tchip-link" href="1862.html#id_81730f76" data-tip="1862#id_81730f76">精神</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 393ページ</i>
+<br>
+<b>発動</b> 1日；<b>副次術者</b> 1
+<br>
+<b>主要判定</b> <a href="1877.html#arcana" title="Re/PC/技能 (692d)">〈秘術〉</a>（熟練）、<a href="1877.html#occultism" title="Re/PC/技能 (692d)">〈伝承学〉</a>（熟練）、<a href="1877.html#religion" title="Re/PC/技能 (692d)">〈宗教〉</a>（熟練）のいずれか；<b>副次判定</b> <a href="1877.html#society" title="Re/PC/技能 (692d)">〈社会〉</a>もしくは<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：法律〉</a>
+<br>
+<b>距離</b> 10フィート；<b>目標</b> <i><a href="1921.html#geas" title="Re/PC/呪文/儀式 (832d)">ギアス</a></i>儀式のレベルの2倍以下のレベルを持つクリーチャー1体
+<br>
+<b>持続時間</b> 本文
+</div></div>
+
+<div>
+　術者は同意する目標に魔法によるルール1つを強制する。これは特定の行為1つを行うか、行わないかを強いるものだ。行為1つを行わせる<i><a href="1921.html#geas" title="Re/PC/呪文/儀式 (824d)">ギアス</a></i>は、通常「見知らぬ人が泊まる場所を探していたら必ずもてなす」というように、条件付きのものだ。無条件にある行為を行う<i><a href="1921.html#geas" title="Re/PC/呪文/儀式 (824d)">ギアス</a></i>は、目標がその行為だけを行う必要はないが、あらゆる暇つぶしよりもその行為を優先させなければならない。ある行為を行わない<i><a href="1921.html#geas" title="Re/PC/呪文/儀式 (824d)">ギアス</a></i>で最も一般的なものは、契約違反を避けるための指示である。この場合、副次術者は、通常契約書の文言が儀式の魔法と正しく同調しているかを確認する責任を負う。目標が同意しているため、<i><a href="1921.html#geas" title="Re/PC/呪文/儀式 (824d)">ギアス</a></i>は目標が同意している間、持続時間を持たせることができる。<i><a href="1921.html#geas" title="Re/PC/呪文/儀式 (824d)">ギアス</a></i>に従えない場合、目標は<a href="1922.html#sickened" title="Re/PC/状態 (228d)">不調状態</a>1になり、<i><a href="1921.html#geas" title="Re/PC/呪文/儀式 (824d)">ギアス</a></i>に従えない1日毎に状態値は1ずつ増加し、最大で<a href="1922.html#sickened" title="Re/PC/状態 (228d)">不調状態</a>4になる。この<a href="1922.html#sickened" title="Re/PC/状態 (228d)">不調状態</a>は目標が<i><a href="1921.html#geas" title="Re/PC/呪文/儀式 (824d)">ギアス</a></i>に再び従えば即座に終了する。他の方法ではこの<a href="1922.html#sickened" title="Re/PC/状態 (228d)">不調状態</a>を取り除くことはできない。<i><a href="1999.html#wish" title="Re/PC/呪文/呪文 (787d)">ウィッシュ</a></i>呪文のような強力な魔法のみが、同意している目標から<i><a href="1921.html#geas" title="Re/PC/呪文/儀式 (824d)">ギアス</a></i>の効果を取り除くことができる。
+
+</div>
+<br>
+<div>
+　<b>大成功</b> <i><a href="1921.html#geas" title="Re/PC/呪文/儀式 (824d)">ギアス</a></i>は成功し、目標は<i><a href="1921.html#geas" title="Re/PC/呪文/儀式 (824d)">ギアス</a></i>に直接従うための技能判定（GMが判断する）に＋1の状態ボーナスを得る。
+<br>
+　<b>成功</b> <i><a href="1921.html#geas" title="Re/PC/呪文/儀式 (824d)">ギアス</a></i>は成功する。
+<br>
+　<b>失敗</b> <i><a href="1921.html#geas" title="Re/PC/呪文/儀式 (824d)">ギアス</a></i>は失敗する。
+<br>
+　<b>大失敗</b> <i><a href="1921.html#geas" title="Re/PC/呪文/儀式 (824d)">ギアス</a></i>は失敗し、代わりに主要術者が目標に施そうとしていた<i><a href="1921.html#geas" title="Re/PC/呪文/儀式 (824d)">ギアス</a></i>の影響を受ける。主要術者は同意しない目標として扱われるため、この<i><a href="1921.html#geas" title="Re/PC/呪文/儀式 (824d)">ギアス</a></i>は<i><a href="1999.html#cleanse-affliction" title="Re/PC/呪文/呪文 (787d)">クレンズ・アフリクション</a></i>呪文で無効化できる。
+
+</div>
+
+<div class="atwiki_plugin_divclass heighten"><div>
+　<b>高レベル化（5レベル）</b> 主要術者は同意しないクリーチャーに<i><a href="1921.html#geas" title="Re/PC/呪文/儀式 (832d)">ギアス</a></i>を使用できる。目標は効果を打ち消すために意志セーヴを試みることができる。目標がこの意志セーヴに失敗したなら、<i><a href="1921.html#geas" title="Re/PC/呪文/儀式 (832d)">ギアス</a></i>は1週間だけ持続する。<i><a href="1999.html#wish" title="Re/PC/呪文/呪文 (795d)">ウィッシュ</a></i>のような強力な魔法に加えて、<i><a href="1999.html#cleanse-affliction" title="Re/PC/呪文/呪文 (795d)">クレンズ・アフリクション</a></i>呪文は同意しないクリーチャーに対する<i><a href="1921.html#geas" title="Re/PC/呪文/儀式 (832d)">ギアス</a></i>を無効化できる。同意しない賢いクリーチャーは、従えないような状況を作り出して<i><a href="1921.html#geas" title="Re/PC/呪文/儀式 (832d)">ギアス</a></i>に逆らうことができるが、その場合（上述の通り）<a href="1922.html#sickened" title="Re/PC/状態 (236d)">不調状態</a>になる。
+<br>
+　<b>高レベル化（7レベル）</b> 5レベルと同様だが、<i><a href="1921.html#geas" title="Re/PC/呪文/儀式 (832d)">ギアス</a></i>は同意しないクリーチャーに対して1年間だけ持続する。
+<br>
+　<b>高レベル化（9レベル）</b> 5レベルと同様だが、<i><a href="1921.html#geas" title="Re/PC/呪文/儀式 (832d)">ギアス</a></i>は同意しないクリーチャーに対して主要術者が指定した任意の持続時間（永続でも良い）だけ持続する。
+</div></div>
+
+<h3 id="id_5f192f53" class="entry-h"><a id="create-undead" class="anchor-alias"></a>クリエイト・アンデッド <span class="en-name" lang="en">Create Undead</span><a class="aon" href="https://2e.aonprd.com/Rituals.aspx?ID=117" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">儀式2</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_ef98d906" data-tip="1862#id_ef98d906">邪</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 393ページ</i>
+<br>
+<b>発動</b> 1日；<b>コスト</b> 黒いオニキス、表：クリーチャー作成儀式参照；<b>副次術者</b> 1
+<br>
+<b>主要判定</b> <a href="1877.html#arcana" title="Re/PC/技能 (692d)">〈秘術〉</a>（熟練）、<a href="1877.html#occultism" title="Re/PC/技能 (692d)">〈伝承学〉</a>（熟練）、<a href="1877.html#religion" title="Re/PC/技能 (692d)">〈宗教〉</a>（熟練）のいずれか；<b>副次判定</b> <a href="1877.html#religion" title="Re/PC/技能 (692d)">〈宗教〉</a>
+<br>
+<b>距離</b> 10フィート；<b>目標</b> 死亡したクリーチャー1体
+</div></div>
+
+<div>
+　目標を表：クリーチャー作成儀式で認められるレベル以下のアンデッド・クリーチャーに変化させる。この儀式には多くの種類があり、それぞれが特定の種類のアンデッドに特化している（全てのゾンビ用、スケルトン用、グール用、など）。<a class="tchip rarity-rare tchip-link" href="1862.html#id_15c12361" data-tip="1862#id_15c12361">レア</a>なアンデッドを作成する儀式は同様に<a class="tchip rarity-rare tchip-link" href="1862.html#id_15c12361" data-tip="1862#id_15c12361">レア</a>である。リッチのようなアンデッド種の中には、独自の方法で生み出され、<i><a href="1921.html#create-undead" title="Re/PC/呪文/儀式 (824d)">クリエイト・アンデッド</a></i>の一種では作成できないものもある。
+<br>
+　<b>大成功</b> 目標は適切な種別のアンデッド・クリーチャーになる。そのレベルが主要術者よりも4レベル以上低い場合、主要術者は目標を手下にすることができる。これにより目標は<a class="tchip tchip-link" href="1862.html#id_2fcf4b7a" data-tip="1862#id_2fcf4b7a">手下</a>特性を得て、主要術者が命令すると2アクションを使用できるようになる。この命令は<a class="tchip tchip-link" href="1862.html#id_0a1849a2" data-tip="1862#id_0a1849a2">聴覚</a>と<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a>の特性を持つ単一アクションである。主要術者は自分の制御下に手下を4体まで持つことができる。目標の知性が高く、手下にしない場合、アンデッドは恐ろしくアクのクリーチャーであることに変わりはないが、覚醒させたことで主要術者に対して<a href="1922.html#helpful" title="Re/PC/状態 (228d)">協力的状態</a>である。目標の知性が低く、手下にしない場合、術者は目標に単純な命令を1つ与えることができる。目標はその目的を一心不乱に達成しようとし、それ以降の命令には一切従わない。
+<br>
+<b>成功</b> 大成功と同様だが、知性が高く手下にしない場合、目標は術者に対して単に<a href="1922.html#friendly" title="Re/PC/状態 (228d)">友好的状態</a>である。また、知性が低く手下にしない場合、主要術者が攻撃しない限り主要術者を放置する。目標は主要術者の命令に従わず、周辺を荒らし回る。
+<br>
+<b>失敗</b> アンデッドの作成に失敗する。
+<br>
+<b>大失敗</b> アンデッドを作成するが、その魂は汚らわしい死霊術によって痛めつけられ、主要術者への憎しみに満ちている。目標は主要術者を破壊しようとする。
+
+</div>
+<h3 id="id_6b49c405" class="entry-h"><a id="call-spirit" class="anchor-alias"></a>コール・スピリット <span class="en-name" lang="en">Call Spirit</span><a class="aon" href="https://2e.aonprd.com/Rituals.aspx?ID=112" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">儀式5</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_67841518" data-tip="1862#id_67841518">霊魂</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 390ページ</i>
+<br>
+<b>発動</b> 1時間；<b>コスト</b> 合計で50gpの価値がある珍しいろうそくと香；<b>副次術者</b> 1
+<br>
+<b>主要判定</b> <a href="1877.html#occultism" title="Re/PC/技能 (692d)">〈伝承学〉</a>（熟練）もしくは<a href="1877.html#religion" title="Re/PC/技能 (692d)">〈宗教〉</a>（熟練）；<b>副次判定</b> <a href="1877.html#occultism" title="Re/PC/技能 (692d)">〈伝承学〉</a>もしくは<a href="1877.html#religion" title="Re/PC/技能 (692d)">〈宗教〉</a>（主要判定で使用されなかったもの）
+<br>
+<b>持続時間</b> 10分まで
+</div></div>
+
+<div>
+　死後の世界の覆いを破り、最後の安息の地から霊を呼び出す。主要術者は霊を名前で呼ばねばならず、所持品や衣服、死体の一部など、その霊との接点を提供しなければならない。主要術者の呼びかけに応じようとしない霊は、避けるために意志セーヴを試みることができる。大成功の場合、トリックスターの霊が術者が呼び出そうとした霊に“なりすます”。生前に主要術者が霊似合ったことがなければ、意志セーヴのDCは2だけ低くなる。いずれにせよ、霊は主要術者が呼び出そうとしたクリーチャーの薄っすらとした姿で現れる。持続時間1分毎に、主要術者は霊に質問を1つ問うことができる。霊は好きな様に答えることができ、回答を拒否することもできる。アンデッドなど、霊が死後の世界にいない場合、大失敗以外のすべての効果に失敗の効果を用いる。
+
+</div>
+<br>
+<div>
+　<b>大成功</b> 霊は特に協力を惜しまず、術者を欺く強い理由があったとしても、<a href="1877.html#deception" title="Re/PC/技能 (684d)">〈ペテン〉</a>判定に－2の状況ペナルティを受ける。
+<br>
+　<b>成功</b> 霊を呼び出す。
+<br>
+　<b>失敗</b> 霊の呼び出しに失敗する。
+<br>
+　<b>大失敗</b> 悪の霊が1体以上現れて攻撃する。
+
+</div>
+<h3 id="id_6d1b33ca" class="entry-h"><a id="commune" class="anchor-alias"></a>コミューン <span class="en-name" lang="en">Commune</span><a class="aon" href="https://2e.aonprd.com/Rituals.aspx?ID=114" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">儀式6</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_88ba524f" data-tip="1862#id_88ba524f">予知</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 391ページ</i>
+<br>
+<b>発動</b> 1日；<b>コスト</b> 合計で150gpの価値がある珍しい香；<b>副次術者</b> 1
+<br>
+<b>主要判定</b> <a href="1877.html#nature" title="Re/PC/技能 (692d)">〈自然〉</a>（達人）、<a href="1877.html#religion" title="Re/PC/技能 (692d)">〈宗教〉</a>（達人）、<a href="1877.html#occultism" title="Re/PC/技能 (692d)">〈伝承学〉</a>（達人）のいずれか；<b>副次判定</b> <a href="1877.html#nature" title="Re/PC/技能 (692d)">〈自然〉</a>（達人）、<a href="1877.html#religion" title="Re/PC/技能 (692d)">〈宗教〉</a>（達人）、<a href="1877.html#occultism" title="Re/PC/技能 (692d)">〈伝承学〉</a>（達人）のいずれか（主要判定で使用されたもの）
+<br>
+<b>持続時間</b> 10分まで
+</div></div>
+
+<div>
+　主要術者は未知の強力な存在に呼びかけ、質問に回答させる。その存在は主要判定で使用した技能に基づいたものになる。
+
+</div>
+<ul><li> <b>〈自然〉</b> 自然の始原霊。半径3マイル以内の動物、魔獣、フェイ、菌類、植物、地形、天然資源について知っている。</li>
+<li> <b>〈伝承学〉</b> エレメンタル、忘れられた霊魂、監視者といった次元界もしくは他の謎めいた存在。忘れられた知識、次元界、曖昧な秘密、そのほかの秘伝について知っている。</li>
+<li> <b>〈宗教〉</b> セレスチャルやフィーンドといった信仰存在。彼らが使える神々や神の権能について知っている。主要術者が神格に仕える場合、通常は主要術者が仕える神格の御使いである。</li></ul>
+<div>
+　主要術者は「然り」か「否」で回答できる質問を最大7つまで行える。この存在はその権限に関連する答えを知っている可能性が高い。この存在は「然り」「否」「あり得る」「定かならず」といった一言で回答するが、それには常に存在自身の意図が反映されており、欺こうとしている可能性もある。
+
+</div>
+<br>
+<div>
+　<b>大成功</b> 主要術者は、自身の利益と強く結びついている強力な存在と接触する。それは信仰する神格であることさえある。存在は主要術者を騙そうとはしないが、回答を知らないことはあり得る。明確にすることが重要であれば、「汝がすぐ去るなら」や「かつては然り」など、存在は質問に最大15文字で回答する。
+<br>
+　<b>成功</b> 主要術者は質問をして回答を得ることができる。
+<br>
+　<b>失敗</b> 主要術者は次元界存在との接触に失敗する。
+<br>
+　<b>大失敗</b> 主要術者は広大な宇宙にさらされ、1週間の間<a href="1922.html#stupefied" title="Re/PC/状態 (228d)">知性低下状態</a>4になる。この状態はいかなる方法でも解除できない。
+
+</div>
+<h3 id="id_8d32a78e" class="entry-h"><a id="collective-memories" class="anchor-alias"></a>コレクティヴ・メモリーズ <span class="en-name" lang="en">Collective Memories</span><a class="aon" href="https://2e.aonprd.com/Rituals.aspx?ID=113" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">儀式7</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 391ページ</i>
+<br>
+<b>発動</b> 1日；<b>コスト</b> 合計で300gpの価値を持つ珍しい香；<b>副次術者</b> 2
+<br>
+<b>主要判定</b> <a href="1877.html#occultism" title="Re/PC/技能 (692d)">〈伝承学〉</a>（達人）；<b>副次判定</b> <a href="1877.html#performance" title="Re/PC/技能 (692d)">〈芸能〉</a>、<a href="1877.html#society" title="Re/PC/技能 (692d)">〈社会〉</a>
+</div></div>
+
+<div>
+　主要術者は目標に対する他の定命のものの記憶、知識、伝説、物語、伝承を引き出す。目標は重要な人物、場所、物でなければならない。その目標がその場に存在する場合、主要技能判定の成功度が1段階上昇する。儀式を行う前にその目標について漠然とした情報しか持っていない場合、主要技能判定の成功度を1段階下げる。基本情報がほとんどない目標がその場にいる場合、これらの修正は相殺される。
+
+</div>
+<br>
+<div>
+　<b>大成功</b> 儀式が終わってから1時間の間、主要術者は記憶の整理を行う。ほとんど一貫性のある記憶を整理し、誤って覚えている知識や誇張された話よりも、より正確で有用な情報が強調される。
+<br>
+　<b>成功</b> 儀式が終わってから1時間の間、主要術者は一般的に不完全または謎のままであった、さらなる調査のために有用な情報を得る。人間の記憶や物語の性質と同様、主要術者は複数の矛盾した内容を得る可能性が高い。
+<br>
+　<b>失敗</b> 有益な伝説を学ぶのに失敗する。
+<br>
+　<b>大失敗</b> 主要術者の精神は大量の情報であふれてしまう。一週間の間、呼吸や睡眠といった必要なことを除き、現実を感じたりそれに反応したりすることができなくなる。しかし回復すると、まるで1週間かけて再訓練したかのように、自分の技能1つを過去の知識に基づいた<a href="1877.html#lore" title="Re/PC/技能 (684d)">〈知識〉</a>1つに再訓練できる。
+
+</div>
+<h3 id="id_1ff528d6" class="entry-h"><a id="consecrate" class="anchor-alias"></a>コンセクレイト <span class="en-name" lang="en">Consecrate</span><a class="aon" href="https://2e.aonprd.com/Rituals.aspx?ID=115" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">儀式2</span></span></h3>
+<div>
+<b>出典</b> <i>Player Core 392ページ</i>
+
+</div>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_182e8c1c" data-tip="1862#id_182e8c1c">奉献</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>発動</b> 3日；<b>コスト</b> 合計で呪文のランク×20gpに等しい価値を持つ珍しい香と捧げ物；<b>副次術者</b> 2、主要術者の宗教を信仰していなければならない
+<br>
+<b>主要判定</b> 〈宗教〉；<b>副次判定</b> 〈製作〉、〈芸能〉
+<br>
+<b>範囲</b> 主要術者の神格の動かない聖所、寺院、設備の周囲40フィートの爆発；<b>距離</b> 40フィート
+<br>
+<b>持続時間</b> 1年
+</div></div>
+
+<div>
+　主要術者は自身の奉じる神格のために場所を奉献し、賛美を唱えて神聖な空間を作り出す。範囲内にいる間、その神格の信者は攻撃ロール、技能判定、セーヴィング・スロー、知覚判定に＋1の清浄ボーナスを得、その神格にが忌み嫌う敵（ファラズマやサーレンレイにおけるアンデッドなど）はそれらのロールに－1の状態ペナルティを受ける。もし神格の信仰の傾倒が<a class="tchip tchip-link" href="1862.html#id_d711c931" data-tip="1862#id_d711c931">聖</a>あるいは<a class="tchip tchip-link" href="1862.html#id_ef98d906" data-tip="1862#id_ef98d906">邪</a>を選択させるものである場合、主要術者は奉献を受ける場所を<a class="tchip tchip-link" href="1862.html#id_d711c931" data-tip="1862#id_d711c931">聖</a>あるいは<a class="tchip tchip-link" href="1862.html#id_ef98d906" data-tip="1862#id_ef98d906">邪</a>にすることを選択できる。神格の傾倒が<a class="tchip tchip-link" href="1862.html#id_d711c931" data-tip="1862#id_d711c931">聖</a>あるいは<a class="tchip tchip-link" href="1862.html#id_ef98d906" data-tip="1862#id_ef98d906">邪</a>にならなければならない、とする者の場合、この場所の傾倒を神格のものと合わせなければならない。その範囲内にいるその神格の信者による攻撃は、場所が傾倒を持つ場合、その場所の傾倒特性を得る。
+
+</div>
+<br>
+<div>
+　<b>大成功</b> 奉献は成功し、1年ではなく10年の間持続するか、本来より半径が2倍の範囲を覆うかのいずれかとなる。ときには、神格の好意により、永久に奉献された領域や大聖堂全体を覆う効果など、さらなる驚くべき効果を生むこともある。
+<br>
+　<b>成功</b> 奉献は成功する。
+<br>
+　<b>失敗</b> 奉献は失敗する。
+<br>
+　<b>大失敗</b> 奉献は劇的に失敗して神格は起こり、不快であるという印を送る。少なくとも1年の間、その場所を奉献しようとする試みは失敗する。
+
+</div>
+
+<div class="atwiki_plugin_divclass heighten"><div>
+　<b>高レベル化（7レベル）</b> 奉献された範囲は<i>ディメンジョナル・ロック</i>呪文の効果も得る。この効果は対応する神格の信者による瞬間移動を無効化しない。コストは200gp×呪文レベルに増加する。
+</div></div>
+
+<h3 id="id_74d5019d" class="entry-h"><a id="control-weather" class="anchor-alias"></a>コントロール・ウェザー <span class="en-name" lang="en">Control Weather</span><a class="aon" href="https://2e.aonprd.com/Rituals.aspx?ID=116" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">儀式8</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 392ページ</i>
+<br>
+<b>発動</b> 1日；<b>副次術者</b> 1
+<br>
+<b>主要判定</b> <a href="1877.html#nature" title="Re/PC/技能 (692d)">〈自然〉</a>（達人）；<b>副次判定</b> <a href="1877.html#survival" title="Re/PC/技能 (692d)">〈生存〉</a>
+<br>
+<b>範囲</b> 主要術者を中心とした半径2マイルの円
+<br>
+<b>持続時間</b> 4d12時間
+</div></div>
+
+<div>
+　主要術者は天候を変化させ、季節に応じた穏やかで正常な天候にするか、季節に応じた効果を2つまで選択できる。
+
+</div>
+<br>
+<div>
+　竜巻の正確な進路や落雷の対象など、具体的な減少を制御することはできない。
+<br>
+　<b>春</b> 霧雨、熱気、台風、みぞれ、雷雨、竜巻
+<br>
+　<b>夏</b> 霧雨、土砂降り、猛暑、あられ、熱気
+<br>
+　<b>秋</b> 寒冷環境、霧、穏やかな熱気、みぞれ
+<br>
+　<b>冬</b> 吹雪、穏やかな寒気、極寒、雪解け
+
+</div>
+<br>
+<div>
+　<b>大成功</b> 天候を望む形に変更し、通常より広い範囲（半径5マイルの円）あるいはより長い時間（16d12までの範囲で任意のd12をロールする）。
+<br>
+　<b>成功</b> 天候を望む形に変更する。
+<br>
+　<b>失敗</b> 天候を望む形に変更することに失敗する。
+<br>
+　<b>大失敗</b> 天候はGMの判断で予期せぬ形で変化する。一般に主要術者の真の望みとは可能な限り相反する（例えば、好天を望んでいたのにひどい嵐が吹き荒れるなど）。
+
+</div>
+
+<div class="atwiki_plugin_divclass heighten"><div>
+　<b>高レベル化（9レベル）</b> 季節外れの天気や、極寒と竜巻と言った、相反する天気の効果を作成することができる。季節が変わっても穏やかな普通な天気にしたり、任意の季節の一覧から気象効果を選択できる。
+</div></div>
+
+<h3 id="id_16ba096c" class="entry-h"><a id="binding-circle" class="anchor-alias"></a>バインディング・サークル <span class="en-name" lang="en">Binding Circle</span><a class="aon" href="https://2e.aonprd.com/Rituals.aspx?ID=108" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">儀式6</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 391ページ</i>
+<br>
+<b>発動</b> 1日；<b>コスト</b> 合計で2gp×呪文のランク×目標のレベルに等しい価値を持つ防御円；<b>副次術者</b> 3
+<br>
+<b>主要判定</b> <a href="1877.html#arcana" title="Re/PC/技能 (692d)">〈秘術〉</a>（達人）もしくは<a href="1877.html#occultism" title="Re/PC/技能 (692d)">〈伝承学〉</a>（達人）；<b>副次判定</b> <a href="1877.html#crafting" title="Re/PC/技能 (692d)">〈製作〉</a>；<a href="1877.html#diplomacy" title="Re/PC/技能 (692d)">〈交渉〉</a>もしくは<a href="1877.html#intimidation" title="Re/PC/技能 (692d)">〈威圧〉</a>；<a href="1877.html#arcana" title="Re/PC/技能 (692d)">〈秘術〉</a>もしくは<a href="1877.html#occultism" title="Re/PC/技能 (692d)">〈伝承学〉</a>（主要判定で使用されなかったもの）
+<br>
+<b>距離</b> 同一次元界内；<b>目標</b> 他次元界のクリーチャー1体
+<br>
+<b>持続時間</b> さまざま
+</div></div>
+
+<div>
+　<i><a href="1921.html#binding-circle" title="Re/PC/呪文/儀式 (824d)">バインディング・サークル</a></i>のランクの2倍以下のレベルを持つ他次元界のクリーチャーを呼び出し、それとの取引を試みる。一般に、代償と引き換えに、主要術者のために任務を1つ行う。
+
+</div>
+<br>
+<div>
+　主要術者は結界の中に他次元界クリーチャーを召喚し、一般には主要術者のために対価と引き換えに任務を1つこなすよう、そのクリーチャーと取引する。取引を全く望まないクリーチャーは、出身次元界にとどまろうと意志セーヴを試みることができる。ほとんどの他次元界クリーチャーは、人間の気まぐれに付き合うよりも良いことがなにかあると感じており、特にその任務が大きな危険を伴う場合、多額の対価を求めてくる。フィーンドや同程度に邪悪な他次元界クリーチャーは、ユニヴァースで混乱を引き起こしたり、その過程で世界に悪をもたらすことができるなら、より低いコストでの取引に応じる可能性が高い。
+
+</div>
+<br>
+<div>
+　金銭的な対価は通常、短くて簡単な任務であればそのクリーチャーのレベルの<a class="tchip tchip-link" href="1862.html#id_373ab98b" data-tip="1862#id_373ab98b">消耗品</a>アイテムのコストだが、そのクリーチャーを説得して主要術者とともに戦うとなれば、クリーチャーのレベル以上の永続的な魔法のアイテムのコストにまで及ぶ。ただし、他次元界クリーチャーの中には、後日の不特定多数の好意をもたらすために主要術者に<i><a href="#geas">ギアス</a></i>をかける許可や、地獄の契約によって主要術者の魂の所有権を得るなど、金銭以外の支払いを求めるものもいる。
+
+</div>
+<br>
+<div>
+　主要術者は副次術者を追加することで、交渉中に他次元界クリーチャーが攻撃したり、円を離れたりするのを防ぐ防護円を作成できる。これは<a href="1877.html#crafting" title="Re/PC/技能 (684d)">〈製作〉</a>技能を使用し、副次判定と同じDCを持つ。この防護は、そのクリーチャーに対して敵対的なアクションを使用するか、防護円が破壊されると終了する。
+
+</div>
+<br>
+<div>
+　<b>大成功</b> 主要術者は他次元界クリーチャーを呼び出し、そのクリーチャーが出身次元界に戻る前の丸一日の間、結界に縛り付ける。「丸一日結界に残す」と脅すことで、よりよい<a href="1877.html#diplomacy" title="Re/PC/技能 (684d)">〈交渉〉</a>が可能になる可能性もある。
+<br>
+　<b>成功</b> 主要術者は他次元界クリーチャーを呼び出し、簡潔に用件を説明しなければならない。その後、そのクリーチャーはいつでも出身次元界に戻ることができる。
+<br>
+　<b>失敗</b> 他次元界クリーチャーの呼び出しに失敗する。
+<br>
+　<b>大失敗</b> 結界に縛られていない邪悪で恐ろしいものを呼び出す。それはすぐに主要術者を破壊しようとする。
+
+</div>
+<h3 id="id_4dd62191" class="entry-h"><a id="blight" class="anchor-alias"></a>ブライト <span class="en-name" lang="en">Blight</span><a class="aon" href="https://2e.aonprd.com/Rituals.aspx?ID=111" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">儀式4</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_099fc0ec" data-tip="1862#id_099fc0ec">植物</a><a class="tchip tchip-link" href="1862.html#id_6d37d758" data-tip="1862#id_6d37d758">虚無</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 391ページ</i>
+<br>
+<b>発動</b> 1日；<b>副次術者</b> 1
+<br>
+<b>主要判定</b> <a href="1877.html#nature" title="Re/PC/技能 (692d)">〈自然〉</a>（熟練）；<b>副次判定</b> <a href="1877.html#survival" title="Re/PC/技能 (692d)">〈生存〉</a>
+<br>
+<b>範囲</b> 主要術者を中心とした半径1/2マイルの円
+<br>
+<b>持続時間</b> 1年
+</div></div>
+
+<div>
+　周辺の植物をねじったり歪めたりして植物を枯らしてしまう。植物が枯れたことによる他の危険に加えて、農場の作物の収穫量が減少する。この儀式を植物の<i><a href="1921.html#plant-growth" title="Re/PC/呪文/儀式 (824d)">プラント・グロウス</a></i>の範囲で行うと、<i><a href="1921.html#blight" title="Re/PC/呪文/儀式 (824d)">ブライト</a></i>は通常の効果を生み出す代わりに<i><a href="1921.html#plant-growth" title="Re/PC/呪文/儀式 (824d)">プラント・グロウス</a></i>の無効化を試みる。
+
+</div>
+<br>
+<div>
+　<b>大成功</b> 範囲内の農作物の収穫を完全に駄目にするか、半径1マイルまでの地域で収穫を半分に減らす。
+<br>
+　<b>成功</b> 範囲内の作物の収穫量を半分に減少させる。
+<br>
+　<b>失敗</b> 儀式はなんの効果もない。
+<br>
+　<b>大失敗</b> 地域の植物相はGMによって決定される予想外の方法で変化するが、一般に主要術者の願望とは可能な限り相反する（例えば、作物を枯らしたいと思った場合、豊作になる）。
+
+</div>
+<h3 id="id_5831dd78" class="entry-h"><a id="primal-call" class="anchor-alias"></a>プライマル・コール <span class="en-name" lang="en">Primal Call</span><a class="aon" href="https://2e.aonprd.com/Rituals.aspx?ID=122" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">儀式6</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 394ページ</i>
+<br>
+<b>発動</b> 1日；<b>コスト</b> 合計で1gp×呪文のランク×目標のレベルに等しい価値を持つフェアリー・サークル（菌類の環状のコロニー）の構成物；<b>副次術者</b> 4
+<br>
+<b>主要判定</b> <a href="1877.html#nature" title="Re/PC/技能 (692d)">〈自然〉</a>（達人）；<b>副次判定</b> <a href="1877.html#crafting" title="Re/PC/技能 (692d)">〈製作〉</a>、<a href="1877.html#diplomacy" title="Re/PC/技能 (692d)">〈交渉〉</a>、<a href="1877.html#survival" title="Re/PC/技能 (692d)">〈生存〉</a>
+<br>
+<b>距離</b> 100マイル；<b>目標</b> 動物、魔獣、フェイ、菌類、植物のいずれか1体
+<br>
+<b>持続時間</b> 本文
+</div></div>
+
+<div>
+　これは<i><a href="#planar-servitor">プレイナー・サーヴィター</a></i>として機能するが、術者はフェアリー・サークルを作り、100マイル以内にいる動物、魔獣、フェイ、菌類、植物のいずれかを呼び出す。
+
+</div>
+<h3 id="id_a4569f56" class="entry-h"><a id="plant-growth" class="anchor-alias"></a>プラント・グロウス <span class="en-name" lang="en">Plant Growth</span><a class="aon" href="https://2e.aonprd.com/Rituals.aspx?ID=121" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">儀式4</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_099fc0ec" data-tip="1862#id_099fc0ec">植物</a><a class="tchip tchip-link" href="1862.html#id_5674ebc8" data-tip="1862#id_5674ebc8">活力</a><a class="tchip tchip-link" href="1862.html#id_42bcdc4d" data-tip="1862#id_42bcdc4d">木</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 394ページ</i>
+<br>
+<b>発動</b> 1日；<b>副次術者</b> 1
+<br>
+<b>主要判定</b> <a href="1877.html#nature" title="Re/PC/技能 (692d)">〈自然〉</a>（熟練）；<b>副次判定</b> <a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：農業〉</a>もしくは<a href="1877.html#survival" title="Re/PC/技能 (692d)">〈生存〉</a>
+<br>
+<b>範囲</b> 主要術者を中心とした半径1/2マイルの円
+<br>
+<b>持続時間</b> 1年
+</div></div>
+
+<div>
+　この地域の植物をより健康に、より実りある者にする。健康な植物がもたらす他の利益に加え、成功度に従って農作物の収穫量を増加させる。<i><a href="1921.html#blight" title="Re/PC/呪文/儀式 (824d)">ブライト</a></i>の範囲内で発動すると、<i><a href="1921.html#plant-growth" title="Re/PC/呪文/儀式 (824d)">プラント・グロウス</a></i>は通常の効果を生み出す代わりに<i><a href="1921.html#blight" title="Re/PC/呪文/儀式 (824d)">ブライト</a></i>の無効化を試みる。
+
+</div>
+<br>
+<div>
+　<b>大成功</b> 範囲内の収穫量を2倍にするか、効果範囲を半径1マイルまで広げるかする。
+<br>
+　<b>成功</b> 範囲内の収穫量を1/3だけ増やす。
+<br>
+　<b>失敗</b> 儀式はなんの効果もない。
+<br>
+　<b>大失敗</b> 地域の植物相はGMによって決定される予想外の方法で変化するが、一般に主要術者の願望とは可能な限り相反する（例えば、豊作にしようとしたなら作物が枯れる）。
+
+</div>
+<h3 id="id_9d4aae5d" class="entry-h"><a id="planar-servitor" class="anchor-alias"></a>プレイナー・サーヴィター <span class="en-name" lang="en">Planar Servitor</span><a class="aon" href="https://2e.aonprd.com/Rituals.aspx?ID=120" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">儀式5</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 394ページ</i>
+<br>
+<b>発動</b> 1日；<b>コスト</b> 合計で2gp×呪文ランク×目標のレベルに等しい珍しい香と捧げ物；<b>副次術者</b> 2、主要術者と信仰を共有していること
+<br>
+<b>主要判定</b> <a href="1877.html#religion" title="Re/PC/技能 (692d)">〈宗教〉</a>（熟練）；<b>副次判定</b> <a href="1877.html#diplomacy" title="Re/PC/技能 (692d)">〈交渉〉</a>
+<br>
+<b>持続時間</b> 本文
+</div></div>
+
+<div>
+　主要術者は自分の神格（あるいは他の信仰の力）に、自身の神格が選んだ神聖な御使いの形で君に助力を与えるよう要請する。この御使いは<i><a href="1921.html#planar-ally" title="Re/PC/呪文/儀式 (824d)">プレイナー・アライ</a></i>の呪文ランクの2倍以下でなければならない。この儀式を行う間、副次術者は神格に懇願し、どのような援助が必要で、なぜそれが必要なのかを説明する。その任務が主要術者の神格に非常にふさわしいものである場合、GMは副次<a href="1877.html#diplomacy" title="Re/PC/技能 (684d)">〈交渉〉</a>判定に状況ボーナスを与えたり、その判定が自動的に大成功になると裁定してもよい。正当な理由なく儀式を行った場合、その結果は自動的に大失敗になる。
+
+</div>
+<br>
+<div>
+　儀式が成功すると、任務の期間や危険度に合わせて、主要術者は御使いに支払いをしなければならない。たとえ短くて簡単な任務であったとしても、支払いは必ずそのクリーチャーのレベルの消耗品と同じだけのコストがかかる。クリーチャーに主要術者とともに戦うよう説得するには、そのクリーチャーのレベルの永続的な魔法のアイテムと同じだけのコストがかかることが多い。捧げものは神格の好みに沿うものでなければならない。
+
+</div>
+<br>
+<div>
+　また、同じレベル制限に従って、個人的に主要術者が知る神格の区域の現住存在を任命することもできる。そのようなクリーチャーは、支払いとして個人的に求めるものを要求する可能性がある。
+
+</div>
+<br>
+<div>
+　<b>大成功</b> 主要術者の神格は御使いを送り、御使いへの支払いコストは通常の半分でよい。特定の御使いを指名した場合、その御使いが多忙でない限り、神格はその御使いを派遣するだろう。
+<br>
+　<b>成功</b> 主要術者の神格は御使いを送る。
+<br>
+　<b>失敗</b> 主要術者の神格は御使いを送らない。
+<br>
+　<b>大失敗</b> 神格は気分を害し、不快であるという印を送るか、神の性格によっては叱ったり攻撃したりする御使いを送る。神格は悔い改めるまで参加した信者から信仰の力を奪う可能性もある。
+
+</div>
+<h3 id="id_be63a0ce" class="entry-h"><a id="planar-displacement" class="anchor-alias"></a>プレイナー・ディスプレイスメント <span class="en-name" lang="en">Planar Displacement</span><a class="aon" href="https://2e.aonprd.com/Rituals.aspx?ID=119" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">儀式7</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_f8cd61f0" data-tip="1862#id_f8cd61f0">瞬間移動</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 393ページ</i>
+<br>
+<b>発動</b> 1日；<b>コスト</b> 500gp の価値がある、珍しい香、貴重な金属、浄化されたチョーク；<b>副次術者</b> 2
+<br>
+<b>主要判定</b> <a href="1877.html#nature" title="Re/PC/技能 (692d)">〈自然〉</a>（達人）、<a href="1877.html#religion" title="Re/PC/技能 (692d)">〈宗教〉</a>（達人）、<a href="1877.html#occultism" title="Re/PC/技能 (692d)">〈伝承学〉</a>（達人）、<a href="1877.html#arcana" title="Re/PC/技能 (692d)">〈秘術〉</a>（達人）のいずれか；<b>副次判定</b> <a href="1877.html#survival" title="Re/PC/技能 (692d)">〈生存〉</a>、<a href="1877.html#lore" title="Re/PC/技能 (692d)">〈知識：転送先次元界に関連するもの〉</a>
+<br>
+<b>範囲</b> 20フィートの爆発；<b>距離</b> 20フィート
+<br>
+<b>必要条件</b> 転送先次元界の標（しるべ）として使用できる次元界鍵
+</div></div>
+
+<div>
+　主要術者は儀式の円を描く。儀式が完了すると、範囲内の全てのクリーチャーを別の存在する次元界に移動させる。主要判定に使用する技能は、目的の目的地についての“知識の想起”判定を行うために使用できるものでなければならない。たとえば、火の元素界であれば<a href="1877.html#nature" title="Re/PC/技能 (684d)">〈自然〉</a>あるいは<a href="1877.html#arcana" title="Re/PC/技能 (684d)">〈秘術〉</a>、アストラル界であれば<a href="1877.html#occultism" title="Re/PC/技能 (684d)">〈伝承学〉</a>である。
+
+</div>
+<br>
+<div>
+　副次術者は、出発地ではなく目的地の特定の場所にいてもよい。目標地にいる副次術者が判定に成功し、主要術者が成功をロールした場合、儀式は代わりに大成功になる。
+
+</div>
+<br>
+<div>
+　<b>大成功</b> 目標の一人（術者が選択する）がその次元界に最後にいた場所に術者は到着する。すべての目標がこの次元界に初めて移動する場合、次元界上の無作為に選んだ地点に現れる。円は1分間起動したままで、その間、儀式によって移動した任意のクリーチャーは、<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a>特性を持つ1アクションで元の地点に戻れる。
+<br>
+　<b>成功</b> 大成功と同様だが、到着店から1d10×25マイル離れた場所に到着する。
+<br>
+　<b>失敗</b> 主要術者の試みは失敗する。
+<br>
+　<b>大失敗</b> 儀式は失敗し、GMは主要術者が意図せぬ次元界に移動するか、1週間次元界への移動ができなくなるかを決定する。
+
+</div>
+<h3 id="id_068685dc" class="entry-h"><a id="resurrect" class="anchor-alias"></a>リザレクト <span class="en-name" lang="en">Resurrect</span><a class="aon" href="https://2e.aonprd.com/Rituals.aspx?ID=123" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">儀式5</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_67766018" data-tip="1862#id_67766018">治癒</a><span class="tchip">死霊術</span>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 394ページ</i>
+<br>
+<b>協会メモ</b> すべてのクリーチャーは<i>リザレクト</i>を使用できる
+
+</div>
+<br>
+<div>
+<b>発動</b> 1日；<b>コスト</b> 合計で75gp×目標のレベルに等しい価値を持つ宝石；<b>副次術者</b> 2
+<br>
+<b>主要判定</b> <a href="1877.html#religion" title="Re/PC/技能 (692d)">〈宗教〉</a>（熟練）；<b>副次判定</b> <a href="1877.html#medicine" title="Re/PC/技能 (692d)">〈医術〉</a>、<a href="1877.html#society" title="Re/PC/技能 (692d)">〈社会〉</a>
+<br>
+<b>距離</b> 10フィート；<b>目標</b> 10レベル以下の死亡したクリーチャー1体
+</div></div>
+
+<div>
+　目標の霊を呼び出し、その肉体に戻そうとする。そのためには目標の肉体が存在し、比較的無傷でなければならない。また、目標は過去1年以内に死亡していなければならない。ファラズマが目標の寿命が来たと判断した場合や、目標が蘇生を望まない場合、この儀式は自動的に失敗するが、<a href="1877.html#religion" title="Re/PC/技能 (684d)">〈宗教〉</a>判定に成功した後にその事に気づき、コストを支払うこと無く儀式を終了させることができる。
+
+</div>
+<br>
+<div>
+　<b>大成功</b> 目標を蘇生させる。目標はヒット・ポイント全てと、死亡時と同じ呪文の準備とプールのポイントを持って蘇生するが、古い体の長期的な衰弱に苦しんでいる。目標は復活の際に神格の代理人に出会い、鼓舞される。それにより、一週間の間、攻撃ロール、知覚、セーヴィング・スロー、技能判定に＋1の状態ボーナスを得る。また、目標は死後の世界で過ごした時間のために、何らかの恒久的な変化を受ける。それは例えば、性格が少し変わったり、髪に白い筋が入ったり、奇妙で新しいあざができたりといったものだ。
+<br>
+　<b>成功</b> 大成功と同様だが、目標はヒット・ポイント1で、準備していた呪文もプールのポイントもない状態で蘇生し、古い体の長期的な衰弱に苦しんでいる。このキャラクターはボーンヤードでの生活によって、奮起する代わりに一時的に衰弱している。目標は一週間の間、<a href="1922.html#clumsy" title="Re/PC/状態 (228d)">よたつき状態</a>1、<a href="1922.html#drained" title="Re/PC/状態 (228d)">吸精状態</a>1、<a href="1922.html#enfeebled" title="Re/PC/状態 (228d)">虚弱状態</a>1になる。これらの状態は、一週間がすぎるまでいかなる手段でも取り除いたり軽減したりすることはできない。
+<br>
+　<b>失敗</b> 試みは失敗する。
+<br>
+　<b>大失敗</b> 何らかの恐ろしい自体が発生する――悪霊が目標の身体にとりついたり、身体が特殊なアンデッドに変化したり、あるいはもっと悪い運命が目標に降りかかるなど。
+
+</div>
+
+<div class="atwiki_plugin_divclass heighten"><div>
+　<b>高レベル化（6レベル）</b> 12レベルまでの目標を蘇生できる。基本コストは125gp。
+<br>
+　<b>高レベル化（7レベル）</b> 身体の小さな一部だけでも蘇生できる。儀式は成功ないし大成功により新しい肉体を作り出す。目標は過去10年以内に死亡していなければならない。この儀式には副次術者が4人必要で、各術者は目標のレベルの半分以上のレベルでなければならない。14レベルまでの目標を蘇生できる。基本コストは200gp。
+<br>
+　<b>高レベル化（8レベル）</b> 7レベルと同様だが、16レベルまでの目標を蘇生できる。基本コストは300gp。
+<br>
+　<b>高レベル化（9レベル）</b> 主要術者が目標の名前を知っており、どこかの時点でその体の一部に触れたことがあれば、身体がなくても蘇生できる。目標は過去100年以内に死亡していなければならない。成功しても不利益を与える状態を受けることはない。この儀式には副次術者が8人必要で、各術者は目標のレベルの半分以上のレベルでなければならない。18レベルまでの目標を蘇生できる。基本コストは600gp。
+<br>
+　<b>高レベル化（10レベル）</b> 9レベルと同様だが、死亡した時期に制限はない。この儀式には副次術者が16人必要で、各術者は目標のレベルの半分以上のレベルでなければならない。20レベルまでの目標を蘇生できる。基本コストは1,000gp。
+</div></div>
+
+<h3 id="id_568981bb" class="entry-h"><a id="rune-trap" class="anchor-alias"></a>ルーン・トラップ <span class="en-name" lang="en">Rune Trap</span><a class="aon" href="https://2e.aonprd.com/Rituals.aspx?ID=124" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a><span class="entry-right"><span class="entry-meta">儀式3</span></span></h3>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 393ページ</i>
+<br>
+<b>発動</b> 1時間；<b>コスト</b> 蓄積される呪文のランク×5gpの価値がある、顔料と油；<b>副次術者</b> 1
+<br>
+<b>主要判定</b> <a href="1877.html#nature" title="Re/PC/技能 (692d)">〈自然〉</a>（熟練）、<a href="1877.html#religion" title="Re/PC/技能 (692d)">〈宗教〉</a>（熟練）、<a href="1877.html#occultism" title="Re/PC/技能 (692d)">〈伝承学〉</a>（熟練）、<a href="1877.html#arcana" title="Re/PC/技能 (692d)">〈秘術〉</a>（熟練）のいずれか、儀式で発動する呪文の体系によって決定される；<b>副次判定</b> <a href="1877.html#crafting" title="Re/PC/技能 (692d)">〈製作〉</a>
+<br>
+<b>距離</b> 接触；<b>目標</b> 物体1つあるいは10フィート×10フィートの範囲1つ
+</div></div>
+
+<div>
+　主要術者は敵対的な呪文をルーン文字に結合することで、魔法の罠を作成する。この儀式の執行の一部として、主要術者はルーンに保持させるための呪文を1つ発動する。保持された呪文は、3アクション以下で発動できなければならず、敵対的な効果を持ち、クリーチャー1体を目標とするか範囲1つを持つかのいずれかでなければならない。ルーンには、合言葉、トリガー、またはその両方を設定できる。目標の容器を動かしたり、開けたり、触れたり、目標の範囲に入ったりしたクリーチャーのうち、合言葉を口にしないクリーチャーやトリガーに一致するクリーチャーはルーンを発動し、中の敵対的な呪文を解放する。
+
+</div>
+<br>
+<div>
+　呪文がルーンに保持されると、ルーンはその呪文のすべての特性を得る。保持された呪文がクリーチャー1体以上を目標とする場合、そのルーンを解放したクリーチャーを目標とする。その呪文が範囲を持つ場合、その範囲はルーンを解放したクリーチャーを中心とする。ルーンは<a class="tchip tchip-link" href="1862.html#id_cd42bdca" data-tip="1862#id_cd42bdca">魔法</a>の罠であり、発見するための知覚判定と“装置無力化”の<a href="1877.html#thievery" title="Re/PC/技能 (684d)">〈盗賊〉</a>判定の両方に主要術者の呪文DCを使用する。どちらの判定も、成功するためには、それらを試みるクリーチャーは修得でなければならない。この儀式で作成したルーンは、主張術者が見ることができる限り“解除”できる。
+
+</div>
+<br>
+<div>
+　<b>大成功</b> 主要術者は特定の効果を持つルーンを作り出し、ルーンを発見するためと“装置無力化”するためのDCに＋2の状況ボーナスを得る。
+<br>
+　<b>成功</b> 主張術者はルーンの作成に成功する。
+<br>
+　<b>失敗</b> 主要術者はルーンの作成に失敗する。
+<br>
+　<b>大失敗</b> ルーンは暴発し、主要術者と儀式の範囲の10フィート以内にいるすべてのクリーチャーに、ルーンの呪文のランク毎に4d6の［<a class="xref trait-ref" href="1862.html#id_fc684600" title="特性「力場」の説明へ">力場</a>］ダメージを与える。
+</div></div>
+
+                                
+                            </div></main>
+<footer class="site-footer">p2rdj オフライン版／<a href="../license.html">出典・ライセンス</a>／データ取得日: 2026-12-18／版: p2rdj-offline-2026-12-18</footer>
+</div></div><button id="toc-tab" type="button" aria-expanded="false" aria-controls="outline-panel">TOC</button><nav class="outline-panel" id="outline-panel" aria-label="ページ内見出し"><div class="outline-head"><span class="outline-title">Re/PC/呪文/儀式</span><button id="outline-close" type="button" aria-label="ページ内見出しを閉じる">×</button></div><ul><li class="lvl2"><a href="#id_7784b9f5">儀式（Rituals）</a></li><li class="lvl2"><a href="#id_44fabe0f">儀式の発動（Casting Rituals）</a></li><li class="lvl3"><a href="#id_46c7a5bc">儀式の修得（Learning Rituals）</a></li><li class="lvl3"><a href="#id_de8f6a6f">コスト（Cost）</a></li><li class="lvl3"><a href="#id_77abd80f">副次術者（Secondary Casters）</a></li><li class="lvl3"><a href="#id_cbeb7e59">判定（Checks）</a></li><li class="lvl4"><a href="#id_4e5d2043">副次判定（Secondary Checks）</a></li><li class="lvl3"><a href="#id_6a36a30a">効果（Effect）</a></li><li class="lvl2"><a href="#id_d572a250">儀式の詳細</a></li><li class="lvl3"><a href="#id_301e0295">アウェイクン・アニマル（Awaken Animal）</a></li><li class="lvl3"><a href="#id_00f1ddc1">アトーン（Atone）</a></li><li class="lvl3"><a href="#id_943f00ae">アニメイト・オブジェクト（Animate Object）</a></li><li class="lvl3"><a href="#id_c392d59e">ウィッシュ（Wish）</a></li><li class="lvl3"><a href="#id_ac4dcdf8">ギアス（Geas）</a></li><li class="lvl3"><a href="#id_5f192f53">クリエイト・アンデッド（Create Undead）</a></li><li class="lvl3"><a href="#id_6b49c405">コール・スピリット（Call Spirit）</a></li><li class="lvl3"><a href="#id_6d1b33ca">コミューン（Commune）</a></li><li class="lvl3"><a href="#id_8d32a78e">コレクティヴ・メモリーズ（Collective Memories）</a></li><li class="lvl3"><a href="#id_1ff528d6">コンセクレイト（Consecrate）</a></li><li class="lvl3"><a href="#id_74d5019d">コントロール・ウェザー（Control Weather）</a></li><li class="lvl3"><a href="#id_16ba096c">バインディング・サークル（Binding Circle）</a></li><li class="lvl3"><a href="#id_4dd62191">ブライト（Blight）</a></li><li class="lvl3"><a href="#id_5831dd78">プライマル・コール（Primal Call）</a></li><li class="lvl3"><a href="#id_a4569f56">プラント・グロウス（Plant Growth）</a></li><li class="lvl3"><a href="#id_9d4aae5d">プレイナー・サーヴィター（Planar Servitor）</a></li><li class="lvl3"><a href="#id_be63a0ce">プレイナー・ディスプレイスメント（Planar Displacement）</a></li><li class="lvl3"><a href="#id_068685dc">リザレクト（Resurrect）</a></li><li class="lvl3"><a href="#id_568981bb">ルーン・トラップ（Rune Trap）</a></li></ul></nav></body></html>

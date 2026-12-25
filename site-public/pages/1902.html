@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re/PC/技能/一般技能</title><link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/custom.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate icon" type="image/png" href="../assets/favicon.png">
+<script>window.P2RDJ_BASE="../";</script>
+<script src="../assets/common.js"></script>
+<script src="../assets/toc.js"></script></head><body>
+<header class="utility-bar"><a class="util-home" href="../index.html">p2rdj オフライン版</a>
+<nav><a href="../splash-index.html">見出し検索</a><a href="../search.html">全文検索</a>
+<a href="../subject-index.html">目的別索引</a><a href="../glossary.html">対訳表</a><a href="../index.html">総目次</a>
+<a href="../license.html">出典・ライセンス</a></nav>
+<span class="util-actions"><button id="toc-toggle" type="button">目次を開く</button>
+<button id="theme" type="button">明暗</button></span></header>
+<div class="layout">
+<aside class="sidebar"><form class="side-search" id="side-search-form" role="search"><input id="side-q" type="search" placeholder="見出し検索" autocomplete="off" aria-label="見出し検索"><div class="side-q-list" id="side-q-list"></div></form><div class="side-tabs"><a href="../search.html">全文検索</a><a href="../subject-index.html">目的別索引</a></div><p class="sidebar-title">目次</p><div id="toc-tree"><noscript><p class="muted">目次ツリーの表示にはJavaScriptが必要です。<a href="../index.html">総目次</a>をご覧ください。</p></noscript></div></aside>
+<div class="content"><nav class="breadcrumbs" aria-label="パンくず"><a href="../index.html">p2rdj オフライン版</a> — <a href="../index.html#toc-Re-PC">Player Core</a> › <a href="../pages/1877.html">技能</a> § <span aria-current="page">一般技能</span></nav><main><h1>Re/PC/技能/一般技能</h1><p class="meta">出典: <a class="external" href="https://w.atwiki.jp/p2rdj/pages/1902.html">https://w.atwiki.jp/p2rdj/pages/1902.html</a> ／ 更新: 2026年02月20日 21:54</p><div class="atwiki-contents" id="wikibody">
+                                <h2 id="id_55f4f2f6" class="entry-h"><a id="general-skill-actions" class="anchor-alias"></a>一般技能アクション <span class="en-name" lang="en">General Skill Actions</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2141" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 228ページ</i>
+<br>
+　一般技能アクションは複数の異なる技能を使用できる技能アクションだ。一般技能アクションを使用する際、君は状況に合った技能のアクションとして技能修正値を使用できる。
+
+</div>
+<br>
+<table>
+<thead><tr class="atwiki_tr_odd atwiki_tr_1">		<th>一般技能アクション</th>
+		<th>習熟</th></tr></thead>
+<tr class="atwiki_tr_even atwiki_tr_2">		<td><a href="#decipher-writing">“解読”</a></td>
+		<td>修得</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_3">		<td><a href="#subsist">“自活”</a></td>
+		<td>未修得</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_4">		<td><a href="#earn-income">“収益を得る”</a></td>
+		<td>修得</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_5">		<td><a href="#learn-a-spell">“呪文の修得”</a></td>
+		<td>修得</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_6">		<td><a href="#recall-knowledge">“知識の想起”</a> <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span></td>
+		<td>未修得</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_7">		<td><a href="#identify-magic">“魔法の識別”</a></td>
+		<td>修得</td></tr>
+</table>
+<h3 id="id_5ebca2ba" class="entry-h"><a id="decipher-writing" class="anchor-alias"></a>解読（修得） <span class="en-name" lang="en">Decipher Writing</span><a class="aon" href="https://2e.aonprd.com/Skills.aspx?ID=20&amp;General=true" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 228ページ</i>
+<br>
+　特に古い文書や難解な文章に出会ったとき、GMはそれを理解する前に“解読”を行うよう要求するかもしれない。“解読”には、関連する技能の修得でなければならない。
+
+</div>
+<h4 id="id_701f7515" class="entry-h">対応技能 <span class="en-name" lang="en">Skill Uses</span></h4>
+<div>
+　<a href="#society">〈社会〉</a>：暗号文、不感染あるいは古い形式で書かれた文章、場合によっては知らない言語で描かれた文書に対する“解読”。
+<br>
+　<a href="#religion">〈宗教〉</a>：宗教的な声質を持つ文書に対する“解読”。これには寓話、説教、ことわざなどが含まれる。
+<br>
+　<a href="#occultism">〈伝承学〉</a>：伝承的な話題に関する文書に対する“解読”。これには複雑な形而上学的体系、習合原理、不明瞭な哲学、支離滅裂なとりとめのない話などが含まれる。
+<br>
+　<a href="#arcana">〈秘術〉</a>：秘術論文に対する“解読”。
+
+</div>
+<h4 id="id_ba8f09c6" class="entry-h">“解読” <span class="en-name" lang="en">Decipher Writing</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2363" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a><a class="tchip tchip-link" href="1862.html#id_5d3334e1" data-tip="1862#id_5d3334e1">探索</a><a class="tchip tchip-link" href="1862.html#id_8005605d" data-tip="1862#id_8005605d">非公開</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 228ページ</i>
+</div></div>
+
+<div>
+　君は不明瞭な話題に関する難解な文書や文献の解読を試みる。通常は文書1ページ毎に1分かかるが、より長くかかることもある（暗号などの解読には、1ページ毎に1時間かかることもあり得る）。文書は君が読める言語で書かれている必要があるが、GMはが許可するなら、代わりに<a href="#society">〈社会〉</a>を用いて、使い慣れない言語で書かれた“解読”を試みられるとしてもよい。
+
+</div>
+<br>
+<div>
+　DCは文書の状態や複雑さに基づき、GMによって決定される。GMは短い文書なら判定を1回ロールする。より長い文書であれば、項目ごとに判定を1回ロールする。
+<br>
+　<b>大成功</b> 君は文書の本当の意味を理解する。
+<br>
+　<b>成功</b> 君は文書の本当の意味を理解する。それが暗号化された文書であれば、概要は把握できるが一語一語を正確に翻訳することはできないかもしれない。
+<br>
+　<b>失敗</b> 君は文書を理解できなかった。今後その文書を解読する際には－2の状況ボーナスを受ける。
+<br>
+　<b>大失敗</b> 君はそのページの文書を理解したと信じているが、実のところその文書の解釈を誤っている。
+
+</div>
+<h3 id="id_c9e5b42e" class="entry-h"><a id="subsist" class="anchor-alias"></a>自活（未修得） <span class="en-name" lang="en">Subsist</span><a class="aon" href="https://2e.aonprd.com/Skills.aspx?ID=25&amp;General=true" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 232ページ</i>
+<br>
+　食料や避難所を手にする必要がある場合には、君は“自活”の余暇連続行動を使用することができる。これは一般に、居住地の中にいるときには<a href="#society">〈社会〉</a>、自然の中にいるときには<a href="#survival">〈生存〉</a>を使用する。
+
+</div>
+<h4 id="id_1895653d" class="entry-h">対応技能 <span class="en-name" lang="en">Skill Uses</span></h4>
+<div>
+　<a href="#society">〈社会〉</a>：住居を見つけたり、かき集めたり、食事を物乞いで得たりして“自活”する。
+<br>
+　<a href="#survival">〈生存〉</a>：食べ物を集めたり、避難所を作ったりして、野生で“自活”する。
+
+</div>
+<h4 id="id_ff3424a4" class="entry-h">“自活” <span class="en-name" lang="en">Subsist</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2368" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_05ae7c38" data-tip="1862#id_05ae7c38">余暇</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 232ページ</i>
+</div></div>
+
+<div>
+　君は自分のために、そして可能なら他人のために、294ページに記載されている生活水準で食料と避難所を得ようとする。
+
+</div>
+<br>
+<div>
+　GMは君が“自活”しようとする場所の性質に基づいてDCを決定する。特に奇妙な環境で“自活”をおこなう場合には、最低限決められた習熟ランクが必要となるかもしれない。
+
+</div>
+<br>
+<div>
+　ほとんどの余暇連続行動とは異なり、君は8時間以内の探索の後に“自活”を行えるが、その場合、判定に－5のペナルティを受ける。
+
+</div>
+<br>
+<div>
+　<b>大成功</b> 君は自分に加え、追加で1体のクリーチャーのために生き残るのに必要な生活を提供するか、もしくは自分の食料と住居をより良いものにして快適な生活を与えるかすることができる。
+<br>
+　<b>成功</b> 君は自分が自給自足できるために必要な、環境からの基本的な防護と、十分な食料と避難所を見つける。
+<br>
+　<b>失敗</b> 君は十分な食料と避難所を確保することができず、十分な食料と避難所を確保するまで疲労状態になる。
+<br>
+　<b>大失敗</b> 君は面倒事を引き寄せたり、食べてはいけないものを食べたりといった、何らかの形で状況を悪化させる。君は1週間の間、“自活”の判定に－2の状況ペナルティを受ける。君は食料を全く見つけられない。君に一切の蓄えがなければ、失敗し続けることで飢えや渇きで死ぬ危険がある。
+
+</div>
+<h3 id="id_494007e0" class="entry-h"><a id="earn-income" class="anchor-alias"></a>収益を得る（修得） <span class="en-name" lang="en">Earn Income</span><a class="aon" href="https://2e.aonprd.com/Skills.aspx?ID=21&amp;General=true" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 228ページ</i>
+<br>
+　君は余暇の間に、技能1つを用いてお金を稼ぐことができる。そのためには、君はその技能に修得していなければならない。これは準備に時間がかかり、収入は習熟ランクとどれだけ儲けになる仕事を見つけられるかによって決まる。この一連の作業にはかなりの時間を必要とし、冒険の進行以外のことを追跡する必要があるため、すべてのキャンペーンでこの処理を行えるわけではない。
+
+</div>
+<br>
+<div>
+　状況によっては、GMが別の技能を用いた専門的な仕事によって“収益を得る”ために異なる技能1つを使用することを許可してくれることもある。通常、これは学術的な仕事で、例えば修道院で古文書を研究するために<a href="#religion">〈宗教〉</a>を使うといったものになるが、教会で説教をするのは<a href="#religion">〈宗教〉</a>ではなく<a href="#performance">〈芸能〉</a>に該当する。また、身体的な技能を用いて金を得られるかもしれない。例えば<a href="#acrobatics">〈軽業〉</a>を用いてサーカスで技を披露したり、<a href="#thievery">〈盗賊〉</a>を使ってスリを働いたりというように。<a href="#performance">〈芸能〉</a>、<a href="#crafting">〈製作〉</a>、<a href="#lore">〈知識〉</a>以外の技能を使う場合、DCはかなり高くなる傾向がある。
+
+</div>
+<h4 id="id_81c93318" class="entry-h">対応技能 <span class="en-name" lang="en">Skill Uses</span></h4>
+<div>
+　<a href="#performance">〈芸能〉</a>：芸を披露して“収益を得る”。
+<br>
+　<a href="#crafting">〈製作〉</a>：市場用の道具を作って“収益を得る”。
+<br>
+　<a href="#lore">〈知識〉</a>：取引を実践するために自分の知識を用いて“収益を得る”。
+
+</div>
+<h4 id="id_99a0e679" class="entry-h">収益の例 <span class="en-name" lang="en">Income Examples</span></h4>
+<div>
+　以下の例では、低レベルや高レベルのプレイ中に、キャラクターが<a href="#earn-income">“収益を得る”</a>ための仕事の種類を紹介する。
+
+</div>
+<h5 id="id_a8dc67ec" class="entry-h">ハースクの茶の作成 <span class="en-name" lang="en">Harsk Makes Tea</span></h5>
+<div>
+　3レベルのレンジャーであり、茶を集め焙煎する達人であるハースクは、〈知識：茶〉の修正値が＋7だ。彼は余暇30日を自由に使えるため、地元の高名な茶屋で働くことにした。GMは茶の達人の支援をしたいなら成果レベル5の仕事で、茶を提供したいなら成果レベル2であると決めた。彼は厳しい仕事を選択し、GMは密かにDCを20に設定した。
+
+</div>
+<br>
+<div>
+　彼は〈知識：茶〉で出目4をロールし、結果は11となった。彼は失敗してしまった！　彼はその努力の成果として2spのみを得て、合計8spを得るために追加で3日間働いた。
+
+</div>
+<br>
+<div>
+　この時点で、GMは彼に選択肢を提示する。茶の達人と一緒に一週間過ごして新しい仕事を探すか、それとも茶屋で茶を提供するか。今、彼自身の能力についてより多くを知った結果、彼はいまのところさほど権威のない仕事を受け入れた。彼は新しい仕事に移り、DC16に対して新たに〈知識：茶〉判定を試みる。出目は19で、結果は26となった――大成功だ！　彼は1日5spを稼ぐ（成果レベル3で成功した場合と同様だ）。彼が望むなら、余暇の残りの時間、合計26日をそこで働けるだけの要望がある、とGMは裁定した。彼はそれを受け入れ、合計138sp（13gpと8sp）をその月に稼いだ。
+
+</div>
+<h5 id="id_c7468b0e" class="entry-h">レムの芸 <span class="en-name" lang="en">Lem Performs</span></h5>
+<div>
+　16レベルのバード、レムはフルートにおける伝説だ。彼はその強化されたフルートにおいて<a href="#performance">〈芸能〉</a>修正値＋31を持つ。30日の余暇を前にして、レムは気難しい貴族の前で演奏するよりも何かわくわくさせてくれるものはないかと考えていた。
+
+</div>
+<br>
+<div>
+　彼はセレスチャルの領域で芸をするという重要な依頼を見つけ出し、そこに女神が出席するかもしれないと知った！　これは20レベルの課題であり、GMは密かにDCを40に設定した。
+
+</div>
+<br>
+<div>
+　彼は<a href="#performance">〈芸能〉</a>判定で出目11をロールし、結果は42となった。成功だ！　雇用契約は1週間続き、最後には感謝の気持を込めて、セレスチャルから美しく咲き誇る生きたダイヤモンドの薔薇（1,400gpの価値、1日200gpを7日間）を贈られた。
+
+</div>
+<br>
+<div>
+　余暇が23日残っているので、彼は王宮の名門音楽大学で14レベルの仕事を受ける。GMが密かにDCを32に設定したが、彼は見事に成功して1日28gp、合計644gpを獲得した。この2つの芸の間に、彼は余暇の間に2,000gp以上の金貨を稼いだ。しかし、彼がその薔薇を売るかどうかはわからない。
+
+</div>
+<h4 id="id_f001fa48" class="entry-h">追加の準備 <span class="en-name" lang="en">Extra Preparation</span></h4>
+<div>
+　<a href="#earn-income">“収益を得る”</a>際、技能判定のDCの調整を目的とした作業の準備のために何日かの余暇を過ごすことができる。これには劇のリハーサル、議題の勉強などが含まれる。準備にどれくらいの時間がかかり、DCがどれくらい変化するかはGMが決定する。これは自分よりレベルの高い作業に挑戦する際に最も有効である。そのような作業はDCを増加させるであろうから！
+
+</div>
+<h4 id="id_75c99fee" class="entry-h">作業の中断や割り込み <span class="en-name" lang="en">Ending Or Interrupting Tasks</span></h4>
+<div>
+　今行っている作業が終わってしまったり、途中でやめてしまったりした場合、<a href="#earn-income">“収益を得る”</a>を続けたいと思うならば、普通は新しい作業を見つけなければならない。例えば、君が波止場で働いている仕事をやめた場合、君が去った場所で再開する代わりに、別の雇用先を見つける必要があるだろう。新しい仕事の手がかりを見つけるに当たり、余暇で通常1日以上かかる。
+
+</div>
+<br>
+<div>
+　しかし、冒険や次元のために作業を一時中断することもある。GMは、君が不在の間に他の人が作業を完了しなかったとして、中断した仕事を再開しても良い、と判断するかもしれない。再開時に新しい技能判定を行うかどうかもGMの判断に委ねられている。一般には、最初に良い出目だったときにそれを維持したいと思うならそれは可能だが、最初に悪い出目だったときに、別のことをしようとして一時中断し、良い出目を出そうとすることはできない。冒険中にレベルが上った場合など、余暇の間にデータが変わった場合、新しい判定を試みることができる。
+
+</div>
+<h4 id="id_f6f722c2" class="entry-h">“収益を得る” <span class="en-name" lang="en">Earn Income</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2364" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_05ae7c38" data-tip="1862#id_05ae7c38">余暇</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 228ページ</i>
+</div></div>
+
+<div>
+　君は余暇の間に金を稼ぐために技能のいずれか1つを使用する。
+
+</div>
+<br>
+<div>
+　GMは最も収入の高い成果レベルを指定する。それより低い成果レベルの仕事を探すこともでき、GMがその仕事を見つけられるかを判断する。ときには最初に依頼された仕事よりも良い仕事を探そうとすることもできるが、これには時間がかかる上、〈交渉〉技能を使って情報を集め、調査し、人付き合いをしなければならない。
+
+</div>
+<br>
+<div>
+　仕事を引き受けるなら、GMは君の技能判定のDCを密かに設定する。初日の仕事が終わった後、君はロールして収入を決定する。「表4-2：獲得収益」に記載されているように、結果と成果レベル、自分の習熟ランクに応じて収益が得られる。
+
+</div>
+<br>
+<div>
+　君は再ロールする必要なく、連続する日数の間その仕事を続けることができる。初日の後に1日費やす毎に、1日目と同額の収入を得ることができる。GMは君がその作業にどれだけの期間取り組めるかを決定する。ほとんどの仕事は1～2週間だが、中には数ヶ月から数年かけられるものもある。
+
+</div>
+<br>
+<div>
+　<b>大成功</b> 君は優れた仕事をしている。成果レベル＋1の習熟度ランクに記載されている通貨を得る。
+<br>
+　<b>成功</b> 君は十分な仕事をしている。成果レベルの習熟度ランクに記載されている通貨を得る。
+<br>
+　<b>失敗</b> 君はひどい仕事をして、時間に応じた最低限の報酬を得る。成果レベルの失敗欄に記載された通貨を得る。GMは君がその仕事を続けられる期間を短くするだろう。
+<br>
+　<b>大失敗</b> 君はその仕事で一切稼げず、すぐにクビになる。君はその仕事を続けられない。君の評判のために、君は将来的にその街でやりがいのある仕事を見つけるのが難しくなる可能性があり、苦しむことになる。
+<br>
+<b>表4-2：獲得収益</b> <small>Income Earned</small>
+
+</div>
+<table>
+<thead><tr class="atwiki_tr_odd atwiki_tr_1">		<th>成果レベル</th>
+		<th>DC</th>
+		<th>失敗</th>
+		<th>修得</th>
+		<th>熟練</th>
+		<th>達人</th>
+		<th>伝説</th></tr></thead>
+<tr class="atwiki_tr_even atwiki_tr_2">		<td>0</td>
+		<td>14</td>
+		<td>1cp</td>
+		<td>5cp</td>
+		<td>5cp</td>
+		<td>5cp</td>
+		<td>5cp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_3">		<td>1</td>
+		<td>15</td>
+		<td>2cp</td>
+		<td>2sp</td>
+		<td>2sp</td>
+		<td>2sp</td>
+		<td>2sp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_4">		<td>2</td>
+		<td>16</td>
+		<td>4cp</td>
+		<td>3sp</td>
+		<td>3sp</td>
+		<td>3sp</td>
+		<td>3sp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_5">		<td>3</td>
+		<td>18</td>
+		<td>8cp</td>
+		<td>5sp</td>
+		<td>5sp</td>
+		<td>5sp</td>
+		<td>5sp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_6">		<td>4</td>
+		<td>19</td>
+		<td>1sp</td>
+		<td>7sp</td>
+		<td>8sp</td>
+		<td>8sp</td>
+		<td>8sp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_7">		<td>5</td>
+		<td>20</td>
+		<td>2sp</td>
+		<td>9sp</td>
+		<td>1gp</td>
+		<td>1gp</td>
+		<td>1gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_8">		<td>6</td>
+		<td>22</td>
+		<td>3sp</td>
+		<td>1gp、5sp</td>
+		<td>2gp</td>
+		<td>2gp</td>
+		<td>2gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_9">		<td>7</td>
+		<td>23</td>
+		<td>4sp</td>
+		<td>2gp</td>
+		<td>2gp、5sp</td>
+		<td>2gp、5sp</td>
+		<td>2gp、5sp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_10">		<td>8</td>
+		<td>24</td>
+		<td>5sp</td>
+		<td>2gp、5sp</td>
+		<td>3gp</td>
+		<td>3gp</td>
+		<td>3gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_11">		<td>9</td>
+		<td>26</td>
+		<td>6sp</td>
+		<td>3gp</td>
+		<td>4gp</td>
+		<td>4gp</td>
+		<td>4gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_12">		<td>10</td>
+		<td>27</td>
+		<td>7sp</td>
+		<td>4gp</td>
+		<td>5gp</td>
+		<td>6gp</td>
+		<td>6gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_13">		<td>11</td>
+		<td>28</td>
+		<td>8sp</td>
+		<td>5gp</td>
+		<td>6gp</td>
+		<td>8gp</td>
+		<td>8gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_14">		<td>12</td>
+		<td>30</td>
+		<td>9sp</td>
+		<td>6gp</td>
+		<td>8gp</td>
+		<td>10gp</td>
+		<td>10gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_15">		<td>13</td>
+		<td>31</td>
+		<td>1gp</td>
+		<td>7gp</td>
+		<td>10gp</td>
+		<td>15gp</td>
+		<td>15gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_16">		<td>14</td>
+		<td>32</td>
+		<td>1gp、5sp</td>
+		<td>8gp</td>
+		<td>15gp</td>
+		<td>20gp</td>
+		<td>20gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_17">		<td>15</td>
+		<td>34</td>
+		<td>2gp</td>
+		<td>10gp</td>
+		<td>20gp</td>
+		<td>28gp</td>
+		<td>28gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_18">		<td>16</td>
+		<td>35</td>
+		<td>2gp、5sp</td>
+		<td>13gp</td>
+		<td>25gp</td>
+		<td>36gp</td>
+		<td>40gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_19">		<td>17</td>
+		<td>36</td>
+		<td>3gp</td>
+		<td>15gp</td>
+		<td>30gp</td>
+		<td>45gp</td>
+		<td>55gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_20">		<td>18</td>
+		<td>38</td>
+		<td>4gp</td>
+		<td>20gp</td>
+		<td>45gp</td>
+		<td>70gp</td>
+		<td>90gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_21">		<td>19</td>
+		<td>39</td>
+		<td>6gp</td>
+		<td>30gp</td>
+		<td>60gp</td>
+		<td>100gp</td>
+		<td>130gp</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_22">		<td>20</td>
+		<td>40</td>
+		<td>8gp</td>
+		<td>40gp</td>
+		<td>75gp</td>
+		<td>150gp</td>
+		<td>200gp</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_23">		<td>20（大成功）</td>
+		<td>―</td>
+		<td>―</td>
+		<td>50gp</td>
+		<td>90gp</td>
+		<td>175gp</td>
+		<td>300gp</td></tr>
+</table>
+<h5 id="id_fe40b7a7" class="entry-h">市場用の品の作成（〈製作〉） Crafting Goods for the Market [Crafting]</h5>
+<div>
+<b>出典</b> <i>Player Core 229ページ</i>
+<br>
+　<a href="#crafting">〈製作〉</a>を使って、市場に出回る一般的なアイテムを作る仕事を行える。通常、自分の居住地のレベルより1～2レベル下の基本的なアイテムを作る仕事を見つけることができる。
+
+</div>
+<br>
+<div>
+　また、レベルの高い仕事は特別な報酬となり、余暇の“作成”連続行動を利用して特定のアイテムを作成し、買い手に満額で販売しなければならない場合もある。このような機会はそれほど頻繁には発生しないし、特別な条件が課せられることもある。
+
+</div>
+<h5 id="id_6e0379d3" class="entry-h">交易を行う（〈知識〉） Practicing a Trade [Lore]</h5>
+<div>
+<b>出典</b> <i>Player Core 230ページ</i>
+<br>
+　君は余暇の間に自分の<a href="#lore">〈知識〉</a>の専門領域1つの実践的な利点を活かし、自分の商売を行う。これは事業、法律、航海といった、労働者の需要が高い<a href="#lore">〈知識〉</a>の専門領域で最も効果的だ。<a href="#earn-income">“収益を得る”</a>ために無名の<a href="#lore">〈知識〉</a>をしようとしている場合、GMはDCを増加させたり、低レベルの仕事しかできないと判断したりすることもある。また、鉱山で働くための採掘道具や市場で貴重品を売買するための商人の秤など、死後をと受けるために専門道具が必要になることもある。
+
+</div>
+<h5 id="id_50063e12" class="entry-h">芸の披露（〈芸能〉） Staging a Performance [Performance]</h5>
+<div>
+<b>出典</b> <i>Player Core 230ページ</i>
+<br>
+　君はお金を稼ぐために、顧客に向けて芸を行う。目のこえた観客の方が感動を与えるのは難しいが、より大きな報酬が得られるため、観客に応じて成果レベルが決まる。一般的な路上の人を対象とした芸は成果レベル0だが、より洗練された思考を持つ職人集団を対象とした芸は成果レベル2～3となる。商人や貴族、王族を対象としたものはさらに成果レベルが高くなる。
+
+</div>
+<br>
+<div>
+　観客を感動させたか、拍手で報われたか、腐った果実で報われたかは、君の成功度によって決まる。
+
+</div>
+<h3 id="id_1034736c" class="entry-h"><a id="identify-magic" class="anchor-alias"></a>魔法の識別（修得） <span class="en-name" lang="en">Identify Magic</span><a class="aon" href="https://2e.aonprd.com/Skills.aspx?ID=22&amp;General=true" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 230ページ</i>
+<br>
+　“魔法体系と技能”で説明しているように、適切な体系に関連する技能を使用して、魔法のアイテム、場所、現在発揮している効果を特定しようと試みることができる。多くの場合、技能を使用してその体系以外の“魔法の識別”を試みようとすると、通常より高いDCで識別を試みることができる。GMはそれが可能かどうかとDCをいくらにするかを決定する。
+
+</div>
+<h4 id="id_8839fde3" class="entry-h">対応技能 <span class="en-name" lang="en">Skill Uses</span></h4>
+<div>
+　<a href="#nature">〈自然〉</a>：特に始原体系の魔法の“魔法の識別”。
+<br>
+　<a href="#religion">〈宗教〉</a>：特に信仰体系の魔法の“魔法の識別”。
+<br>
+　<a href="#occultism">〈伝承学〉</a>：特に伝承体系の魔法の“魔法の識別”。
+<br>
+　<a href="#arcana">〈秘術〉</a>：特に秘術体系の魔法の“魔法の識別”。
+
+</div>
+<h4 id="id_8e224f33" class="entry-h">“魔法の識別” <span class="en-name" lang="en">Identify Magic</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2365" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a><a class="tchip tchip-link" href="1862.html#id_5d3334e1" data-tip="1862#id_5d3334e1">探索</a><a class="tchip tchip-link" href="1862.html#id_8005605d" data-tip="1862#id_8005605d">非公開</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 230ページ</i>
+</div></div>
+
+<div>
+　アイテムや場所、現在発揮している効果が魔法であることがわかったら、君は10分かけてこの魔法の詳細を確認できる。試みが中断された場合、最初からやり直さなければならない。GMはこの判定のDCを決める。呪われたものや秘伝に類するものは、通常より高いDCを持つか、このアクションだけでは特定できないかもしれない。呪文を高ランク化しても識別におけるDCは増加しない。
+<br>
+　<b>大成功</b> 君は（効果であれば）名前、それが何を起こすか、（アイテムあるいは場所であれば）起動方法、呪われているかどうかなど、その魔法の全貌を知ることができる。
+<br>
+　<b>成功</b> アイテムあるいは場所であれば、それが何を起こすかと起動方法のおおよそを知ることができる。現在発揮されている効果であれば、その効果の名前とそれが何を引き起こすかを知ることができる。大成功を期待して再挑戦することはできない。
+<br>
+　<b>失敗</b> 君は魔法の識別に失敗し、1日の間再挑戦できない。
+<br>
+　<b>大失敗</b> 君はその魔法をGMが選択した別のものと間違えてしまう。
+
+</div>
+<h3 id="id_d8b82311" class="entry-h"><a id="learn-a-spell" class="anchor-alias"></a>呪文の修得（修得） <span class="en-name" lang="en">Learn a Spell</span><a class="aon" href="https://2e.aonprd.com/Skills.aspx?ID=23&amp;General=true" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 230ページ</i>
+<br>
+　君が呪文の使い手なら、魔法体系に関連する技能を使用してその体型の新しい呪文を修得することができる。「表：呪文の修得」には、各レベルの“呪文の修得”に必要な費用が示されている。“呪文の修得”はバード、ウィッチ、ウィザードのような限定された呪文リストを用いるクラスには特に有用だが、他のクラスも<a class="tchip rarity-rare tchip-link" href="1862.html#id_15c12361" data-tip="1862#id_15c12361">レア</a>あるいは<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a>の呪文の使用権を得る際に使用できる。
+
+</div>
+<h4 id="id_325d550e" class="entry-h">対応技能 <span class="en-name" lang="en">Skill Uses</span></h4>
+<div>
+　<a href="#nature">〈自然〉</a>：始原体系から“呪文の修得”をする。
+<br>
+　<a href="#religion">〈宗教〉</a>：信仰体系から“呪文の修得”をする。
+<br>
+　<a href="#occultism">〈伝承学〉</a>：伝承体系から“呪文の修得”をする。
+<br>
+　<a href="#arcana">〈秘術〉</a>：秘術体系から“呪文の修得”をする。
+
+</div>
+<h4 id="id_8e8dbcac" class="entry-h">“呪文の修得” <span class="en-name" lang="en">Learn a Spell</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2366" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a><a class="tchip tchip-link" href="1862.html#id_5d3334e1" data-tip="1862#id_5d3334e1">探索</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 230ページ</i>
+<br>
+<b>必要条件</b> 呪文発動クラス特徴を有しており、修得したい呪文が魔法体系の呪文リストに含まれていること。
+</div></div>
+
+<div>
+　君は体系の新しい呪文を、その呪文を知る者、あるいは呪文書や巻物のような魔法の文書から学び、使用できるようになる。君が複数の体系から呪文を発動できるなら、いずれの体系に対しても“呪文の修得”を行うことができるが、対応した技能を使用しなければならない。例えば、君がバードのマルチクラス・アーキタイプを持つクレリックであれば、君はバードの呪文レパートリーに伝承呪文を加えるために<a href="#religion">〈宗教〉</a>を使用することはできない。
+
+</div>
+<br>
+<div>
+　呪文を修得するためには、君は以下を実行しなければならない。
+
+</div>
+<ul><li> 呪文の呪文ランク毎に1時間を費やす。その間、君は呪文を知る人と会話をし続けるか所有している魔法の文書を有していなければならない。</li>
+<li> 「表：呪文の修得」に示された費用を持つ素材を手にする。</li>
+<li> 体系に対応する技能で技能判定を行う（DCはGMが決定するが、表4-3に示されたDCに近いものとなることが多い）。<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a>特性、あるいは<a class="tchip rarity-rare tchip-link" href="1862.html#id_15c12361" data-tip="1862#id_15c12361">レア</a>特性を持つ呪文の場合、DCはより高くなる。GMへの指針は<i>GM Core</i>の52ページに掲載されている。</li></ul>
+<div>
+　<b>大成功</b> 君は素材の半分を消費して呪文を修得する。
+<br>
+　<b>成功</b> 君は素材を消費して呪文を修得する。
+<br>
+　<b>失敗</b> 君は呪文の修得はできなかったが、レベルが上昇した後に再挑戦できる。素材は消費されない。
+<br>
+　<b>大失敗</b> 失敗に加え、君は素材の半分を消費する。
+<br>
+<b>表4-3：呪文の修得</b> <small>Learning a Spell</small>
+
+</div>
+<table>
+<thead><tr class="atwiki_tr_odd atwiki_tr_1">		<th>呪文ランク</th>
+		<th>市価</th>
+		<th>一般的なDC</th></tr></thead>
+<tr class="atwiki_tr_even atwiki_tr_2">		<td>1ランクまたはキャントリップ</td>
+		<td>2gp</td>
+		<td>15</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_3">		<td>2ランク</td>
+		<td>6gp</td>
+		<td>18</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_4">		<td>3ランク</td>
+		<td>16gp</td>
+		<td>20</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_5">		<td>4ランク</td>
+		<td>36gp</td>
+		<td>23</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_6">		<td>5ランク</td>
+		<td>70gp</td>
+		<td>26</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_7">		<td>6ランク</td>
+		<td>140gp</td>
+		<td>28</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_8">		<td>7ランク</td>
+		<td>300gp</td>
+		<td>31</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_9">		<td>8ランク</td>
+		<td>650gp</td>
+		<td>34</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_10">		<td>9ランク</td>
+		<td>1,500gp</td>
+		<td>36</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_11">		<td>10ランク</td>
+		<td>7,000gp</td>
+		<td>41</td></tr>
+</table>
+<h4 id="id_1ea372b7" class="entry-h">修得した呪文 <span class="en-name" lang="en">Learned Spells</span></h4>
+<div>
+　君が習得した呪文は君の呪文の貯蔵庫――ウィザードなら呪文書、ウィッチなら使い魔、クレリックあるいはドルイドなら呪文リスト――に加えられる。バードのように、君が呪文のレパートリーを持つなら、その呪文は君が知っている限られた数の呪文に自動的に追加されるわけではない。代わりに、君が呪文を追加したり入れ替えたりする際に、その呪文を選択できるようになる。
+
+</div>
+<h3 id="id_40d59a20" class="entry-h"><a id="recall-knowledge" class="anchor-alias"></a>知識の想起（未修得） <span class="en-name" lang="en">Recall Knowledge</span><a class="aon" href="https://2e.aonprd.com/Skills.aspx?ID=24&amp;General=true" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 231ページ</i>
+<br>
+　ある話題に関する有用な情報を思い出すために、“知識の想起”を試すことができる。このアクションは君が最も頻繁に行うアクションの一つだろう。周囲の世界や人々について学ぶことは、意思決定に関わる情報を提供する最良の方法の1つである。“知識の想起”は、モンスターとの最良の戦いやパズルや社会的問題を解決する最善の方法を見つける役に立つ。
+
+</div>
+<br>
+<div>
+　何かについての基本的な情報は調べなくても知っているかもしれない。しかし“知識の想起”により、君はより具体的な事実を思い出してそれを当てはめられるように、しばらく立ち止まって考える必要がある。最初に調べることに時間を費やす必要があるかもしれない。例えば、<a href="#medicine">〈医術〉</a>を使って死因を調べる場合、君は“知識の想起”を試みる前に法医学的な検査を行う必要があるかもしれない。
+
+</div>
+<h4 id="id_d7176600" class="entry-h">対応技能 <span class="en-name" lang="en">Skill Uses</span></h4>
+<div>
+　<b><a href="#medicine">〈医術〉</a></b>：病気、傷、毒、その他の疾病に関する“知識の想起”。これを使って10分（GMの判断によってはそれ以上）傷の特徴などの証拠を調べることで、法医学検査を行える。これは、遺体がどのように負傷または死亡したかを判断する場合に最も有用だ。
+<br>
+　<b><a href="#nature">〈自然〉</a></b>：動物相、植物相、地理、天候、環境、自然を期限とするクリーチャー（<a class="tchip tchip-link" href="1862.html#id_1bff2ddb" data-tip="1862#id_1bff2ddb">動物</a>、<a class="tchip tchip-link" href="1862.html#id_ba93bfe5" data-tip="1862#id_ba93bfe5">魔獣</a>、<a class="tchip tchip-link" href="1862.html#id_b9cef569" data-tip="1862#id_b9cef569">フェイ</a>、<a class="tchip tchip-link" href="1862.html#id_099fc0ec" data-tip="1862#id_099fc0ec">植物</a>など）、ファースト・ワールド、元素界に関する“知識の想起”。
+<br>
+　<b><a href="#society">〈社会〉</a></b>：地域の歴史、重要人物、法制度、社会構造、人型生物の文化に関する“知識の想起”。竜が支配する人間の王国の厳格な貴族など、地域の社会の主要な要素である他のクリーチャーに対して、GMは<a href="#society">〈社会〉</a>の適用を認めても良い。
+<br>
+　<b><a href="#religion">〈宗教〉</a></b>：神の代行者、神学の極意、信仰に関する不明瞭な神話、宗教的に重要性を持つクリーチャー（<a class="tchip tchip-link" href="1862.html#id_879eb78c" data-tip="1862#id_879eb78c">セレスチャル</a>、<a class="tchip tchip-link" href="1862.html#id_5eb304b3" data-tip="1862#id_5eb304b3">フィーンド</a>、<a class="tchip tchip-link" href="1862.html#id_05581b90" data-tip="1862#id_05581b90">アンデッド</a>）、クリエーションズ・フォージ、ヴォイド、外方次元球に関する“知識の想起”。
+<br>
+　<b><a href="#crafting">〈製作〉</a></b>：錬金術反応、アイテムの価値、工学、通常とは異なる素材、錬金術的あるいは機構的なクリーチャーに関する“知識の想起”。どのクリーチャーが対応するかはGMが判断するが、通常は<a class="tchip tchip-link" href="1862.html#id_1206d090" data-tip="1862#id_1206d090">人造</a>が含まれる。
+<br>
+　<b><a href="#lore">〈知識〉</a></b>：<a href="#lore">〈知識〉</a>技能の副分類の主題に関する“知識の想起”。
+<br>
+　<b><a href="#occultism">〈伝承学〉</a></b>：古代の謎、不明瞭な哲学、伝承学的に重要性を持つクリーチャー（<a class="tchip tchip-link" href="1862.html#id_28edd664" data-tip="1862#id_28edd664">異形</a>、<a class="tchip tchip-link" href="1862.html#id_67841518" data-tip="1862#id_67841518">霊魂</a>、<a class="tchip tchip-link" href="1862.html#id_1eb7812d" data-tip="1862#id_1eb7812d">粘体</a>）、アストラル界、クリエーションズ・フォージ、エーテル界、ネザーワールド、ヴォイドのような秘儀的な次元界に関する“知識の想起”。
+<br>
+　<b><a href="#arcana">〈秘術〉</a></b>：秘術理論、魔法体系、秘術的に重要性を持つクリーチャー（<a class="tchip tchip-link" href="1862.html#id_1206d090" data-tip="1862#id_1206d090">人造</a>、<a class="tchip tchip-link" href="1862.html#id_ba93bfe5" data-tip="1862#id_ba93bfe5">魔獣</a>、<a class="tchip tchip-link" href="1862.html#id_afad3095" data-tip="1862#id_afad3095">エレメンタル</a>など）、アストラル界、元素界、ネザーワールドに関する“知識の想起”。
+
+</div>
+<h4 id="id_d309f8b7" class="entry-h">“知識の想起” <span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span> <span class="en-name" lang="en">Recall Knowledge</span><a class="aon" href="https://2e.aonprd.com/Actions.aspx?ID=2367" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_e6ee4c75" data-tip="1862#id_e6ee4c75">精神集中</a><a class="tchip tchip-link" href="1862.html#id_8005605d" data-tip="1862#id_8005605d">非公開</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 231ページ</i>
+</div></div>
+
+<div>
+　君は技能判定により、その技能に関連した話題に関する知識を少しでも思い出そうとする。使用したい技能を提案し、GMに1つ質問する。GMはDCを決定する。質問や技能を絞り込むためにGMと協力する必要がある場合もある。選択肢が気に入らない場合、アクションを宣言する前に“知識の想起”を行わないことを決定できる。
+
+</div>
+<br>
+<div>
+　<b>大成功</b> 君は知識を正確に思い出す。GMは質問に正直に答え、君に追加の情報や要素を説明するか、追加の質問1つに答える。
+<br>
+　<b>成功</b> 君は知識を正確に思い出す。GMは質問に正直に答える。
+<br>
+　<b>大失敗</b> 君は間違えた情報を思い出す。GMは君の質問に偽りで答える（あるいは失敗と同様になんの情報も与えないことを決める）。
+
+</div>
+<h5 id="id_a8c79d4e" class="entry-h">“知識の想起”の質問 <span class="en-name" lang="en">Recall Knowledge Questions</span></h5>
+<div>
+　初めてあるテーマに遭遇した場合、最初の質問は基本的な「それは何？」である可能性が高く、GMは「それは強くて残酷な巨人、オーガだ」「これは病気、大食、アンデッドの女神、ウルガソーアの印だ」など、名前と基本的な説明で答えることができる。このテーマの基本的な詳細レベルをすでに知っている場合は、以下のリストに妥当な質問が含まれている。GMは、他にどのような質問を許可するかを決定する。通常、これは1つの質問に固執する限り簡単だ。どんな質問も、ルールの抽象的な数字ではなく、ゲームの世界で観察可能な何かについてでなければならない。GMは、動きの鈍いモンスターの反応セーヴが最も弱いと言うかもしれない（わかりやすくするためにゲーム用語を使用して、キャラクターが理解できる概念を翻訳する）が、正確な反応修正値は明らかにしない。詳細については<i>GM Core</i>を参照すること。
+
+</div>
+<br>
+<div>
+　<b>クリーチャー</b>：「会話が成立するか？」「どのような環境に生息しているか？」「最も注目すべき攻撃能力は何？」「何かに対して強い弱点や体制を備えているか？」「防御力は低いか？」
+
+</div>
+<br>
+<div>
+　<b>魔法</b>：「どうやれば回避できる？」「どのような人がこの魔法を使う？」「どのくらい持続する？」
+
+</div>
+<br>
+<div>
+　<b>組織</b>：「どのような影響力を持つ？」「本拠地はどこにある？」「規模はどのくらい？」「どのようなメンバーが所属している？」「主な権威は誰？」「目立った同盟者や敵はいる？」
+
+</div>
+<br>
+<div>
+　<b>人種</b>：「性格は？」「外観は？」「目立った才能はある？」「よく知られた協力者や敵はいる？」「どのような影響力を持つ？」「悪徳はある？」
+
+</div>
+<br>
+<div>
+　<b>場所</b>：「おおよそどこにある？」「どのくらいの大きさ？」「どのような支配者がいる？」「そこに住む特記すべき人はいる？」「環境や地形は？」
+
+</div>
+<h5 id="id_f572bbe9" class="entry-h">“知識の想起”の技能 <span class="en-name" lang="en">Recall Knowledge Skills</span></h5>
+<div>
+　以下の技能を“知識の想起”に使用することで、記載された話題についての情報を得ることができる。場合によっては、GMの許可を得て、通常よりも高いDCに対して、異なるが関連性のある技能を使用できる。話題によっては、複数の技能に記載されていても技能毎に異なる情報が得られることもある。例えば、<a href="#arcana">〈秘術〉</a>はゴーレムの魔法による防御能力について、<a href="#crafting">〈製作〉</a>は物理攻撃に対する頑丈な耐性を教えてくれるかもしれない。
+
+</div>
+<ul><li> <b><a href="#medicine">〈医術〉</a></b>：病気、毒、傷、鑑識。</li>
+<li> <b><a href="#nature">〈自然〉</a></b>：環境、植物、地理、天候、自然由来のクリーチャー、自然の次元界。</li>
+<li> <b><a href="#society">〈社会〉</a></b>：地域の歴史、重要人物、法制度、社会構造、人型生物の文化。</li>
+<li> <b><a href="#religion">〈宗教〉</a></b>：神の使者、神の次元界、神学、不明瞭な神話、宗教的な意味を持つクリーチャー。</li>
+<li> <b><a href="#crafting">〈製作〉</a></b>：錬金術に関する反応やクリーチャー、アイテムの価値、工学、希少な素材、人造。</li>
+<li> <b><a href="#lore">〈知識〉</a></b>：<a href="#lore">〈知識〉</a>技能の副分類に関する話題。</li>
+<li> <b><a href="#occultism">〈伝承学〉</a></b>：古代の謎、住民の迷信、不明瞭な哲学、伝承的な意味を持つクリーチャー、秘伝的な次元界。</li>
+<li> <b><a href="#arcana">〈秘術〉</a></b>：秘術の理論、魔法体系、秘術的意味を持つクリーチャー、秘術の次元界。</li></ul>
+<div>
+　橋の構造的な弱点について<a href="#crafting">〈製作〉</a>の代わりに<a href="#lore">〈知識：工学〉</a>を使用する場合など、話題についての“知識の想起”に適切な<a href="#lore">〈知識〉</a>を用いると、一般にDCが低くなる。君の特別な興味が報われるかもしれない！　場合によってはGMの許可を得て、通常よりも高いDCに対して、異なるが関連する技能を使用できることもある。GMは他の技能を使って“知識の想起”の判定を許可するかもしれない。例えば、<a href="#acrobatics">〈軽業〉</a>を使って軽業の技量を評価できるかもしれない。この例のように、肉体的な技能を使用する場合、GMは技能に対応する通常の肉体的な能力値ではなく、精神的な能力値――一般的には【知力】――を使用させる可能性が高い。
+</div>
+                                
+                            </div></main>
+<footer class="site-footer">p2rdj オフライン版／<a href="../license.html">出典・ライセンス</a>／データ取得日: 2026-12-18／版: p2rdj-offline-2026-12-18</footer>
+</div></div><button id="toc-tab" type="button" aria-expanded="false" aria-controls="outline-panel">TOC</button><nav class="outline-panel" id="outline-panel" aria-label="ページ内見出し"><div class="outline-head"><span class="outline-title">Re/PC/技能/一般技能</span><button id="outline-close" type="button" aria-label="ページ内見出しを閉じる">×</button></div><ul><li class="lvl2"><a href="#id_55f4f2f6">一般技能アクション（General Skill Actions）</a></li><li class="lvl3"><a href="#id_5ebca2ba">解読（修得）（Decipher Writing）</a></li><li class="lvl4"><a href="#id_701f7515">対応技能（Skill Uses）</a></li><li class="lvl4"><a href="#id_ba8f09c6">“解読”（Decipher Writing）</a></li><li class="lvl3"><a href="#id_c9e5b42e">自活（未修得）（Subsist）</a></li><li class="lvl4"><a href="#id_1895653d">対応技能（Skill Uses）</a></li><li class="lvl4"><a href="#id_ff3424a4">“自活”（Subsist）</a></li><li class="lvl3"><a href="#id_494007e0">収益を得る（修得）（Earn Income）</a></li><li class="lvl4"><a href="#id_81c93318">対応技能（Skill Uses）</a></li><li class="lvl4"><a href="#id_99a0e679">収益の例（Income Examples）</a></li><li class="lvl5"><a href="#id_a8dc67ec">ハースクの茶の作成（Harsk Makes Tea）</a></li><li class="lvl5"><a href="#id_c7468b0e">レムの芸（Lem Performs）</a></li><li class="lvl4"><a href="#id_f001fa48">追加の準備（Extra Preparation）</a></li><li class="lvl4"><a href="#id_75c99fee">作業の中断や割り込み（Ending Or Interrupting Tasks）</a></li><li class="lvl4"><a href="#id_f6f722c2">“収益を得る”（Earn Income）</a></li><li class="lvl5"><a href="#id_fe40b7a7">市場用の品の作成（〈製作〉） Crafting Goods for the Market [Crafting]</a></li><li class="lvl5"><a href="#id_6e0379d3">交易を行う（〈知識〉） Practicing a Trade [Lore]</a></li><li class="lvl5"><a href="#id_50063e12">芸の披露（〈芸能〉） Staging a Performance [Performance]</a></li><li class="lvl3"><a href="#id_1034736c">魔法の識別（修得）（Identify Magic）</a></li><li class="lvl4"><a href="#id_8839fde3">対応技能（Skill Uses）</a></li><li class="lvl4"><a href="#id_8e224f33">“魔法の識別”（Identify Magic）</a></li><li class="lvl3"><a href="#id_d8b82311">呪文の修得（修得）（Learn a Spell）</a></li><li class="lvl4"><a href="#id_325d550e">対応技能（Skill Uses）</a></li><li class="lvl4"><a href="#id_8e8dbcac">“呪文の修得”（Learn a Spell）</a></li><li class="lvl4"><a href="#id_1ea372b7">修得した呪文（Learned Spells）</a></li><li class="lvl3"><a href="#id_40d59a20">知識の想起（未修得）（Recall Knowledge）</a></li><li class="lvl4"><a href="#id_d7176600">対応技能（Skill Uses）</a></li><li class="lvl4"><a href="#id_d309f8b7">“知識の想起”（Recall Knowledge）</a></li><li class="lvl5"><a href="#id_a8c79d4e">“知識の想起”の質問（Recall Knowledge Questions）</a></li><li class="lvl5"><a href="#id_f572bbe9">“知識の想起”の技能（Recall Knowledge Skills）</a></li></ul></nav></body></html>

@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re/PC2/装備品/武器</title><link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/custom.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate icon" type="image/png" href="../assets/favicon.png">
+<script>window.P2RDJ_BASE="../";</script>
+<script src="../assets/common.js"></script>
+<script src="../assets/toc.js"></script></head><body>
+<header class="utility-bar"><a class="util-home" href="../index.html">p2rdj オフライン版</a>
+<nav><a href="../splash-index.html">見出し検索</a><a href="../search.html">全文検索</a>
+<a href="../subject-index.html">目的別索引</a><a href="../glossary.html">対訳表</a><a href="../index.html">総目次</a>
+<a href="../license.html">出典・ライセンス</a></nav>
+<span class="util-actions"><button id="toc-toggle" type="button">目次を開く</button>
+<button id="theme" type="button">明暗</button></span></header>
+<div class="layout">
+<aside class="sidebar"><form class="side-search" id="side-search-form" role="search"><input id="side-q" type="search" placeholder="見出し検索" autocomplete="off" aria-label="見出し検索"><div class="side-q-list" id="side-q-list"></div></form><div class="side-tabs"><a href="../search.html">全文検索</a><a href="../subject-index.html">目的別索引</a></div><p class="sidebar-title">目次</p><div id="toc-tree"><noscript><p class="muted">目次ツリーの表示にはJavaScriptが必要です。<a href="../index.html">総目次</a>をご覧ください。</p></noscript></div></aside>
+<div class="content"><nav class="breadcrumbs" aria-label="パンくず"><a href="../index.html">p2rdj オフライン版</a> — <a href="../index.html#toc-Re-PC2">Player Core 2</a> › <a href="../index.html#toc-Re-PC2-装備品">装備品</a> § <span aria-current="page">武器</span></nav><main><h1>Re/PC2/装備品/武器</h1><p class="meta">出典: <a class="external" href="https://w.atwiki.jp/p2rdj/pages/2156.html">https://w.atwiki.jp/p2rdj/pages/2156.html</a> ／ 更新: 2025年04月20日 20:45</p><div class="atwiki-contents" id="wikibody">
+                                <h2 id="id_0728e232" class="entry-h">武器</h2>
+<h3 id="id_09e004e0" class="entry-h">新しい武器特性</h3>
+<div>
+　<b><a class="tchip tchip-link" href="2067.html#id_5d592a4b" data-tip="2067#id_5d592a4b">阻害</a>／<a class="external" href="https://2e.aonprd.com/Traits.aspx?ID=806" title="対象外または外部リンク（出典サイト等へ）">Hampering</a></b>：<a class="tchip tchip-link" href="2067.html#id_5d592a4b" data-tip="2067#id_5d592a4b">阻害</a>特性を持つ武器は、気をそらさせる突起あるいはつばがついている。使用者は“扱う”アクションを使用することで、武器の間合い内にあるマス1つに武器を差し挟むことができる。使用者がその武器で攻撃するか、移動するか、差し挟むのを辞めるか、次の君のターンの開始時にあるか、のいずれかまで、そのマスは移動困難地形になる。
+<br>
+　<b><a class="tchip tchip-link" href="2067.html#id_59e2c8a2" data-tip="2067#id_59e2c8a2">損壊</a>／<a class="external" href="https://2e.aonprd.com/Traits.aspx?ID=784" title="対象外または外部リンク（出典サイト等へ）">Razing</a></b>：<a class="tchip tchip-link" href="2067.html#id_59e2c8a2" data-tip="2067#id_59e2c8a2">損壊</a>武器は物体、構造物、乗り物を破壊するのに特に適している。<a class="tchip tchip-link" href="2067.html#id_59e2c8a2" data-tip="2067#id_59e2c8a2">損壊</a>武器を物体（盾やアニメイテッド・オブジェクトを含む）、構造物、乗り物にダメージを与える際、物体は武器のダメージ・ダイス数の2倍に等しい追加ダメージを受ける。
+<br>
+　<b><a class="tchip tchip-link" href="2067.html#id_338e9722" data-tip="2067#id_338e9722">紐付き</a>／<a class="external" href="https://2e.aonprd.com/Traits.aspx?ID=804" title="対象外または外部リンク（出典サイト等へ）">Tethered</a></b>：この武器は手から離れた後に回収できる長さのロープや鎖が取り付けられている。この武器を使用しているときに空いた手がある場合、遠隔攻撃として投擲した後、あるいは“武器落とし”された後（別のクリーチャーが保持している場合を除く）、“扱う”アクションを使用して武器を掴み直すことができる。
+<br>
+　<b><a class="tchip tchip-link" href="2067.html#id_b46222d5" data-tip="2067#id_b46222d5">変形</a>／<a class="external" href="https://2e.aonprd.com/Traits.aspx?ID=807" title="対象外または外部リンク（出典サイト等へ）">Modular</a></b>：この武器には“扱う”アクションを用いて切り替えられる複数の構成が存在する。一般に<a class="tchip tchip-link" href="2067.html#id_b46222d5" data-tip="2067#id_b46222d5">変形</a>武器の構成を切り替えることで、異なる種別のダメージを与えられる（<a class="tchip tchip-link" href="2067.html#id_b46222d5" data-tip="2067#id_b46222d5">変形：［殴打］、［斬撃］、［刺突］</a>といった形でこの特性に記載されている）。しかし、<a class="tchip tchip-link" href="2067.html#id_b46222d5" data-tip="2067#id_b46222d5">変形</a>武器の説明により複雑な構成が記載されていることもある。
+
+</div>
+<h3 id="id_785bd205" class="entry-h">一覧</h3>
+<div>
+<b>近接武器</b> <small>Melee Weapons</small>
+
+</div>
+<table>
+<thead><tr class="atwiki_tr_odd atwiki_tr_1">		<th>軍用武器</th>
+		<th>市価</th>
+		<th>ダメージ</th>
+		<th>バルク</th>
+		<th>手</th>
+		<th>武器種</th>
+		<th>武器特性</th></tr></thead>
+<tr class="atwiki_tr_even atwiki_tr_2">		<td><a href="#adze">アッズ</a></td>
+		<td>1 gp</td>
+		<td>1d10［斬撃］</td>
+		<td>2</td>
+		<td>2</td>
+		<td>斧</td>
+		<td><a class="tchip tchip-link" href="1862.html#id_989b3f3f" data-tip="1862#id_989b3f3f">加圧</a><a class="tchip tchip-link" href="1862.html#id_437a0b64" data-tip="1862#id_437a0b64">薙ぎ</a><a class="tchip tchip-link" href="2067.html#id_1ef4a05d" data-tip="2067#id_1ef4a05d">トリプキー</a> </td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_3">		<td><a href="#claw-blade">クロー・ブレード</a></td>
+		<td>2 gp</td>
+		<td>1d4［刺突］</td>
+		<td>軽</td>
+		<td>1</td>
+		<td>短剣</td>
+		<td><a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_4a13f1ac" data-tip="1862#id_4a13f1ac">機敏</a><a class="tchip tchip-link" href="2067.html#id_6775ce55" data-tip="2067#id_6775ce55">キャットフォーク</a><a class="tchip tchip-link" href="1862.html#id_907bd83e" data-tip="1862#id_907bd83e">致命的：d8</a><a class="tchip tchip-link" href="1862.html#id_d2fb0659" data-tip="1862#id_d2fb0659">武器落とし</a><a class="tchip tchip-link" href="1862.html#id_517d1f09" data-tip="1862#id_517d1f09">巧技</a><a class="tchip tchip-link" href="1862.html#id_8d377170" data-tip="1862#id_8d377170">多用途：［刺突］</a> </td></tr>
+<tr class="atwiki_tr_even atwiki_tr_4">		<td><a href="#cruuk">クルーク</a></td>
+		<td>4 sp</td>
+		<td>1d6［殴打］</td>
+		<td>軽</td>
+		<td>1</td>
+		<td>棍棒</td>
+		<td><a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_7ebfe729" data-tip="1862#id_7ebfe729">突き飛ばし</a><a class="tchip tchip-link" href="1862.html#id_a9d0de5f" data-tip="1862#id_a9d0de5f">投擲：30フィート</a><a class="tchip tchip-link" href="2067.html#id_1ef4a05d" data-tip="2067#id_1ef4a05d">トリプキー</a> </td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_5">		<td><a href="#khopesh">ケペシュ</a></td>
+		<td>2 gp</td>
+		<td>1d8［斬撃］</td>
+		<td>1</td>
+		<td>1</td>
+		<td>剣</td>
+		<td><a class="tchip tchip-link" href="1862.html#id_ee6c0b34" data-tip="1862#id_ee6c0b34">足払い</a></td></tr>
+<tr class="atwiki_tr_even atwiki_tr_6">		<td><a href="#tengu-gale-blade">テング・ゲイル・ブレード</a></td>
+		<td>4 gp</td>
+		<td>1d6［斬撃］</td>
+		<td>軽</td>
+		<td>1</td>
+		<td>剣</td>
+		<td><a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_4a13f1ac" data-tip="1862#id_4a13f1ac">機敏</a><a class="tchip tchip-link" href="1862.html#id_d2fb0659" data-tip="1862#id_d2fb0659">武器落とし</a><a class="tchip tchip-link" href="1862.html#id_517d1f09" data-tip="1862#id_517d1f09">巧技</a><a class="tchip tchip-link" href="2067.html#id_d9aaf4cd" data-tip="2067#id_d9aaf4cd">テング</a></td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_7">		<td><a href="#hand-adze">ハンド・アッズ</a></td>
+		<td>5 sp</td>
+		<td>1d4［斬撃］</td>
+		<td>軽</td>
+		<td>1</td>
+		<td>斧</td>
+		<td><a class="tchip tchip-link" href="1862.html#id_4a13f1ac" data-tip="1862#id_4a13f1ac">機敏</a><a class="tchip tchip-link" href="1862.html#id_517d1f09" data-tip="1862#id_517d1f09">巧技</a><a class="tchip tchip-link" href="1862.html#id_437a0b64" data-tip="1862#id_437a0b64">薙ぎ</a><a class="tchip tchip-link" href="1862.html#id_a9d0de5f" data-tip="1862#id_a9d0de5f">投擲：10フィート</a><a class="tchip tchip-link" href="2067.html#id_1ef4a05d" data-tip="2067#id_1ef4a05d">トリプキー</a> </td></tr>
+<tr class="atwiki_tr_even atwiki_tr_8">		<td><a href="#fangwire">ファングワイアー</a></td>
+		<td>4 gp</td>
+		<td>1d4［斬撃］</td>
+		<td>軽</td>
+		<td>1</td>
+		<td>剛腕</td>
+		<td><a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_4a13f1ac" data-tip="1862#id_4a13f1ac">機敏</a><a class="tchip tchip-link" href="1862.html#id_e22b10c8" data-tip="1862#id_e22b10c8">奇襲</a><a class="tchip tchip-link" href="1862.html#id_907bd83e" data-tip="1862#id_907bd83e">致命的：d8</a><a class="tchip tchip-link" href="1862.html#id_517d1f09" data-tip="1862#id_517d1f09">巧技</a><a class="tchip tchip-link" href="1862.html#id_39e7d495" data-tip="1862#id_39e7d495">組みつき</a><a class="tchip tchip-link" href="2067.html#id_f0bf8438" data-tip="2067#id_f0bf8438">コボルド</a></td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_9">		<td><a href="#breaching-pike">ブリーチング・パイク</a></td>
+		<td>8 gp</td>
+		<td>1d6［刺突］</td>
+		<td>1</td>
+		<td>1</td>
+		<td>槍</td>
+		<td><a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="2067.html#id_178c1f99" data-tip="2067#id_178c1f99">ホブゴブリン</a><a class="tchip tchip-link" href="2067.html#id_59e2c8a2" data-tip="2067#id_59e2c8a2">損壊</a><a class="tchip tchip-link" href="1862.html#id_5c458585" data-tip="1862#id_5c458585">間合い</a> </td></tr>
+<tr class="atwiki_tr_even atwiki_tr_10">		<td><a href="#mambele">マンベレ</a></td>
+		<td>6 sp</td>
+		<td>1d6［斬撃］</td>
+		<td>1</td>
+		<td>1</td>
+		<td>斧</td>
+		<td><a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_907bd83e" data-tip="1862#id_907bd83e">致命的：d8</a><a class="tchip tchip-link" href="1862.html#id_d2fb0659" data-tip="1862#id_d2fb0659">武器落とし</a><a class="tchip tchip-link" href="1862.html#id_a9d0de5f" data-tip="1862#id_a9d0de5f">投擲：20フィート</a></td></tr>
+<thead><tr class="atwiki_tr_odd atwiki_tr_11">		<th>高度武器</th>
+		<th>市価</th>
+		<th>ダメージ</th>
+		<th>バルク</th>
+		<th>手</th>
+		<th>武器種</th>
+		<th>武器特性</th></tr></thead>
+<tr class="atwiki_tr_even atwiki_tr_12">		<td><a href="#whip-claw">ウィップ・クロー</a></td>
+		<td>5 gp</td>
+		<td>1d6［斬撃］</td>
+		<td>1</td>
+		<td>2</td>
+		<td>フレイル</td>
+		<td><a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="2067.html#id_6775ce55" data-tip="2067#id_6775ce55">キャットフォーク</a><a class="tchip tchip-link" href="1862.html#id_517d1f09" data-tip="1862#id_517d1f09">巧技</a><a class="tchip tchip-link" href="2067.html#id_5d592a4b" data-tip="2067#id_5d592a4b">阻害</a><a class="tchip tchip-link" href="1862.html#id_5c458585" data-tip="1862#id_5c458585">間合い</a></td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_13">		<td><a href="#capturing-spetum">キャプチャリング・スペタム</a></td>
+		<td>9 gp</td>
+		<td>1d10［刺突］</td>
+		<td>2</td>
+		<td>2</td>
+		<td>長柄</td>
+		<td><a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="2067.html#id_5d592a4b" data-tip="2067#id_5d592a4b">阻害</a><a class="tchip tchip-link" href="2067.html#id_178c1f99" data-tip="2067#id_178c1f99">ホブゴブリン</a><a class="tchip tchip-link" href="1862.html#id_5c458585" data-tip="1862#id_5c458585">間合い</a><a class="tchip tchip-link" href="1862.html#id_ee6c0b34" data-tip="1862#id_ee6c0b34">足払い</a></td></tr>
+<tr class="atwiki_tr_even atwiki_tr_14">		<td><a href="#spirit-thresher">スピリット・スレッシャー</a></td>
+		<td>2 gp</td>
+		<td>1d12［殴打］</td>
+		<td>2</td>
+		<td>2</td>
+		<td>フレイル</td>
+		<td><a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="2067.html#id_f87ce03a" data-tip="2067#id_f87ce03a">コロ</a><a class="tchip tchip-link" href="1862.html#id_437a0b64" data-tip="1862#id_437a0b64">薙ぎ</a><a class="tchip tchip-link" href="1862.html#id_8d377170" data-tip="1862#id_8d377170">多用途：［斬撃］</a> </td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_15">		<td><a href="#tricky-pick">トリッキー・ピック</a></td>
+		<td>2 gp</td>
+		<td>1d6変形</td>
+		<td>1</td>
+		<td>1</td>
+		<td>ピック</td>
+		<td><a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_e22b10c8" data-tip="1862#id_e22b10c8">奇襲</a><a class="tchip tchip-link" href="1862.html#id_8619c3d4" data-tip="1862#id_8619c3d4">深手：d10</a><a class="tchip tchip-link" href="2067.html#id_f0bf8438" data-tip="2067#id_f0bf8438">コボルド</a><a class="tchip tchip-link" href="2067.html#id_b46222d5" data-tip="2067#id_b46222d5">変形：［殴打］、［斬撃］、［刺突］</a></td></tr>
+<tr class="atwiki_tr_even atwiki_tr_16">		<td><a href="#flying-talon">フライング・タロン</a></td>
+		<td>6 gp</td>
+		<td>1d4［刺突］</td>
+		<td>1</td>
+		<td>1</td>
+		<td>フレイル</td>
+		<td><a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_4a13f1ac" data-tip="1862#id_4a13f1ac">機敏</a><a class="tchip tchip-link" href="1862.html#id_517d1f09" data-tip="1862#id_517d1f09">巧技</a><a class="tchip tchip-link" href="2067.html#id_f0bf8438" data-tip="2067#id_f0bf8438">コボルド</a><a class="tchip tchip-link" href="1862.html#id_a535ce13" data-tip="1862#id_a535ce13">遠隔足払い</a><a class="tchip tchip-link" href="2067.html#id_338e9722" data-tip="2067#id_338e9722">紐付き</a><a class="tchip tchip-link" href="1862.html#id_a9d0de5f" data-tip="1862#id_a9d0de5f">投擲：10フィート</a></td></tr>
+</table>
+<br>
+<div>
+<b>遠隔武器</b> <small>Ranged Weapons</small>
+
+</div>
+<table>
+<thead><tr class="atwiki_tr_odd atwiki_tr_1">		<th>軍用武器</th>
+		<th>市価</th>
+		<th>ダメージ</th>
+		<th>射程</th>
+		<th>装填</th>
+		<th>バルク</th>
+		<th>手</th>
+		<th>武器種</th>
+		<th>武器特性</th></tr></thead>
+<tr class="atwiki_tr_even atwiki_tr_2">		<td><a href="#thunder-sling">サンダー・スリング</a></td>
+		<td>5 gp</td>
+		<td>1d6［殴打］</td>
+		<td>50フィート</td>
+		<td>1</td>
+		<td>軽</td>
+		<td>1</td>
+		<td>投石具</td>
+		<td><a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_4a13f1ac" data-tip="1862#id_4a13f1ac">機敏</a><a class="tchip tchip-link" href="1862.html#id_92439201" data-tip="1862#id_92439201">推力</a><a class="tchip tchip-link" href="2067.html#id_d9aaf4cd" data-tip="2067#id_d9aaf4cd">テング</a></td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_3">		<td>ダーツ</td>
+		<td>1 cp</td>
+		<td>1d4［刺突］</td>
+		<td>20フィート</td>
+		<td>1</td>
+		<td>軽</td>
+		<td></td>
+		<td>投げ矢</td>
+		<td><a class="tchip tchip-link" href="1862.html#id_4a13f1ac" data-tip="1862#id_4a13f1ac">機敏</a><a class="tchip tchip-link" href="1862.html#id_a9d0de5f" data-tip="1862#id_a9d0de5f">投擲</a></td></tr>
+<thead><tr class="atwiki_tr_even atwiki_tr_4">		<th>高度武器</th>
+		<th>市価</th>
+		<th>ダメージ</th>
+		<th>射程</th>
+		<th>装填</th>
+		<th>バルク</th>
+		<th>手</th>
+		<th>武器種</th>
+		<th>武器特性</th></tr></thead>
+<tr class="atwiki_tr_odd atwiki_tr_5">		<td><a href="#daikyu">ダイキュウ</a></td>
+		<td>8 gp</td>
+		<td>1d8［刺突］</td>
+		<td>80フィート</td>
+		<td>0</td>
+		<td>2</td>
+		<td>1＋</td>
+		<td>弓</td>
+		<td><a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_989b3f3f" data-tip="1862#id_989b3f3f">加圧</a><a class="tchip tchip-link" href="1862.html#id_92439201" data-tip="1862#id_92439201">推力</a></td></tr>
+<tr class="atwiki_tr_even atwiki_tr_6">		<td>アロー</td>
+		<td>1 sp （10発分）</td>
+		<td>―</td>
+		<td>―</td>
+		<td>―</td>
+		<td>軽</td>
+		<td>―</td>
+		<td>矢弾</td>
+		<td>―</td></tr>
+</table>
+<h3 id="id_0d509440" class="entry-h">武器の詳細</h3>
+<h4 id="id_0523e8cf" class="entry-h"><a id="adze" class="anchor-alias"></a>アッズ <span class="en-name" lang="en">Adze</span><a class="aon" href="https://2e.aonprd.com/Weapons.aspx?ID=467" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_989b3f3f" data-tip="1862#id_989b3f3f">加圧</a><a class="tchip tchip-link" href="1862.html#id_437a0b64" data-tip="1862#id_437a0b64">薙ぎ</a><a class="tchip tchip-link" href="2067.html#id_1ef4a05d" data-tip="2067#id_1ef4a05d">トリプキー</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 274ページ</i>
+<br>
+<b>市価</b> 1 gp；<b>ダメージ</b> 1d10［斬撃］；<b>バルク</b> 2
+<br>
+<b>手</b> 2
+<br>
+<b>種別</b> 近接；<b>区分</b> 軍用；<b>武器種</b> 斧
+</div></div>
+
+<div>
+　一般的な切削工具であるアッズは斧に似ているが、刃先は垂直ではなく水平だ。アッズの形状は木工職人の間で人気があり、トリプキーの大工はしばしばこれを用いて梢の家を建てる。振るうのに大きな力が必要なこともあって、この道具は効果的な武器としても機能する。
+
+</div>
+<h4 id="id_bf403875" class="entry-h"><a id="whip-claw" class="anchor-alias"></a>ウィップ・クロー <span class="en-name" lang="en">Whip Claw</span><a class="aon" href="https://2e.aonprd.com/Weapons.aspx?ID=482" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="2067.html#id_6775ce55" data-tip="2067#id_6775ce55">キャットフォーク</a><a class="tchip tchip-link" href="1862.html#id_517d1f09" data-tip="1862#id_517d1f09">巧技</a><a class="tchip tchip-link" href="2067.html#id_5d592a4b" data-tip="2067#id_5d592a4b">阻害</a><a class="tchip tchip-link" href="1862.html#id_5c458585" data-tip="1862#id_5c458585">間合い</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 274ページ</i>
+<br>
+<b>市価</b> 5 gp；<b>ダメージ</b> 1d6［斬撃］；<b>バルク</b> 1
+<br>
+<b>手</b> 2
+<br>
+<b>種別</b> 近接；<b>区分</b> 高度；<b>武器種</b> フレイル
+</div></div>
+
+<div>
+　ウィップ・クローは爪のような短剣に取り付けられた長い鉄線で、使い手はそれらを致命的な精度で投げたり引っ込めたりすることができる。キャットフォークは、危険な動物を狩る際に射程を伸ばすためにこの武器を初めて開発し、比類のない専門知識でそれらを使いこなす。
+
+</div>
+<h4 id="id_bc7effc3" class="entry-h"><a id="capturing-spetum" class="anchor-alias"></a>キャプチャリング・スペタム <span class="en-name" lang="en">Capturing Spetum</span><a class="aon" href="https://2e.aonprd.com/Weapons.aspx?ID=469" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="2067.html#id_5d592a4b" data-tip="2067#id_5d592a4b">阻害</a><a class="tchip tchip-link" href="2067.html#id_178c1f99" data-tip="2067#id_178c1f99">ホブゴブリン</a><a class="tchip tchip-link" href="1862.html#id_5c458585" data-tip="1862#id_5c458585">間合い</a><a class="tchip tchip-link" href="1862.html#id_ee6c0b34" data-tip="1862#id_ee6c0b34">足払い</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 274ページ</i>
+<br>
+<b>市価</b> 9 gp；<b>ダメージ</b> 1d10［刺突］；<b>バルク</b> 2
+<br>
+<b>手</b> 2
+<br>
+<b>種別</b> 近接；<b>区分</b> 高度；<b>武器種</b> 長柄
+</div></div>
+
+<div>
+　ホブゴブリンは、この長柄武器を攻撃的な軍事部隊の標準的な解決策として、また逃亡者を狩るための個別の解決法として使用する。
+
+</div>
+<h4 id="id_054840f1" class="entry-h"><a id="cruuk" class="anchor-alias"></a>クルーク <span class="en-name" lang="en">Cruuk</span><a class="aon" href="https://2e.aonprd.com/Weapons.aspx?ID=471" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_7ebfe729" data-tip="1862#id_7ebfe729">突き飛ばし</a><a class="tchip tchip-link" href="1862.html#id_a9d0de5f" data-tip="1862#id_a9d0de5f">投擲：30フィート</a><a class="tchip tchip-link" href="2067.html#id_1ef4a05d" data-tip="2067#id_1ef4a05d">トリプキー</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 274ページ</i>
+<br>
+<b>市価</b> 4 sp；<b>ダメージ</b> 1d6［殴打］；<b>バルク</b> 軽
+<br>
+<b>手</b> 1
+<br>
+<b>種別</b> 近接；<b>区分</b> 軍用；<b>武器種</b> 棍棒
+</div></div>
+
+<div>
+　この投げるために設計された専用の棍棒は、戦闘と狩猟の両方で役立つ。トリプキーはこの武器を使用して、木のてっぺんに隠れているクリーチャーを倒す。
+
+</div>
+<h4 id="id_54b3dfe7" class="entry-h"><a id="claw-blade" class="anchor-alias"></a>クロー・ブレード <span class="en-name" lang="en">Claw Blade</span><a class="aon" href="https://2e.aonprd.com/Weapons.aspx?ID=470" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_4a13f1ac" data-tip="1862#id_4a13f1ac">機敏</a><a class="tchip tchip-link" href="2067.html#id_6775ce55" data-tip="2067#id_6775ce55">キャットフォーク</a><a class="tchip tchip-link" href="1862.html#id_907bd83e" data-tip="1862#id_907bd83e">致命的：d8</a><a class="tchip tchip-link" href="1862.html#id_d2fb0659" data-tip="1862#id_d2fb0659">武器落とし</a><a class="tchip tchip-link" href="1862.html#id_517d1f09" data-tip="1862#id_517d1f09">巧技</a><a class="tchip tchip-link" href="1862.html#id_8d377170" data-tip="1862#id_8d377170">多用途：［刺突］</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 274ページ</i>
+<br>
+<b>市価</b> 2 gp；<b>ダメージ</b> 1d4［斬撃］；<b>バルク</b> 軽
+<br>
+<b>手</b> 1
+<br>
+<b>種別</b> 近接；<b>区分</b> 軍用；<b>武器種</b> 短剣
+</div></div>
+
+<div>
+　この手持ち武器の3本の平行な刃は、それを作ったキャットフォークの生来の爪に似せて指の間に伸びており、適切な天然の爪を持たないキャットフォークが親族の戦闘習慣を共有する方法を提供してくれる。
+
+</div>
+<h4 id="id_59a2d40f" class="entry-h"><a id="khopesh" class="anchor-alias"></a>ケペシュ <span class="en-name" lang="en">Khopesh</span><a class="aon" href="https://2e.aonprd.com/Weapons.aspx?ID=476" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_ee6c0b34" data-tip="1862#id_ee6c0b34">足払い</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 274ページ</i>
+<br>
+<b>好む武器</b> Horus
+<br>
+<b>市価</b> 2 gp；<b>ダメージ</b> 1d8［斬撃］；<b>バルク</b> 1
+<br>
+<b>手</b> 1
+<br>
+<b>種別</b> 近接；<b>区分</b> 軍用；<b>武器種</b> 剣
+</div></div>
+
+<div>
+　この湾曲した鎌の剣は先端が尖っているため、大きく弧を描いて振り回したり、敵の防御を垂直に突き刺したりすることができる。ケペシュの先端は鈎状で、相手を転ばせるために使用できる。
+
+</div>
+<h4 id="id_0db6cec6" class="entry-h"><a id="thunder-sling" class="anchor-alias"></a>サンダー・スリング <span class="en-name" lang="en">Thunder Sling</span><a class="aon" href="https://2e.aonprd.com/Weapons.aspx?ID=480" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_4a13f1ac" data-tip="1862#id_4a13f1ac">機敏</a><a class="tchip tchip-link" href="1862.html#id_92439201" data-tip="1862#id_92439201">推力</a><a class="tchip tchip-link" href="2067.html#id_d9aaf4cd" data-tip="2067#id_d9aaf4cd">テング</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 274ページ</i>
+<br>
+<b>市価</b> 5 gp；<b>ダメージ</b> 1d6［刺突］；<b>バルク</b> 軽
+<br>
+<b>手</b> 1；<b>射程</b> 50フィート；<b>装填</b> 1
+<br>
+<b>種別</b> 遠隔；<b>区分</b> 軍用；<b>武器種</b> 投石具
+</div></div>
+
+<div>
+　テングはこの特殊なスリングを使って、手で投げるよりも遠くまで大きな力でダーツを放つ。サンダー・スリングはダーツを矢弾として使用する。弾薬としてブロウガン・ダーツを投擲することもできるが、この方法で使用すると［刺突］ダメージは1d6ではなく1d4になる。
+
+</div>
+<h4 id="id_128679da" class="entry-h"><a id="spirit-thresher" class="anchor-alias"></a>スピリット・スレッシャー <span class="en-name" lang="en">Spirit Thresher</span><a class="aon" href="https://2e.aonprd.com/Weapons.aspx?ID=478" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="2067.html#id_f87ce03a" data-tip="2067#id_f87ce03a">コロ</a><a class="tchip tchip-link" href="1862.html#id_437a0b64" data-tip="1862#id_437a0b64">薙ぎ</a><a class="tchip tchip-link" href="1862.html#id_8d377170" data-tip="1862#id_8d377170">多用途：［斬撃］</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 274ページ</i>
+<br>
+<b>市価</b> 2 gp；<b>ダメージ</b> 1d12［殴打］；<b>バルク</b> 2
+<br>
+<b>手</b> 2
+<br>
+<b>種別</b> 近接；<b>区分</b> 高度；<b>武器種</b> フレイル
+</div></div>
+
+<div>
+　骨は固いものもあれば、砕け散ったものもあり、長い棒の先にある金属製の鎖に固定され、強力なフレイルを形成している。多くのコロの戦士は、武器が打つときに発生する悪質な亀裂が、穀物から打たれた殻のように魂の断片を解き放つと主張する。
+
+</div>
+<h4 id="id_d763bbb7" class="entry-h"><a id="daikyu" class="anchor-alias"></a>ダイキュウ <span class="en-name" lang="en">Daikyu</span><a class="aon" href="https://2e.aonprd.com/Weapons.aspx?ID=472" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_989b3f3f" data-tip="1862#id_989b3f3f">加圧</a><a class="tchip tchip-link" href="1862.html#id_92439201" data-tip="1862#id_92439201">推力</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Tian Xia Character Guide 128ページ</i>、<i>Player Core 2 274ページ</i>
+<br>
+<b>PFS Note</b> ティエン＝シア出身のキャラクターはこの選択肢の使用権を持つ
+<br>
+<b>市価</b> 8 gp；<b>ダメージ</b> 1d8［刺突］；<b>バルク</b> 2
+<br>
+<b>手</b> 1＋；<b>射程</b> 80フィート；<b>装填</b> 0
+<br>
+<b>種別</b> 遠隔；<b>区分</b> 高度；<b>武器種</b> 弓
+<br>
+<b>矢弾</b> アロー
+</div></div>
+
+<div>
+　この非対称の弓は、集成竹、木、革でできており、高さは6フィート以上もある。ほとんどの場合、この武器は騎乗して使用される。
+
+</div>
+<h4 id="id_35c6b605" class="entry-h"><a id="tengu-gale-blade" class="anchor-alias"></a>テング・ゲイル・ブレード <span class="en-name" lang="en">Tengu Gale Blade</span><a class="aon" href="https://2e.aonprd.com/Weapons.aspx?ID=479" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_4a13f1ac" data-tip="1862#id_4a13f1ac">機敏</a><a class="tchip tchip-link" href="1862.html#id_d2fb0659" data-tip="1862#id_d2fb0659">武器落とし</a><a class="tchip tchip-link" href="1862.html#id_517d1f09" data-tip="1862#id_517d1f09">巧技</a><a class="tchip tchip-link" href="2067.html#id_d9aaf4cd" data-tip="2067#id_d9aaf4cd">テング</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Tian Xia Character Guide 127ページ</i>、<i>Player Core 2 274ページ</i>
+<br>
+<b>PFS Note</b> ティエン＝シア出身のキャラクターはこの選択肢の使用権を持つ
+<br>
+<b>市価</b> 4 gp；<b>ダメージ</b> 1d6［斬撃］；<b>バルク</b> 軽
+<br>
+<b>手</b> 1
+<br>
+<b>種別</b> 近接；<b>区分</b> 軍用；<b>武器種</b> 剣
+</div></div>
+
+<div>
+　これはテングの鍛冶師がデザインした扇形の刀で、柄の部分に幅広の刃が5枚繋がっている。この剣をゆるく持ち上げると風の方向に回転するため、テングの船員はこの武器を間に合わせの風見鶏として使用する。
+
+</div>
+<h4 id="id_27b002e2" class="entry-h"><a id="tricky-pick" class="anchor-alias"></a>トリッキー・ピック <span class="en-name" lang="en">Tricky Pick</span><a class="aon" href="https://2e.aonprd.com/Weapons.aspx?ID=481" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_e22b10c8" data-tip="1862#id_e22b10c8">奇襲</a><a class="tchip tchip-link" href="1862.html#id_8619c3d4" data-tip="1862#id_8619c3d4">深手：d10</a><a class="tchip tchip-link" href="2067.html#id_f0bf8438" data-tip="2067#id_f0bf8438">コボルド</a> <b>変形：［殴打］、［斬撃］、［刺突］</b>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 274ページ</i>
+<br>
+<b>市価</b> 10 gp；<b>ダメージ</b> 1d6変形；<b>バルク</b> 1
+<br>
+<b>手</b> 1
+<br>
+<b>種別</b> 近接；<b>区分</b> 高度；<b>武器種</b> ピック
+</div></div>
+
+<div>
+　この独創的なコボルト製のピックには、いくつかの隠された罠が隠されており、使い手はそれを作動させて、さまざまなダメージを与える刃や殴打面で敵を騙し、困惑させることができる。
+
+</div>
+<h4 id="id_47b0d4a3" class="entry-h"><a id="hand-adze" class="anchor-alias"></a>ハンド・アッズ <span class="en-name" lang="en">Hand Adze</span><a class="aon" href="https://2e.aonprd.com/Weapons.aspx?ID=475" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip tchip-link" href="1862.html#id_4a13f1ac" data-tip="1862#id_4a13f1ac">機敏</a><a class="tchip tchip-link" href="1862.html#id_517d1f09" data-tip="1862#id_517d1f09">巧技</a><a class="tchip tchip-link" href="1862.html#id_437a0b64" data-tip="1862#id_437a0b64">薙ぎ</a><a class="tchip tchip-link" href="1862.html#id_a9d0de5f" data-tip="1862#id_a9d0de5f">投擲：10フィート</a><a class="tchip tchip-link" href="2067.html#id_1ef4a05d" data-tip="2067#id_1ef4a05d">トリプキー</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 274ページ</i>
+<br>
+<b>市価</b> 5 sp；<b>ダメージ</b> 1d4［斬撃］；<b>バルク</b> 軽
+<br>
+<b>手</b> 1
+<br>
+<b>種別</b> 近接；<b>区分</b> 軍用；<b>武器種</b> 斧
+</div></div>
+
+<div>
+　このアッズの小型版は、狭い空間での繊細な木工に役立つ。トリプキーは、製作や近接武器としてハンド・アッズを使用する。
+
+</div>
+<h4 id="id_af8813c5" class="entry-h"><a id="fangwire" class="anchor-alias"></a>ファングワイアー <span class="en-name" lang="en">Fangwire</span><a class="aon" href="https://2e.aonprd.com/Weapons.aspx?ID=473" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_4a13f1ac" data-tip="1862#id_4a13f1ac">機敏</a><a class="tchip tchip-link" href="1862.html#id_e22b10c8" data-tip="1862#id_e22b10c8">奇襲</a><a class="tchip tchip-link" href="1862.html#id_907bd83e" data-tip="1862#id_907bd83e">致命的：d8</a><a class="tchip tchip-link" href="1862.html#id_517d1f09" data-tip="1862#id_517d1f09">巧技</a><a class="tchip tchip-link" href="1862.html#id_39e7d495" data-tip="1862#id_39e7d495">組みつき</a><a class="tchip tchip-link" href="2067.html#id_f0bf8438" data-tip="2067#id_f0bf8438">コボルド</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 274ページ</i>
+<br>
+<b>市価</b> 4 gp；<b>ダメージ</b> 1d4［斬撃］；<b>バルク</b> 軽
+<br>
+<b>手</b> 1
+<br>
+<b>種別</b> 近接；<b>区分</b> 軍用；<b>武器種</b> 剛腕
+</div></div>
+
+<div>
+　このコボルト製の鉄線は細くて見づらいため、待ち伏せに最適だ。使用者は、片方の握りを脆い場所の周りで弾いて鉄線の支えとして機能させ、もう一方の握りを引っ張って鉄線を強く引っ張り、痛みを伴う裂傷を負わせる。機能と名前は、「スロー・ファング」と呼ばれる鉄線を用いた罠に由来している。
+
+</div>
+<h4 id="id_a133e44f" class="entry-h"><a id="flying-talon" class="anchor-alias"></a>フライング・タロン <span class="en-name" lang="en">Flying Talon</span><a class="aon" href="https://2e.aonprd.com/Weapons.aspx?ID=474" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_4a13f1ac" data-tip="1862#id_4a13f1ac">機敏</a><a class="tchip tchip-link" href="1862.html#id_517d1f09" data-tip="1862#id_517d1f09">巧技</a><a class="tchip tchip-link" href="2067.html#id_f0bf8438" data-tip="2067#id_f0bf8438">コボルド</a><a class="tchip tchip-link" href="1862.html#id_a535ce13" data-tip="1862#id_a535ce13">遠隔足払い</a><a class="tchip tchip-link" href="2067.html#id_338e9722" data-tip="2067#id_338e9722">紐付き</a><a class="tchip tchip-link" href="1862.html#id_a9d0de5f" data-tip="1862#id_a9d0de5f">投擲：10フィート</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 274ページ</i>
+<br>
+<b>市価</b> 6 gp；<b>ダメージ</b> 1d4［刺突］；<b>バルク</b> 1
+<br>
+<b>手</b> 1
+<br>
+<b>種別</b> 近接；<b>区分</b> 高度；<b>武器種</b> フレイル
+</div></div>
+
+<div>
+　この武器には、鎖の先に突起ととげのついた鈎が3つついている。この武器を使用することで、近接戦闘で敵を刺したり、射程距離で投げつけたりすることができる。一部のコボルトは、特に彼らに仕える人々の上の地位の証として、フライング・タロンを使用することを特に好む。
+
+</div>
+<h4 id="id_f02629a2" class="entry-h"><a id="breaching-pike" class="anchor-alias"></a>ブリーチング・パイク <span class="en-name" lang="en">Breaching Pike</span><a class="aon" href="https://2e.aonprd.com/Weapons.aspx?ID=468" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="2067.html#id_178c1f99" data-tip="2067#id_178c1f99">ホブゴブリン</a><a class="tchip tchip-link" href="2067.html#id_59e2c8a2" data-tip="2067#id_59e2c8a2">損壊</a><a class="tchip tchip-link" href="1862.html#id_5c458585" data-tip="1862#id_5c458585">間合い</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 274ページ</i>
+<br>
+<b>市価</b> 8 gp；<b>ダメージ</b> 1d6［刺突］；<b>バルク</b> 1
+<br>
+<b>手</b> 1
+<br>
+<b>種別</b> 近接；<b>区分</b> 軍用；<b>武器種</b> 槍
+</div></div>
+
+<div>
+　敵の盾にダメージを与えるのに効果的な重い金属の楔をつけて作られたブリーチング・パイクは、タワー・シールドとともにホブゴブリンの歩兵によく使用される。
+
+</div>
+<h4 id="id_9b7a923c" class="entry-h"><a id="mambele" class="anchor-alias"></a>マンベレ <span class="en-name" lang="en">Mambele</span><a class="aon" href="https://2e.aonprd.com/Weapons.aspx?ID=477" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+
+<div class="atwiki_plugin_divclass trait"><div>
+<a class="tchip rarity-uncommon tchip-link" href="1862.html#id_c5fcac2e" data-tip="1862#id_c5fcac2e">アンコモン</a><a class="tchip tchip-link" href="1862.html#id_907bd83e" data-tip="1862#id_907bd83e">致命的：d8</a><a class="tchip tchip-link" href="1862.html#id_d2fb0659" data-tip="1862#id_d2fb0659">武器落とし</a><a class="tchip tchip-link" href="1862.html#id_a9d0de5f" data-tip="1862#id_a9d0de5f">投擲：20フィート</a>
+</div></div>
+
+
+<div class="atwiki_plugin_divclass datablock"><div>
+<b>出典</b> <i>Player Core 2 274ページ</i>
+<br>
+<b>好む武器</b> Bes
+<br>
+<b>市価</b> 6 sp；<b>ダメージ</b> 1d6［斬撃］；<b>バルク</b> 1
+<br>
+<b>手</b> 1
+<br>
+<b>種別</b> 近接；<b>区分</b> 軍用；<b>武器種</b> 斧
+</div></div>
+
+<div>
+　フンガ・ムンガまたはダニスコとしても知られるこの小剣と斧の融合体は、柄と刃が持ち主に向かって後方に曲がっている。曲がった刃は、マンベレが犠牲者を打った後、武器が犠牲者の体から引き抜かれると、より多くのダメージが与えられるようになっている。
+</div>
+                                
+                            </div></main>
+<footer class="site-footer">p2rdj オフライン版／<a href="../license.html">出典・ライセンス</a>／データ取得日: 2026-12-18／版: p2rdj-offline-2026-12-18</footer>
+</div></div><button id="toc-tab" type="button" aria-expanded="false" aria-controls="outline-panel">TOC</button><nav class="outline-panel" id="outline-panel" aria-label="ページ内見出し"><div class="outline-head"><span class="outline-title">Re/PC2/装備品/武器</span><button id="outline-close" type="button" aria-label="ページ内見出しを閉じる">×</button></div><ul><li class="lvl2"><a href="#id_0728e232">武器</a></li><li class="lvl3"><a href="#id_09e004e0">新しい武器特性</a></li><li class="lvl3"><a href="#id_785bd205">一覧</a></li><li class="lvl3"><a href="#id_0d509440">武器の詳細</a></li><li class="lvl4"><a href="#id_0523e8cf">アッズ（Adze）</a></li><li class="lvl4"><a href="#id_bf403875">ウィップ・クロー（Whip Claw）</a></li><li class="lvl4"><a href="#id_bc7effc3">キャプチャリング・スペタム（Capturing Spetum）</a></li><li class="lvl4"><a href="#id_054840f1">クルーク（Cruuk）</a></li><li class="lvl4"><a href="#id_54b3dfe7">クロー・ブレード（Claw Blade）</a></li><li class="lvl4"><a href="#id_59a2d40f">ケペシュ（Khopesh）</a></li><li class="lvl4"><a href="#id_0db6cec6">サンダー・スリング（Thunder Sling）</a></li><li class="lvl4"><a href="#id_128679da">スピリット・スレッシャー（Spirit Thresher）</a></li><li class="lvl4"><a href="#id_d763bbb7">ダイキュウ（Daikyu）</a></li><li class="lvl4"><a href="#id_35c6b605">テング・ゲイル・ブレード（Tengu Gale Blade）</a></li><li class="lvl4"><a href="#id_27b002e2">トリッキー・ピック（Tricky Pick）</a></li><li class="lvl4"><a href="#id_47b0d4a3">ハンド・アッズ（Hand Adze）</a></li><li class="lvl4"><a href="#id_af8813c5">ファングワイアー（Fangwire）</a></li><li class="lvl4"><a href="#id_a133e44f">フライング・タロン（Flying Talon）</a></li><li class="lvl4"><a href="#id_f02629a2">ブリーチング・パイク（Breaching Pike）</a></li><li class="lvl4"><a href="#id_9b7a923c">マンベレ（Mambele）</a></li></ul></nav></body></html>

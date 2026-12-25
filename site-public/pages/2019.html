@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re/GMC/サブシステム</title><link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/custom.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate icon" type="image/png" href="../assets/favicon.png">
+<script>window.P2RDJ_BASE="../";</script>
+<script src="../assets/common.js"></script>
+<script src="../assets/toc.js"></script></head><body>
+<header class="utility-bar"><a class="util-home" href="../index.html">p2rdj オフライン版</a>
+<nav><a href="../splash-index.html">見出し検索</a><a href="../search.html">全文検索</a>
+<a href="../subject-index.html">目的別索引</a><a href="../glossary.html">対訳表</a><a href="../index.html">総目次</a>
+<a href="../license.html">出典・ライセンス</a></nav>
+<span class="util-actions"><button id="toc-toggle" type="button">目次を開く</button>
+<button id="theme" type="button">明暗</button></span></header>
+<div class="layout">
+<aside class="sidebar"><form class="side-search" id="side-search-form" role="search"><input id="side-q" type="search" placeholder="見出し検索" autocomplete="off" aria-label="見出し検索"><div class="side-q-list" id="side-q-list"></div></form><div class="side-tabs"><a href="../search.html">全文検索</a><a href="../subject-index.html">目的別索引</a></div><p class="sidebar-title">目次</p><div id="toc-tree"><noscript><p class="muted">目次ツリーの表示にはJavaScriptが必要です。<a href="../index.html">総目次</a>をご覧ください。</p></noscript></div></aside>
+<div class="content"><nav class="breadcrumbs" aria-label="パンくず"><a href="../index.html">p2rdj オフライン版</a> — <a href="../index.html#toc-Re-GMC">GM Core</a> § <span aria-current="page">サブシステム</span></nav><main><h1>Re/GMC/サブシステム</h1><p class="meta">出典: <a class="external" href="https://w.atwiki.jp/p2rdj/pages/2019.html">https://w.atwiki.jp/p2rdj/pages/2019.html</a> ／ 更新: 2026年05月03日 22:59</p><div class="atwiki-contents" id="wikibody">
+                                <h2 id="id_5f089304" class="entry-h"><a id="chapter-4-subsystem" class="anchor-alias"></a>第4章：サブシステム <span class="en-name" lang="en">Chapter 4: Subsystems</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=3026" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>GM Core 183ページ</i>
+<br>
+　君のゲームが未知の領域に踏み込んだり、通常は見過ごされがちなゲームプレイの要素を強調したり、あるいは1つの判定に凝縮したい場合には、 サブシステムを使用できる。その名の通り、サブシステムはメインのルール体系を拡張したもので、卓内で特定の話題やプレイ様式を探求できる。
+
+</div>
+<br>
+<div>
+　サブシステムは戦闘では発生しないが、大きな賭けがあるようなゲームの局面に深みを加える素晴らしい方法である。本章では、まず<a href="2023.html" title="Re/GMC/サブシステム/勝利ポイント (756d)">勝利ポイント</a>について説明する。<a href="2023.html" title="Re/GMC/サブシステム/勝利ポイント (756d)">勝利ポイント</a>は、この章の大部分を支える構造であり、サブシステムを構築するのに役立つものだ。次に、君のゲームで必要となるであろう最も一般的なサブシステムのいくつかを、それらの使用方法や修正方法についての助言とともに紹介する。本章は以下の項目で構成されている。
+
+</div>
+<ul><li> <b><a href="2023.html" title="Re/GMC/サブシステム/勝利ポイント (756d)">勝利ポイント</a></b>（184ページ）は独自のサブシステムを構築するための枠組みを提供し、パスファインダーがサブシステムに用いる基本的な構造を細かく説明する。</li>
+<li> <b><a href="2003.html" title="Re/GMC/サブシステム/感化 (750d)">感化</a></b>（187ページ）は、NPCに影響を与えるような、より深い社交的な出会いのためのルールを提供する。</li>
+<li> <b><a href="2777.html" title="Re/GMC/サブシステム/研究 (478d)">研究</a></b>（190ページ）では、PCが話題を調べたり情報を求めたりするシーンで、興味深い構成を構築する方法を紹介している。</li>
+<li> <b><a href="2004.html" title="Re/GMC/サブシステム/追撃 (781d)">追撃</a></b>（192ページ）は、映画のチェイス・シーンの疾走感を表現するためにデザインされている。</li>
+<li> <b><a href="2783.html" title="Re/GMC/サブシステム/潜入 (35d)">潜入</a></b>（196ページ）はPCが敵に対して優位に立ち、信じられないような奇襲を成功させるために、綿密な計画を立てて潜入や強盗を行わせられる。</li>
+<li> <b><a href="2930.html" title="Re/GMC/サブシステム/評判 (35d)">評判</a></b>（200ページ）はNPCの様々なグループがPCの行動に好意的または不利な反応を示し、PCのそれらのグループでの地位が変化させる。これにより、PCを取り巻く世界に生命が吹き込まれる。</li>
+<li> <b><a href="2776.html" title="Re/GMC/サブシステム/決闘 (262d)">決闘</a></b>（202ページ）は、敵対者同士の1対1の対決のための単純な構造を提供する。</li>
+<li> <b>統率力</b>（204ページ）によりPCが人々を大義に惹きつけることで、彼らに同胞や世話する組織を与えられる。</li>
+<li> <b><a href="2005.html" title="Re/GMC/サブシステム/へクス探索 (781d)">へクス探索</a></b>（206ページ）では、六角形のグリッド上に探索地図を作成し、PCに未知の領域や見知らぬ領域で秘密を発見するスリルを与える方法を教える。</li>
+<li> <b>乗り物</b>（210ページ）を使えば、乗り物を使った遭遇を運営し、その可能性を活かしてPCがより大規模に、より速いペースで探索できるようになる。</li></ul>
+                                
+                            </div></main>
+<footer class="site-footer">p2rdj オフライン版／<a href="../license.html">出典・ライセンス</a>／データ取得日: 2026-12-18／版: p2rdj-offline-2026-12-18</footer>
+</div></div></body></html>

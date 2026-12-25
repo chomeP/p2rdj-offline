@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re/GMC/ゲームの構築</title><link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/custom.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate icon" type="image/png" href="../assets/favicon.png">
+<script>window.P2RDJ_BASE="../";</script>
+<script src="../assets/common.js"></script>
+<script src="../assets/toc.js"></script></head><body>
+<header class="utility-bar"><a class="util-home" href="../index.html">p2rdj オフライン版</a>
+<nav><a href="../splash-index.html">見出し検索</a><a href="../search.html">全文検索</a>
+<a href="../subject-index.html">目的別索引</a><a href="../glossary.html">対訳表</a><a href="../index.html">総目次</a>
+<a href="../license.html">出典・ライセンス</a></nav>
+<span class="util-actions"><button id="toc-toggle" type="button">目次を開く</button>
+<button id="theme" type="button">明暗</button></span></header>
+<div class="layout">
+<aside class="sidebar"><form class="side-search" id="side-search-form" role="search"><input id="side-q" type="search" placeholder="見出し検索" autocomplete="off" aria-label="見出し検索"><div class="side-q-list" id="side-q-list"></div></form><div class="side-tabs"><a href="../search.html">全文検索</a><a href="../subject-index.html">目的別索引</a></div><p class="sidebar-title">目次</p><div id="toc-tree"><noscript><p class="muted">目次ツリーの表示にはJavaScriptが必要です。<a href="../index.html">総目次</a>をご覧ください。</p></noscript></div></aside>
+<div class="content"><nav class="breadcrumbs" aria-label="パンくず"><a href="../index.html">p2rdj オフライン版</a> — <a href="../index.html#toc-Re-GMC">GM Core</a> § <span aria-current="page">ゲームの構築</span></nav><main><h1>Re/GMC/ゲームの構築</h1><p class="meta">出典: <a class="external" href="https://w.atwiki.jp/p2rdj/pages/2058.html">https://w.atwiki.jp/p2rdj/pages/2058.html</a> ／ 更新: 2026年01月12日 00:42</p><div class="atwiki-contents" id="wikibody">
+                                <h2 id="id_373fc033" class="entry-h"><a id="chapter-2-building-games" class="anchor-alias"></a>第2章：ゲームの構築 <span class="en-name" lang="en">Chapter 2: Building Games</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2665" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>GM Core 63ページ</i>
+<br>
+　ゲーム・マスタリングは非常に創造的な試みとなりうる。本章では、独自のキャンペーンや冒険を作成するための一連の道具立てを提供する。独自のクリーチャー、障害、アイテムを作成してゲームを作成したり、独自のゲーム世界を作成したりすることもできる。
+
+</div>
+<br>
+<div>
+　第1章ではゲームを実行するための情報を提供したが、本章ではゲームを完全に自分のものにすることについて深く掘り下げる。本章は、次の項で構成されている。
+
+</div>
+<ul><li> <b>キャンペーンの構築</b>では、長い物語を作るために複数の異なる事件、遭遇、冒険をまとめてつなげる方法について議論する</li>
+<li> <b>冒険のデザイン</b>ではロールプレイを含む冒険で使用される一般的な主題とパターンを提案し、ゲームがプレイヤーにとって楽しく興奮するものになるようにするための助言を提供する。</li>
+<li> <b>遭遇のデザイン</b>では、暴力的な戦闘や巧妙な社会的議論など、ゲーム内で説得力のある劇的なな衝突を作成する方法について説明する。</li>
+<li> <b>選択ルール</b>では、基本的なゲームとは異なるゲーム体験を提供する基本パスファインダー・ルールに対する変更が掲載されている。</li>
+<li> <b><a href="2061.html" title="Re/GMC/ゲームの構築/苦難 (740d)">苦難</a></b>には、ゲームで使用できる呪いや病気が豊富に用意されている。</li>
+<li> <b><a href="2060.html" title="Re/GMC/ゲームの構築/環境 (740d)">環境</a></b>では、周辺地域で発見される可能性のある障害物や自然災害を克服するためのルールを提供する。</li>
+<li> <b><a href="2059.html" title="Re/GMC/ゲームの構築/障害 (57d)">障害</a></b>は、要塞やダンジョンを守ることのある悲惨な罠である。本項には、プレイヤーの探索に挑戦するための障害がたくさん掲載されている。</li>
+<li> <b>障害の構築</b>は、独自の新しい障害を作成する方法についての助言を提供する。</li>
+<li> <b>クリーチャーの構築</b>では、ゲーム内のあらゆる状況で必要なクリーチャーとNPCをすばやく簡単に構築するためのトップダウン型の進め方を示している。</li>
+<li> <b>アイテムの構築</b>では、PCを喜ばせる新しい宝物を作る方法を教える。</li>
+<li> <b>世界の構築</b>では、独自の世界や設定をゼロから構築する方法を説明する。</li></ul>
+<h3 id="id_53484272" class="entry-h"><a id="to-create-or-adapt" class="anchor-alias"></a>作成あるいは調整 <span class="en-name" lang="en">To Create or Adapt</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2666" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 63ページ</i>
+<br>
+　本項の内容は、実際に独自のルール要素や冒険を作成する必要がある場合や、適応できる場合の例として使用できる。多くの場合、既存のクリーチャー、アイテム、冒険、またはゲームの他の部分を少し調整するだけで、まったく新しいものを構築するのと同じように役立つのだ。独自の新しいコンテンツを作成する前に、自分にいくつかの質問をしてみよう。
+
+</div>
+<ul><li> <b>既存のものにいくらか似ていないか？</b> 表層の先を見てみよう。人を感電させる低レベルの電撃の人造が欲しいのかもしれない。表面的にはエレクトリック・イールには見えないかもしれないが、エレクトリック・イールのデータを複製すれば、ほとんどの場合、そこにたどり着けるだろう。</li>
+<li> <b>君のアイデアと既存の要素の間に変更する必要があるものは何だろう？</b> これは、元のルールを最小限の変更で使用するか、元のルールを調整して使用するか、元のルールを枠組みとして使用して独自のルールを構築するか、または最初から始めるかを決定するのに役立ちつ。通常、何かをゼロから作成するのは、既存のコンテンツを修正するよりもはるかに多くの作業が必要だ。</li>
+<li> <b>そのコンテンツを準備するのにどれくらいの時間が必要か？</b> 時間がないなら、もっとインパクトのあることに時間を使いたいと思うかもしれない。要素がゲームにとって重要でない場合や、卓で使用する時間が短い場合は、既存の要素を変更する必要がある。ゲームの世界全体をゼロから構築する場合を除き、通常は、次のセッションで必要になると思われるまで、新しいルールや作成を実装するのを遅らせられるはずだ。</li></ul>
+<h3 id="id_749dac4f" class="entry-h"><a id="scope-of-changes" class="anchor-alias"></a>変更の範囲 <span class="en-name" lang="en">Scope of Changes</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2667" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>GM Core 63ページ</i>
+<br>
+　ゲームのどの部分に手を入れるかは、使用者が決定する。多くのGMは基本のルールとクリーチャーを使用し、冒険の舞台をゴラリオンや他の出版されたゲーム世界に設定する。他のGMは、標準的なパスファインダーのゲームや世界に収まらない奇妙なテーマを持つ、まったく新しいクリーチャーや場所を考案して組み込む。これらのやり方はどちらも本質的に他より優れているわけではない。最も重要なことは、グループの他のメンバーと協力して、楽しみながら物語を作ることだ。
+
+</div>
+<br>
+<div>
+　君のグループがゲームと設定から何を望んでいるかを決定することは、ここで大きな違いをもたらす。失われた神託の時代の設定を探索することを主な目的としてパスファインダーをプレイしている場合、新しい要素を作成するよりも「在庫の」要素を使用する可能性が高くなる。一方、プレイヤーが君と一緒にプレイして君自身の創造的な声を体験したり、経験豊富なパスファインダーのプレイヤーが変化を求めている場合は、まったく新しいものを見る方が面白いかもしれない。
+</div>
+                                
+                            </div></main>
+<footer class="site-footer">p2rdj オフライン版／<a href="../license.html">出典・ライセンス</a>／データ取得日: 2026-12-18／版: p2rdj-offline-2026-12-18</footer>
+</div></div><button id="toc-tab" type="button" aria-expanded="false" aria-controls="outline-panel">TOC</button><nav class="outline-panel" id="outline-panel" aria-label="ページ内見出し"><div class="outline-head"><span class="outline-title">Re/GMC/ゲームの構築</span><button id="outline-close" type="button" aria-label="ページ内見出しを閉じる">×</button></div><ul><li class="lvl2"><a href="#id_373fc033">第2章：ゲームの構築（Chapter 2: Building Games）</a></li><li class="lvl3"><a href="#id_53484272">作成あるいは調整（To Create or Adapt）</a></li><li class="lvl3"><a href="#id_749dac4f">変更の範囲（Scope of Changes）</a></li></ul></nav></body></html>

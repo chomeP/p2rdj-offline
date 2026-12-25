@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re/PC/ゲームの進行/判定</title><link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/custom.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate icon" type="image/png" href="../assets/favicon.png">
+<script>window.P2RDJ_BASE="../";</script>
+<script src="../assets/common.js"></script>
+<script src="../assets/toc.js"></script></head><body>
+<header class="utility-bar"><a class="util-home" href="../index.html">p2rdj オフライン版</a>
+<nav><a href="../splash-index.html">見出し検索</a><a href="../search.html">全文検索</a>
+<a href="../subject-index.html">目的別索引</a><a href="../glossary.html">対訳表</a><a href="../index.html">総目次</a>
+<a href="../license.html">出典・ライセンス</a></nav>
+<span class="util-actions"><button id="toc-toggle" type="button">目次を開く</button>
+<button id="theme" type="button">明暗</button></span></header>
+<div class="layout">
+<aside class="sidebar"><form class="side-search" id="side-search-form" role="search"><input id="side-q" type="search" placeholder="見出し検索" autocomplete="off" aria-label="見出し検索"><div class="side-q-list" id="side-q-list"></div></form><div class="side-tabs"><a href="../search.html">全文検索</a><a href="../subject-index.html">目的別索引</a></div><p class="sidebar-title">目次</p><div id="toc-tree"><noscript><p class="muted">目次ツリーの表示にはJavaScriptが必要です。<a href="../index.html">総目次</a>をご覧ください。</p></noscript></div></aside>
+<div class="content"><nav class="breadcrumbs" aria-label="パンくず"><a href="../index.html">p2rdj オフライン版</a> — <a href="../index.html#toc-Re-PC">Player Core</a> › <a href="../pages/1923.html">ゲームの進行</a> § <span aria-current="page">判定</span></nav><main><h1>Re/PC/ゲームの進行/判定</h1><p class="meta">出典: <a class="external" href="https://w.atwiki.jp/p2rdj/pages/1927.html">https://w.atwiki.jp/p2rdj/pages/1927.html</a> ／ 更新: 2026年02月20日 23:17</p><div class="atwiki-contents" id="wikibody">
+                                <h2 id="id_84b50015" class="entry-h"><a id="checks" class="anchor-alias"></a>判定 <span class="en-name" lang="en">Checks</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2278" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 400ページ</i>
+<br>
+　成功が確実ではない時、例えば不浄な獣に向かって剣を振るう、裂け目を飛び越える、夜会で伯爵の2番目の従兄の名前を思い出そうとする時などに判定を試みる。
+
+</div>
+<br>
+<div>
+　技能判定、攻撃ロール、セーヴィング・スローなどの様々な種類の判定があるが、すべての判定は次の基本的な手順を踏む。
+
+</div>
+<br>
+<ul><li> <b>d20をロール</b>し、適用される修正値、ボーナス、ペナルティを確認する。</li>
+<li> <b>結果を計算する</b>。</li>
+<li> <b>結果をDCと比較する</b>。</li>
+<li> <b>成功段階</b>と効果を決定する。</li></ul>
+<div>
+　判定と難易度（DC）には様々な形がある。不浄な獣に向かって剣を振るった際には対象のアーマー・クラスに対して攻撃ロールを行い、攻撃が目標のクリーチャーに命中したかどうかの基準が難易度となる。君が裂け目を飛び越えようとする際には、その距離に応じた難易度の<a href="1877.html#athletics" title="Re/PC/技能 (690d)">〈運動〉</a>技能判定を試みる。伯爵の2番目の従兄の名前を思い出そうとする際には、知識の想起技能判定を試みる。また、君が獲得している<a href="1877.html#society" title="Re/PC/技能 (690d)">〈社会〉</a>技能または<a href="1877.html#lore" title="Re/PC/技能 (690d)">〈知識〉</a>技能から関連するものを使用することもできる。DCは従兄の名前をどれだけ一般的に知られているか、あるいは前夜に従兄に紹介されたときにキャラクターがどれだけ酒を飲んだかによって決まる。
+
+</div>
+<br>
+<div>
+　その詳細にかかわらず、君はいかなる判定でもd20をロールし、DC以上の結果が出れば成功となる。それぞれの手順を以下に説明する。
+
+</div>
+<h3 id="id_4327d6ea" class="entry-h"><a id="step-1-roll-d20" class="anchor-alias"></a>手順1：d20をロールする <span class="en-name" lang="en">Step 1: Roll d20</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2279" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 400ページ</i>
+<br>
+　まずは君がd20をロールする。そして、そのロールに適用されるすべての関連する修正値、ボーナス、ペナルティを確認する。<b>修正値</b>は正または負のいずれかで、<b>ボーナス</b>は常に正、<b>ペナルティ</b>は常に負となる。このd20ロールに適用した全ての修正値、ボーナス、ペナルティの合計を、能力に対する合計修正値と呼ぶ。
+
+</div>
+<h4 id="id_8ecf60d5" class="entry-h"><a id="attribute-modifier" class="anchor-alias"></a>能力修正値 <span class="en-name" lang="en">Attribute Modifier</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2280" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 400ページ</i>
+<br>
+　ほとんどの判定ではロールに<b>能力修正値</b>を加えることができる。能力修正値は君の純粋な能力を表し、19ページに記載されているように能力値から算定される。どの能力修正値を適用するかは、何を試みようとしているかによって決定される。通常、剣を振るう時には【筋力】修正値が適用され、伯爵の従兄弟の名前を思い出す時には【知力】修正値の修正が適用される。
+
+</div>
+<h4 id="id_fcc52ec8" class="entry-h"><a id="bonuses" class="anchor-alias"></a>ボーナス <span class="en-name" lang="en">Bonuses</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2281" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 400ページ</i>
+<br>
+　君が何らかの訓練を受けているものを使った判定を試みる際には、そこに<b>習熟ボーナス</b>も加える。このボーナスは習熟ランク――未修得、修得、熟練、達人、伝説――によって異なる。未修得の場合はボーナスは±0となり、純粋に能力と状況に応じたボーナスに頼る事になる。それ以外の場合は、キャラクターのレベルに、ランクに応じた数値を加えたものがボーナスとなる。習熟ランクが修得であれば、このボーナスは君のレベル＋2となり、習熟ランクが高くなるほどレベルに加算される数値が増加する。
+
+</div>
+<br>
+<div>
+<b>習熟ボーナス</b> <small>Proficiency Bonus</small>
+
+</div>
+<table>
+<thead><tr class="atwiki_tr_odd atwiki_tr_1">		<th>習熟ランク</th>
+		<th>習熟ボーナス</th></tr></thead>
+<tr class="atwiki_tr_even atwiki_tr_2">		<td>未修得</td>
+		<td>±0</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_3">		<td>修得</td>
+		<td>君のレベル＋2</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_4">		<td>熟練</td>
+		<td>君のレベル＋4</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_5">		<td>達人</td>
+		<td>君のレベル＋6</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_6">		<td>伝説</td>
+		<td>君のレベル＋8</td></tr>
+</table>
+<br>
+<div>
+　他にも多く適用される機会のあるものとして状況ボーナス、アイテム・ボーナス、状態ボーナスの3つが挙げられる。同じロールに適用される異なる種類のボーナスがある場合は、それらをすべて加算する。しかし、同じ種類のボーナスが複数ある場合、1回のロールで適用できるのはその中で最も高い値のボーナスだけとなり、累積しない。例えば、習熟ボーナスとアイテム・ボーナスの異なる2種類のボーナスが適用できる場合は両方をd20ロールの結果に加えるが、適用できるアイテム・ボーナスが2つある場合は2つの内でより高い値の方を加える。
+
+</div>
+<br>
+<div>
+　<b>状況ボーナス</b>は通常、判定を試みる際の君の置かれた状況から生じる。例えば、バックラーに“盾を掲げる”を使用すると、ACに＋1の状況ボーナスが与えられる。遮蔽物の背後に身を隠していれば、ACに＋2の状況ボーナスが与えられる。
+
+</div>
+<br>
+<div>
+　<b>アイテム・ボーナス</b>は身に着けているアイテムや使用しているアイテムによって得られるもので、一般的なものか魔法によるものかは問わない。例えば、鎧はACにアイテム・ボーナスを与え、拡張版錬金術道具は錬金術アイテムを作る際の<a href="1877.html#crafting" title="Re/PC/技能 (690d)">〈製作〉</a>判定にアイテム・ボーナスを与える。
+
+</div>
+<br>
+<div>
+　<b>状態ボーナス</b>は通常、呪文やその他の魔法の効果、または何らかの役立つ（多くの場合は一時的な）状態が適用される事によって得られる。例えば、3ランクの呪文<i><a href="1999.html#heroism" title="Re/PC/呪文/呪文 (794d)">ヒロイズム</a></i>は攻撃ロール、知覚判定、セーヴィング・スロー、技能判定に＋1の状態ボーナスを与える。
+
+</div>
+<h4 id="id_336961cd" class="entry-h"><a id="penalties" class="anchor-alias"></a>ペナルティ <span class="en-name" lang="en">Penalties</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2282" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 400ページ</i>
+<br>
+　ペナルティはボーナスと同じような仕組みで、<b>状況ペナルティ</b>、<b>状態ペナルティ</b>、時には<b>アイテム・ペナルティ</b>もある。同じ種類のボーナスが重複した時と同様に、与えられた複数の様々なペナルティの内で最も悪い効果のものが適用される。ただし、1回のロールで同じ種類のボーナスとペナルティの両方を適用することができる。例えば、<i><a href="1999.html#heroism" title="Re/PC/呪文/呪文 (794d)">ヒロイズム</a></i>呪文による＋1の状態ボーナスと、<a href="1922.html#sickened" title="Re/PC/状態 (234d)">不調状態</a>による－2の状態ペナルティがあった場合は両方をロールに適用する。つまり、<a href="1922.html#sickened" title="Re/PC/状態 (234d)">不調状態</a>の際には<i><a href="1999.html#heroism" title="Re/PC/呪文/呪文 (794d)">ヒロイズム</a></i>が役に立つと言えるだろう。
+
+</div>
+<br>
+<div>
+　ボーナスとは異なり、ペナルティの中には状況ペナルティやアイテム・ペナルティ、状態ペナルティに分類されない<b>無名のペナルティ</b>もありうる。無名のペナルティは他のペナルティとは異なり、単純に最も悪い効果のものだけが適用されるのではなく、<b>無分類ペナルティ</b>は常に全て加算される。例えば、<a class="tchip tchip-link" href="1862.html#id_75965604" data-tip="1862#id_75965604">攻撃</a>アクションを使用した場合、同ターンで行う以降の攻撃毎に複数回攻撃ペナルティが適用される。また、武器の通常の射程距離を超えた目標を攻撃した場合には、その攻撃に射程ペナルティが適用される。これらはどちらも無分類ペナルティであるため、遠方の目標に複数回攻撃する場合には、複数回攻撃ペナルティと射程ペナルティの両方をロールに適用することになる。
+
+</div>
+<br>
+<div>
+　全ての様々な修正値、ボーナス、ペナルティを確認したら、次の手順に進もう。
+
+</div>
+<h3 id="id_21e8b0ea" class="entry-h"><a id="step-2-calculate-result" class="anchor-alias"></a>手順2：結果を算出する <span class="en-name" lang="en">Step 2: Calculate Result</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2283" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 401ページ</i>
+<br>
+　この手順は単純だ。手順1で確認した様々な修正値、ボーナス、ペナルティをすべて合算すれば、これが君の合計修正値となる。次に、d20ロールの出目に合計修正値を加える。この合計が君の判定結果となる。
+
+</div>
+<h4 id="id_0e8caf7a" class="entry-h"><a id="step-3-compare-to-dc" class="anchor-alias"></a>手順3：結果をDCと比較する <span class="en-name" lang="en">Step 3: Compare to DC</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2284" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 401ページ</i>
+<br>
+　判定を試みるたびに、君は結果を判定の難易度（DC）と比較する。君の判定がDC以上であれば成功だ。君がDCに満たない結果をロールした場合は失敗になる。
+
+</div>
+<br>
+<div>
+　ときに、DCがすぐに判らない場合もある。川を泳いで渡るには<a href="1877.html#athletics" title="Re/PC/技能 (690d)">〈運動〉</a>判定が必要となるが、DCが指定されていない。このような場合は成功か失敗をどうやって知り得るだろうか？　君が結果をGMに尋ねれば成功か失敗か、それ以外なのかを教えてくれる。試行錯誤している内に正確なDCを知ることができるかもしれないが、DCは変動することもあるため、判定が成功したかどうかをGMに尋ねることが、DCを満たしているかどうかを判断する最良の方法となる。
+
+</div>
+<h4 id="id_83aeae05" class="entry-h"><a id="getting-a-dc-from-a-modifier" class="anchor-alias"></a>修正値からDCを算出する <span class="en-name" lang="en">Getting a DC from a Modifier</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2285" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 401ページ</i>
+<br>
+　誰かが君に対して判定を試みる際、「反応DC」など、通常なら修正値として用いるデータで防御する必要があるかもしれない。君自身でロールするのではなく、君は修正値に基づいて固定のDCを算出する。与えられたデータにおけるDCは、10＋そのデータの合計修正値である。そのため、もし君の反応セーヴが＋4なら、君の反応DCは14だ。
+
+</div>
+<h4 id="id_ef844546" class="entry-h"><a id="step-4-degree-of-success" class="anchor-alias"></a>手順4：成功段階 Step 4: <span class="en-name" lang="en">Degree of Success</span></h4>
+<div>
+<b>出典</b> <i>Player Core 401ページ</i>
+<br>
+　繰り返しになるが、成功か失敗かだけではなく、どれだけ素晴らしい方法で成功するか失敗するかも重要である。予期せぬ結果（良い結果でも悪い結果でも）として、判定が大成功となったり大失敗となったりする場合もある。
+
+</div>
+<br>
+<div>
+　判定結果がDCを10以上上回った場合、大成功となる。その判定が攻撃ロールであった場合、クリティカル・ヒットとも呼ばれる。反対に大失敗になってしまうこともある。大失敗（ファンブルと呼ばれることもある）のルールは大成功と同様だが、反対に判定結果がDCより10以上下回った場合に大失敗となる。
+
+</div>
+<br>
+<div>
+　アクションや能力の中には大成功や大失敗でより強い効果を及ぼすものもある。例えば、“打撃”はクリティカル・ヒットにおいて2倍のダメージを与える。効果に大成功の効果が書かれていない場合、大成功の効果は成功の効果と同じである。これは大失敗の場合も同様だ。
+
+</div>
+<br>
+<div>
+　明確化：ダイスを実際に振らず、特定の出目に設定する場合でも、依然として1回のロールとして扱われる。例えば<a href="1878.html#assurance" title="Re/PC/特技 (956d)">《技能の保証》</a>で自動的に結果を10＋君の習熟度ボーナスに適用され、成功となり、君がその技能において「ロールで成功したら代わりに大成功になる」能力を持つ場合、依然として君は大成功を得る。この一般的なルールはほとんどの場合に適用されるが、GMは特定の能力とそのテーマに基づいて、特定の状況で異なる判断を下してもよい。
+
+</div>
+<br>
+<div>
+　明確化：ロールの成功段階を変える効果が複数ある場合、GMがその適用順を決定する。通常、成功段階を向上する効果と悪化する効果は、<a class="tchip tchip-link" href="1862.html#id_a8978e9a" data-tip="1862#id_a8978e9a">幸運</a>と<a class="tchip tchip-link" href="1862.html#id_03693b0c" data-tip="1862#id_03693b0c">不運</a>のように、互いに打ち消しあうようにするのが最善である。
+
+</div>
+<h4 id="id_463252e6" class="entry-h"><a id="natural-1-and-natural-20" class="anchor-alias"></a>出目1と出目20 <span class="en-name" lang="en">Natural 1 and Natural 20</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2287" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 401ページ</i>
+<br>
+　d20ロールでダイスの出目が20だった場合（出目20）、その結果は出目だけの場合よりも成功段階が1段階高くなる。ダイスの出目が1だった場合（出目1）は成功段階が1段階低くなる。これは、出目20は通常では大成功となり、出目1であったなら結果は大失敗となることを意味する。しかし、非常に高いDCを試みる場合、出目20でも通常の成功しか得られないこともある。もし20＋君の合計修正値がDCよりも10以上低い場合は失敗する可能性さえある。同様に、ある能力値の修正値が非常に高く、d20ロールの出目に修正値を加えるとDCを10以上上回る場合は、出目1が出ても成功となる。
+
+</div>
+<br>
+<div>
+　能力の中にはロールにおける成功段階を変更できるものもある。このような能力を解決する際、何よりも先に出目20あるいは出目1による調整を適用すること。
+
+</div>
+<h3 id="id_f726083e" class="entry-h"><a id="attack-rolls" class="anchor-alias"></a>攻撃ロール <span class="en-name" lang="en">Attack Rolls</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2288" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 402ページ</i>
+<br>
+　“打撃”アクションを使用したり呪文による攻撃を行ったりする際、君は攻撃ロールと呼ばれる判定を行う。攻撃ロールには様々な種類があり、攻撃に使用する武器によって大きく変化することがほとんどであるが、主に近接攻撃ロール、遠隔攻撃ロール、呪文攻撃ロールの3種類がある。呪文攻撃ロールは仕組みが少し異なるため、次のページで別に説明する。
+
+</div>
+<br>
+<div>
+　<b>近接攻撃ロール</b>では【筋力】の能力修正値を使用する。<a class="tchip tchip-link" href="1862.html#id_517d1f09" data-tip="1862#id_517d1f09">巧技</a>特性を持つ武器で攻撃する場合、君は代わりに【敏捷力】修正値を使用することができる。
+
+</div>
+<br>
+
+<div class="center_plugin"><div>
+<b>近接攻撃ロールの結果＝d20ロール＋【筋力】修正値</b> (または<a class="tchip tchip-link" href="1862.html#id_517d1f09" data-tip="1862#id_517d1f09">巧技</a>武器使用時に任意で【敏捷力】修正値) <b>＋習熟ボーナス＋その他のボーナス＋ペナルティ</b>
+</div></div>
+
+<br>
+<div>
+　遠隔攻撃ロールでは【敏捷力】の能力修正値を使用する。
+
+</div>
+<br>
+
+<div class="center_plugin"><div>
+<b>遠隔攻撃ロールの結果＝d20ロール＋【敏捷力】修正値＋習熟ボーナス＋その他のボーナス＋ペナルティ</b>
+</div></div>
+
+<br>
+<div>
+　近接か遠隔を問わず武器で攻撃する際には、使用している武器の習熟ボーナスを加える。君のクラスに応じて様々な武器の習熟ランクが決まる。武器あるいは武器種によって習熟ランクが異なる場合もある。
+
+</div>
+<br>
+<div>
+　攻撃ロールに適用されるボーナスは様々なものから得られる。状況ボーナスは味方の援護や有利な状況によって得られる。状態ボーナスは主に呪文やその他の魔法の補助によって得られる。アイテム・ボーナスは魔法の武器、中でも<i>ウェポン・ポテンシィ・ルーン</i>（<i>GM Core</i>、236ページ）による効果は高い。
+
+</div>
+<br>
+<div>
+　攻撃ロールへのペナルティは様々な状況や影響によって発生する。状況ペナルティは危険な戦術や不利な状況から、状態ペナルティは不利な効果を与える呪文や魔法から、アイテム・ペナルティは粗悪品のアイテム（270ページ）を使用した場合に発生する。攻撃ロールを行う際には、主に2種類の無名ペナルティが適用される可能性がある。1つは複数回攻撃ペナルティで、ターン中に複数回の<a class="tchip tchip-link" href="1862.html#id_75965604" data-tip="1862#id_75965604">攻撃</a>アクションを行った場合に適用される。もう1つは射程ペナルティで、射撃武器や投擲武器にのみ適用される。どちらも以下で説明する。
+
+</div>
+<h4 id="id_a96d004d" class="entry-h"><a id="multiple-attack-penalty" class="anchor-alias"></a>複数回攻撃ペナルティ <span class="en-name" lang="en">Multiple Attack Penalty</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2289" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 402ページ</i>
+<br>
+　君が1ターンの間に2回以上の攻撃を行う際、君は制度をだんだん失っていく。これが<b>複数回攻撃ペナルティ</b>によって表現される。君がターン中に2回目の<a class="tchip tchip-link" href="1862.html#id_75965604" data-tip="1862#id_75965604">攻撃</a>アクションを使用すると、君はその判定に－5のペナルティを受ける。3回目以降の<a class="tchip tchip-link" href="1862.html#id_75965604" data-tip="1862#id_75965604">攻撃</a>において、君はその判定に－10のペナルティを受ける。“打撃”、呪文攻撃ロール、“突き飛ばし”などの特定の技能アクションなどを含む、<a class="tchip tchip-link" href="1862.html#id_75965604" data-tip="1862#id_75965604">攻撃</a>特性を持つ全ての判定に複数回攻撃ペナルティは適用される。
+
+</div>
+<br>
+<div>
+　一部の武器と能力は複数回攻撃ペナルティを減少させる。例えば<a class="tchip tchip-link" href="1862.html#id_4a13f1ac" data-tip="1862#id_4a13f1ac">機敏</a>武器は2回目の攻撃時のペナルティを－4、3回目以降のペナルティを－8に減少させる。
+
+</div>
+<br>
+<table>
+<thead><tr class="atwiki_tr_odd atwiki_tr_1">		<th>攻撃</th>
+		<th>複数回攻撃ペナルティ</th>
+		<th><a class="tchip tchip-link" href="1862.html#id_4a13f1ac" data-tip="1862#id_4a13f1ac">機敏</a></th></tr></thead>
+<tr class="atwiki_tr_even atwiki_tr_2">		<td>1回目</td>
+		<td>なし</td>
+		<td>なし</td></tr>
+<tr class="atwiki_tr_odd atwiki_tr_3">		<td>2回目</td>
+		<td>－5</td>
+		<td>－4</td></tr>
+<tr class="atwiki_tr_even atwiki_tr_4">		<td>3回目以降</td>
+		<td>－10</td>
+		<td>－8</td></tr>
+</table>
+<br>
+<div>
+　複数回攻撃ペナルティは君が以前に攻撃で用いた武器ではなく、常にその攻撃で使用している武器に応じて計算を行う。例えば片手にロングソード、もう片方の手にショートソード（<a class="tchip tchip-link" href="1862.html#id_4a13f1ac" data-tip="1862#id_4a13f1ac">機敏</a>特性を持つ）を保持している時に、ターン中にこれらの武器で3回の“打撃”を行うとする。ターン中の最初の“打撃”では、どんな武器を使っていようがペナルティを受けない。2回目の“打撃”でロングソードを使用した場合は－5のペナルティを受け、ショートソードを使用した場合は－4のペナルティを受ける。直前で使用した武器に関わらず、ペナルティはそれぞれロングソードを使用した場合は－10となり、ショートソードを使用した場合は－8となる。
+
+</div>
+<br>
+<div>
+　複数回攻撃ペナルティは自分のターン中にのみ適用されるため、他の者のターン中に“機会攻撃”やそれに類するリアクションで“打撃”を行う際には適用されない。
+
+</div>
+<h4 id="id_8021895c" class="entry-h"><a id="range-penalty" class="anchor-alias"></a>距離ペナルティ <span class="en-name" lang="en">Range Penalty</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2290" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 403ページ</i>
+<br>
+　遠隔および投擲武器には射程単位が示されており、それらの武器で攻撃を行う際には目標との距離が離れるに従って精度が低下する（射程と射程単位については426ページを参照）。目標が示された射程単位内（第1射程単位とも呼ぶ）であれば、攻撃ロールにペナルティを受けない。射程単位を超えて攻撃を行う場合、射程単位を超える毎に－2のペナルティを受ける。遠隔武器または投擲武器を使用して6射程単位先まで攻撃を試みることができるが、離れるほど目標に命中させることが難しくなる。
+
+</div>
+<br>
+<div>
+　例えばクロスボウの射程単位は120フィートである。もし君が120フィートの射程単位内にいる目標を射撃するのであれば、距離ペナルティは適用されない。これが120フィートを超え、240フィート以下の射程単位内の場合、－2の距離ペナルティを受ける。240フィートを超え、360フィート以下の射程単位内の場合、－4の距離ペナルティを受ける。以下同様にペナルティは増加し、最終射程単位である600フィートを超え、720フィート以下の場合には－10の距離ペナルティを受ける。
+
+</div>
+<h4 id="id_47c429b3" class="entry-h"><a id="compare-to-ac" class="anchor-alias"></a>ACとの比較 <span class="en-name" lang="en">Compare to AC</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2291" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 403ページ</i>
+<br>
+　攻撃ロールはアーマー・クラス（AC）と呼ばれる特殊なDCと比較される。算出方法は404ページを参照のこと。
+
+</div>
+<h3 id="id_ab7163ad" class="entry-h"><a id="Spell Attack Rolls" class="anchor-alias"></a>呪文攻撃ロール <span class="en-name" lang="en">Spell Attack Rolls</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2292" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 403ページ</i>
+<br>
+　もし君が呪文を発動しようとするのであれば、呪文攻撃ロールを行うことができるだろう。このロールは通常、クリーチャーのACに対して呪文による攻撃を行う際に行われる。
+
+</div>
+<br>
+<div>
+　呪文攻撃ロールへの能力修正値は、呪文がどのように得られたのかによって異なる。もし君がクラスによって呪文発動能力を得ているならば、その重要能力値の能力修正値を使用する（例えば、ウィザードであれば【知力】である）。生得呪文の場合は付与された能力に別段の記載がない限り、【魅力】修正値を使用する。焦点化呪文と他の呪文の場合は呪文攻撃ロールに用いる能力修正値が指定されている。例えば<a href="1879.html#stonewalker" title="Re/PC/種族/ドワーフ (121d)">《石と歩む者》</a>の種族特技を持つドワーフのクレリックは、特技により得た生得の信仰呪文である<i><a href="1999.html#one-with-stone" title="Re/PC/呪文/呪文 (794d)">ワン・ウィズ・ストーン</a></i>の発動時には【魅力】修正値を使用し、クレリックの信仰呪文発動による<i><a href="1999.html#heal" title="Re/PC/呪文/呪文 (794d)">ヒール</a></i>や他の呪文の発動時には【判断力】修正値を用いる。
+
+</div>
+<br>
+<div>
+　もし君が呪文発動能力を持っている場合、君は呪文攻撃ロールに習熟ランクを持っており、常に習熟ボーナスに加えることができる。呪文攻撃ロールには状況ボーナスや状態ボーナスの恩恵を受けることができるが、呪文攻撃ロールにアイテム・ボーナスが付くことは稀である。呪文攻撃ロールには他の攻撃ロールと同様に、複数回攻撃ペナルティを含むペナルティが適用される。
+
+</div>
+<br>
+<div>
+　呪文攻撃ロールの算出には以下の式を用いる。
+
+</div>
+<br>
+
+<div class="center_plugin"><div>
+<b>呪文攻撃ロールの結果＝d20ロール＋呪文発動に用いる能力修正値＋習熟ボーナス＋その他のボーナス＋ペナルティ</b>
+</div></div>
+
+<h3 id="id_b8a669ed" class="entry-h"><a id="spell-dc" class="anchor-alias"></a>呪文DC <span class="en-name" lang="en">Spell DC</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2293" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 403ページ</i>
+<br>
+　多くの場合、君が呪文を発動する際には呪文攻撃ロールの代わりに、その効果を決定するために呪文の範囲内にいるか対象となっている者に、君の<b>呪文DC</b>に対するセーヴィング・スローを試みることを求めることになる。君の呪文DCは以下の式により計算される。
+
+</div>
+
+<div class="center_plugin"><div>
+<b>呪文難易度＝10＋呪文発動に用いる能力修正値＋習熟ボーナス＋その他のボーナス＋ペナルティ</b>
+</div></div>
+
+<h3 id="id_c8da8abc" class="entry-h"><a id="defenses" class="anchor-alias"></a>防御 <span class="en-name" lang="en">Defenses</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2294" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 404ページ</i>
+<br>
+　複数のデータ――アーマー・クラスと3つのセーヴィング・スロー――が攻撃、呪文、障害、その他の冒険の危険から君を守ってくれる。
+
+</div>
+<h4 id="id_a65f3430" class="entry-h"><a id="armor-class" class="anchor-alias"></a>アーマー・クラス <span class="en-name" lang="en">Armor Class</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2295" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 404ページ</i>
+<br>
+　攻撃ロールは、特別なアーマー・クラス（AC）と呼ばれる難易度と比較される。ACは君の敵が君に“打撃”、呪文攻撃ロール、その他の<a class="tchip tchip-link" href="1862.html#id_75965604" data-tip="1862#id_75965604">攻撃</a>を命中させるのがどれだけ難しいかを表している。他の判定とDCと同じように、攻撃ロールの結果が君のAC以上であれば成功し、敵は君にダメージを与えることができる。アーマー・クラスは以下の式を用いて算出される。
+
+</div>
+<br>
+
+<div class="center_plugin"><div>
+<b>アーマー・クラス＝10＋【敏捷力】修正値</b>（鎧の最大【敏捷力】修正値まで）<b>＋習熟ボーナス＋鎧のACに対するアイテム・ボーナス＋その他のボーナス＋ペナルティ</b>
+</div></div>
+
+<br>
+<div>
+　習熟ボーナスは君が着用している鎧の区分（軽装鎧、中装鎧、重装鎧のいずれか）か特定の鎧の種類の習熟ボーナスを用いること。君が鎧を着用していない場合、鎧無し防御の習熟を使用する。
+
+</div>
+<br>
+<div>
+　攻撃ロールと同様、アーマー・クラスは様々な要因からボーナスを得ることができる。その他のアイテム・ボーナスは通常はACに適用されないが、鎧そのものはアイテム・ボーナスを提供し、魔法の鎧は鎧から与えられるアイテム・ボーナスを増加することができる。
+
+</div>
+<br>
+<div>
+　ボーナスと同様、ACに対するペナルティは状況や効果によってもたらされる。状況ペナルティは不利な状況により、状態ペナルティは能力を阻害する影響または破損状態の鎧によりもたらされる。粗悪品の鎧（270ページ）を着用すればアイテム・ペナルティを受ける。
+
+</div>
+<h3 id="id_eef363ff" class="entry-h"><a id="saving-throws" class="anchor-alias"></a>セーヴィング・スロー <span class="en-name" lang="en">Saving Throws</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2296" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 404ページ</i>
+<br>
+　セーヴィング・スローには頑健セーヴ、反応セーヴ、意志セーヴの3種類がある。これらはしばしば「セーヴ」と呼ばれる――これは同じものだ。セーヴィング・スローは苦難、ダメージ、状態などの有害な影響を回避する能力を示している。各セーヴには常に習熟ボーナスを加える。クラスによって各セーヴに与えられる習熟は異なるが、最低でも修得の習熟を与えられる。状況や呪文によってはセーヴに状況ボーナスや状態ボーナスが得られる場合もあり、弾力に富む鎧やその他の魔法のアイテムによってアイテム・ボーナスが得られることもあるだろう。
+
+</div>
+<br>
+<div>
+　<b>頑健</b>セーヴィング・スローは身体を弱体化させる能力や苦難の影響を軽減することができる。頑健セーヴには【耐久力】修正値を適用し、次の式を用いて計算される。
+
+</div>
+<br>
+
+<div class="center_plugin"><div>
+<b>頑健セーヴの結果＝d20ロール＋【耐久力】修正値＋習熟ボーナス＋その他のボーナス＋ペナルティ</b>
+</div></div>
+
+<br>
+<div>
+　<b>反応</b>セーヴィング・スローは状況にどれだけ素早く対応できるか、君に放たれた効果をどれだけしなやか回避できるかを示す。反応セーヴには【敏捷力】修正値を適用し、次の式を用いて計算される。
+
+</div>
+<br>
+
+<div class="center_plugin"><div>
+<b>反応セーヴの結果＝d20ロール＋【敏捷力】修正値＋習熟ボーナス＋その他のボーナス＋ペナルティ</b>
+</div></div>
+
+<br>
+<div>
+　<b>意志</b>セーヴィング・スローは心や精神に対する攻撃にどれだけ抵抗できるかを示す。意志セーヴには【判断力】修正値を適用し、次の式を用いて計算される。
+
+</div>
+<br>
+
+<div class="center_plugin"><div>
+<b>意志セーヴの結果＝d20ロール＋【判断力】修正値＋習熟ボーナス＋その他のボーナス＋ペナルティ</b>
+</div></div>
+
+<br>
+<div>
+　君は場合によって試みようとするセーヴィング・スローのDCを知る必要がある（例えば、“組みつき”の試みは頑健DCに対してロールする必要がある）。修正から算出される他のDC同様、セーヴィング・スローのDCは、10＋セーヴィング・スローの合計修正値となる。
+
+</div>
+<br>
+<div>
+　ほとんどの場合、セーヴィング・スローを試みる際にアクションやリアクションを使用する必要はない。君はアクションを行えなくてもセーヴィング・スローを試みられる。しかし、一部の特別な状況ではセーヴを試みるためにアクションを使用しなければならない場合もある。例えば、頑健セーヴを行うために1アクションを使用して<a href="1922.html#sickened" title="Re/PC/状態 (234d)">不調状態</a>の回復を試みることができる。
+
+</div>
+<h4 id="id_0ca2d9f0" class="entry-h"><a id="basic-saving-throws" class="anchor-alias"></a>基本セーヴィング・スロー <span class="en-name" lang="en">Basic Saving Throws</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2297" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 404ページ</i>
+<br>
+　時には基本セーヴィング・スロー（あるいは「基本セーヴ」）を求められることもあるだろう。この種のセーヴィング・スローは他のセーヴと同様に機能する――この「基本」の部分は効果に関連する。基本セーヴにおいて、君は判定を試み、他のセーヴィング・スローと同様に大成功、成功、失敗、大失敗のいずれかであるかを決定する。そして、セーヴィング・スローを試みるに至った原因に関わらず、成功段階に応じて以下の結果が適用される。呪文や能力の中には特定の結果に追加の効果を加えるものもあるが、簡潔さのためにこれらにも基本セーヴィング・スローを用いる。
+
+</div>
+<br>
+<div>
+　<b>大成功</b> 君は効果からダメージを受けない。
+<br>
+　<b>成功</b> 君は効果から半分のダメージを受ける。
+<br>
+　<b>失敗</b> 君は効果から全てのダメージを受ける。
+<br>
+　<b>大失敗</b> 君は効果に記載された値の2倍のダメージを受ける。
+
+</div>
+<h3 id="id_dd310437" class="entry-h"><a id="perception" class="anchor-alias"></a>知覚 <span class="en-name" lang="en">Perception</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2298" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 404ページ</i>
+<br>
+　知覚は環境を認識する能力を示す。全てのクリーチャーは知覚を持っており、感覚と関連しており、それによって制限される（感覚と認識に関する詳細は434ページを参照のこと）。君が自分の認識に基づいて判定を行う必要がある際には知覚判定を試みる。知覚には【判断力】修正値が用いられ、知覚判定は次の式を使用する。
+
+</div>
+<br>
+
+<div class="center_plugin"><div>
+<b>知覚判定の結果＝d20ロール＋【判断力】修正値＋習熟ボーナス＋その他のボーナス＋ペナルティ</b>
+</div></div>
+
+<br>
+<div>
+　ほぼ全てのクリーチャーは最低でも知覚の修得であるため、ほとんどの場合は知覚修正値に習熟ボーナスが加わる。有利な状況や環境では状況ボーナスを加えることができ、通常は呪文やその他の魔法の効果により状態ボーナスを得ることができる。アイテムは特定の状況下において、知覚にボーナスを与えることができる。例えば上質の小型望遠鏡は、遠くの物を見る際に知覚に＋1のアイテム・ボーナスを与える。知覚に対する状況ペナルティは環境や霧などの状況で感覚が鈍っている場合に発生する。状態ペナルティは基本的に感覚を鈍らせる状態や呪文、魔法の効果などから発生する。知覚へのアイテム・ペナルティや無分類ペナルティが発生することはほとんどないだろう。
+
+</div>
+<br>
+<div>
+　多くの能力は成否を判断するために、君の<b>知覚DC</b>と比較される。君の知覚DCは、10＋知覚修正値の合計となる。
+
+</div>
+<h4 id="id_6301b44c" class="entry-h"><a id="perception-for-initiative" class="anchor-alias"></a>知覚のイニシアチブへの適用 <span class="en-name" lang="en">Perception for Initiative</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2299" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 405ページ</i>
+<br>
+　多くの場合、君は知覚判定をロールしてイニシアチブの順番を決定する。この際、結果を単独のDCと比較するのではなく、遭遇に参加している全員が結果を比較することになる。最も結果の高かったクリーチャーが最初に行動し、2番目に結果の高かったクリーチャーが2番目に行動するといったように続く。時にはイニシアチブを決定するために技能判定を行うように求められることもあるが、知覚判定をロールした時と同様に結果を比較する。イニシアチブの詳細なルールは435ページにある遭遇モードの中に記載されている。
+
+</div>
+<h3 id="id_6a20e716" class="entry-h"><a id="skill-checks" class="anchor-alias"></a>技能判定 <span class="en-name" lang="en">Skill Checks</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2300" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 405ページ</i>
+<br>
+　パスファインダーには<a href="1877.html#athletics" title="Re/PC/技能 (690d)">〈運動〉</a>から<a href="1877.html#medicine" title="Re/PC/技能 (690d)">〈医術〉</a>、そして<a href="1877.html#occultism" title="Re/PC/技能 (690d)">〈伝承学〉</a>に至るまで様々な技能が存在する。それぞれ技能判定を行うことで、関連する一連のアクションを得ることができる。各技能には該当する技能の範囲に応じて重要能力値が設定されている。例えば<a href="1877.html#athletics" title="Re/PC/技能 (690d)">〈運動〉</a>は泳いだり跳んだりといった身体能力の向上を目的としているため、重要能力値は【筋力】となる。<a href="1877.html#medicine" title="Re/PC/技能 (690d)">〈医術〉</a>は傷や病気を診断したり治療したりといった能力に関連するため、重要能力値は【判断力】となる。各技能の重要能力値については<a href="1877.html" title="Re/PC/技能 (690d)">227ページの「第4章：技能」</a>に記載されている。いずれの技能を使用する際も、次の式で計算を行う。
+
+</div>
+<br>
+
+<div class="center_plugin"><div>
+<b>技能判定結果＝d20ロール＋技能の重要能力修正値＋習熟ボーナス＋その他のボーナス＋ペナルティ</b>
+</div></div>
+
+<br>
+<div>
+　君が全ての技能を修得することは難しいだろう。未修得の技能を使用する場合の習熟ボーナスは±0だが、修得の場合は君のレベル＋2、熟練以上になるとより高いものになる。習熟ランクは使用する技能毎に異なる。他のキャラクターからの援護やその他の有益な状況により、状況ボーナスが与えられることがある。状態ボーナスは有益な呪文や魔法の効果から得られるだろう。技能に関連した道具が、技能判定にアイテム・ボーナスを付与することもある。逆に、不利な状況では技能判定に状況ペナルティが課せられ、有害な呪文や魔法、状態によっては状態ペナルティが課せられる。粗悪品の道具や代用品の道具を使う際にはアイテム・ペナルティを受けることもあるだろう。中には攻撃に使用できる技能アクションがあるが、そのような場合には234ページに記載されているように、技能判定に複数回攻撃ペナルティを受けることがある。
+
+</div>
+<br>
+<div>
+　ある能力が特定の技能のDCを用いることを求めている場合、10＋その技能の合計修正値で計算することができる。
+
+</div>
+
+
+
+
+
+
+                                
+                            </div></main>
+<footer class="site-footer">p2rdj オフライン版／<a href="../license.html">出典・ライセンス</a>／データ取得日: 2026-12-18／版: p2rdj-offline-2026-12-18</footer>
+</div></div><button id="toc-tab" type="button" aria-expanded="false" aria-controls="outline-panel">TOC</button><nav class="outline-panel" id="outline-panel" aria-label="ページ内見出し"><div class="outline-head"><span class="outline-title">Re/PC/ゲームの進行/判定</span><button id="outline-close" type="button" aria-label="ページ内見出しを閉じる">×</button></div><ul><li class="lvl2"><a href="#id_84b50015">判定（Checks）</a></li><li class="lvl3"><a href="#id_4327d6ea">手順1：d20をロールする（Step 1: Roll d20）</a></li><li class="lvl4"><a href="#id_8ecf60d5">能力修正値（Attribute Modifier）</a></li><li class="lvl4"><a href="#id_fcc52ec8">ボーナス（Bonuses）</a></li><li class="lvl4"><a href="#id_336961cd">ペナルティ（Penalties）</a></li><li class="lvl3"><a href="#id_21e8b0ea">手順2：結果を算出する（Step 2: Calculate Result）</a></li><li class="lvl4"><a href="#id_0e8caf7a">手順3：結果をDCと比較する（Step 3: Compare to DC）</a></li><li class="lvl4"><a href="#id_83aeae05">修正値からDCを算出する（Getting a DC from a Modifier）</a></li><li class="lvl4"><a href="#id_ef844546">手順4：成功段階 Step 4:（Degree of Success）</a></li><li class="lvl4"><a href="#id_463252e6">出目1と出目20（Natural 1 and Natural 20）</a></li><li class="lvl3"><a href="#id_f726083e">攻撃ロール（Attack Rolls）</a></li><li class="lvl4"><a href="#id_a96d004d">複数回攻撃ペナルティ（Multiple Attack Penalty）</a></li><li class="lvl4"><a href="#id_8021895c">距離ペナルティ（Range Penalty）</a></li><li class="lvl4"><a href="#id_47c429b3">ACとの比較（Compare to AC）</a></li><li class="lvl3"><a href="#id_ab7163ad">呪文攻撃ロール（Spell Attack Rolls）</a></li><li class="lvl3"><a href="#id_b8a669ed">呪文DC（Spell DC）</a></li><li class="lvl3"><a href="#id_c8da8abc">防御（Defenses）</a></li><li class="lvl4"><a href="#id_a65f3430">アーマー・クラス（Armor Class）</a></li><li class="lvl3"><a href="#id_eef363ff">セーヴィング・スロー（Saving Throws）</a></li><li class="lvl4"><a href="#id_0ca2d9f0">基本セーヴィング・スロー（Basic Saving Throws）</a></li><li class="lvl3"><a href="#id_dd310437">知覚（Perception）</a></li><li class="lvl4"><a href="#id_6301b44c">知覚のイニシアチブへの適用（Perception for Initiative）</a></li><li class="lvl3"><a href="#id_6a20e716">技能判定（Skill Checks）</a></li></ul></nav></body></html>

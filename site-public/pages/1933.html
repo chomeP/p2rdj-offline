@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re/PC/ゲームの進行/ヒット・ポイント、治癒、瀕死状態</title><link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/custom.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate icon" type="image/png" href="../assets/favicon.png">
+<script>window.P2RDJ_BASE="../";</script>
+<script src="../assets/common.js"></script>
+<script src="../assets/toc.js"></script></head><body>
+<header class="utility-bar"><a class="util-home" href="../index.html">p2rdj オフライン版</a>
+<nav><a href="../splash-index.html">見出し検索</a><a href="../search.html">全文検索</a>
+<a href="../subject-index.html">目的別索引</a><a href="../glossary.html">対訳表</a><a href="../index.html">総目次</a>
+<a href="../license.html">出典・ライセンス</a></nav>
+<span class="util-actions"><button id="toc-toggle" type="button">目次を開く</button>
+<button id="theme" type="button">明暗</button></span></header>
+<div class="layout">
+<aside class="sidebar"><form class="side-search" id="side-search-form" role="search"><input id="side-q" type="search" placeholder="見出し検索" autocomplete="off" aria-label="見出し検索"><div class="side-q-list" id="side-q-list"></div></form><div class="side-tabs"><a href="../search.html">全文検索</a><a href="../subject-index.html">目的別索引</a></div><p class="sidebar-title">目次</p><div id="toc-tree"><noscript><p class="muted">目次ツリーの表示にはJavaScriptが必要です。<a href="../index.html">総目次</a>をご覧ください。</p></noscript></div></aside>
+<div class="content"><nav class="breadcrumbs" aria-label="パンくず"><a href="../index.html">p2rdj オフライン版</a> — <a href="../index.html#toc-Re-PC">Player Core</a> › <a href="../pages/1923.html">ゲームの進行</a> § <span aria-current="page">ヒット・ポイント、治癒、瀕死状態</span></nav><main><h1>Re/PC/ゲームの進行/ヒット・ポイント、治癒、瀕死状態</h1><p class="meta">出典: <a class="external" href="https://w.atwiki.jp/p2rdj/pages/1933.html">https://w.atwiki.jp/p2rdj/pages/1933.html</a> ／ 更新: 2024年05月03日 02:15</p><div class="atwiki-contents" id="wikibody">
+                                <h2 id="id_96a07ce3" class="entry-h"><a id="hit-points-healing-and-dying" class="anchor-alias"></a>ヒット・ポイント、治療、瀕死状態 <span class="en-name" lang="en">Hit Points, Healing, and dying</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2319" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 410ページ</i>
+<br>
+　冒険者にとって、傷と死はあらゆる角に潜んでいる。
+
+</div>
+<h2 id="id_d7eaaa93" class="entry-h"><a id="hit-points" class="anchor-alias"></a>ヒット・ポイント <span class="en-name" lang="en">Hit Points</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2320" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 410ページ</i>
+<br>
+　全てのクリーチャーや物体はヒット・ポイント（HP）を持つ。最大ヒット・ポイントの値は健康状態が良好で休息が取れている際の身体の状態、原動力、そして英雄的な気力を表している。最大ヒット・ポイントには1レベル時に種族とクラスから得られるヒット・ポイント、レベル上昇時にクラスにより得られるヒット・ポイント、そして他の要因（一般特技の<a href="1878.html#toughness" title="Re/PC/特技 (956d)">《追加HP》</a>など）から得られるヒット・ポイントなどが含まれる。ダメージを受けると、与えられたダメージに等しい数だけ、現在のヒット・ポイントが減少する。
+
+</div>
+<br>
+<div>
+　呪文、アイテム、その他の効果の中には単に休息するだけでなく、クリーチャーを治療するものもある。治癒されると、最大ヒット・ポイントまでを上限として、その量に等しいヒット・ポイントを回復する。
+
+</div>
+<h3 id="id_d55f2308" class="entry-h"><a id="temporary-hit-points" class="anchor-alias"></a>一時的ヒット・ポイント <span class="en-name" lang="en">Temporary Hit Points</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2321" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 410ページ</i>
+<br>
+　一部の呪文や能力は一時的ヒット・ポイントを与える。一時的ヒット・ポイントは現在のヒット・ポイントや最大ヒット・ポイントとは別に記録すること。ダメージを受けた際には先に一時的ヒット・ポイントを減少させる。ほとんどの一時的ヒット・ポイントは限られた時間しか持続しない。失った一時的ヒット・ポイントを回復させることはできないが、他の能力によってより多くのヒット・ポイントを得ることならできる。一時的ヒット・ポイントは一度に1つの要因からしか得ることはできない。すでに一時的ヒット・ポイントが付与されている際に、さらに一時的ヒット・ポイントを得た場合、すでに付与されている量と持続時間をそのまま維持するか、新たな一時的ヒット・ポイントとその持続時間を得るかを選択する。
+
+</div>
+<h3 id="id_c6ee827b" class="entry-h"><a id="fast-healing-and-regeneration" class="anchor-alias"></a>高速治癒と再生 <span class="en-name" lang="en">Fast Healing and Regeneration</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2322" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 410ページ</i>
+<br>
+　高速治癒や再生を持つクリーチャーは各ラウンドのターン開始時に、記載された量のヒット・ポイントを回復する。再生を持つクリーチャーには、さらなる利益がある。再生が有効である限り、<a href="1922.html#dying" title="Re/PC/状態 (234d)">瀕死状態</a>値は死に至る値まで上昇することはない（これにより、ほとんどのクリーチャーは<a href="1922.html#dying" title="Re/PC/状態 (234d)">瀕死状態</a>3を超えなくなる）。再生の項目に記載されている種別のダメージを受けた場合、再生は次ターンの終わりまで無効になる。
+
+</div>
+<h3 id="id_2aba6c71" class="entry-h"><a id="items-and-hit-points" class="anchor-alias"></a>アイテムとヒット・ポイント <span class="en-name" lang="en">Items and Hit Points</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2323" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 410ページ</i>
+<br>
+　アイテムはクリーチャーと同様にヒット・ポイントを持つが、269ページに示されているようにダメージを与えるためのルールは異なる。アイテムには受けるダメージをその分だけ軽減する硬度という値を持ち、アイテムはダメージから硬度を差し引いた残りのダメージを受ける。アイテムのHPが0になった場合、そのアイテムは破壊される。また、アイテムは破損値を持つ。HPが破損値以下になるとそのアイテムは<a href="1922.html#broken" title="Re/PC/状態 (234d)">破損状態</a>となる。<a href="1922.html#broken" title="Re/PC/状態 (234d)">破損状態</a>になるとアイテムは通常の機能を果たせず、ボーナスも与えない。君は通常、誰かが所持している物体（クリーチャーの体にある物体）を攻撃することはできない。
+
+</div>
+<h2 id="id_05d90929" class="entry-h"><a id="getting-knocked-out" class="anchor-alias"></a>ノックアウト <span class="en-name" lang="en">Getting Knocked Out</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2324" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 410ページ</i>
+<br>
+　クリーチャーのヒット・ポイントが0未満になることはない。ほとんどのクリーチャーはヒット・ポイントが0になると死亡し、プレイから取り除かれる。ただし、攻撃が<a class="tchip tchip-link" href="1862.html#id_d894342a" data-tip="1862#id_d894342a">非致傷</a>であった場合は、かなりの時間（通常は10分以上）<a href="1922.html#unconscious" title="Re/PC/状態 (234d)">気絶状態</a>になる。<a class="tchip tchip-link" href="1862.html#id_05581b90" data-tip="1862#id_05581b90">アンデッド</a>あるいは<a class="tchip tchip-link" href="1862.html#id_1206d090" data-tip="1862#id_1206d090">人造</a>クリーチャーのヒット・ポイントが0になると、それらは破壊される。
+
+</div>
+<br>
+<div>
+　プレイヤー・キャラクターやその相棒、その他の重要なキャラクターやクリーチャーは、ヒット・ポイントが0になっても自動的には死亡しない。その代わりに<a href="1922.html#unconscious" title="Re/PC/状態 (234d)">気絶状態</a>となり死の危険に晒される。GMの判断により敵役や強力なモンスター、特別なNPC、戦闘に復帰する可能性のある特殊能力（凶暴性、再生、治癒魔法など）を持つ敵にもこのルールが適用される。
+
+</div>
+<br>
+<div>
+　ヒット・ポイントが0になると、プレイヤー・キャラクターは以下の効果を伴いノックアウトする。
+
+</div>
+<ul><li> 即座に、HPが0になったターンの直前に<b>君のイニシアチブの順番を移動させる</b>。</li>
+<li> <b><a href="1922.html#dying" title="Re/PC/状態 (234d)">瀕死状態</a>1にする</b>。君をノックアウトさせた効果が攻撃側の大成功、または君の大失敗の結果であった場合、代わりに<a href="1922.html#dying" title="Re/PC/状態 (234d)">瀕死状態</a>2になる。<a href="1922.html#wounded" title="Re/PC/状態 (234d)">重傷状態</a>であった場合は<a href="1922.html#dying" title="Re/PC/状態 (234d)">瀕死状態</a>値を<a href="1922.html#wounded" title="Re/PC/状態 (234d)">重傷状態</a>値に等しい量だけ増やす。ダメージが<a class="tchip tchip-link" href="1862.html#id_d894342a" data-tip="1862#id_d894342a">非致傷</a>攻撃や<a class="tchip tchip-link" href="1862.html#id_d894342a" data-tip="1862#id_d894342a">非致傷</a>効果によるものであった場合、君は<a href="1922.html#dying" title="Re/PC/状態 (234d)">瀕死状態</a>にならず、ヒット・ポイントが0の<a href="1922.html#unconscious" title="Re/PC/状態 (234d)">気絶状態</a>になる。</li></ul>
+<h2 id="id_f54fd5d4" class="entry-h"><a id="dying" class="anchor-alias"></a>瀕死状態 <span class="en-name" lang="en">Dying</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2325" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 411ページ</i>
+<br>
+　<a href="1922.html#dying" title="Re/PC/状態 (234d)">瀕死状態</a>である間、君は出血を続けているといった理由で死に瀕している。<a href="1922.html#dying" title="Re/PC/状態 (234d)">瀕死状態</a>である間、君は<a href="1922.html#unconscious" title="Re/PC/状態 (234d)">気絶状態</a>である。<a href="1922.html#dying" title="Re/PC/状態 (234d)">瀕死状態</a>は常に状態値を持つ。この値が<a href="1922.html#dying" title="Re/PC/状態 (234d)">瀕死状態</a>4になると、君は死亡する。<a href="1922.html#dying" title="Re/PC/状態 (234d)">瀕死状態</a>である間、君の<a href="1922.html#dying" title="Re/PC/状態 (234d)">瀕死状態</a>は2つの方法で増減する。
+
+</div>
+<h3 id="id_b3df2848" class="entry-h"><a id="recovery-checks" class="anchor-alias"></a>回復判定 <span class="en-name" lang="en">Recovery Checks</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2326" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 411ページ</i>
+<br>
+　君が<a href="1922.html#dying" title="Re/PC/状態 (234d)">瀕死状態</a>であった場合、自分のターンの開始時に君は回復判定を試みる。回復判定は10＋現在の<a href="1922.html#dying" title="Re/PC/状態 (234d)">瀕死状態</a>値に等しいDCの平目判定であり、君の状況が良くなったか悪くなったかを確認する。
+
+</div>
+<br>
+<div>
+　<b>大成功</b> 君の<a href="1922.html#dying" title="Re/PC/状態 (234d)">瀕死状態</a>値は2減少する。
+<br>
+　<b>成功</b> 君の<a href="1922.html#dying" title="Re/PC/状態 (234d)">瀕死状態</a>値は1減少する。
+<br>
+　<b>失敗</b> 君の<a href="1922.html#dying" title="Re/PC/状態 (234d)">瀕死状態</a>値は1増加する。
+<br>
+　<b>大失敗</b> 君の<a href="1922.html#dying" title="Re/PC/状態 (234d)">瀕死状態</a>値は2増加する。
+
+</div>
+<h3 id="id_5bb2aba6" class="entry-h"><a id="taking-damage" class="anchor-alias"></a>ダメージを受ける <span class="en-name" lang="en">Taking Damage</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2327" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 411ページ</i>
+<br>
+　君が<a href="1922.html#dying" title="Re/PC/状態 (234d)">瀕死状態</a>である間にダメージを受けたなら、君の<a href="1922.html#dying" title="Re/PC/状態 (234d)">瀕死状態</a>値は1だけ増加する。もし攻撃したものがクリティカル・ヒットしたり、君自身が大失敗したことでダメージを受けたなら、代わりに<a href="1922.html#dying" title="Re/PC/状態 (234d)">瀕死状態</a>値は1だけ増加する。
+
+</div>
+<h3 id="id_d9a94d29" class="entry-h"><a id="losing-the-dying-condition" class="anchor-alias"></a>瀕死状態の除去 <span class="en-name" lang="en">Losing the Dying Condition</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2328" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 411ページ</i>
+<br>
+　<a href="1922.html#dying" title="Re/PC/状態 (234d)">瀕死状態</a>0になると<a href="1922.html#dying" title="Re/PC/状態 (234d)">瀕死状態</a>は失われる。君のヒット・ポイントが0のままなら、君は<a href="1922.html#unconscious" title="Re/PC/状態 (234d)">気絶状態</a>ではあるが、<a href="1922.html#unconscious" title="Re/PC/状態 (234d)">気絶状態</a>の説明にあるとおりに目覚めることができる。ヒット・ポイントが1以上になると、君は<a href="1922.html#unconscious" title="Re/PC/状態 (234d)">気絶状態</a>を自動的に失い、目覚める。
+
+</div>
+<br>
+<div>
+　君が<a href="1922.html#unconscious" title="Re/PC/状態 (234d)">気絶状態</a>を失うたびに、君は<a href="1922.html#wounded" title="Re/PC/状態 (234d)">重傷状態</a>1を得る。君が既に<a href="1922.html#wounded" title="Re/PC/状態 (234d)">重傷状態</a>であるなら、<a href="1922.html#wounded" title="Re/PC/状態 (234d)">重傷状態</a>値を1だけ増加させる。
+
+</div>
+<h2 id="id_d42129ef" class="entry-h"><a id="death" class="anchor-alias"></a>死 <span class="en-name" lang="en">Death</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2329" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 411ページ</i>
+<br>
+　死亡すると君は行動もアクションの回復もできなくなり、クリーチャーを対象とする呪文の影響を受けることはなくなり（死亡したクリーチャーを対象とする場合を除く）、それ以外の目的では物体として扱われる。死亡したときにヒット・ポイントが0でなかった場合は0となる。死亡している間はヒット・ポイントを0以上にすることはできない。<i><a href="1921.html#resurrect" title="Re/PC/呪文/儀式 (831d)">リザレクト</a></i>儀式や<i><a href="1999.html#raise-dead" title="Re/PC/呪文/呪文 (794d)">レイズ・デッド</a></i>呪文など、クリーチャーを蘇生させる魔法も存在する。しかしそれらの能力には代償や効果がないわけでなく、希少なアーティファクトや力がそれらを妨害することもある。
+
+</div>
+<h2 id="id_56d3b3f1" class="entry-h"><a id="instant-death" class="anchor-alias"></a>即死 <span class="en-name" lang="en">Instant Death</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2330" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 411ページ</i>
+<br>
+　<a href="1922.html#dying" title="Re/PC/状態 (234d)">瀕死状態</a>0にすることなく即座に殺すことのできる方法もある。
+
+</div>
+<h3 id="id_a5ea6333" class="entry-h"><a id="death-effects" class="anchor-alias"></a>即死効果 <span class="en-name" lang="en">Death Effects</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2331" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 411ページ</i>
+<br>
+　呪文や能力の中にはヒット・ポイントを0にせずとも即死させたり、死に近付けたりするものが存在する。これらの能力は<a class="tchip tchip-link" href="1862.html#id_98f9e34d" data-tip="1862#id_98f9e34d">即死</a>特性を持ち、通常は生命の対極となる<a class="tchip tchip-link" href="1862.html#id_6d37d758" data-tip="1862#id_6d37d758">虚無</a>や、精神や魂を目標とするほかの効果を伴う。<a class="tchip tchip-link" href="1862.html#id_98f9e34d" data-tip="1862#id_98f9e34d">即死</a>効果によってヒット・ポイントが0になると、君は<a href="1922.html#dying" title="Re/PC/状態 (234d)">瀕死状態</a>4に達していなくても即座に死亡する。例えば、<i><a href="1999.html#vision-of-death" title="Re/PC/呪文/呪文 (794d)">ヴィジョン・オヴ・デス</a></i>呪文は恐ろしい幻覚が目標を死へと追いやり、ヒット・ポイントを0に減少させると目標を自動的に殺す。
+
+</div>
+<br>
+<div>
+　<a class="tchip tchip-link" href="1862.html#id_98f9e34d" data-tip="1862#id_98f9e34d">即死</a>効果はダメージを与えずに完全に死亡させることがある。この場合、<a href="1922.html#dying" title="Re/PC/状態 (234d)">瀕死状態</a>4に達していなくても、ヒット・ポイントが0まで減少しなくても死亡する。例えば、極めて強力な死の体現グリム・リーパーは、死の打撃能力に対するセーヴに失敗したクリーチャーを自動的に殺す。
+
+</div>
+<h3 id="id_2e22fa7c" class="entry-h"><a id="massive-damage" class="anchor-alias"></a>大規模ダメージ <span class="en-name" lang="en">Massive Damage</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2332" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 411ページ</i>
+<br>
+　1回の攻撃で最大ヒット・ポイントの2倍以上のダメージを受けると、君は即座に死亡する。
+</div>
+                                
+                            </div></main>
+<footer class="site-footer">p2rdj オフライン版／<a href="../license.html">出典・ライセンス</a>／データ取得日: 2026-12-18／版: p2rdj-offline-2026-12-18</footer>
+</div></div><button id="toc-tab" type="button" aria-expanded="false" aria-controls="outline-panel">TOC</button><nav class="outline-panel" id="outline-panel" aria-label="ページ内見出し"><div class="outline-head"><span class="outline-title">Re/PC/ゲームの進行/ヒット・ポイント、治癒、瀕死状態</span><button id="outline-close" type="button" aria-label="ページ内見出しを閉じる">×</button></div><ul><li class="lvl2"><a href="#id_96a07ce3">ヒット・ポイント、治療、瀕死状態（Hit Points, Healing, and dying）</a></li><li class="lvl2"><a href="#id_d7eaaa93">ヒット・ポイント（Hit Points）</a></li><li class="lvl3"><a href="#id_d55f2308">一時的ヒット・ポイント（Temporary Hit Points）</a></li><li class="lvl3"><a href="#id_c6ee827b">高速治癒と再生（Fast Healing and Regeneration）</a></li><li class="lvl3"><a href="#id_2aba6c71">アイテムとヒット・ポイント（Items and Hit Points）</a></li><li class="lvl2"><a href="#id_05d90929">ノックアウト（Getting Knocked Out）</a></li><li class="lvl2"><a href="#id_f54fd5d4">瀕死状態（Dying）</a></li><li class="lvl3"><a href="#id_b3df2848">回復判定（Recovery Checks）</a></li><li class="lvl3"><a href="#id_5bb2aba6">ダメージを受ける（Taking Damage）</a></li><li class="lvl3"><a href="#id_d9a94d29">瀕死状態の除去（Losing the Dying Condition）</a></li><li class="lvl2"><a href="#id_d42129ef">死（Death）</a></li><li class="lvl2"><a href="#id_56d3b3f1">即死（Instant Death）</a></li><li class="lvl3"><a href="#id_a5ea6333">即死効果（Death Effects）</a></li><li class="lvl3"><a href="#id_2e22fa7c">大規模ダメージ（Massive Damage）</a></li></ul></nav></body></html>

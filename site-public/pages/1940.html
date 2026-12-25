@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Re/PC/ゲームの進行/遭遇モード</title><link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/custom.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="alternate icon" type="image/png" href="../assets/favicon.png">
+<script>window.P2RDJ_BASE="../";</script>
+<script src="../assets/common.js"></script>
+<script src="../assets/toc.js"></script></head><body>
+<header class="utility-bar"><a class="util-home" href="../index.html">p2rdj オフライン版</a>
+<nav><a href="../splash-index.html">見出し検索</a><a href="../search.html">全文検索</a>
+<a href="../subject-index.html">目的別索引</a><a href="../glossary.html">対訳表</a><a href="../index.html">総目次</a>
+<a href="../license.html">出典・ライセンス</a></nav>
+<span class="util-actions"><button id="toc-toggle" type="button">目次を開く</button>
+<button id="theme" type="button">明暗</button></span></header>
+<div class="layout">
+<aside class="sidebar"><form class="side-search" id="side-search-form" role="search"><input id="side-q" type="search" placeholder="見出し検索" autocomplete="off" aria-label="見出し検索"><div class="side-q-list" id="side-q-list"></div></form><div class="side-tabs"><a href="../search.html">全文検索</a><a href="../subject-index.html">目的別索引</a></div><p class="sidebar-title">目次</p><div id="toc-tree"><noscript><p class="muted">目次ツリーの表示にはJavaScriptが必要です。<a href="../index.html">総目次</a>をご覧ください。</p></noscript></div></aside>
+<div class="content"><nav class="breadcrumbs" aria-label="パンくず"><a href="../index.html">p2rdj オフライン版</a> — <a href="../index.html#toc-Re-PC">Player Core</a> › <a href="../pages/1923.html">ゲームの進行</a> § <span aria-current="page">遭遇モード</span></nav><main><h1>Re/PC/ゲームの進行/遭遇モード</h1><p class="meta">出典: <a class="external" href="https://w.atwiki.jp/p2rdj/pages/1940.html">https://w.atwiki.jp/p2rdj/pages/1940.html</a> ／ 更新: 2026年09月02日 20:59</p><div class="atwiki-contents" id="wikibody">
+                                <h2 id="id_f08d4134" class="entry-h"><a id="encounter-mode" class="anchor-alias"></a>遭遇モード <span class="en-name" lang="en">Encounter Mode</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2421" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 435ページ</i>
+<br>
+　個人のアクションが重要になる場合、プレイ・モードは遭遇モードに入る。このモードでは時間はラウンドで区切られ、各ラウンドはゲーム世界における6秒間である。ラウンド毎に各参加者は決められた順番でターンが回ってくる。自分のターンではアクションを使用できるが、遭遇の内容によっては自分のターンだけでなく他者のターン中にリアクションやフリー・アクションを使う機会があるかもしれない。
+
+</div>
+<h2 id="id_1ece2c6b" class="entry-h"><a id="structure" class="anchor-alias"></a>構造 <span class="en-name" lang="en">Structure</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2422" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 435ページ</i>
+<br>
+　遭遇ではプレイヤー・キャラクター、敵対者、その他の参加者が順番に行動する連続のラウンドで進行する。遭遇の開始時にイニシアチブのロールを行って順番を決定し、結論に至って遭遇が終了するまでラウンドを繰り返す。ここでは戦闘を想定したルールを説明するが、基本的にはどのような種類の遭遇にも適用できる。社会遭遇のような遭遇の他の種別では、1ラウンドの時間がより長かったり、基本の構造に他の修正が加えられたりする場合もある。
+
+</div>
+<h3 id="id_230fd481" class="entry-h"><a id="step-1-roll-initiative" class="anchor-alias"></a>手順1：イニシアチブのロール <span class="en-name" lang="en">Step 1: Roll Initiative</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2423" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 435ページ</i>
+<br>
+　GMの指示があったら、君はイニシアチブをロールし、その遭遇の参加者のターンの順番（イニシアチブ順）における自分の位置を決定する。イニシアチブのロールは遭遇の開始を意味する。大抵の場合は戦闘に入る際にイニシアチブのロールを行う。
+
+</div>
+<br>
+<div>
+　通常、知覚判定を用いてイニシアチブ順を決定する。周囲の状況を把握していればいるほど、より迅速に反応できるというわけだ。しかし、状況に応じてGMが他の種類の判定を行うように指示することもある。例えば、探索モードで“隠行”（479ページ参照）している場合には<a href="1877.html#stealth" title="Re/PC/技能 (685d)">〈隠密〉</a>判定を行うことになるだろう。社交的な場面では<a href="1877.html#deception" title="Re/PC/技能 (685d)">〈ペテン〉</a>や<a href="1877.html#diplomacy" title="Re/PC/技能 (685d)">〈交渉〉</a>判定を要求されるかもしれない。ほとんどの場合、君が望むなら通常通り知覚を使用できる。
+
+</div>
+<br>
+<div>
+　GMは遭遇に参加しているプレイヤー・キャラクター以外のクリーチャーのイニシアチブをロールする。同一のクリーチャーが複数存在する場合、GMはその集団全体に対して1回だけイニシアチブをロールし、集団内で任意の順番でターンを決定できる。しかし、この方法では戦闘の予測がつかなくなり、より危険な状態になる可能性がある。そのため、よほど負担にならない限り、GMは一部または全てのクリーチャーに対して個別にイニシアチブのロールを行うのがよいだろう。
+
+</div>
+<br>
+<div>
+　DCとの比較を行う通常の判定とは異なり、イニシアチブのロール結果に従って順番を決定する。この順番により遭遇参加者の行動順番（イニシアチブ順）が決定される。イニシアチブのロール結果が最も高かったキャラクターが最初に行動する。その次に2番目に高い結果を出したキャラクターが続き、最後に最も低い結果を出したキャラクターが自分のターンを迎える。
+
+</div>
+<br>
+<div>
+　君のロール結果が敵と同じだった場合、敵が先にターンを得る。君のロール結果が他のPCと同じだった場合、君が自分のイニシアチブ順に到達した時点で、両者でどちらが先に行動するかを決めることができる。それ以降は通常、遭遇中にイニシアチブの順番が変わることはない（ただし、416ページの“行動遅延”基本アクションを参照のこと）。
+
+</div>
+<h3 id="id_b118ae0b" class="entry-h"><a id="step-2-play-a-round" class="anchor-alias"></a>手順2：1ラウンドの進行 <span class="en-name" lang="en">Step 2: Play a Round</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2424" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 435ページ</i>
+<br>
+　イニシアチブのロール結果が最も高い参加者がターンを開始するとラウンドが始まり、イニシアチブが最も低い参加者がターンを終了すると1ラウンドが終わる。ターン内での手続きは以下に詳細を示す。リアクションとフリー・アクションにより、クリーチャーは自分のターン以外でも行動する場合もある
+
+</div>
+<h3 id="id_411ff97d" class="entry-h"><a id="step-3-begin-the-next-round" class="anchor-alias"></a>手順3：次の1ラウンドの開始 <span class="en-name" lang="en">Step 3: Begin the Next Round</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2425" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 435ページ</i>
+<br>
+　遭遇に参加者している全員がターンを終えた時点でそのラウンドは終了し、次のラウンドが開始される。次ラウンドは前ラウンドと同じイニシアチブ順で進行し、遭遇が終了するまでこの過程を繰り返す。
+
+</div>
+<h3 id="id_a73d1dcd" class="entry-h"><a id="step-4-end-the-encounter" class="anchor-alias"></a>手順4：遭遇の終了 <span class="en-name" lang="en">Step 4: End the Encounter</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2426" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 435ページ</i>
+<br>
+　敵が倒される、ある種の停戦が成立する、またはその他の出来事や状況によって戦闘が終結すると、遭遇は終了となる。君や他の参加者はイニシアチブ順に従わなくなり、より自由度の高いプレイ形式が再開され、通常なら探索モードに移行する。遭遇の終わりにはGMがパーティに経験値を与えたり、発見した宝物を分配することもあるだろう。
+
+</div>
+<h2 id="id_9c7825a0" class="entry-h"><a id="turns" class="anchor-alias"></a>ターン <span class="en-name" lang="en">Turns</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2427" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 435ページ</i>
+<br>
+　自分のターンがきて行動することになれば、君は単一アクション（<span class="pf-act" role="img" title="1アクション" aria-label="1アクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path d="M185 329L368 512L185 695L2 512ZM1022 512L510 0L263 247L528 512L263 777L510 1024Z"/></svg><span class="pf-act-txt">◆</span></span>）、連続行動（<span class="pf-act" role="img" title="2アクション" aria-label="2アクション"><svg viewBox="0 0 1600 1024" aria-hidden="true" focusable="false"><path d="M183 329L366 512L183 695L0 512ZM1018 512L507 1L261 248L525 512L261 776L507 1023ZM1600 504L1152 56L935 272L1167 504L935 736L1152 953Z"/></svg><span class="pf-act-txt">◆◆</span></span>、<span class="pf-act" role="img" title="3アクション" aria-label="3アクション"><svg viewBox="0 0 2128 1024" aria-hidden="true" focusable="false"><path d="M188 329L371 512L188 695L5 512ZM1025 512L513 0L266 247L531 512L266 777L513 1024ZM1615 504L1166 55L948 272L1181 504L948 737L1166 954ZM2123 502L1763 142L1588 316L1775 502L1588 689L1763 863Z"/></svg><span class="pf-act-txt">◆◆◆</span></span>）、リアクション（<span class="pf-act" role="img" title="リアクション" aria-label="リアクション"><svg viewBox="0 0 1035 1024" aria-hidden="true" focusable="false"><path d="M1013 377Q990 306 931 249Q871 192 788 155Q704 118 603 105Q502 91 396 106Q321 117 256 141Q191 165 140 199Q89 233 53 276Q17 318 0 365Q21 339 50 317Q79 294 115 276Q150 258 191 245Q233 232 279 225Q364 213 445 224Q526 235 594 264Q661 294 709 340Q757 386 775 443Q793 501 777 556Q760 611 717 657Q673 702 605 735Q538 767 453 779Q425 783 398 784Q370 786 343 785Q406 799 475 802Q543 805 612 795Q718 780 802 739Q886 699 940 642Q994 586 1015 517Q1035 449 1013 377Z"/><path d="M152 823L641 926L532 777L588 562Z"/></svg><span class="pf-act-txt">↻</span></span>）、フリー・アクション（<span class="pf-act" role="img" title="フリーアクション" aria-label="フリーアクション"><svg viewBox="0 0 1024 1024" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M516 0L1024 509L509 1024L0 518Z M297 387L406 496L297 605L188 496Z M875 501L516 142L392 266L637 512L386 763L499 876Z"/></svg><span class="pf-act-txt">◇</span></span>）を使用できる。行動が完了すれば君のターンは終了し、イニシアチブ順に沿って次のキャラクターがターンを開始する。ターン中にいつ何が起こったかを記録しておくことが重要な場合もあるため、ターンは3つの手順に分けられている。
+
+</div>
+<h3 id="id_32a2309a" class="entry-h"><a id="step-1-start-your-turn" class="anchor-alias"></a>手順1：ターンの開始 <span class="en-name" lang="en">Step 1: Start Your Turn</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2428" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 435ページ</i>
+<br>
+　ターンの開始時には、多くのことが自動的に解決される。これは、複数ラウンドに渡る効果の時間経過を追跡するための共通点となる。各ターンの開始時に、以下の手順を任意の順序で行うこと。
+
+</div>
+<ul><li> 特定のラウンド数だけ持続する効果を作り出した場合、残りラウンド数を1減少させる。この効果は継続時間が0に減った時点で終了する。例えば、最初のラウンドで3ラウンド持続する呪文を自分自身に使用した場合、そのターン中に効果が発動するため、2回目のターン開始時に継続時間を2ラウンドに減らし、3回目のターン開始時に継続時間を1ラウンドに減らし、4回目のターン開始時に終了となる。</li>
+<li> 「君のターンが開始される。」といったトリガーを持つフリー・アクションまたはリアクションを1回使用できる。</li>
+<li> <a href="1922.html#dying" title="Re/PC/状態 (229d)">瀕死状態</a>ならば、回復判定を行う。</li>
+<li> 高速治癒または再生によるヒット・ポイントの回復など、ターン開始時に処理することが指定されているその他の事項を全て解決する。</li></ul>
+<div>
+　自分のターン開始時における最後の段階は常に同じである。
+
+</div>
+<br>
+<ul><li> アクション3つとリアクション1つを回復させる。前ターンのアクションやリアクションを消費していなかった場合、それらは失われる――次ターンで使用するために「とっておく」できない。ある状態によって行動できない場合、アクションとリアクションは回復しない。一部の能力や状態（<a href="1922.html#quickened" title="Re/PC/状態 (229d)">加速状態</a>や<a href="1922.html#slowed" title="Re/PC/状態 (229d)">減速状態</a>など）の中には、回復するアクション数を減少または増加させられるものもある（アクションの獲得と喪失に関する詳細は446ページを参照のこと）。</li></ul>
+
+
+
+<h3 id="id_f574ef7c" class="entry-h"><a id="step-2-act" class="anchor-alias"></a>手順2：行動 <span class="en-name" lang="en">Step 2: Act</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2429" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 435ページ</i>
+<br>
+　アクションは自分のターン中に任意の順番で使用できるが、単一アクションや連続行動を完了してから次のアクションを開始する必要がある。例えば、2アクションの連続行動を行っている最中に、単一アクションを使用できない。使用できるアクションはクラス特徴、技能、特技、アイテムなどによって異なるが、誰でも使える既定のアクションがある。これらについては416ページの「基本アクション」で説明する。一部の効果には君の行動を妨げるものも存在する。行動できない場合、リアクションとフリー・アクションを含め、君はいかなるアクションも使用できない。
+
+</div>
+<br>
+<div>
+　自分のターン中に2アクションまたは3アクションの連続行動を開始する際、自分のターン中にその行動を完了しなければならない。例えば、あるターンの最後のアクションを使用して“高跳び”を開始し、次のターンの最初のアクションで完了させることはできない。
+
+</div>
+<br>
+<div>
+　アクションを3つ全て使用すると（手順3で説明するように）君のターンは終了し、次のクリーチャーのターンが開始される。アクションを全て使用せずにターンを早く終えることもできる。君は残ったアクションを全て失うが、リアクションは失わない。
+
+</div>
+<h3 id="id_0a9d82dd" class="entry-h"><a id="step-3-end-your-turn" class="anchor-alias"></a>手順3：ターンの終了 <span class="en-name" lang="en">Step 3: End Your Turn</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2430" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 436ページ</i>
+<br>
+　獲得したアクションで望む行動を全て終えると君のターンは終了する。以下の手順を任意の順序で行うこと。その後、ターンはイニシアチブ順における次のクリーチャーへと進む。
+
+</div>
+<br>
+<ul><li>君のターン終了時まで持続する効果を終了させる。例えば持続時間を持つ呪文は、君がターン中に“呪文の維持”アクションを使用して延長しない限り、ターン終了時に終了する。また、敵によって引き起こされる効果の中には、君のターンの一定回数まで持続するものがある。この手順では残りの持続時間を1だけ減じ、持続時間が0になった時点でその効果が終了する。</li>
+<li> 君が<a href="1922.html#persistent-damage" title="Re/PC/状態 (229d)">持続ダメージ状態</a>ならば、この時点でダメージを受ける。ダメージを受けた後、<a href="1922.html#persistent-damage" title="Re/PC/状態 (229d)">持続ダメージ状態</a>を終了させるための平目判定を試みることができる。その後、進行中の苦難に対するセーヴィング・スローを試みる。他にも、<a href="1922.html#frightened" title="Re/PC/状態 (229d)">恐れ状態</a>の状態値が減少するなど、ターン終了時に変化する状態は多い。これらの変化は君が持続ダメージを受け、<a href="1922.html#persistent-damage" title="Re/PC/状態 (229d)">持続ダメージ状態</a>を終了させるための平目判定を試み、全ての苦難に対するセーヴィング・スローを試みた後に解決する。</li>
+<li>「ターンが終了する。」などのトリガーを持つフリー・アクションまたはリアクションを1回使用できる。</li>
+<li>ターン終了時に処理することが指定されているその他の事項を解決する。</li></ul>
+<h3 id="id_c97553b0" class="entry-h"><a id="activities-in-encounters" class="anchor-alias"></a>遭遇中の連続行動 <span class="en-name" lang="en">Activities in Encounters</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2431" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 436ページ</i>
+<br>
+　通常、1ターンを超える時間を要する連続行動は、遭遇中に行えない。例えば発動時間が1分以上の呪文が一般的な例だが、一部の技能アクションも当てはまる。遭遇中に自分のターンで連続行動を行う場合、その連続行動に必要なアクションを全て消費することを宣言する。連続行動が途中で中断された場合、その連続行動に費やされるはずだったアクションは全て失われる。連続行動については414ページに詳細が記載されている。
+
+</div>
+<h3 id="id_c6d2c928" class="entry-h"><a id="reactions-in-encounters" class="anchor-alias"></a>遭遇中のリアクション <span class="en-name" lang="en">Reactions in Encounters</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2432" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 436ページ</i>
+<br>
+　リアクションは君の周囲で起こっていることに即座に対応するためのものだ。最初のターンが始まる前にリアクションを使えるかどうかは、遭遇が発生した状況に応じてGMが判断する。
+
+</div>
+<br>
+<div>
+　最初のターンが開始されると、君はアクションとリアクションを獲得する。1ラウンドにつき、君はリアクションを1つ得る。リアクションは自分のターンを含むいずれかのターンで使用できるが、必要なトリガーが発生した際にしか発動できない。リアクションを使用しなかった場合は次のターンの開始時にリアクションを失うが、通常はそのターンの開始時に新たにリアクションを獲得する。
+
+</div>
+<h2 id="id_840a4b1b" class="entry-h"><a id="special-battles" class="anchor-alias"></a>特殊な戦闘 <span class="en-name" lang="en">Special Battles</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2433" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h2>
+<div>
+<b>出典</b> <i>Player Core 437ページ</i>
+
+</div>
+<h3 id="id_e1905791" class="entry-h"><a id="mounted-combat" class="anchor-alias"></a>騎乗戦闘 <span class="en-name" lang="en">Mounted Combat</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2434" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 437ページ</i>
+<br>
+　一部のクリーチャーに騎乗して戦闘を行うことができる。“騎乗”専門基本アクション（419ページ）に記載したとおり、騎乗する目標は君より1サイズ以上大きく、乗騎になることに同意していなければならない。乗騎は君のイニシアチブで行動する。乗騎にアクションを使用させるには、<a href="1877.html#command-an-animal" title="Re/PC/技能 (685d)">“動物に命令する”</a>技能アクションを使用する。そうでない場合、その動物はアクションを無駄にしてしまう。もし<a href="1878.html#ride" title="Re/PC/特技 (950d)">《騎乗術》</a>一般特技を修得しているなら、君は“動物への命令”を使用した際に自動的に成功する。
+
+</div>
+<br>
+<div>
+　例えば君がホースに騎乗している際に攻撃を3回行った場合、君は馬に命令していないためホースは止まったままとなる。最初のアクションを“動物への命令”に使用して成功した場合、君はホースに“歩行”させることができる。次のアクションでは攻撃を行うか、馬に攻撃を命令するかのどちらかに使用できまるが、両方は行えない。
+
+</div>
+<h4 id="id_8fe6c21c" class="entry-h"><a id="mounted-attacks" class="anchor-alias"></a>騎乗時の攻撃 <span class="en-name" lang="en">Mounted Attacks</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2435" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 437ページ</i>
+<br>
+　君と乗騎は一つの単位として戦闘を行う。そのため、複数回攻撃ペナルティを共有することになる。例えば君が攻撃した後に“動物への命令”で乗騎に“打撃”を行わせた場合、乗騎の攻撃には－5の複数回攻撃ペナルティが付与される。
+
+</div>
+<br>
+<div>
+　君は攻撃の目的において、乗騎の接敵面の全てのマスを占有している。君が中型サイズで大型サイズのホースに騎乗していた場合、乗騎の片側にいるクリーチャーを攻撃した後、次のアクションで反対側のクリーチャーを攻撃できる。中型あるいはそれより小さい乗騎に騎乗している場合、攻撃の通常の間合いを使用すること。大型あるいは超大型の乗騎に騎乗している場合、君が5～10フィートの間合いを持つなら乗騎に隣接したマスに、君が15フィートの間合いを持つなら乗騎から10フィート以内の全てのマス（斜め方向を含む）に攻撃できる。
+
+</div>
+<h4 id="id_336c4008" class="entry-h"><a id="mounted-defenses" class="anchor-alias"></a>騎乗時の防御 <span class="en-name" lang="en">Mounted Defenses</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2436" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 437ページ</i>
+<br>
+　攻撃者は君と乗騎のいずれかを目標にすることができる。範囲効果は、その範囲内にいる限り両方に影響を与える。乗騎のいずれかのマスが攻撃者の間合いまたは範囲内にある場合、君も同様に攻撃者の到達範囲内に含まれることになる。乗騎は君よりも大きく、その接敵面を共有しているため、騎乗時に君を目標とした攻撃に対して乗騎が経路にいる（GMが判断する）なら、君は下級遮蔽を得る。
+
+</div>
+<br>
+<div>
+　乗騎に騎乗している間は体を自由に動かすことができないため、騎乗中の反応セーヴには－2の状況ペナルティが付与される。また、騎乗中に使用できる<a class="tchip tchip-link" href="1862.html#id_898a31d6" data-tip="1862#id_898a31d6">移動</a>アクションは乗騎から降りる際の“騎乗”アクションのみである。
+
+</div>
+<h3 id="id_8e63d607" class="entry-h"><a id="aerial-combat" class="anchor-alias"></a>空中戦闘 <span class="en-name" lang="en">Aerial Combat</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2437" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 437ページ</i>
+<br>
+　多くのモンスターは空を飛ぶことができ、PCは呪文やアイテムを使って飛行能力を得ることができる。飛行クリーチャーは、空中を移動するために“飛行”アクション（419ページ）を使用しなければならない。特に難しい機動を行う場合には、<a href="1877.html#acrobatics" title="Re/PC/技能 (685d)">〈軽業〉</a>技能の“飛行機動”を使用する必要がある。クリーチャーが空から墜落する場合、421ページの落下のルールを用いる。GMの判断により、地上で行うことを前提としたアクションは空中では使えない場合もある。例えば、飛行しているクリーチャーは“跳躍”を行えない。
+
+</div>
+
+
+
+<h3 id="id_17522a9e" class="entry-h"><a id="aquatic-combat" class="anchor-alias"></a>水中戦闘 <span class="en-name" lang="en">Aquatic Combat</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2438" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h3>
+<div>
+<b>出典</b> <i>Player Core 437ページ</i>
+<br>
+　以下のルールが水中戦闘で適用される。
+
+</div>
+<ul><li> 水泳速度を持っていない場合は<a href="1922.html#off-guard" title="Re/PC/状態 (229d)">立ちすくみ状態</a>となる。</li>
+<li> ［<a class="xref trait-ref" href="1862.html#id_440d3d6d" data-tip="1862#id_440d3d6d">強酸</a>］および［<a class="xref trait-ref" href="1862.html#id_cb78fc7d" data-tip="1862#id_cb78fc7d">火炎</a>］に対する抵抗5を得る。</li>
+<li> 水中を通過する［斬撃］あるいは［殴打］ダメージを与える近接攻撃は－2の状況ペナルティを受ける。</li>
+<li> 水中を通過する［斬撃］あるいは［殴打］ダメージを与える遠隔攻撃は、その射程単位が半減する。</li>
+<li> 水中では<a class="tchip tchip-link" href="1862.html#id_cb78fc7d" data-tip="1862#id_cb78fc7d">火炎</a>呪文を発動することも、<a class="tchip tchip-link" href="1862.html#id_cb78fc7d" data-tip="1862#id_cb78fc7d">火炎</a>特性を持つアクションを使用することもできない。特性がどのように機能するかの通常のルール通り、効果の中で<a class="tchip tchip-link" href="1862.html#id_cb78fc7d" data-tip="1862#id_cb78fc7d">火炎</a>に関係しない部分は通常通り機能する。例えば、<i>フレイミング・バトルアックス</i>による攻撃は［<a class="xref trait-ref" href="1862.html#id_cb78fc7d" data-tip="1862#id_cb78fc7d">火炎</a>］ダメージは与えないものの、依然として物理ダメージは与えるだろう。</li>
+<li>GMの判断により、地上で行うことを前提としたアクションの中には水中や水に浮いている状況で使用できないものもある。</li></ul>
+<h4 id="id_2d043f94" class="entry-h"><a id="drowning-and-suffocation" class="anchor-alias"></a>溺れと窒息 <span class="en-name" lang="en">Drowning and Suffocation</span><a class="aon" href="https://2e.aonprd.com/Rules.aspx?ID=2439" title="Archives of Nethys でこのエントリを開く"><svg class="aon-ic aon-ic-l" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#102E54" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#102E54" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#102E54" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><svg class="aon-ic aon-ic-d" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#F1F5F9" fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2C6.9 2.2 3.8 5.6 3.8 11C3.8 16.3 7.4 20.4 12 21.8V2.2ZM6.1 11.2C7.2 9.7 9.1 9.7 10.2 11.2C9.1 12.7 7.2 12.7 6.1 11.2Z"/><path fill="none" stroke="#F1F5F9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3.1C16.5 3.1 19.3 6.1 19.3 11C19.3 15.8 16.1 19.5 12 20.9"/><path fill="#F1F5F9" d="M13.8 11.2C14.9 9.7 16.8 9.7 17.9 11.2C16.8 12.7 14.9 12.7 13.8 11.2Z"/></svg><span class="pf-act-txt">AoN</span></a></h4>
+<div>
+<b>出典</b> <i>Player Core 437ページ</i>
+<br>
+　君は5＋【耐久力】修正値に等しいラウンド数の間、息を止めることができる。各ターン終了時に1ラウンド分の空気が失われる。そのターンに攻撃したり呪文を発動したりした場合、空気は2ラウンド分失われる。またクリティカル・ヒットを受けたり、ダメージを与える効果に対するセーヴに大失敗したりするたびに、君は1ラウンド分の空気を失う。言葉を発した場合（“呪文発動”も含む）、残りの空気を全て失う。
+
+</div>
+<br>
+<div>
+　空気がなくなると、君は<a href="1922.html#unconscious" title="Re/PC/状態 (229d)">気絶状態</a>となって窒息し始める。この<a href="1922.html#unconscious" title="Re/PC/状態 (229d)">気絶状態</a>から回復することはできず、各ターンの終わりにDC20の頑健セーヴを試みなければならない。失敗すると1d10のダメージを受け、大失敗をすると死亡する。2回目以降の判定ではDCが5増加し、ダメージが1d10増加する。この増加は累積する。再び空気を吸えるようになれば窒息はなくなり、（ヒット・ポイントが0でない限り）<a href="1922.html#unconscious" title="Re/PC/状態 (229d)">気絶状態</a>から回復する。
+</div>
+                                
+                            </div></main>
+<footer class="site-footer">p2rdj オフライン版／<a href="../license.html">出典・ライセンス</a>／データ取得日: 2026-12-18／版: p2rdj-offline-2026-12-18</footer>
+</div></div><button id="toc-tab" type="button" aria-expanded="false" aria-controls="outline-panel">TOC</button><nav class="outline-panel" id="outline-panel" aria-label="ページ内見出し"><div class="outline-head"><span class="outline-title">Re/PC/ゲームの進行/遭遇モード</span><button id="outline-close" type="button" aria-label="ページ内見出しを閉じる">×</button></div><ul><li class="lvl2"><a href="#id_f08d4134">遭遇モード（Encounter Mode）</a></li><li class="lvl2"><a href="#id_1ece2c6b">構造（Structure）</a></li><li class="lvl3"><a href="#id_230fd481">手順1：イニシアチブのロール（Step 1: Roll Initiative）</a></li><li class="lvl3"><a href="#id_b118ae0b">手順2：1ラウンドの進行（Step 2: Play a Round）</a></li><li class="lvl3"><a href="#id_411ff97d">手順3：次の1ラウンドの開始（Step 3: Begin the Next Round）</a></li><li class="lvl3"><a href="#id_a73d1dcd">手順4：遭遇の終了（Step 4: End the Encounter）</a></li><li class="lvl2"><a href="#id_9c7825a0">ターン（Turns）</a></li><li class="lvl3"><a href="#id_32a2309a">手順1：ターンの開始（Step 1: Start Your Turn）</a></li><li class="lvl3"><a href="#id_f574ef7c">手順2：行動（Step 2: Act）</a></li><li class="lvl3"><a href="#id_0a9d82dd">手順3：ターンの終了（Step 3: End Your Turn）</a></li><li class="lvl3"><a href="#id_c97553b0">遭遇中の連続行動（Activities in Encounters）</a></li><li class="lvl3"><a href="#id_c6d2c928">遭遇中のリアクション（Reactions in Encounters）</a></li><li class="lvl2"><a href="#id_840a4b1b">特殊な戦闘（Special Battles）</a></li><li class="lvl3"><a href="#id_e1905791">騎乗戦闘（Mounted Combat）</a></li><li class="lvl4"><a href="#id_8fe6c21c">騎乗時の攻撃（Mounted Attacks）</a></li><li class="lvl4"><a href="#id_336c4008">騎乗時の防御（Mounted Defenses）</a></li><li class="lvl3"><a href="#id_8e63d607">空中戦闘（Aerial Combat）</a></li><li class="lvl3"><a href="#id_17522a9e">水中戦闘（Aquatic Combat）</a></li><li class="lvl4"><a href="#id_2d043f94">溺れと窒息（Drowning and Suffocation）</a></li></ul></nav></body></html>

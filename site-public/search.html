@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>検索</title><link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/custom.css">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="alternate icon" type="image/png" href="assets/favicon.png">
+<script>window.P2RDJ_BASE="";</script>
+<script src="assets/common.js"></script>
+<script src="assets/toc.js"></script></head><body>
+<header class="utility-bar"><a class="util-home" href="index.html">p2rdj オフライン版</a>
+<nav><a href="splash-index.html">見出し検索</a><a href="search.html">全文検索</a>
+<a href="subject-index.html">目的別索引</a><a href="glossary.html">対訳表</a><a href="index.html">総目次</a>
+<a href="license.html">出典・ライセンス</a></nav>
+<span class="util-actions"><button id="toc-toggle" type="button">目次を開く</button>
+<button id="theme" type="button">明暗</button></span></header>
+<div class="layout">
+<aside class="sidebar"><form class="side-search" id="side-search-form" role="search"><input id="side-q" type="search" placeholder="見出し検索" autocomplete="off" aria-label="見出し検索"><div class="side-q-list" id="side-q-list"></div></form><div class="side-tabs"><a href="search.html" class="on">全文検索</a><a href="subject-index.html">目的別索引</a></div><p class="sidebar-title">目次</p><div id="toc-tree"><noscript><p class="muted">目次ツリーの表示にはJavaScriptが必要です。<a href="index.html">総目次</a>をご覧ください。</p></noscript></div></aside>
+<div class="content"><nav class="breadcrumbs" aria-label="パンくず"><a href="index.html">p2rdj オフライン版</a> — <span aria-current="page">検索</span></nav><main><h1>検索</h1><input id="q" type="search" autofocus
+placeholder="空白区切りでAND検索"><p id="count" class="muted"></p>
+<details class="search-help" id="help"><summary>検索の使い方</summary>
+<table class="help-table"><tbody>
+<tr><th>やりたいこと</th><th>書き方</th><th>例</th></tr>
+<tr><td>両方の語を含むページ</td><td>空白で区切る（AND）</td><td>炎 呪文</td></tr>
+<tr><td>語句そのまま</td><td>"…" で囲む（フレーズ）</td><td>"ファイアボール"</td></tr>
+<tr><td>カテゴリで絞る</td><td>先頭に @カテゴリ</td><td>@呪文 炎／@特技／@spell @feat でも可</td></tr>
+<tr><td>階層で絞る</td><td>先頭に :階層</td><td>:Re:PC 炎（先頭の階層から途中まででも可）</td></tr>
+<tr><td>組み合わせ</td><td>併記する</td><td>:Re:PC @呪文 炎</td></tr>
+</tbody></table></details>
+<div class="page-pills" id="pills"><span class="muted">表示件数</span>
+<button type="button" data-n="5">5</button><button type="button" data-n="10">10</button>
+<button type="button" data-n="20" class="on">20</button><button type="button" data-n="50">50</button>
+<button type="button" data-n="100">100</button>
+<button type="button" id="more">次を表示</button><button type="button" id="all">全て表示</button></div>
+<div id="results"></div></main>
+<script src="assets/search.js"></script>
+<footer class="site-footer">p2rdj オフライン版／<a href="license.html">出典・ライセンス</a>／データ取得日: 2026-12-18／版: p2rdj-offline-2026-12-18</footer>
+</div></div></body></html>
