@@ -3,8 +3,19 @@
   var HEADINGS_SRC = 'assets/headings.js';
   var TOOLTIPS_SRC = 'assets/tooltips.js';
   var MAX_HEADING_RESULTS = 12;
+  var HEADING_DEBOUNCE_MS = 100;
   var MAX_HIGHLIGHT_MARKS = 1000;
   var TOOLTIP_MARGIN = 8;
+  var HIGHLIGHT_SKIP_TAGS = {
+    A: 1,
+    SCRIPT: 1,
+    STYLE: 1,
+    TEXTAREA: 1,
+    INPUT: 1,
+    BUTTON: 1,
+    MARK: 1,
+    NAV: 1
+  };
 
   var LINK_ANCHOR_SVG =
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
@@ -30,6 +41,40 @@
     return String(value).replace(/[&<>"']/g, function(ch) {
       return HTML_ESCAPE_MAP[ch];
     });
+  }
+
+  function escapeRegExp(value) {
+    return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function hasCaseFolding(value) {
+    return value.toLowerCase() !== value.toUpperCase();
+  }
+
+  // Case-insensitive matcher without allocating lowercased copies of
+  // large target strings: non-cased terms (e.g. Japanese) use indexOf
+  // directly; cased terms use a case-insensitive RegExp.
+  function createTextMatcher(term) {
+    var needle = String(term);
+    if (!hasCaseFolding(needle)) {
+      return {
+        test: function(text) {
+          return text.indexOf(needle) >= 0;
+        },
+        find: function(text) {
+          return text.indexOf(needle);
+        }
+      };
+    }
+    var regex = new RegExp(escapeRegExp(needle), 'i');
+    return {
+      test: function(text) {
+        return regex.test(text);
+      },
+      find: function(text) {
+        return text.search(regex);
+      }
+    };
   }
 
   function findNextMatch(lowerText, lowerPatterns, startPos) {
@@ -96,6 +141,7 @@
 
   window.P2RDJ_UTILS = {
     escapeHtml: escapeHtml,
+    createTextMatcher: createTextMatcher,
     findNextMatch: findNextMatch,
     loadScriptOnce: loadScriptOnce
   };
@@ -191,6 +237,7 @@
     var isLoading = false;
     var candidates = [];
     var selectedIndex = -1;
+    var updateTimer = null;
 
     function renderCandidates() {
       listEl.innerHTML = '';
@@ -214,7 +261,7 @@
     }
 
     function updateCandidates() {
-      var query = input.value.trim().toLowerCase();
+      var query = input.value.trim();
       candidates = [];
       if (!query || !headings) {
         listEl.classList.remove('open');
@@ -222,13 +269,21 @@
         selectedIndex = -1;
         return;
       }
+      var matcher = createTextMatcher(query);
       for (var i = 0; i < headings.length && candidates.length < MAX_HEADING_RESULTS; i++) {
-        if (headings[i][0].toLowerCase().indexOf(query) >= 0) {
+        if (matcher.test(headings[i][0])) {
           candidates.push(headings[i]);
         }
       }
       selectedIndex = candidates.length ? 0 : -1;
       renderCandidates();
+    }
+
+    function scheduleUpdateCandidates() {
+      if (updateTimer) {
+        clearTimeout(updateTimer);
+      }
+      updateTimer = setTimeout(updateCandidates, HEADING_DEBOUNCE_MS);
     }
 
     function ensureHeadings() {
@@ -251,7 +306,7 @@
     input.addEventListener('focus', ensureHeadings);
     input.addEventListener('input', function() {
       ensureHeadings();
-      updateCandidates();
+      scheduleUpdateCandidates();
     });
     input.addEventListener('keydown', function(event) {
       if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
@@ -313,18 +368,23 @@
     var lowerWords = words.map(function(word) {
       return word.toLowerCase();
     });
-    var walker = document.createTreeWalker(mainEl, NodeFilter.SHOW_TEXT, {
-      acceptNode: function(node) {
-        if (!node.nodeValue || !node.nodeValue.trim()) {
-          return NodeFilter.FILTER_REJECT;
+    var walker = document.createTreeWalker(
+      mainEl,
+      NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT,
+      {
+        acceptNode: function(node) {
+          if (node.nodeType === 1) {
+            return HIGHLIGHT_SKIP_TAGS[node.tagName]
+              ? NodeFilter.FILTER_REJECT
+              : NodeFilter.FILTER_SKIP;
+          }
+          if (!node.nodeValue || !node.nodeValue.trim()) {
+            return NodeFilter.FILTER_REJECT;
+          }
+          return NodeFilter.FILTER_ACCEPT;
         }
-        var parent = node.parentElement;
-        if (!parent || parent.closest('a,script,style,textarea,input,button,mark,nav')) {
-          return NodeFilter.FILTER_REJECT;
-        }
-        return NodeFilter.FILTER_ACCEPT;
       }
-    });
+    );
 
     var textNodes = [];
     while (walker.nextNode()) {

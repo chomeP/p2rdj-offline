@@ -1,6 +1,7 @@
 (function() {
   var utils = window.P2RDJ_UTILS;
   var escapeHtml = utils.escapeHtml;
+  var createTextMatcher = utils.createTextMatcher;
   var findNextMatch = utils.findNextMatch;
   var loadScriptOnce = utils.loadScriptOnce;
 
@@ -82,6 +83,7 @@
   var shownCount = 0;
   var lastHits = null;
   var currentQuery = null;
+  var firstSnippetMatcher = null;
   var searchTimer = null;
 
   function parseQuery(rawQuery) {
@@ -176,14 +178,13 @@
     return outHtml;
   }
 
-  function buildResultHtml(hit, query) {
+  function buildResultHtml(hit, query, snippetMatcher) {
     var page = hit[1];
     var matchedEntries = hit[2];
 
     /* Result card format: title, one meta line (category / source /
        extra heading hits), and a short highlighted snippet. */
-    var firstTerm = query.terms[0] || query.phrases[0] || '';
-    var hitPos = firstTerm ? page.x.toLowerCase().indexOf(firstTerm) : -1;
+    var hitPos = snippetMatcher ? snippetMatcher.find(page.x) : -1;
     var rawSnippet = hitPos < 0
       ? page.x.slice(0, SNIPPET_LENGTH)
       : page.x.slice(Math.max(0, hitPos - SNIPPET_LEAD), hitPos + SNIPPET_TAIL);
@@ -242,7 +243,7 @@
     countEl.textContent = lastHits.length + ' 件' + suffix;
 
     resultsContainer.innerHTML = lastHits.slice(0, shownCount).map(function(hit) {
-      return buildResultHtml(hit, currentQuery);
+      return buildResultHtml(hit, currentQuery, firstSnippetMatcher);
     }).join('');
 
     if (moreButton) {
@@ -259,68 +260,77 @@
         !query.terms.length && !query.phrases.length) {
       lastHits = null;
       currentQuery = null;
+      firstSnippetMatcher = null;
       countEl.textContent = '';
       render();
       return;
     }
 
+    var textMatchers = query.terms.concat(query.phrases).map(createTextMatcher);
+    var firstTerm = query.terms[0] || query.phrases[0] || '';
+    var snippetMatcher = firstTerm ? textMatchers[0] : null;
+    var hasCats = query.cats.length > 0;
+
     var hits = [];
-    (window.P2RDJ_INDEX || []).forEach(function(page) {
+    var index = window.P2RDJ_INDEX || [];
+    for (var i = 0; i < index.length; i++) {
+      var page = index[i];
       if (!matchesSection(page, query.section)) {
-        return;
+        continue;
       }
 
       var matchedEntries = null;
-      if (query.cats.length) {
+      if (hasCats) {
         matchedEntries = (page.en || []).filter(function(entry) {
-          return (entry.c || []).some(function(cat) {
-            return query.cats.indexOf(cat) >= 0;
-          });
+          var entryCats = entry.c || [];
+          for (var c = 0; c < entryCats.length; c++) {
+            if (query.cats.indexOf(entryCats[c]) >= 0) {
+              return true;
+            }
+          }
+          return false;
         });
-        var hasPageCategory = (page.pc || []).some(function(cat) {
-          return query.cats.indexOf(cat) >= 0;
-        });
+        var pageCats = page.pc || [];
+        var hasPageCategory = false;
+        for (var pc = 0; pc < pageCats.length; pc++) {
+          if (query.cats.indexOf(pageCats[pc]) >= 0) {
+            hasPageCategory = true;
+            break;
+          }
+        }
         if (!matchedEntries.length && !hasPageCategory) {
-          return;
+          continue;
         }
         if (!matchedEntries.length) {
           matchedEntries = page.en || [];
         }
       }
 
-      var titleText = (page.t + ' ' + (page.e || '')).toLowerCase();
-      var bodyText = page.x.toLowerCase();
+      var titleText = page.e ? (page.t + ' ' + page.e) : page.t;
+      var bodyText = page.x;
       var score = 0;
       var matchedAll = true;
 
-      query.terms.forEach(function(term) {
-        if (titleText.indexOf(term) >= 0) {
+      for (var m = 0; m < textMatchers.length; m++) {
+        var matcher = textMatchers[m];
+        if (matcher.test(titleText)) {
           score += 10;
-        } else if (bodyText.indexOf(term) >= 0) {
+        } else if (matcher.test(bodyText)) {
           score += 1;
         } else {
           matchedAll = false;
+          break;
         }
-      });
-
-      query.phrases.forEach(function(phrase) {
-        if (titleText.indexOf(phrase) >= 0) {
-          score += 10;
-        } else if (bodyText.indexOf(phrase) >= 0) {
-          score += 1;
-        } else {
-          matchedAll = false;
-        }
-      });
+      }
 
       if (!matchedAll) {
-        return;
+        continue;
       }
-      if (query.cats.length) {
+      if (hasCats) {
         score += 5;
       }
       hits.push([score, page, matchedEntries]);
-    });
+    }
 
     hits.sort(function(a, b) {
       return b[0] - a[0] || a[1].t.localeCompare(b[1].t, 'ja');
@@ -328,6 +338,7 @@
 
     lastHits = hits;
     currentQuery = query;
+    firstSnippetMatcher = snippetMatcher;
     shownCount = pageSize;
     render();
   }

@@ -20,15 +20,34 @@
 
   var currentCategory = 'all';
   var matchedRows = null;
+  var normalizedRows = null;
   var pageSize = DEFAULT_PAGE_SIZE;
   var shownCount = 0;
+  var renderedCount = 0;
   var searchTimer = null;
 
   function normalizeText(value) {
     return String(value).toLowerCase().replace(/[\s〈〉《》【】「」]/g, '');
   }
 
-  function matchesCategory(row) {
+  function ensureNormalizedRows() {
+    var glossary = window.P2RDJ_GLOSSARY || [];
+    if (normalizedRows && normalizedRows.length === glossary.length) {
+      return normalizedRows;
+    }
+    normalizedRows = glossary.map(function(row) {
+      return {
+        row: row,
+        en: normalizeText(row[0]),
+        jp: normalizeText(row[1]),
+        cats: row[2] ? (',' + row[2] + ',') : ''
+      };
+    });
+    return normalizedRows;
+  }
+
+  function matchesCategory(entry, catToken) {
+    var row = entry.row;
     if (currentCategory === 'all') {
       return true;
     }
@@ -39,24 +58,14 @@
       return false;
     }
     if (currentCategory === 'general') {
-      return !row[2];
+      return !entry.cats;
     }
-    return row[2].split(',').indexOf(currentCategory) >= 0;
+    return entry.cats.indexOf(catToken) >= 0;
   }
 
-  function render() {
-    if (!matchedRows) {
-      resultsContainer.innerHTML = '';
-      return;
-    }
-
-    shownCount = Math.min(shownCount, matchedRows.length);
-    var suffix = shownCount < matchedRows.length
-      ? '（' + shownCount + '件を表示中）'
-      : '';
-    countEl.textContent = matchedRows.length + ' 件' + suffix;
-
-    var rowsHtml = matchedRows.slice(0, shownCount).map(function(row, index) {
+  function buildRowsHtml(rows, startIndex) {
+    return rows.map(function(row, offset) {
+      var index = startIndex + offset;
       var nameHtml = row[4]
         ? '<a href="' + escapeHtml(row[4]) + '">' + escapeHtml(row[1]) + '</a>'
         : escapeHtml(row[1]);
@@ -71,12 +80,40 @@
         + '<td class="c-meta muted">' + escapeHtml(row[3]) + '</td>'
         + '</tr>';
     }).join('');
+  }
 
-    resultsContainer.innerHTML =
-      '<table class="idx-table gloss-table">'
-      + '<thead><tr><th>英語名</th><th>日本語名</th><th>カテゴリ</th></tr></thead>'
-      + '<tbody>' + rowsHtml + '</tbody>'
-      + '</table>';
+  function render(appendOnly) {
+    if (!matchedRows) {
+      resultsContainer.innerHTML = '';
+      renderedCount = 0;
+      return;
+    }
+
+    shownCount = Math.min(shownCount, matchedRows.length);
+    var suffix = shownCount < matchedRows.length
+      ? '（' + shownCount + '件を表示中）'
+      : '';
+    countEl.textContent = matchedRows.length + ' 件' + suffix;
+
+    var tbody = appendOnly ? resultsContainer.querySelector('tbody') : null;
+    if (tbody && renderedCount > 0 && renderedCount <= shownCount) {
+      if (renderedCount < shownCount) {
+        var extraHtml = buildRowsHtml(
+          matchedRows.slice(renderedCount, shownCount),
+          renderedCount
+        );
+        tbody.insertAdjacentHTML('beforeend', extraHtml);
+        renderedCount = shownCount;
+      }
+    } else {
+      var rowsHtml = buildRowsHtml(matchedRows.slice(0, shownCount), 0);
+      resultsContainer.innerHTML =
+        '<table class="idx-table gloss-table">'
+        + '<thead><tr><th>英語名</th><th>日本語名</th><th>カテゴリ</th></tr></thead>'
+        + '<tbody>' + rowsHtml + '</tbody>'
+        + '</table>';
+      renderedCount = shownCount;
+    }
 
     if (moreButton) {
       moreButton.disabled = shownCount >= matchedRows.length;
@@ -88,21 +125,31 @@
 
   function filterAndRender() {
     var terms = searchInput.value.trim().split(/\s+/).filter(Boolean).map(normalizeText);
-    var glossary = window.P2RDJ_GLOSSARY || [];
+    var entries = ensureNormalizedRows();
+    var catToken = ',' + currentCategory + ',';
+    var nextRows = [];
 
-    matchedRows = glossary.filter(function(row) {
-      if (!matchesCategory(row)) {
-        return false;
+    for (var i = 0; i < entries.length; i++) {
+      var entry = entries[i];
+      if (!matchesCategory(entry, catToken)) {
+        continue;
       }
-      var en = normalizeText(row[0]);
-      var jp = normalizeText(row[1]);
-      return terms.every(function(term) {
-        return en.indexOf(term) >= 0 || jp.indexOf(term) >= 0;
-      });
-    });
+      var allMatched = true;
+      for (var t = 0; t < terms.length; t++) {
+        var term = terms[t];
+        if (entry.en.indexOf(term) < 0 && entry.jp.indexOf(term) < 0) {
+          allMatched = false;
+          break;
+        }
+      }
+      if (allMatched) {
+        nextRows.push(entry.row);
+      }
+    }
 
+    matchedRows = nextRows;
     shownCount = pageSize;
-    render();
+    render(false);
     saveStateToHash();
   }
 
@@ -178,14 +225,14 @@
   if (moreButton) {
     moreButton.addEventListener('click', function() {
       shownCount += pageSize;
-      render();
+      render(true);
     });
   }
 
   if (showAllButton) {
     showAllButton.addEventListener('click', function() {
       shownCount = matchedRows ? matchedRows.length : 0;
-      render();
+      render(true);
     });
   }
 

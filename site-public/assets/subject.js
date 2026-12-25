@@ -21,6 +21,39 @@
   var enCheckbox = document.getElementById('subj-en');
   var enPill = document.getElementById('en-pill');
 
+  // Section cache and lazy apply state
+  var isInitializing = true;
+  var secCache = {};
+  var secOrder = [];
+  var dirtySecs = {};
+  var activeCat = '';
+  secs.forEach(function(secEl) {
+    var secKey = secEl.dataset.sec;
+    if (!secKey) {
+      return;
+    }
+    var box = secEl.querySelector('.filters-box');
+    secCache[secKey] = {
+      key: secKey,
+      el: secEl,
+      tbody: secEl.querySelector('tbody'),
+      box: box,
+      countEl: box ? box.querySelector('.filters-count') : null,
+      wrapEl: box ? box.querySelector('.active-filters') : null,
+      clearBtn: box ? box.querySelector('.filters-clear') : null,
+      items: null,
+      parsed: false
+    };
+    secOrder.push(secKey);
+    dirtySecs[secKey] = true;
+    if (!activeCat && secEl.classList.contains('on')) {
+      activeCat = secKey;
+    }
+  });
+  if (!activeCat && secOrder.length) {
+    activeCat = secOrder[0];
+  }
+
   // Filter state
   var featKey = 'all';
   var featClass = '';
@@ -115,6 +148,10 @@
     secs.forEach(function(sec) {
       sec.classList.toggle('on', sec.dataset.sec === cat);
     });
+    activeCat = cat;
+    if (!isInitializing && dirtySecs[cat]) {
+      applySection(cat);
+    }
   }
 
   tabs.forEach(function(button) {
@@ -141,7 +178,7 @@
     featClass = cls || '';
     markFeat();
     markFarch();
-    apply();
+    apply('feat');
   }
 
   featButtons.forEach(function(button) {
@@ -217,7 +254,7 @@
     opt.addEventListener('click', function() {
       featArch = opt.dataset.farch || 'all';
       markFarch();
-      apply();
+      apply('feat');
       saveHash();
       if (archPanel) {
         archPanel.hidden = true;
@@ -262,7 +299,7 @@
     button.addEventListener('click', function() {
       spellKey = button.dataset.stab || 'all';
       markSpell();
-      apply();
+      apply('spell');
       saveHash();
     });
   });
@@ -277,6 +314,57 @@
   var equipGsubButtons = document.querySelectorAll('.equip-gsubtabs button');
   var equipGsubRow = document.querySelector('.equip-gsubtabs');
 
+  var kindCountsCache = null;
+  var gsubCountsCache = null;
+
+  function getKindCounts() {
+    if (kindCountsCache) {
+      return kindCountsCache;
+    }
+    kindCountsCache = {
+      weapon: { all: 0, normal: 0, magic: 0, other: 0 },
+      armor: { all: 0, normal: 0, magic: 0, other: 0 }
+    };
+    var equipInfo = secCache['equipment'];
+    if (equipInfo && equipInfo.tbody) {
+      var rows = equipInfo.tbody.rows;
+      for (var i = 0; i < rows.length; i++) {
+        var tr = rows[i];
+        var bucket = kindCountsCache[tr.dataset.etabs];
+        if (!bucket) {
+          continue;
+        }
+        bucket.all++;
+        var ekind = tr.dataset.ekind;
+        if (ekind === 'normal' || ekind === 'magic' || ekind === 'other') {
+          bucket[ekind]++;
+        }
+      }
+    }
+    return kindCountsCache;
+  }
+
+  function getGsubCounts() {
+    if (gsubCountsCache) {
+      return gsubCountsCache;
+    }
+    gsubCountsCache = { all: 0 };
+    var equipInfo = secCache['equipment'];
+    if (equipInfo && equipInfo.tbody) {
+      var rows = equipInfo.tbody.rows;
+      for (var i = 0; i < rows.length; i++) {
+        var tr = rows[i];
+        if (tr.dataset.etabs !== 'alchemy') {
+          continue;
+        }
+        gsubCountsCache.all++;
+        var g = tr.dataset.gsub || 'plain';
+        gsubCountsCache[g] = (gsubCountsCache[g] || 0) + 1;
+      }
+    }
+    return gsubCountsCache;
+  }
+
   function markKind() {
     equipKindButtons.forEach(function(button) {
       button.classList.toggle('on', (button.dataset.ekind || 'all') === equipKind);
@@ -284,24 +372,15 @@
     if (!equipKindRow) {
       return;
     }
-    equipKindRow.style.display = (equipKey === 'weapon' || equipKey === 'armor') ? '' : 'none';
+    var showKind = (equipKey === 'weapon' || equipKey === 'armor');
+    equipKindRow.style.display = showKind ? '' : 'none';
+    if (!showKind) {
+      return;
+    }
 
     // Counts are derived from rows of the active weapon/armor tab
     // (every row carries normal, magic, or other).
-    var counts = { all: 0, normal: 0, magic: 0, other: 0 };
-    document.querySelectorAll('.subj-sec[data-sec="equipment"] tbody tr').forEach(function(tr) {
-      if (tr.dataset.etabs !== equipKey) {
-        return;
-      }
-      counts.all++;
-      if (tr.dataset.ekind === 'normal') {
-        counts.normal++;
-      } else if (tr.dataset.ekind === 'magic') {
-        counts.magic++;
-      } else if (tr.dataset.ekind === 'other') {
-        counts.other++;
-      }
-    });
+    var counts = getKindCounts()[equipKey] || { all: 0 };
     equipKindRow.querySelectorAll('[data-ekind-n]').forEach(function(span) {
       span.textContent = counts[span.dataset.ekindN] || 0;
     });
@@ -316,16 +395,12 @@
     }
 
     // Alchemy sub-category row; counts come from alchemy rows only.
-    equipGsubRow.style.display = equipKey === 'alchemy' ? '' : 'none';
-    var counts = { all: 0 };
-    document.querySelectorAll('.subj-sec[data-sec="equipment"] tbody tr').forEach(function(tr) {
-      if (tr.dataset.etabs !== 'alchemy') {
-        return;
-      }
-      counts.all++;
-      var g = tr.dataset.gsub || 'plain';
-      counts[g] = (counts[g] || 0) + 1;
-    });
+    var showGsub = equipKey === 'alchemy';
+    equipGsubRow.style.display = showGsub ? '' : 'none';
+    if (!showGsub) {
+      return;
+    }
+    var counts = getGsubCounts();
     equipGsubRow.querySelectorAll('[data-gsub-n]').forEach(function(span) {
       span.textContent = counts[span.dataset.gsubN] || 0;
     });
@@ -353,7 +428,7 @@
     button.addEventListener('click', function() {
       equipKey = button.dataset.etab || 'all';
       markEquip();
-      apply();
+      apply('equipment');
       saveHash();
     });
   });
@@ -362,7 +437,7 @@
     button.addEventListener('click', function() {
       equipSub = button.dataset.esub || 'all';
       markEquip();
-      apply();
+      apply('equipment');
       saveHash();
     });
   });
@@ -371,7 +446,7 @@
     button.addEventListener('click', function() {
       equipKind = button.dataset.ekind || 'all';
       markKind();
-      apply();
+      apply('equipment');
       saveHash();
     });
   });
@@ -380,7 +455,7 @@
     button.addEventListener('click', function() {
       equipGsub = button.dataset.gsub || 'all';
       markGsub();
-      apply();
+      apply('equipment');
       saveHash();
     });
   });
@@ -398,7 +473,7 @@
     button.addEventListener('click', function() {
       bgKey = button.dataset.btab || 'all';
       markBg();
-      apply();
+      apply('background');
       saveHash();
     });
   });
@@ -416,7 +491,7 @@
     button.addEventListener('click', function() {
       toggleVal(creatureTypes, button.dataset.ctype);
       markCfilters();
-      apply();
+      apply('creature');
       saveHash();
     });
   });
@@ -428,7 +503,7 @@
         creatureTypes.push(typeBtn.dataset.ctype);
       });
       markCfilters();
-      apply();
+      apply('creature');
       saveHash();
     });
   });
@@ -437,7 +512,7 @@
     button.addEventListener('click', function() {
       creatureTypes = [];
       markCfilters();
-      apply();
+      apply('creature');
       saveHash();
     });
   });
@@ -460,10 +535,22 @@
     acatf: armorCats,
     wdmgf: weaponDmgs
   };
+  var chipSecs = {
+    srvf: 'spell',
+    frarf: 'feat',
+    srarf: 'spell',
+    erarf: 'equipment',
+    wcatf: 'equipment',
+    wtypef: 'equipment',
+    whandsf: 'equipment',
+    acatf: 'equipment',
+    wdmgf: 'equipment'
+  };
   var chipMarks = {};
 
   function wireChips(attr) {
     var buttons = document.querySelectorAll('[data-' + attr + ']');
+    var targetSec = chipSecs[attr];
     var mark = function() {
       buttons.forEach(function(button) {
         button.classList.toggle('on', chipArrs[attr].indexOf(button.dataset[attr]) >= 0);
@@ -474,7 +561,7 @@
       button.addEventListener('click', function() {
         toggleVal(chipArrs[attr], button.dataset[attr]);
         mark();
-        apply();
+        apply(targetSec);
         saveHash();
       });
     });
@@ -490,7 +577,7 @@
         chipArrs[key].push(chip.dataset[key]);
       });
       chipMarks[key]();
-      apply();
+      apply(chipSecs[key]);
       saveHash();
     });
   });
@@ -500,7 +587,7 @@
       var key = button.dataset.clearfor;
       chipArrs[key].length = 0;
       chipMarks[key]();
-      apply();
+      apply(chipSecs[key]);
       saveHash();
     });
   });
@@ -512,6 +599,12 @@
     strait: spellTraits,
     sdeity: spellDeities,
     wgrp: weaponGroups
+  };
+  var comboSecs = {
+    ftrait: 'feat',
+    strait: 'spell',
+    sdeity: 'spell',
+    wgrp: 'equipment'
   };
   var comboSync = {};
 
@@ -547,6 +640,7 @@
   function wireCombo(el) {
     var sec = el.getAttribute('data-sec');
     var key = sec ? ('src:' + sec) : el.getAttribute('data-combo');
+    var targetSec = sec || comboSecs[key];
     var arr = comboState[key];
     if (!arr) {
       return;
@@ -592,7 +686,7 @@
           arr.push(box.value);
         });
         sync();
-        apply();
+        apply(targetSec);
         saveHash();
       });
     });
@@ -601,7 +695,7 @@
       clearBtn.addEventListener('click', function() {
         arr.length = 0;
         sync();
-        apply();
+        apply(targetSec);
         saveHash();
       });
     });
@@ -616,7 +710,7 @@
           arr.splice(index, 1);
         }
         sync();
-        apply();
+        apply(targetSec);
         saveHash();
       });
     });
@@ -665,19 +759,32 @@
     } catch (e) {}
   }
 
+  var colAppliedCustom = {};
+
   function applyCols(sec) {
     var defs = (window.IDXCOLS || {})[sec];
     if (!defs) {
       return;
     }
-    var secEl = document.querySelector('.subj-sec[data-sec="' + sec + '"]');
+    var secEl = secCache[sec] ? secCache[sec].el : document.querySelector('.subj-sec[data-sec="' + sec + '"]');
     if (!secEl) {
       return;
     }
     var enabled = colState[sec] || [];
+    // Initial HTML already ships with optional columns hidden (.col-off);
+    // skip scanning tens of thousands of cells while still in default state.
+    if (!enabled.length && !colAppliedCustom[sec]) {
+      return;
+    }
+    colAppliedCustom[sec] = enabled.length > 0;
+
+    var visMap = {};
+    defs.forEach(function(colDef) {
+      visMap[colDef[0]] = !colDef[3] || enabled.indexOf(colDef[0]) >= 0;
+    });
 
     function isVisible(colDef) {
-      return !colDef[3] || enabled.indexOf(colDef[0]) >= 0;
+      return !!visMap[colDef[0]];
     }
 
     var widths = {};
@@ -757,14 +864,13 @@
 
     secEl.querySelectorAll('col[data-col]').forEach(function(col) {
       var key = col.getAttribute('data-col');
-      var vis = defs.some(function(colDef) { return colDef[0] === key && isVisible(colDef); });
+      var vis = !!visMap[key];
       col.classList.toggle('col-off', !vis);
       col.style.width = vis ? widths[key] + '%' : '';
     });
     secEl.querySelectorAll('th[data-col],td[data-col]').forEach(function(cell) {
       var key = cell.getAttribute('data-col');
-      var vis = defs.some(function(colDef) { return colDef[0] === key && isVisible(colDef); });
-      cell.classList.toggle('col-off', !vis);
+      cell.classList.toggle('col-off', !visMap[key]);
     });
   }
 
@@ -882,7 +988,7 @@
     }
   }
 
-  function wireRange(minId, maxId, applyFn) {
+  function wireRange(minId, maxId, targetSec, applyFn) {
     var minInput = document.getElementById(minId);
     var maxInput = document.getElementById(maxId);
     if (!minInput || !maxInput) {
@@ -892,7 +998,7 @@
       var range = readRange(minInput, maxInput);
       setRangeInputs(minInput, maxInput, range[0], range[1]);
       applyFn(range[0], range[1]);
-      apply();
+      apply(targetSec);
       saveHash();
     });
     minInput.addEventListener('input', commit);
@@ -905,20 +1011,20 @@
     };
   }
 
-  var featRange = wireRange('feat-lv-min', 'feat-lv-max', function(minVal, maxVal) {
+  var featRange = wireRange('feat-lv-min', 'feat-lv-max', 'feat', function(minVal, maxVal) {
     featLvMin = minVal;
     featLvMax = maxVal;
   });
-  var equipRange = wireRange('equip-lv-min', 'equip-lv-max', function(minVal, maxVal) {
+  var equipRange = wireRange('equip-lv-min', 'equip-lv-max', 'equipment', function(minVal, maxVal) {
     equipLvMin = minVal;
     equipLvMax = maxVal;
   });
-  var creatureRange = wireRange('creature-lv-min', 'creature-lv-max', function(minVal, maxVal) {
+  var creatureRange = wireRange('creature-lv-min', 'creature-lv-max', 'creature', function(minVal, maxVal) {
     creatureLvMin = minVal;
     creatureLvMax = maxVal;
   });
 
-  function wirePresets(attr, range) {
+  function wirePresets(attr, range, targetSec) {
     document.querySelectorAll('[data-' + attr + ']').forEach(function(button) {
       button.addEventListener('click', function() {
         var parts = button.getAttribute('data-' + attr).split(',');
@@ -927,21 +1033,21 @@
         if (range) {
           range.set(minVal, maxVal);
         }
-        apply();
+        apply(targetSec);
         saveHash();
       });
     });
   }
 
-  wirePresets('fpreset', featRange);
-  wirePresets('epreset-lv', equipRange);
-  wirePresets('cpreset', creatureRange);
+  wirePresets('fpreset', featRange, 'feat');
+  wirePresets('epreset-lv', equipRange, 'equipment');
+  wirePresets('cpreset', creatureRange, 'creature');
 
   var creatureLvNoneEl = document.getElementById('creature-lv-none');
   if (creatureLvNoneEl) {
     creatureLvNoneEl.addEventListener('change', function() {
       creatureLvNone = creatureLvNoneEl.checked;
-      apply();
+      apply('creature');
       saveHash();
     });
   }
@@ -989,7 +1095,7 @@
       priceMaxEl.value = fmtNum(equipPriceMax / factor);
     }
     priceConvText();
-    apply();
+    apply('equipment');
     saveHash();
   }
 
@@ -1028,7 +1134,7 @@
         priceMaxEl.value = equipPriceMax === null ? '' : equipPriceMax;
       }
       priceConvText();
-      apply();
+      apply('equipment');
       saveHash();
     });
   });
@@ -1248,55 +1354,43 @@
     return list;
   }
 
-  function refreshBars() {
-    document.querySelectorAll('.filters-box').forEach(function(box) {
-      var secEl = box.closest ? box.closest('.subj-sec') : null;
-      if (!secEl) {
-        return;
-      }
-      var sec = secEl.dataset.sec;
-      var countEl = box.querySelector('.filters-count');
-      var visibleCount = 0;
-      secEl.querySelectorAll('tbody tr').forEach(function(tr) {
-        if (!tr.classList.contains('grp') && tr.style.display !== 'none') {
-          visibleCount++;
-        }
-      });
-      if (countEl) {
-        countEl.textContent = '結果 ' + visibleCount + '件';
-      }
+  function refreshBar(sec, visibleCount) {
+    var info = secCache[sec];
+    if (!info || !info.box) {
+      return;
+    }
+    if (info.countEl) {
+      info.countEl.textContent = '結果 ' + visibleCount + '件';
+    }
 
-      var list = activeFor(sec);
-      var wrap = box.querySelector('.active-filters');
-      if (wrap) {
-        wrap.innerHTML = '';
-        list.forEach(function(item) {
-          var chip = document.createElement('button');
-          chip.type = 'button';
-          chip.className = 'active-chip';
-          chip.textContent = item.label + ' ×';
-          chip.setAttribute('aria-label', item.label + ' を解除');
-          chip.addEventListener('click', function() {
-            item.clear();
-            apply();
-            saveHash();
-          });
-          wrap.appendChild(chip);
-        });
-      }
-
-      var clearBtn = box.querySelector('.filters-clear');
-      if (clearBtn) {
-        clearBtn.hidden = list.length === 0;
-        clearBtn.onclick = function() {
-          list.forEach(function(item) {
-            item.clear();
-          });
-          apply();
+    var list = activeFor(sec);
+    if (info.wrapEl) {
+      info.wrapEl.innerHTML = '';
+      list.forEach(function(item) {
+        var chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'active-chip';
+        chip.textContent = item.label + ' ×';
+        chip.setAttribute('aria-label', item.label + ' を解除');
+        chip.addEventListener('click', function() {
+          item.clear();
+          apply(sec);
           saveHash();
-        };
-      }
-    });
+        });
+        info.wrapEl.appendChild(chip);
+      });
+    }
+
+    if (info.clearBtn) {
+      info.clearBtn.hidden = list.length === 0;
+      info.clearBtn.onclick = function() {
+        list.forEach(function(item) {
+          item.clear();
+        });
+        apply(sec);
+        saveHash();
+      };
+    }
   }
 
   // Header-click sorting: clicking a th[data-sort] sorts its section;
@@ -1398,17 +1492,27 @@
   }
 
   function sortSectionRows(sec) {
-    var tbody = document.querySelector('.subj-sec[data-sec="' + sec + '"] tbody');
+    var info = secCache[sec];
+    var tbody = info ? info.tbody : document.querySelector('.subj-sec[data-sec="' + sec + '"] tbody');
     if (!tbody) {
       return;
     }
-    var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+    var rows = Array.prototype.slice.call(tbody.rows);
     rows.sort(cmpFor(sec));
-    rows.forEach(function(tr) {
-      tbody.appendChild(tr);
-    });
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < rows.length; i++) {
+      frag.appendChild(rows[i]);
+    }
+    tbody.appendChild(frag);
+    if (info && info.parsed) {
+      info.items = rows.map(function(tr) {
+        return tr._rowMeta;
+      });
+    }
     markSortHeads(sec);
-    stripeAll();
+    if (!isInitializing) {
+      stripeSection(sec);
+    }
   }
 
   function applySortKey(sec, attr) {
@@ -1480,88 +1584,197 @@
 
   // Zebra striping counts visible rows only: nth-child would also
   // count rows the filters hid (and group heading rows), leaving two
-  // same-background rows in a row.  Called at the end of apply(), so
-  // every tab / filter / sort change re-stripes what is on screen.
-  function stripeAll() {
-    document.querySelectorAll('.subj-sec tbody').forEach(function(tbody) {
-      var count = 0;
-      tbody.querySelectorAll('tr').forEach(function(tr) {
-        if (tr.classList.contains('grp')) {
-          return;
+  // same-background rows in a row.
+  function stripeSection(sec) {
+    var info = secCache[sec];
+    if (!info || !info.tbody) {
+      return;
+    }
+    var count = 0;
+    var items = info.items;
+    if (items) {
+      for (var i = 0; i < items.length; i++) {
+        var meta = items[i];
+        if (meta.isGroup) {
+          continue;
         }
-        if (tr.style.display === 'none') {
-          tr.classList.remove('zebra');
-          return;
+        if (meta.hidden) {
+          meta.tr.classList.remove('zebra');
+          continue;
         }
         count++;
-        tr.classList.toggle('zebra', count % 2 === 0);
-      });
-    });
+        meta.tr.classList.toggle('zebra', count % 2 === 0);
+      }
+      return;
+    }
+    var rows = info.tbody.rows;
+    for (var j = 0; j < rows.length; j++) {
+      var tr = rows[j];
+      if (tr.classList.contains('grp')) {
+        continue;
+      }
+      if (tr.style.display === 'none') {
+        tr.classList.remove('zebra');
+        continue;
+      }
+      count++;
+      tr.classList.toggle('zebra', count % 2 === 0);
+    }
   }
 
-  function matchesFeat(tr) {
-    if (tr.dataset.ftabs === undefined) {
+  function parseRowMeta(sec, tr) {
+    var isGroup = tr.classList.contains('grp');
+    var meta = {
+      tr: tr,
+      isGroup: isGroup,
+      hidden: tr.style.display === 'none'
+    };
+    if (isGroup) {
+      return meta;
+    }
+    var d = tr.dataset;
+    meta.en = d.en === '1';
+    meta.src = d.src || '';
+
+    if (sec === 'feat') {
+      meta.hasFtabs = d.ftabs !== undefined;
+      if (meta.hasFtabs) {
+        meta.ftabs = d.ftabs ? d.ftabs.split(' ') : [];
+        meta.fcls = d.fcls ? d.fcls.split(' ') : [];
+        meta.farchs = d.farchs ? d.farchs.split(' ').filter(Boolean) : [];
+        var fv = parseInt(d.flv, 10);
+        meta.flv = isNaN(fv) ? null : fv;
+        meta.ftraits = d.ftraits ? d.ftraits.split('｜') : [];
+        meta.frar = d.frar;
+      }
+    } else if (sec === 'spell') {
+      meta.hasStabs = d.stabs !== undefined;
+      if (meta.hasStabs) {
+        meta.stabs = d.stabs ? d.stabs.split(' ') : [];
+      }
+      meta.hasSrank = d.srank !== undefined;
+      if (meta.hasSrank) {
+        meta.srank = d.srank;
+        meta.straits = d.straits ? d.straits.split('｜') : [];
+        meta.srar = d.srar;
+        meta.sdeities = d.sdeities ? d.sdeities.split('｜') : [];
+      }
+    } else if (sec === 'equipment') {
+      meta.hasEtabs = d.etabs !== undefined;
+      if (meta.hasEtabs) {
+        meta.etabs = d.etabs;
+        meta.esub = d.esub || '';
+        meta.ekind = d.ekind || '';
+        meta.gsub = d.gsub || 'plain';
+        var ev = parseInt(d.elv, 10);
+        meta.elv = isNaN(ev) ? null : ev;
+        var epv = parseFloat(d.eprice);
+        meta.eprice = isNaN(epv) ? null : epv;
+        meta.erar = d.erar;
+        meta.hasWeapon = d.wcat !== undefined ||
+          d.wgrp !== undefined ||
+          d.wtype !== undefined ||
+          d.whands !== undefined;
+        meta.wcat = d.wcat;
+        meta.wgrp = d.wgrp ? d.wgrp.split(' ') : [];
+        meta.wtype = d.wtype ? d.wtype.split(' ') : [];
+        meta.whands = d.whands;
+        meta.wdmg = d.wdmg ? d.wdmg.split(' ').filter(Boolean) : [];
+        meta.acat = d.acat;
+      }
+    } else if (sec === 'background') {
+      meta.hasBabs = d.babs !== undefined;
+      if (meta.hasBabs) {
+        meta.babs = d.babs ? d.babs.split(' ') : [];
+      }
+    } else if (sec === 'creature') {
+      meta.hasCtypes = d.ctypes !== undefined;
+      if (meta.hasCtypes) {
+        meta.ctypes = d.ctypes ? d.ctypes.split(' ').filter(Boolean) : [];
+        var cv = (d.clv === undefined || d.clv === '') ? null : parseInt(d.clv, 10);
+        meta.clv = (cv === null || isNaN(cv)) ? null : cv;
+      }
+    }
+    return meta;
+  }
+
+  function ensureSectionParsed(info) {
+    if (info.parsed || !info.tbody) {
+      return;
+    }
+    var rows = info.tbody.rows;
+    var items = new Array(rows.length);
+    for (var i = 0; i < rows.length; i++) {
+      var tr = rows[i];
+      var meta = parseRowMeta(info.key, tr);
+      tr._rowMeta = meta;
+      items[i] = meta;
+    }
+    info.items = items;
+    info.parsed = true;
+  }
+
+  function matchesFeat(meta) {
+    if (!meta.hasFtabs) {
       return true;
     }
     if (featClass) {
-      if ((tr.dataset.fcls || '').split(' ').indexOf(featClass) < 0) {
+      if (meta.fcls.indexOf(featClass) < 0) {
         return false;
       }
     } else if (featKey !== 'all') {
-      if ((tr.dataset.ftabs || '').split(' ').indexOf(featKey) < 0) {
+      if (meta.ftabs.indexOf(featKey) < 0) {
         return false;
       }
       if (featKey === 'archetype' && featArch !== 'all') {
-        var archList = (tr.dataset.farchs || '').split(' ').filter(Boolean);
         var archOk = featArch === '__other'
-          ? archList.length === 0
-          : archList.indexOf(featArch) >= 0;
+          ? meta.farchs.length === 0
+          : meta.farchs.indexOf(featArch) >= 0;
         if (!archOk) {
           return false;
         }
       }
     }
     if (featLvMin !== null || featLvMax !== null) {
-      var fv = parseInt(tr.dataset.flv, 10);
-      if (!inRange(isNaN(fv) ? null : fv, featLvMin, featLvMax)) {
+      if (!inRange(meta.flv, featLvMin, featLvMax)) {
         return false;
       }
     }
     if (featTraits.length) {
-      var rowFeatTraits = (tr.dataset.ftraits || '').split('｜');
+      var rowFeatTraits = meta.ftraits;
       if (!featTraits.some(function(val) { return rowFeatTraits.indexOf(val) >= 0; })) {
         return false;
       }
     }
-    if (featRarities.length && featRarities.indexOf(tr.dataset.frar) < 0) {
+    if (featRarities.length && featRarities.indexOf(meta.frar) < 0) {
       return false;
     }
     return true;
   }
 
-  function matchesSpell(tr) {
-    if (tr.dataset.stabs !== undefined && spellKey !== 'all') {
-      if ((tr.dataset.stabs || '').split(' ').indexOf(spellKey) < 0) {
+  function matchesSpell(meta) {
+    if (meta.hasStabs && spellKey !== 'all') {
+      if (meta.stabs.indexOf(spellKey) < 0) {
         return false;
       }
     }
-    if (tr.dataset.srank === undefined) {
+    if (!meta.hasSrank) {
       return true;
     }
-    if (spellRanks.length && spellRanks.indexOf(tr.dataset.srank) < 0) {
+    if (spellRanks.length && spellRanks.indexOf(meta.srank) < 0) {
       return false;
     }
     if (spellTraits.length) {
-      var rowSpellTraits = (tr.dataset.straits || '').split('｜');
+      var rowSpellTraits = meta.straits;
       if (!spellTraits.some(function(val) { return rowSpellTraits.indexOf(val) >= 0; })) {
         return false;
       }
     }
-    if (spellRarities.length && spellRarities.indexOf(tr.dataset.srar) < 0) {
+    if (spellRarities.length && spellRarities.indexOf(meta.srar) < 0) {
       return false;
     }
     if (spellDeities.length) {
-      var rowDeities = (tr.dataset.sdeities || '').split('｜');
+      var rowDeities = meta.sdeities;
       if (!spellDeities.some(function(val) { return rowDeities.indexOf(val) >= 0; })) {
         return false;
       }
@@ -1569,140 +1782,127 @@
     return true;
   }
 
-  function matchesEquipment(tr) {
-    if (tr.dataset.etabs === undefined) {
+  function matchesEquipment(meta) {
+    if (!meta.hasEtabs) {
       return true;
     }
     if (equipKey === 'magic') {
-      if (tr.dataset.etabs !== 'magic' ||
-          (equipSub !== 'all' && (tr.dataset.esub || '') !== equipSub)) {
+      if (meta.etabs !== 'magic' ||
+          (equipSub !== 'all' && meta.esub !== equipSub)) {
         return false;
       }
-    } else if (equipKey !== 'all' && tr.dataset.etabs !== equipKey) {
+    } else if (equipKey !== 'all' && meta.etabs !== equipKey) {
       return false;
     }
     if ((equipKey === 'weapon' || equipKey === 'armor') &&
-        equipKind !== 'all' && (tr.dataset.ekind || '') !== equipKind) {
+        equipKind !== 'all' && meta.ekind !== equipKind) {
       return false;
     }
     if (equipKey === 'alchemy' &&
-        equipGsub !== 'all' && (tr.dataset.gsub || 'plain') !== equipGsub) {
+        equipGsub !== 'all' && meta.gsub !== equipGsub) {
       return false;
     }
     if (equipLvMin !== null || equipLvMax !== null) {
-      var ev = parseInt(tr.dataset.elv, 10);
-      if (!inRange(isNaN(ev) ? null : ev, equipLvMin, equipLvMax)) {
+      if (!inRange(meta.elv, equipLvMin, equipLvMax)) {
         return false;
       }
     }
     if (equipPriceMin !== null || equipPriceMax !== null) {
-      var epv = parseFloat(tr.dataset.eprice);
-      if (!inRange(isNaN(epv) ? null : epv, equipPriceMin, equipPriceMax)) {
+      if (!inRange(meta.eprice, equipPriceMin, equipPriceMax)) {
         return false;
       }
     }
-    if (equipRarities.length && equipRarities.indexOf(tr.dataset.erar) < 0) {
+    if (equipRarities.length && equipRarities.indexOf(meta.erar) < 0) {
       return false;
     }
     if (weaponCats.length || weaponTypes.length || weaponHands.length || weaponGroups.length) {
-      var hasWeapon = tr.dataset.wcat !== undefined ||
-        tr.dataset.wgrp !== undefined ||
-        tr.dataset.wtype !== undefined ||
-        tr.dataset.whands !== undefined;
-      if (!hasWeapon) {
+      if (!meta.hasWeapon) {
         return false;
       }
       if (weaponCats.length &&
-          (tr.dataset.wcat === undefined || weaponCats.indexOf(tr.dataset.wcat) < 0)) {
+          (meta.wcat === undefined || weaponCats.indexOf(meta.wcat) < 0)) {
         return false;
       }
       if (weaponGroups.length) {
-        var rowGroups = (tr.dataset.wgrp || '').split(' ');
+        var rowGroups = meta.wgrp;
         if (!weaponGroups.some(function(val) { return rowGroups.indexOf(val) >= 0; })) {
           return false;
         }
       }
       if (weaponTypes.length) {
-        var rowTypes = (tr.dataset.wtype || '').split(' ');
+        var rowTypes = meta.wtype;
         if (!weaponTypes.some(function(val) { return rowTypes.indexOf(val) >= 0; })) {
           return false;
         }
       }
       if (weaponHands.length &&
-          (tr.dataset.whands === undefined || weaponHands.indexOf(tr.dataset.whands) < 0)) {
+          (meta.whands === undefined || weaponHands.indexOf(meta.whands) < 0)) {
         return false;
       }
     }
     if (weaponDmgs.length) {
-      var rowDmgs = (tr.dataset.wdmg || '').split(' ').filter(Boolean);
+      var rowDmgs = meta.wdmg;
       if (!rowDmgs.some(function(val) { return weaponDmgs.indexOf(val) >= 0; })) {
         return false;
       }
     }
     if (armorCats.length &&
-        (tr.dataset.acat === undefined || armorCats.indexOf(tr.dataset.acat) < 0)) {
+        (meta.acat === undefined || armorCats.indexOf(meta.acat) < 0)) {
       return false;
     }
     return true;
   }
 
-  function matchesBackground(tr) {
-    if (tr.dataset.babs === undefined) {
+  function matchesBackground(meta) {
+    if (!meta.hasBabs) {
       return true;
     }
-    return bgKey === 'all' || (tr.dataset.babs || '').split(' ').indexOf(bgKey) >= 0;
+    return bgKey === 'all' || meta.babs.indexOf(bgKey) >= 0;
   }
 
-  function matchesCreature(tr) {
-    if (tr.dataset.ctypes === undefined) {
+  function matchesCreature(meta) {
+    if (!meta.hasCtypes) {
       return true;
     }
     if (creatureTypes.length) {
-      var rowCreatureTypes = (tr.dataset.ctypes || '').split(' ').filter(Boolean);
+      var rowCreatureTypes = meta.ctypes;
       if (!rowCreatureTypes.some(function(type) { return creatureTypes.indexOf(type) >= 0; })) {
         return false;
       }
     }
     if (creatureLvMin !== null || creatureLvMax !== null) {
-      var cv = (tr.dataset.clv === undefined || tr.dataset.clv === '')
-        ? null
-        : parseInt(tr.dataset.clv, 10);
-      if (cv === null || isNaN(cv)) {
+      if (meta.clv === null) {
         return creatureLvNone;
       }
-      return inRange(cv, creatureLvMin, creatureLvMax);
+      return inRange(meta.clv, creatureLvMin, creatureLvMax);
     }
     return true;
   }
 
-  function matchesSource(tr) {
-    var secEl = tr.closest ? tr.closest('.subj-sec') : null;
-    var secKey = secEl ? secEl.dataset.sec : '';
-    if (!secKey || !sourceFilters[secKey] || !sourceFilters[secKey].length) {
-      return true;
+  function getSectionMatcher(sec) {
+    if (sec === 'feat') {
+      return matchesFeat;
     }
-    return sourceFilters[secKey].indexOf(tr.dataset.src || '') >= 0;
+    if (sec === 'spell') {
+      return matchesSpell;
+    }
+    if (sec === 'equipment') {
+      return matchesEquipment;
+    }
+    if (sec === 'background') {
+      return matchesBackground;
+    }
+    if (sec === 'creature') {
+      return matchesCreature;
+    }
+    return null;
   }
 
-  function updateGroupRows() {
-    document.querySelectorAll('.subj-sec tbody').forEach(function(tbody) {
-      var groupRow = null;
-      var hasVisible = false;
-      tbody.querySelectorAll('tr').forEach(function(tr) {
-        if (tr.classList.contains('grp')) {
-          if (groupRow) {
-            groupRow.style.display = hasVisible ? '' : 'none';
-          }
-          groupRow = tr;
-          hasVisible = false;
-        } else if (tr.style.display !== 'none') {
-          hasVisible = true;
-        }
-      });
-      if (groupRow) {
-        groupRow.style.display = hasVisible ? '' : 'none';
-      }
-    });
+  function setMetaHidden(meta, hidden) {
+    if (meta.hidden !== hidden) {
+      meta.hidden = hidden;
+      meta.tr.style.display = hidden ? 'none' : '';
+    }
   }
 
   // Lazily cache lowercased row text so repeated filtering avoids
@@ -1714,33 +1914,86 @@
     return tr._searchText;
   }
 
-  // Apply all active filters to rows
-  function apply() {
+  function applySection(sec) {
+    var info = secCache[sec];
+    if (!info || !info.tbody) {
+      return;
+    }
+    ensureSectionParsed(info);
+
     var textQuery = searchInput ? searchInput.value.trim().toLowerCase() : '';
     var onlyEn = !!(enCheckbox && enCheckbox.checked);
+    var srcArr = sourceFilters[sec];
+    var hasSrc = !!(srcArr && srcArr.length);
+    var secMatcher = getSectionMatcher(sec);
 
-    document.querySelectorAll('.subj-sec tbody tr').forEach(function(tr) {
-      if (tr.classList.contains('grp')) {
-        return;
+    var items = info.items;
+    var visibleCount = 0;
+    var zebraCount = 0;
+    var groupMeta = null;
+    var groupHasVisible = false;
+
+    for (var i = 0; i < items.length; i++) {
+      var meta = items[i];
+      if (meta.isGroup) {
+        if (groupMeta) {
+          setMetaHidden(groupMeta, !groupHasVisible);
+        }
+        groupMeta = meta;
+        groupHasVisible = false;
+        continue;
       }
-      var visible =
-        (!textQuery || getRowSearchText(tr).indexOf(textQuery) >= 0) &&
-        (!onlyEn || tr.dataset.en === '1') &&
-        matchesFeat(tr) &&
-        matchesSpell(tr) &&
-        matchesEquipment(tr) &&
-        matchesBackground(tr) &&
-        matchesCreature(tr) &&
-        matchesSource(tr);
-      tr.style.display = visible ? '' : 'none';
-    });
 
-    updateGroupRows();
+      var visible =
+        (!textQuery || getRowSearchText(meta.tr).indexOf(textQuery) >= 0) &&
+        (!onlyEn || meta.en) &&
+        (!hasSrc || srcArr.indexOf(meta.src) >= 0) &&
+        (!secMatcher || secMatcher(meta));
+
+      setMetaHidden(meta, !visible);
+      if (visible) {
+        visibleCount++;
+        zebraCount++;
+        groupHasVisible = true;
+        meta.tr.classList.toggle('zebra', zebraCount % 2 === 0);
+      } else {
+        meta.tr.classList.remove('zebra');
+      }
+    }
+
+    if (groupMeta) {
+      setMetaHidden(groupMeta, !groupHasVisible);
+    }
+
+    dirtySecs[sec] = false;
+    refreshBar(sec, visibleCount);
+  }
+
+  // Apply active filters to the visible section immediately and mark
+  // inactive sections dirty so they update lazily on tab switch.
+  function apply(targetSec) {
+    if (isInitializing) {
+      return;
+    }
+    var onlyEn = !!(enCheckbox && enCheckbox.checked);
     if (enPill) {
       enPill.classList.toggle('off', !onlyEn);
     }
-    stripeAll();
-    refreshBars();
+
+    if (targetSec && secCache[targetSec]) {
+      dirtySecs[targetSec] = true;
+      if (targetSec === activeCat) {
+        applySection(targetSec);
+      }
+      return;
+    }
+
+    for (var i = 0; i < secOrder.length; i++) {
+      dirtySecs[secOrder[i]] = true;
+    }
+    if (activeCat && secCache[activeCat]) {
+      applySection(activeCat);
+    }
   }
 
   function pushCsvParam(parts, key, arr) {
@@ -2024,24 +2277,28 @@
     if (kv.csort === 'level') {
       legacySort('creature', 'data-clv');
     }
-
-    apply();
   }
 
   if (searchInput) {
     searchInput.addEventListener('input', debounce(apply, SEARCH_DEBOUNCE_MS));
   }
   if (enCheckbox) {
-    enCheckbox.addEventListener('change', apply);
+    enCheckbox.addEventListener('change', function() {
+      apply();
+    });
   }
 
   Object.keys(sortState).forEach(function(sec) {
     markSortHeads(sec);
   });
   restoreHash();
+  isInitializing = false;
   window.addEventListener('pageshow', function(event) {
     if (event.persisted) {
+      isInitializing = true;
       restoreHash();
+      isInitializing = false;
+      apply();
     }
   });
   apply();
