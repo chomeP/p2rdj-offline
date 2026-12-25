@@ -144,6 +144,63 @@ try {
 
 ---
 
+### 2-3. ブランチ運用とリリース（`production` 反映・デプロイ）
+
+`master` を開発用トランク、`production` をリリース用ブランチとして運用する。  
+**`origin/production` へ `push` した瞬間に自動デプロイが走るため、明示的なリリース指示があるまで `production` への反映・`push` は行わない。**
+
+#### ブランチの役割と基本原則
+- **`master`（開発トランク）**:
+  - 日常の編集・検証・コミットは必ず `master` で行う。
+  - `git push origin master` はデプロイされないため、区切りごとに反映してよい。
+- **`production`（リリース版 / 自動デプロイ）**:
+  - `production` 上で直接編集・コミットしない。
+  - 必ず `master` 上のコミットを `--ff-only`（fast-forward）で取り込む。
+  - 作業後は必ず `master` へ戻る（`production` に居残ったまま編集・コミットしない）。
+- **切り戻し方針**:
+  - force-push で履歴を書き換えず、`master` で `git revert <対象コミット>` を作成し、通常リリース手順で反映する。
+
+#### チャット指示からのリリース（例: 「`9792a05` でリリースしてください」）
+ユーザーから `<commit>`（コミットハッシュ等）を指定したリリース指示を受けた場合、そのコミットを `production` へ反映・`push` する。
+
+#### 対象と除外
+- **対象**: 指定されたコミット `<commit>`（`master` 上にあり、`production` から fast-forward 可能なもの）
+- **除外**: 未コミット変更、`production` からの直接コミット、`--ff-only` できない分岐・巻き戻し（該当時は中断して確認する）
+
+#### 実行前チェック
+1. `git status` を確認し、未コミット変更が残っていないことを確認する（残っている場合は中断して確認する）。
+2. 指定された `<commit>` が実在し、`master` に含まれ、かつ `production` から fast-forward 可能であることを確認する。
+   ```powershell
+   git cat-file -e "<commit>^{commit}"
+   git merge-base --is-ancestor "<commit>" master
+   git merge-base --is-ancestor production "<commit>"
+   ```
+3. `origin/production..<commit>` に含まれるコミット一覧と、`site-public/license.html` の `ビルド:` 値を確認する。
+   ```powershell
+   git log --oneline "origin/production..<commit>"
+   git show "<commit>:site-public/license.html" | Select-String "<li>ビルド:"
+   ```
+
+#### 実行コマンド / 手順
+```powershell
+$target = '<commit>'
+git checkout production
+if ($LASTEXITCODE -ne 0) { throw "checkout production failed" }
+git merge --ff-only $target
+if ($LASTEXITCODE -ne 0) { throw "ff-only merge failed" }
+git push origin production
+if ($LASTEXITCODE -ne 0) { throw "push production failed" }
+git checkout master
+```
+- **※ タグ付け（任意）**: 指示がある場合のみ、ビルド番号の注釈付きタグ（例: `build-2026.12.26.001`）を `production` に付けて `push` する。
+
+#### 実行後チェック
+1. 現在のブランチが `master` に戻っていることを確認する。
+2. `git branch -vv` および `git log --oneline --decorate -n 5` で、`production` と `origin/production` が指定の `<commit>` を指していることを確認する。
+3. 完了後、反映したコミット・含まれる変更コミット一覧・ビルド番号を報告する。
+
+---
+
 ## 3. 今後のルール・処理追加テンプレート
 
 新しい処理を追加するときは、セクション 2 の下に以下の見出し構造で追記する。
