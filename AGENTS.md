@@ -184,20 +184,34 @@ try {
 #### 実行コマンド / 手順
 ```powershell
 $target = '<commit>'
+# 対象コミットのビルド番号を取得（例: 2026.12.26.001）
+$buildLine = (git show "${target}:site-public/license.html" | Select-String "<li>ビルド:\s*([^<\s]+)\s*</li>").Matches
+if (-not $buildLine) { throw "Build number not found in license.html" }
+$buildNo = $buildLine[0].Groups[1].Value
+$tagName = "build-$buildNo"
+
+# 同名タグが既にある場合は中断して確認すること
+if (git tag -l $tagName) { throw "Tag already exists: $tagName" }
+
 git checkout production
 if ($LASTEXITCODE -ne 0) { throw "checkout production failed" }
 git merge --ff-only $target
 if ($LASTEXITCODE -ne 0) { throw "ff-only merge failed" }
 git push origin production
 if ($LASTEXITCODE -ne 0) { throw "push production failed" }
+git tag -a $tagName -m "ビルド $buildNo" production
+if ($LASTEXITCODE -ne 0) { throw "git tag failed" }
+git push origin $tagName
+if ($LASTEXITCODE -ne 0) { throw "push tag failed" }
 git checkout master
 ```
-- **※ タグ付け（任意）**: 指示がある場合のみ、ビルド番号の注釈付きタグ（例: `build-2026.12.26.001`）を `production` に付けて `push` する。
+- **※ タグ付けの原則**: リリース時は必ず対象コミットの `ビルド:` 番号から注釈付きタグ `build-<YYYY.MM.DD.NNN>` を `production` に作成して `push` する。同名タグが既に存在する場合は（ビルド番号の更新漏れ等の可能性があるため）中断してユーザーに確認する。
 
 #### 実行後チェック
 1. 現在のブランチが `master` に戻っていることを確認する。
 2. `git branch -vv` および `git log --oneline --decorate -n 5` で、`production` と `origin/production` が指定の `<commit>` を指していることを確認する。
-3. 完了後、反映したコミット・含まれる変更コミット一覧・ビルド番号を報告する。
+3. `git show --stat --no-patch "build-<YYYY.MM.DD.NNN>"` でタグが対象コミットに作成され、リモートへ `push` 済みであることを確認する。
+4. 完了後、反映したコミット・含まれる変更コミット一覧・ビルド番号・作成したタグ名を報告する。
 
 ---
 
