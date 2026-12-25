@@ -1,0 +1,51 @@
+# EditorConfig (https://editorconfig.org/)
+# Base convention: Google HTML/CSS/JS Style Guide
+# (2-space indent, UTF-8, LF, trailing whitespace trimmed, final newline)
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 2
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+[*.md]
+trim_trailing_whitespace = false
+
+# ------------------------------------------------------------------
+# Auto-generated / data-only files (see classification-index.md 1-3)
+# Unset formatting rules so editors do not rewrite them on save.
+# ------------------------------------------------------------------
+
+# 1. Pure JS data blobs
+[site-public/assets/{search-index,headings,tooltips,glossary-data,toc-data}.js]
+indent_style = unset
+indent_size = unset
+end_of_line = unset
+trim_trailing_whitespace = unset
+insert_final_newline = unset
+
+# 2. Static generated HTML (indexes and content pages)
+[site-public/{subject-index,splash-index,spell-list,index,monster-index}.html]
+indent_style = unset
+indent_size = unset
+end_of_line = unset
+trim_trailing_whitespace = unset
+insert_final_newline = unset
+
+[site-public/pages/*.html]
+indent_style = unset
+indent_size = unset
+end_of_line = unset
+trim_trailing_whitespace = unset
+insert_final_newline = unset
+
+# 3. Build metadata and reports
+[site-public/{manifest.json,english-name-unknown.md}]
+indent_style = unset
+indent_size = unset
+end_of_line = unset
+trim_trailing_whitespace = unset
+insert_final_newline = unset

@@ -1,83 +1,251 @@
-(function(){var input=document.getElementById('gq'),out=document.getElementById('gresults'),count=document.getElementById('gcount');
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function core(s){return String(s).toLowerCase().replace(/[\s〈〉《》【】「」]/g,'');}
-var cat='all',hits=null,pageSize=100,shown=0;
-var tabs=document.querySelectorAll('#gtabs button');
-var moreBtn=document.getElementById('gmore'),allBtn=document.getElementById('gall');
-function catOk(r){
- if(cat==='all')return true;
- if(cat==='editor')return r[5]===1;
- if(r[5]===1)return false;
- if(cat==='general')return !r[2];
- return r[2].split(',').indexOf(cat)>=0;}
-function runNow(){
- var terms=input.value.trim().split(/\s+/).filter(Boolean).map(core);
- hits=(window.P2RDJ_GLOSSARY||[]).filter(function(r){
-  if(!catOk(r))return false;
-  var en=core(r[0]),jp=core(r[1]);
-  return terms.every(function(t){return en.indexOf(t)>=0||jp.indexOf(t)>=0;});});
- shown=pageSize;render();saveState();}
-function render(){
- if(!hits){out.innerHTML='';return;}
- shown=Math.min(shown,hits.length);
- count.textContent=hits.length+' 件'+(shown<hits.length?'（'+shown+'件を表示中）':'');
- var rows=hits.slice(0,shown).map(function(r,i){
-  var name=r[4]?'<a href="'+esc(r[4])+'">'+esc(r[1])+'</a>':esc(r[1]);
-  var badge=r[5]===1?'<span class="editor-badge">編者判断</span>':'';
-  return '<tr'+(i%2===1?' class="zebra"':'')+'><td class="c-en">'+esc(r[0])+'</td><td class="c-name">'+name+badge+'</td><td class="c-meta muted">'+esc(r[3])+'</td></tr>';}).join('');
- out.innerHTML='<table class="idx-table gloss-table"><thead><tr><th>英語名</th><th>日本語名</th><th>カテゴリ</th></tr></thead><tbody>'+rows+'</tbody></table>';
- if(moreBtn)moreBtn.disabled=shown>=hits.length;
- if(allBtn)allBtn.disabled=shown>=hits.length;}
-var pills=document.querySelectorAll('#gpills button[data-n]');
-pills.forEach(function(b){b.addEventListener('click',function(){
- pageSize=parseInt(b.dataset.n,10)||100;
- pills.forEach(function(x){x.classList.toggle('on',x===b);});
- shown=pageSize;render();});});
-if(moreBtn)moreBtn.addEventListener('click',function(){shown+=pageSize;render();});
-if(allBtn)allBtn.addEventListener('click',function(){shown=hits?hits.length:0;render();});
-/* The glossary data (assets/glossary-data.js) is loaded lazily the
-   first time the box is focused or a query is typed, like the
-   full-text search index, and keystrokes are debounced. */
-var dataState=0,dataWaiters=[];
-function ensureData(cb){
- if(window.P2RDJ_GLOSSARY){if(cb)cb();return;}
- if(cb)dataWaiters.push(cb);
- if(dataState)return;
- dataState=1;
- var s=document.createElement('script');
- s.src='assets/glossary-data.js';
- s.onload=function(){dataState=2;var w=dataWaiters;dataWaiters=[];
-  w.forEach(function(f){f();});};
- s.onerror=function(){dataState=0;dataWaiters=[];
-  count.textContent='対訳表データの読み込みに失敗しました';};
- document.head.appendChild(s);}
-var runTimer=null;
-function run(){
- if(runTimer)clearTimeout(runTimer);
- runTimer=setTimeout(function(){
-  if(window.P2RDJ_GLOSSARY){runNow();return;}
-  count.textContent='対訳表を読み込み中…';
-  ensureData(function(){runNow();});
- },150);}
-function saveState(){
- var h='#cat='+encodeURIComponent(cat);
- var q=input.value.trim();
- if(q)h+='&q='+encodeURIComponent(q);
- history.replaceState(null,'',h);}
-function restore(){
- var m=/#cat=([^&]+)(?:&q=([^&]+))?/.exec(location.hash||'');
- if(!m)return;
- var c=decodeURIComponent(m[1]);
- tabs.forEach(function(b){
-  var on=b.dataset.cat===c;
-  b.classList.toggle('on',on);
-  if(on)cat=c;});
- if(m[2])input.value=decodeURIComponent(m[2]);}
-tabs.forEach(function(b){b.addEventListener('click',function(){
- cat=b.dataset.cat;
- tabs.forEach(function(x){x.classList.toggle('on',x===b);});
- run();});});
-input.addEventListener('focus',function(){ensureData(null);});
-input.addEventListener('input',run);
-window.addEventListener('pageshow',function(e){if(e.persisted){restore();run();}});
-restore();run();})();
+(function() {
+  var DATA_SRC = 'assets/glossary-data.js';
+  var DEFAULT_PAGE_SIZE = 100;
+  var DEBOUNCE_MS = 150;
+
+  var HTML_ESCAPE_MAP = {
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    '\'': '&#39;'
+  };
+
+  // Row tuple layout in window.P2RDJ_GLOSSARY:
+  // [0] englishName, [1] japaneseName, [2] categoryCsv,
+  // [3] categoryLabel, [4] href, [5] isEditorTranslation (1 when true)
+  var searchInput = document.getElementById('gq');
+  var resultsContainer = document.getElementById('gresults');
+  var countEl = document.getElementById('gcount');
+  var categoryTabs = document.querySelectorAll('#gtabs button');
+  var pageSizeButtons = document.querySelectorAll('#gpills button[data-n]');
+  var moreButton = document.getElementById('gmore');
+  var showAllButton = document.getElementById('gall');
+
+  var currentCategory = 'all';
+  var matchedRows = null;
+  var pageSize = DEFAULT_PAGE_SIZE;
+  var shownCount = 0;
+
+  // Data loading state: 0 = idle, 1 = loading, 2 = loaded
+  var dataState = 0;
+  var dataWaiters = [];
+  var searchTimer = null;
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, function(ch) {
+      return HTML_ESCAPE_MAP[ch];
+    });
+  }
+
+  function normalizeText(value) {
+    return String(value).toLowerCase().replace(/[\s〈〉《》【】「」]/g, '');
+  }
+
+  function matchesCategory(row) {
+    if (currentCategory === 'all') {
+      return true;
+    }
+    if (currentCategory === 'editor') {
+      return row[5] === 1;
+    }
+    if (row[5] === 1) {
+      return false;
+    }
+    if (currentCategory === 'general') {
+      return !row[2];
+    }
+    return row[2].split(',').indexOf(currentCategory) >= 0;
+  }
+
+  function render() {
+    if (!matchedRows) {
+      resultsContainer.innerHTML = '';
+      return;
+    }
+
+    shownCount = Math.min(shownCount, matchedRows.length);
+    var suffix = shownCount < matchedRows.length
+      ? '（' + shownCount + '件を表示中）'
+      : '';
+    countEl.textContent = matchedRows.length + ' 件' + suffix;
+
+    var rowsHtml = matchedRows.slice(0, shownCount).map(function(row, index) {
+      var nameHtml = row[4]
+        ? '<a href="' + escapeHtml(row[4]) + '">' + escapeHtml(row[1]) + '</a>'
+        : escapeHtml(row[1]);
+      var badgeHtml = row[5] === 1
+        ? '<span class="editor-badge">編者判断</span>'
+        : '';
+      var rowClass = index % 2 === 1 ? ' class="zebra"' : '';
+
+      return '<tr' + rowClass + '>'
+        + '<td class="c-en">' + escapeHtml(row[0]) + '</td>'
+        + '<td class="c-name">' + nameHtml + badgeHtml + '</td>'
+        + '<td class="c-meta muted">' + escapeHtml(row[3]) + '</td>'
+        + '</tr>';
+    }).join('');
+
+    resultsContainer.innerHTML =
+      '<table class="idx-table gloss-table">'
+      + '<thead><tr><th>英語名</th><th>日本語名</th><th>カテゴリ</th></tr></thead>'
+      + '<tbody>' + rowsHtml + '</tbody>'
+      + '</table>';
+
+    if (moreButton) {
+      moreButton.disabled = shownCount >= matchedRows.length;
+    }
+    if (showAllButton) {
+      showAllButton.disabled = shownCount >= matchedRows.length;
+    }
+  }
+
+  function filterAndRender() {
+    var terms = searchInput.value.trim().split(/\s+/).filter(Boolean).map(normalizeText);
+    var glossary = window.P2RDJ_GLOSSARY || [];
+
+    matchedRows = glossary.filter(function(row) {
+      if (!matchesCategory(row)) {
+        return false;
+      }
+      var en = normalizeText(row[0]);
+      var jp = normalizeText(row[1]);
+      return terms.every(function(term) {
+        return en.indexOf(term) >= 0 || jp.indexOf(term) >= 0;
+      });
+    });
+
+    shownCount = pageSize;
+    render();
+    saveStateToHash();
+  }
+
+  /* The glossary data (assets/glossary-data.js) is loaded lazily the
+     first time the box is focused or a query is typed, like the
+     full-text search index, and keystrokes are debounced. */
+  function ensureData(callback) {
+    if (window.P2RDJ_GLOSSARY) {
+      if (callback) {
+        callback();
+      }
+      return;
+    }
+    if (callback) {
+      dataWaiters.push(callback);
+    }
+    if (dataState) {
+      return;
+    }
+
+    dataState = 1;
+    var script = document.createElement('script');
+    script.src = DATA_SRC;
+    script.onload = function() {
+      dataState = 2;
+      var waiters = dataWaiters;
+      dataWaiters = [];
+      waiters.forEach(function(waiter) {
+        waiter();
+      });
+    };
+    script.onerror = function() {
+      dataState = 0;
+      dataWaiters = [];
+      countEl.textContent = '対訳表データの読み込みに失敗しました';
+    };
+    document.head.appendChild(script);
+  }
+
+  function scheduleSearch() {
+    if (searchTimer) {
+      clearTimeout(searchTimer);
+    }
+    searchTimer = setTimeout(function() {
+      if (window.P2RDJ_GLOSSARY) {
+        filterAndRender();
+        return;
+      }
+      countEl.textContent = '対訳表を読み込み中…';
+      ensureData(function() {
+        filterAndRender();
+      });
+    }, DEBOUNCE_MS);
+  }
+
+  function saveStateToHash() {
+    var hash = '#cat=' + encodeURIComponent(currentCategory);
+    var query = searchInput.value.trim();
+    if (query) {
+      hash += '&q=' + encodeURIComponent(query);
+    }
+    history.replaceState(null, '', hash);
+  }
+
+  function restoreStateFromHash() {
+    var match = /#cat=([^&]+)(?:&q=([^&]+))?/.exec(location.hash || '');
+    if (!match) {
+      return;
+    }
+    var category = decodeURIComponent(match[1]);
+    categoryTabs.forEach(function(tab) {
+      var isActive = tab.dataset.cat === category;
+      tab.classList.toggle('on', isActive);
+      if (isActive) {
+        currentCategory = category;
+      }
+    });
+    if (match[2]) {
+      searchInput.value = decodeURIComponent(match[2]);
+    }
+  }
+
+  pageSizeButtons.forEach(function(button) {
+    button.addEventListener('click', function() {
+      pageSize = parseInt(button.dataset.n, 10) || DEFAULT_PAGE_SIZE;
+      pageSizeButtons.forEach(function(other) {
+        other.classList.toggle('on', other === button);
+      });
+      shownCount = pageSize;
+      render();
+    });
+  });
+
+  if (moreButton) {
+    moreButton.addEventListener('click', function() {
+      shownCount += pageSize;
+      render();
+    });
+  }
+
+  if (showAllButton) {
+    showAllButton.addEventListener('click', function() {
+      shownCount = matchedRows ? matchedRows.length : 0;
+      render();
+    });
+  }
+
+  categoryTabs.forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      currentCategory = tab.dataset.cat;
+      categoryTabs.forEach(function(other) {
+        other.classList.toggle('on', other === tab);
+      });
+      scheduleSearch();
+    });
+  });
+
+  searchInput.addEventListener('focus', function() {
+    ensureData(null);
+  });
+  searchInput.addEventListener('input', scheduleSearch);
+
+  window.addEventListener('pageshow', function(event) {
+    if (event.persisted) {
+      restoreStateFromHash();
+      scheduleSearch();
+    }
+  });
+
+  restoreStateFromHash();
+  scheduleSearch();
+})();

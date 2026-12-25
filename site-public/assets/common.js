@@ -1,235 +1,547 @@
-(function(){try{var t=localStorage.getItem('p2rdj-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
-document.addEventListener('DOMContentLoaded',function(){
-var b=document.getElementById('theme');
-if(b)b.addEventListener('click',function(){var d=document.documentElement;var next=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=next;try{localStorage.setItem('p2rdj-theme',next)}catch(e){}});
-var tg=document.getElementById('toc-toggle');
-if(tg)tg.addEventListener('click',function(){document.body.classList.toggle('toc-open');});
-// Right-edge TOC tab: open/close the in-page outline panel.  Closing
-// is explicit: the tab again, the panel's close button, or a link.
-var tab=document.getElementById('toc-tab'),panel=document.getElementById('outline-panel');
-function markNow(){if(!panel)return;
-panel.querySelectorAll('ul li').forEach(function(li){
-var a=li.querySelector('a');
-li.classList.toggle('now',!!(a&&location.hash&&a.getAttribute('href')===location.hash));});}
-function setPanel(open){if(!panel)return;
-panel.classList.toggle('open',open);
-if(tab)tab.setAttribute('aria-expanded',open?'true':'false');
-if(open)markNow();}
-if(tab&&panel){
-tab.addEventListener('click',function(){setPanel(!panel.classList.contains('open'));});
-panel.addEventListener('click',function(e){if(e.target.tagName==='A')setPanel(false);});
-var closeBtn=document.getElementById('outline-close');
-if(closeBtn)closeBtn.addEventListener('click',function(){setPanel(false);});
-window.addEventListener('hashchange',markNow);}
-// Sidebar heading search: the heading index is loaded lazily on first
-// focus, then candidates drop down (bold heading word over its grey
-// breadcrumb path), as in the PRD Web edition's sidebar.
-var sq=document.getElementById('side-q');
-if(sq){
-var sList=document.getElementById('side-q-list'),sForm=document.getElementById('side-search-form');
-var sHeadings=null,sLoading=false,sItems=[],sSel=-1;
-function sLoad(){if(sHeadings||sLoading)return;sLoading=true;
-var s=document.createElement('script');
-s.src=(window.P2RDJ_BASE||'')+'assets/headings.js';
-s.onload=function(){sHeadings=window.P2RDJ_HEADINGS||[];sUpdate();};
-s.onerror=function(){sHeadings=[];};
-document.head.appendChild(s);}
-function sUpdate(){
-var q=sq.value.trim().toLowerCase();sItems=[];
-if(!q||!sHeadings){sList.classList.remove('open');sList.innerHTML='';sSel=-1;return;}
-for(var i=0;i<sHeadings.length&&sItems.length<12;i++){
-if(sHeadings[i][0].toLowerCase().indexOf(q)>=0)sItems.push(sHeadings[i]);}
-sSel=sItems.length?0:-1;sRender();}
-function sRender(){
-sList.innerHTML='';
-sItems.forEach(function(h,i){
-var a=document.createElement('a');
-a.href=(window.P2RDJ_BASE||'')+h[1];
-if(i===sSel)a.className='sel';
-var lab=document.createElement('span');lab.className='q-label';lab.textContent=h[0];
-var pth=document.createElement('span');pth.className='q-path';
-pth.textContent=h[2].split('/').join(' ▶ ');
-a.appendChild(lab);a.appendChild(pth);sList.appendChild(a);});
-sList.classList.toggle('open',sItems.length>0);}
-sq.addEventListener('focus',sLoad);
-sq.addEventListener('input',function(){sLoad();sUpdate();});
-sq.addEventListener('keydown',function(e){
-if(e.key==='ArrowDown'||e.key==='ArrowUp'){
-e.preventDefault();
-if(!sItems.length)return;
-sSel=(sSel+(e.key==='ArrowDown'?1:-1)+sItems.length)%sItems.length;sRender();}
-else if(e.key==='Escape'){sList.classList.remove('open');}});
-sList.addEventListener('mousedown',function(e){e.preventDefault();});
-document.addEventListener('click',function(e){
-if(!sForm.contains(e.target))sList.classList.remove('open');});
-if(sForm)sForm.addEventListener('submit',function(e){
-e.preventDefault();
-if(sSel>=0&&sItems[sSel])location.href=(window.P2RDJ_BASE||'')+sItems[sSel][1];});}
-// Search-term hand-off (design review round 8, 2026-12-23,
-// 課題3 alternative to the single-file edition mage asked for):
-// result links on the search page carry the searched terms as
-// ?q=<terms>.  On arrival, matches in the page body are wrapped
-// in <mark> and — only when the URL has no fragment of its own —
-// the first match is scrolled into view.  A fragment always
-// wins: when one is present the browser's own jump is left
-// completely alone (the marks are still applied).  The query is
-// untrusted input: it is only ever compared against text nodes
-// and copied into created text nodes, never parsed as HTML.
-// The search page itself (it has the #q box) is not a landing
-// page and is skipped, as is any page without a <main>.
-var hqParam=null;
-try{hqParam=new URLSearchParams(location.search).get('q');}catch(e){}
-if(hqParam&&!document.getElementById('q')){
-var hMain=document.querySelector('main');
-var hWords=hqParam.split(/\s+/).filter(Boolean)
- .filter(function(w,i,a){return a.indexOf(w)===i;})
- .sort(function(a,b){return b.length-a.length;});
-if(hMain&&hWords.length){
-var hLow=hWords.map(function(w){return w.toLowerCase();});
-var hWalker=document.createTreeWalker(hMain,NodeFilter.SHOW_TEXT,{
- acceptNode:function(n){
-  if(!n.nodeValue||!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;
-  var p=n.parentElement;
-  if(!p||p.closest('a,script,style,textarea,input,button,mark,nav'))
-   return NodeFilter.FILTER_REJECT;
-  return NodeFilter.FILTER_ACCEPT;}});
-var hNodes=[];
-while(hWalker.nextNode())hNodes.push(hWalker.currentNode);
-var hMarks=0,hFirst=null,hCap=1000;
-hNodes.forEach(function(n){
- if(hMarks>=hCap)return;
- var text=n.nodeValue,low=text.toLowerCase(),frag=null,pos=0;
- while(pos<text.length){
-  var hit=-1,hitLen=0;
-  for(var k=0;k<hLow.length;k++){
-   var j=low.indexOf(hLow[k],pos);
-   if(j>=0&&(hit<0||j<hit||(j===hit&&hLow[k].length>hitLen))){
-    hit=j;hitLen=hLow[k].length;}}
-  if(hit<0)break;
-  if(!frag)frag=document.createDocumentFragment();
-  if(hit>pos)frag.appendChild(document.createTextNode(text.slice(pos,hit)));
-  var mk=document.createElement('mark');
-  mk.textContent=text.slice(hit,hit+hitLen);
-  frag.appendChild(mk);
-  if(!hFirst)hFirst=mk;
-  hMarks++;pos=hit+hitLen;
-  if(hMarks>=hCap)break;}
- if(frag){
-  if(pos<text.length)
-   frag.appendChild(document.createTextNode(text.slice(pos)));
-  n.parentNode.replaceChild(frag,n);}});
-if(hFirst&&!location.hash)hFirst.scrollIntoView({block:'center'});}}
-// Anchor marks on content headings (the chain-link mark shown beside
-// section headings in the PRD edition), injected at runtime so the
-// generated body markup is untouched.  At h4/h5 the mark goes only
-// on entry headings (class entry-h, stamped by the converter's
-// entry rendering): in-prose subheads at those levels (解説 /
-// 作成要件 inside an item's text) get none (design review
-// 2026-12-21, 課題5).
-var LINK_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
-document.querySelectorAll('.content h2[id],.content h3[id],.content h4[id].entry-h,.content h5[id].entry-h').forEach(function(h){
-if(h.querySelector('.h-anchor'))return;
-var a=document.createElement('a');a.className='h-anchor';a.href='#'+h.id;
-a.setAttribute('aria-label','この見出しへのリンク');a.innerHTML=LINK_SVG;
-h.insertBefore(a,h.firstChild);});
-// Arriving at index.html#toc-... : open the target tree section and its
-// ancestors so the jumped-to section is actually visible.  The
-// __p2rdjTocJump flag tells the full-contents behaviour below that
-// the toggle events fired by these programmatic opens are not a
-// reader opening a book, so the deep link still lands on its target.
-if(location.hash.indexOf('#toc-')===0){
-var el=document.getElementById(decodeURIComponent(location.hash.slice(1)));
-if(el){window.__p2rdjTocJump=true;
-var n=el;while(n){if(n.tagName==='DETAILS')n.open=true;n=n.parentElement;}
-el.scrollIntoView();
-setTimeout(function(){window.__p2rdjTocJump=false;},0);}
-}
-// Index page, full table of contents: the same behaviour as the
-// sidebar tree (and the PRD edition's contents) — opening a book
-// closes the other books, the opened book moves to the head of the
-// contents, and the view scrolls back to the contents heading.
-var ft=document.querySelector('.full-toc');
-if(ft){
-ft.querySelectorAll('details.book-node').forEach(function(d){
-d.addEventListener('toggle',function(){
-if(!d.open||window.__p2rdjTocJump)return;
-ft.querySelectorAll('details.book-node').forEach(function(o){
-if(o!==d)o.open=false;});
-var first=ft.querySelector('details.book-node');
-if(first&&first!==d)ft.insertBefore(d,first);
-var head=ft.previousElementSibling;
-if(head)head.scrollIntoView({block:'start'});});});}
-// Hover preview tooltips: trait-chip links and condition links carry
-// data-tip="page_id#anchor"; the summaries live in the single shared
-// assets/tooltips.js, loaded lazily on first use.  The popover is
-// pointer-events:none and only activates on devices with a real
-// hover, so taps and navigation are never disturbed.
-var tipPop=null,tipData=null,tipLoading=false,tipTarget=null;
-function tipShow(el){
-var d=tipData&&tipData[el.getAttribute('data-tip')];
-if(!d)return;
-/* Tooltip data is {t: excerpt, e: English name}; the English name
-   leads as a small muted line (the heading convention), and the
-   line is omitted entirely when the target has none (design
-   review 2026-12-21, 課題6).  Plain strings are still accepted
-   so an older cached tooltips.js cannot break the popover. */
-var text=(typeof d==='string')?d:(d.t||'');
-var en=(typeof d==='string')?'':(d.e||'');
-if(!text&&!en)return;
-if(!tipPop){tipPop=document.createElement('div');tipPop.id='tip-pop';
-document.body.appendChild(tipPop);}
-tipPop.textContent='';
-if(en){var es=document.createElement('span');es.className='tip-en';
-es.lang='en';es.textContent=en;tipPop.appendChild(es);}
-tipPop.appendChild(document.createTextNode(text));
-tipPop.classList.add('open');
-var r=el.getBoundingClientRect();
-var w=tipPop.offsetWidth,h=tipPop.offsetHeight;
-var x=Math.min(Math.max(8,r.left),Math.max(8,window.innerWidth-w-8));
-var y=r.bottom+8;
-if(y+h>window.innerHeight-8)y=Math.max(8,r.top-h-8);
-tipPop.style.left=x+'px';tipPop.style.top=y+'px';}
-function tipHide(){tipTarget=null;
-if(tipPop)tipPop.classList.remove('open');}
-function tipEnsure(el){
-if(tipData){tipShow(el);return;}
-if(tipLoading)return;
-tipLoading=true;
-var s=document.createElement('script');
-s.src=(window.P2RDJ_BASE||'')+'assets/tooltips.js';
-s.onload=function(){tipData=window.P2RDJ_TIPS||{};
-if(tipTarget)tipShow(tipTarget);};
-s.onerror=function(){tipData={};};
-document.head.appendChild(s);}
-if(window.matchMedia&&matchMedia('(hover: hover)').matches){
-document.addEventListener('mouseover',function(e){
-var el=e.target.closest?e.target.closest('[data-tip]'):null;
-if(el===tipTarget)return;
-tipTarget=el;
-if(!el){tipHide();return;}
-tipEnsure(el);});
-document.addEventListener('focusin',function(e){
-var el=e.target.closest?e.target.closest('[data-tip]'):null;
-if(!el)return;
-tipTarget=el;tipEnsure(el);});
-document.addEventListener('focusout',tipHide);
-window.addEventListener('scroll',tipHide,{passive:true});
-document.addEventListener('keydown',function(e){
-if(e.key==='Escape')tipHide();});}
-else if(window.matchMedia&&matchMedia('(hover: none)').matches){
-/* Touch devices: the first tap on a preview link shows its summary
-   instead of navigating; a second tap on the same link follows it.
-   Tapping anywhere else, or scrolling, dismisses the preview, so
-   navigation is never blocked beyond the one preview tap. */
-var tipArmed=null;
-document.addEventListener('click',function(e){
-var el=e.target.closest?e.target.closest('[data-tip]'):null;
-if(el&&el.tagName==='A'&&el!==tipArmed){
-e.preventDefault();
-tipArmed=el;tipTarget=el;tipEnsure(el);
-if(tipData)tipShow(el);
-return;}
-if(el!==tipArmed){tipArmed=null;tipHide();}},true);
-window.addEventListener('scroll',function(){tipArmed=null;tipHide();},
-{passive:true});}
-});})();
+(function() {
+  var THEME_STORAGE_KEY = 'p2rdj-theme';
+  var HEADINGS_SRC = 'assets/headings.js';
+  var TOOLTIPS_SRC = 'assets/tooltips.js';
+  var MAX_HEADING_RESULTS = 12;
+  var MAX_HIGHLIGHT_MARKS = 1000;
+  var TOOLTIP_MARGIN = 8;
+
+  var LINK_ANCHOR_SVG =
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+    'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ' +
+    'aria-hidden="true">' +
+    '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>' +
+    '<path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>' +
+    '</svg>';
+
+  // Apply stored theme before DOMContentLoaded to avoid theme flash.
+  try {
+    var savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+    if (savedTheme) {
+      document.documentElement.dataset.theme = savedTheme;
+    }
+  } catch (e) {}
+
+  function setupThemeToggle() {
+    var themeButton = document.getElementById('theme');
+    if (!themeButton) {
+      return;
+    }
+    themeButton.addEventListener('click', function() {
+      var root = document.documentElement;
+      var nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = nextTheme;
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+      } catch (e) {}
+    });
+  }
+
+  function setupSidebarToggle() {
+    var toggleButton = document.getElementById('toc-toggle');
+    if (!toggleButton) {
+      return;
+    }
+    toggleButton.addEventListener('click', function() {
+      document.body.classList.toggle('toc-open');
+    });
+  }
+
+  // Right-edge TOC tab: open/close the in-page outline panel.  Closing
+  // is explicit: the tab again, the panel's close button, or a link.
+  function setupOutlinePanel() {
+    var tabButton = document.getElementById('toc-tab');
+    var panel = document.getElementById('outline-panel');
+    if (!tabButton || !panel) {
+      return;
+    }
+
+    function markCurrentItem() {
+      panel.querySelectorAll('ul li').forEach(function(item) {
+        var link = item.querySelector('a');
+        var isNow = !!(link && location.hash && link.getAttribute('href') === location.hash);
+        item.classList.toggle('now', isNow);
+      });
+    }
+
+    function setPanelOpen(isOpen) {
+      panel.classList.toggle('open', isOpen);
+      tabButton.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      if (isOpen) {
+        markCurrentItem();
+      }
+    }
+
+    tabButton.addEventListener('click', function() {
+      setPanelOpen(!panel.classList.contains('open'));
+    });
+    panel.addEventListener('click', function(event) {
+      if (event.target.tagName === 'A') {
+        setPanelOpen(false);
+      }
+    });
+    var closeButton = document.getElementById('outline-close');
+    if (closeButton) {
+      closeButton.addEventListener('click', function() {
+        setPanelOpen(false);
+      });
+    }
+    window.addEventListener('hashchange', markCurrentItem);
+  }
+
+  // Sidebar heading search: the heading index is loaded lazily on first
+  // focus, then candidates drop down (bold heading word over its grey
+  // breadcrumb path), as in the PRD Web edition's sidebar.
+  function setupSidebarHeadingSearch() {
+    var input = document.getElementById('side-q');
+    if (!input) {
+      return;
+    }
+
+    var listEl = document.getElementById('side-q-list');
+    var formEl = document.getElementById('side-search-form');
+    var base = window.P2RDJ_BASE || '';
+    var headings = null;
+    var isLoading = false;
+    var candidates = [];
+    var selectedIndex = -1;
+
+    function renderCandidates() {
+      listEl.innerHTML = '';
+      candidates.forEach(function(item, index) {
+        var link = document.createElement('a');
+        link.href = base + item[1];
+        if (index === selectedIndex) {
+          link.className = 'sel';
+        }
+        var labelEl = document.createElement('span');
+        labelEl.className = 'q-label';
+        labelEl.textContent = item[0];
+        var pathEl = document.createElement('span');
+        pathEl.className = 'q-path';
+        pathEl.textContent = item[2].split('/').join(' ▶ ');
+        link.appendChild(labelEl);
+        link.appendChild(pathEl);
+        listEl.appendChild(link);
+      });
+      listEl.classList.toggle('open', candidates.length > 0);
+    }
+
+    function updateCandidates() {
+      var query = input.value.trim().toLowerCase();
+      candidates = [];
+      if (!query || !headings) {
+        listEl.classList.remove('open');
+        listEl.innerHTML = '';
+        selectedIndex = -1;
+        return;
+      }
+      for (var i = 0; i < headings.length && candidates.length < MAX_HEADING_RESULTS; i++) {
+        if (headings[i][0].toLowerCase().indexOf(query) >= 0) {
+          candidates.push(headings[i]);
+        }
+      }
+      selectedIndex = candidates.length ? 0 : -1;
+      renderCandidates();
+    }
+
+    function ensureHeadings() {
+      if (headings || isLoading) {
+        return;
+      }
+      isLoading = true;
+      var script = document.createElement('script');
+      script.src = base + HEADINGS_SRC;
+      script.onload = function() {
+        headings = window.P2RDJ_HEADINGS || [];
+        updateCandidates();
+      };
+      script.onerror = function() {
+        headings = [];
+      };
+      document.head.appendChild(script);
+    }
+
+    input.addEventListener('focus', ensureHeadings);
+    input.addEventListener('input', function() {
+      ensureHeadings();
+      updateCandidates();
+    });
+    input.addEventListener('keydown', function(event) {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        if (!candidates.length) {
+          return;
+        }
+        var delta = event.key === 'ArrowDown' ? 1 : -1;
+        selectedIndex = (selectedIndex + delta + candidates.length) % candidates.length;
+        renderCandidates();
+      } else if (event.key === 'Escape') {
+        listEl.classList.remove('open');
+      }
+    });
+    listEl.addEventListener('mousedown', function(event) {
+      event.preventDefault();
+    });
+    document.addEventListener('click', function(event) {
+      if (!formEl.contains(event.target)) {
+        listEl.classList.remove('open');
+      }
+    });
+    if (formEl) {
+      formEl.addEventListener('submit', function(event) {
+        event.preventDefault();
+        if (selectedIndex >= 0 && candidates[selectedIndex]) {
+          location.href = base + candidates[selectedIndex][1];
+        }
+      });
+    }
+  }
+
+  // Search-term hand-off (design review round 8, 2026-12-23,
+  // 課題3 alternative to the single-file edition mage asked for):
+  // result links on the search page carry the searched terms as
+  // ?q=<terms>.  On arrival, matches in the page body are wrapped
+  // in <mark> and — only when the URL has no fragment of its own —
+  // the first match is scrolled into view.  A fragment always
+  // wins: when one is present the browser's own jump is left
+  // completely alone (the marks are still applied).  The query is
+  // untrusted input: it is only ever compared against text nodes
+  // and copied into created text nodes, never parsed as HTML.
+  // The search page itself (it has the #q box) is not a landing
+  // page and is skipped, as is any page without a <main>.
+  function highlightSearchTerms() {
+    var queryParam = null;
+    try {
+      queryParam = new URLSearchParams(location.search).get('q');
+    } catch (e) {}
+    if (!queryParam || document.getElementById('q')) {
+      return;
+    }
+
+    var mainEl = document.querySelector('main');
+    var words = queryParam.split(/\s+/).filter(Boolean)
+      .filter(function(word, index, arr) {
+        return arr.indexOf(word) === index;
+      })
+      .sort(function(a, b) {
+        return b.length - a.length;
+      });
+    if (!mainEl || !words.length) {
+      return;
+    }
+
+    var lowerWords = words.map(function(word) {
+      return word.toLowerCase();
+    });
+    var walker = document.createTreeWalker(mainEl, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(node) {
+        if (!node.nodeValue || !node.nodeValue.trim()) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        var parent = node.parentElement;
+        if (!parent || parent.closest('a,script,style,textarea,input,button,mark,nav')) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+
+    var textNodes = [];
+    while (walker.nextNode()) {
+      textNodes.push(walker.currentNode);
+    }
+
+    var markCount = 0;
+    var firstMark = null;
+    textNodes.forEach(function(node) {
+      if (markCount >= MAX_HIGHLIGHT_MARKS) {
+        return;
+      }
+      var text = node.nodeValue;
+      var lowerText = text.toLowerCase();
+      var fragment = null;
+      var pos = 0;
+
+      while (pos < text.length) {
+        var hitIndex = -1;
+        var hitLen = 0;
+        for (var k = 0; k < lowerWords.length; k++) {
+          var found = lowerText.indexOf(lowerWords[k], pos);
+          if (found >= 0 && (hitIndex < 0 || found < hitIndex ||
+              (found === hitIndex && lowerWords[k].length > hitLen))) {
+            hitIndex = found;
+            hitLen = lowerWords[k].length;
+          }
+        }
+        if (hitIndex < 0) {
+          break;
+        }
+        if (!fragment) {
+          fragment = document.createDocumentFragment();
+        }
+        if (hitIndex > pos) {
+          fragment.appendChild(document.createTextNode(text.slice(pos, hitIndex)));
+        }
+        var markEl = document.createElement('mark');
+        markEl.textContent = text.slice(hitIndex, hitIndex + hitLen);
+        fragment.appendChild(markEl);
+        if (!firstMark) {
+          firstMark = markEl;
+        }
+        markCount++;
+        pos = hitIndex + hitLen;
+        if (markCount >= MAX_HIGHLIGHT_MARKS) {
+          break;
+        }
+      }
+
+      if (fragment) {
+        if (pos < text.length) {
+          fragment.appendChild(document.createTextNode(text.slice(pos)));
+        }
+        node.parentNode.replaceChild(fragment, node);
+      }
+    });
+
+    if (firstMark && !location.hash) {
+      firstMark.scrollIntoView({ block: 'center' });
+    }
+  }
+
+  // Anchor marks on content headings (the chain-link mark shown beside
+  // section headings in the PRD edition), injected at runtime so the
+  // generated body markup is untouched.  At h4/h5 the mark goes only
+  // on entry headings (class entry-h, stamped by the converter's
+  // entry rendering): in-prose subheads at those levels (解説 /
+  // 作成要件 inside an item's text) get none (design review
+  // 2026-12-21, 課題5).
+  function injectHeadingAnchors() {
+    var selector = '.content h2[id],.content h3[id],.content h4[id].entry-h,.content h5[id].entry-h';
+    document.querySelectorAll(selector).forEach(function(heading) {
+      if (heading.querySelector('.h-anchor')) {
+        return;
+      }
+      var anchor = document.createElement('a');
+      anchor.className = 'h-anchor';
+      anchor.href = '#' + heading.id;
+      anchor.setAttribute('aria-label', 'この見出しへのリンク');
+      anchor.innerHTML = LINK_ANCHOR_SVG;
+      heading.insertBefore(anchor, heading.firstChild);
+    });
+  }
+
+  // Arriving at index.html#toc-... : open the target tree section and its
+  // ancestors so the jumped-to section is actually visible.  The
+  // __p2rdjTocJump flag tells the full-contents behaviour below that
+  // the toggle events fired by these programmatic opens are not a
+  // reader opening a book, so the deep link still lands on its target.
+  function handleTocDeepLink() {
+    if (location.hash.indexOf('#toc-') !== 0) {
+      return;
+    }
+    var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!target) {
+      return;
+    }
+    window.__p2rdjTocJump = true;
+    var node = target;
+    while (node) {
+      if (node.tagName === 'DETAILS') {
+        node.open = true;
+      }
+      node = node.parentElement;
+    }
+    target.scrollIntoView();
+    setTimeout(function() {
+      window.__p2rdjTocJump = false;
+    }, 0);
+  }
+
+  // Index page, full table of contents: the same behaviour as the
+  // sidebar tree (and the PRD edition's contents) — opening a book
+  // closes the other books, the opened book moves to the head of the
+  // contents, and the view scrolls back to the contents heading.
+  function setupFullTocAccordion() {
+    var fullToc = document.querySelector('.full-toc');
+    if (!fullToc) {
+      return;
+    }
+    fullToc.querySelectorAll('details.book-node').forEach(function(bookNode) {
+      bookNode.addEventListener('toggle', function() {
+        if (!bookNode.open || window.__p2rdjTocJump) {
+          return;
+        }
+        fullToc.querySelectorAll('details.book-node').forEach(function(other) {
+          if (other !== bookNode) {
+            other.open = false;
+          }
+        });
+        var first = fullToc.querySelector('details.book-node');
+        if (first && first !== bookNode) {
+          fullToc.insertBefore(bookNode, first);
+        }
+        var heading = fullToc.previousElementSibling;
+        if (heading) {
+          heading.scrollIntoView({ block: 'start' });
+        }
+      });
+    });
+  }
+
+  // Hover preview tooltips: trait-chip links and condition links carry
+  // data-tip="page_id#anchor"; the summaries live in the single shared
+  // assets/tooltips.js, loaded lazily on first use.  The popover is
+  // pointer-events:none and only activates on devices with a real
+  // hover, so taps and navigation are never disturbed.
+  function setupTooltips() {
+    var popoverEl = null;
+    var tooltipData = null;
+    var isLoading = false;
+    var activeTarget = null;
+
+    function showTooltip(el) {
+      var entry = tooltipData && tooltipData[el.getAttribute('data-tip')];
+      if (!entry) {
+        return;
+      }
+      /* Tooltip data is {t: excerpt, e: English name}; the English name
+         leads as a small muted line (the heading convention), and the
+         line is omitted entirely when the target has none (design
+         review 2026-12-21, 課題6).  Plain strings are still accepted
+         so an older cached tooltips.js cannot break the popover. */
+      var text = (typeof entry === 'string') ? entry : (entry.t || '');
+      var englishName = (typeof entry === 'string') ? '' : (entry.e || '');
+      if (!text && !englishName) {
+        return;
+      }
+
+      if (!popoverEl) {
+        popoverEl = document.createElement('div');
+        popoverEl.id = 'tip-pop';
+        document.body.appendChild(popoverEl);
+      }
+      popoverEl.textContent = '';
+      if (englishName) {
+        var enSpan = document.createElement('span');
+        enSpan.className = 'tip-en';
+        enSpan.lang = 'en';
+        enSpan.textContent = englishName;
+        popoverEl.appendChild(enSpan);
+      }
+      popoverEl.appendChild(document.createTextNode(text));
+      popoverEl.classList.add('open');
+
+      var rect = el.getBoundingClientRect();
+      var width = popoverEl.offsetWidth;
+      var height = popoverEl.offsetHeight;
+      var maxLeft = Math.max(TOOLTIP_MARGIN, window.innerWidth - width - TOOLTIP_MARGIN);
+      var left = Math.min(Math.max(TOOLTIP_MARGIN, rect.left), maxLeft);
+      var top = rect.bottom + TOOLTIP_MARGIN;
+      if (top + height > window.innerHeight - TOOLTIP_MARGIN) {
+        top = Math.max(TOOLTIP_MARGIN, rect.top - height - TOOLTIP_MARGIN);
+      }
+      popoverEl.style.left = left + 'px';
+      popoverEl.style.top = top + 'px';
+    }
+
+    function hideTooltip() {
+      activeTarget = null;
+      if (popoverEl) {
+        popoverEl.classList.remove('open');
+      }
+    }
+
+    function ensureTooltipData(el) {
+      if (tooltipData) {
+        showTooltip(el);
+        return;
+      }
+      if (isLoading) {
+        return;
+      }
+      isLoading = true;
+      var script = document.createElement('script');
+      script.src = (window.P2RDJ_BASE || '') + TOOLTIPS_SRC;
+      script.onload = function() {
+        tooltipData = window.P2RDJ_TIPS || {};
+        if (activeTarget) {
+          showTooltip(activeTarget);
+        }
+      };
+      script.onerror = function() {
+        tooltipData = {};
+      };
+      document.head.appendChild(script);
+    }
+
+    if (window.matchMedia && matchMedia('(hover: hover)').matches) {
+      document.addEventListener('mouseover', function(event) {
+        var target = event.target.closest ? event.target.closest('[data-tip]') : null;
+        if (target === activeTarget) {
+          return;
+        }
+        activeTarget = target;
+        if (!target) {
+          hideTooltip();
+          return;
+        }
+        ensureTooltipData(target);
+      });
+      document.addEventListener('focusin', function(event) {
+        var target = event.target.closest ? event.target.closest('[data-tip]') : null;
+        if (!target) {
+          return;
+        }
+        activeTarget = target;
+        ensureTooltipData(target);
+      });
+      document.addEventListener('focusout', hideTooltip);
+      window.addEventListener('scroll', hideTooltip, { passive: true });
+      document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+          hideTooltip();
+        }
+      });
+    } else if (window.matchMedia && matchMedia('(hover: none)').matches) {
+      /* Touch devices: the first tap on a preview link shows its summary
+         instead of navigating; a second tap on the same link follows it.
+         Tapping anywhere else, or scrolling, dismisses the preview, so
+         navigation is never blocked beyond the one preview tap. */
+      var armedTarget = null;
+      document.addEventListener('click', function(event) {
+        var target = event.target.closest ? event.target.closest('[data-tip]') : null;
+        if (target && target.tagName === 'A' && target !== armedTarget) {
+          event.preventDefault();
+          armedTarget = target;
+          activeTarget = target;
+          ensureTooltipData(target);
+          if (tooltipData) {
+            showTooltip(target);
+          }
+          return;
+        }
+        if (target !== armedTarget) {
+          armedTarget = null;
+          hideTooltip();
+        }
+      }, true);
+      window.addEventListener('scroll', function() {
+        armedTarget = null;
+        hideTooltip();
+      }, { passive: true });
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    setupThemeToggle();
+    setupSidebarToggle();
+    setupOutlinePanel();
+    setupSidebarHeadingSearch();
+    highlightSearchTerms();
+    injectHeadingAnchors();
+    handleTocDeepLink();
+    setupFullTocAccordion();
+    setupTooltips();
+  });
+})();

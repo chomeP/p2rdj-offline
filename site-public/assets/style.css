@@ -5,18 +5,108 @@
    headings with anchor marks, dotted-underline term links, and a
    right-edge TOC tab that opens the in-page outline panel.  Spacing
    follows a 4/8px scale. */
-:root{color-scheme:light dark;
---bg:#fdfcf8;--fg:#23211c;--muted:#5d574c;--line:#ddd6c7;--link:#075ea8;
---panel:#f4f0e6;--accent:#8a2b1e;--accent-fg:#fff;--band:#2f6daa;--band-fg:#fff;
---band-soft:#e9eff6;--zebra:#f8f5ee;
---title:#2f639e;--navy:#1f3a5f;--xref:#2b3440;--current:#f7e8d5;
---side-bg:#f3f1ea;--content-bg:#fff;--radius:0;--radius-lg:2px;--pad:8px}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#171713;--fg:#ece7da;--muted:#a89f8d;--line:#5b584e;--link:#9cc4ee;--panel:#201f1a;--accent:#d08a76;--accent-fg:#1d1712;--band:#2c5a8c;--band-soft:#26313f;--zebra:#26261f;--title:#8db4dd;--navy:#a9c6e8;--xref:#c9d4e2;--current:#33302a;--side-bg:#201f1a;--content-bg:#1e1e1a}}
-:root[data-theme=light]{color-scheme:light;--bg:#fdfcf8;--fg:#23211c;--muted:#5d574c;--line:#cdc6b7;--link:#075ea8;--panel:#f4f0e6;--accent:#8a2b1e;--accent-fg:#fff;--band:#2f6daa;--band-fg:#fff;--band-soft:#e9eff6;--zebra:#f8f5ee;--title:#2f639e;--navy:#1f3a5f;--xref:#2b3440;--current:#f7e8d5;--side-bg:#f3f1ea;--content-bg:#fff}
-:root[data-theme=dark]{color-scheme:dark;--bg:#171713;--fg:#ece7da;--muted:#a89f8d;--line:#5b584e;--link:#9cc4ee;--panel:#201f1a;--accent:#d08a76;--accent-fg:#1d1712;--band:#2c5a8c;--band-soft:#26313f;--zebra:#26261f;--title:#8db4dd;--navy:#a9c6e8;--xref:#c9d4e2;--current:#33302a;--side-bg:#201f1a;--content-bg:#1e1e1a}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);
-font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif}
+:root {
+  color-scheme: light dark;
+  --bg: #fdfcf8;
+  --fg: #23211c;
+  --muted: #5d574c;
+  --line: #ddd6c7;
+  --link: #075ea8;
+  --panel: #f4f0e6;
+  --accent: #8a2b1e;
+  --accent-fg: #fff;
+  --band: #2f6daa;
+  --band-fg: #fff;
+  --band-soft: #e9eff6;
+  --zebra: #f8f5ee;
+  --title: #2f639e;
+  --navy: #1f3a5f;
+  --xref: #2b3440;
+  --current: #f7e8d5;
+  --side-bg: #f3f1ea;
+  --content-bg: #fff;
+  --radius: 0;
+  --radius-lg: 2px;
+  --pad: 8px;
+}
+
+@media(prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #171713;
+    --fg: #ece7da;
+    --muted: #a89f8d;
+    --line: #5b584e;
+    --link: #9cc4ee;
+    --panel: #201f1a;
+    --accent: #d08a76;
+    --accent-fg: #1d1712;
+    --band: #2c5a8c;
+    --band-soft: #26313f;
+    --zebra: #26261f;
+    --title: #8db4dd;
+    --navy: #a9c6e8;
+    --xref: #c9d4e2;
+    --current: #33302a;
+    --side-bg: #201f1a;
+    --content-bg: #1e1e1a;
+  }
+}
+
+:root[data-theme=light] {
+  color-scheme: light;
+  --bg: #fdfcf8;
+  --fg: #23211c;
+  --muted: #5d574c;
+  --line: #cdc6b7;
+  --link: #075ea8;
+  --panel: #f4f0e6;
+  --accent: #8a2b1e;
+  --accent-fg: #fff;
+  --band: #2f6daa;
+  --band-fg: #fff;
+  --band-soft: #e9eff6;
+  --zebra: #f8f5ee;
+  --title: #2f639e;
+  --navy: #1f3a5f;
+  --xref: #2b3440;
+  --current: #f7e8d5;
+  --side-bg: #f3f1ea;
+  --content-bg: #fff;
+}
+
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #171713;
+  --fg: #ece7da;
+  --muted: #a89f8d;
+  --line: #5b584e;
+  --link: #9cc4ee;
+  --panel: #201f1a;
+  --accent: #d08a76;
+  --accent-fg: #1d1712;
+  --band: #2c5a8c;
+  --band-soft: #26313f;
+  --zebra: #26261f;
+  --title: #8db4dd;
+  --navy: #a9c6e8;
+  --xref: #c9d4e2;
+  --current: #33302a;
+  --side-bg: #201f1a;
+  --content-bg: #1e1e1a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.75 -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+}
+
 /* The document itself never scrolls sideways: if any element
    still manages to stick out past the viewport, the view must
    not be able to rest at a shifted horizontal offset with the
@@ -24,11 +114,35 @@ font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans","Noto
    arrived cut off on a real device, 2026-12-21).  clip — not
    hidden — so the sticky sidebar keeps working; browsers
    without overflow:clip support simply drop the declaration. */
-html,body{overflow-x:clip}
-a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
-a.external::after{content:" ↗";font-size:.85em}
-button{cursor:pointer;font:inherit;color:inherit;background:var(--panel);
-border:1px solid var(--line);border-radius:var(--radius);padding:4px 12px}
+html,
+body {
+  overflow-x: clip;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+a.external::after {
+  content: " ↗";
+  font-size: .85em;
+}
+
+button {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 4px 12px;
+}
+
 /* utility row (thin, replaces the former dark header bar).
    The right padding keeps the row's right-hand controls (the
    明暗 theme button last among them) clear of the fixed TOC
@@ -36,20 +150,60 @@ border:1px solid var(--line);border-radius:var(--radius);padding:4px 12px}
    the tab and the 明暗 button overlap): the tab is 2rem wide,
    so the bar reserves that width plus a few px, the measure
    mage himself gave. */
-.utility-bar{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;
-padding:6px calc(2rem + 6px) 6px var(--pad);
-border-bottom:1px solid var(--line);
-font-size:.85rem;line-height:1.5}
-.utility-bar .util-home{font-weight:700;color:var(--fg)}
-.utility-bar nav{display:flex;gap:14px;flex-wrap:wrap}
-.utility-bar .util-actions{margin-left:auto;display:flex;gap:8px}
-.utility-bar button{padding:2px 10px;font-size:.85rem}
-#toc-toggle{display:none}
+.utility-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  padding: 6px calc(2rem + 6px) 6px var(--pad);
+  border-bottom: 1px solid var(--line);
+  font-size: .85rem;
+  line-height: 1.5;
+}
+
+.utility-bar .util-home {
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.utility-bar nav {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.utility-bar .util-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+}
+
+.utility-bar button {
+  padding: 2px 10px;
+  font-size: .85rem;
+}
+
+#toc-toggle {
+  display: none;
+}
+
 /* breadcrumb: one small centred line at the top of the content */
-.breadcrumbs{font-size:.82rem;color:var(--title);margin:0 0 4px;
-line-height:1.5;text-align:center}
-.breadcrumbs a{color:var(--title)}
-.breadcrumbs [aria-current]{font-weight:600}
+.breadcrumbs {
+  font-size: .82rem;
+  color: var(--title);
+  margin: 0 0 4px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.breadcrumbs a {
+  color: var(--title);
+}
+
+.breadcrumbs [aria-current] {
+  font-weight: 600;
+}
+
 /* layout grid: fluid full width — the sidebar keeps its fixed
    column and the content column takes all remaining viewport
    width (trial feedback: prefer full-size over a centred fixed
@@ -85,15 +239,31 @@ line-height:1.5;text-align:center}
    round-4 column frame — with the gap gone the frame corners
    go square, since rounded corners cannot sit flush at a
    zero-gap seam. */
-.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0;
-padding:0 2rem 16px 0;align-items:start}
+.layout {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 0;
+  padding: 0 2rem 16px 0;
+  align-items: start;
+}
+
 /* sidebar: heading search + tabs on top, then the toc.js tree; light
    grey column scrolling independently of the content. */
-.sidebar{position:sticky;top:0;max-height:100vh;overflow:auto;
-scrollbar-gutter:stable;
-font-size:.88rem;line-height:1.5;background:var(--side-bg);
-border:1px solid var(--line);border-right:none;border-radius:0;
-padding:8px 4px 8px 2px}
+.sidebar {
+  position: sticky;
+  top: 0;
+  max-height: 100vh;
+  overflow: auto;
+  scrollbar-gutter: stable;
+  font-size: .88rem;
+  line-height: 1.5;
+  background: var(--side-bg);
+  border: 1px solid var(--line);
+  border-right: none;
+  border-radius: 0;
+  padding: 8px 4px 8px 2px;
+}
+
 /* Themed scrollbars for the two navigation columns (mage
    2026-12-21: the stock scrollbar glares in dark mode).  The
    colours are theme variables, so every explicit-theme /
@@ -103,63 +273,207 @@ padding:8px 4px 8px 2px}
    keeps the native bars in step when the theme comes from the
    OS alone.  The standard properties cover Firefox and newer
    Chromium; the ::-webkit-scrollbar rules cover the rest. */
-.sidebar,.outline-panel{scrollbar-width:thin;
-scrollbar-color:var(--line) transparent}
-.sidebar::-webkit-scrollbar,.outline-panel::-webkit-scrollbar{
-width:10px;height:10px}
-.sidebar::-webkit-scrollbar-track,.outline-panel::-webkit-scrollbar-track{
-background:transparent}
-.sidebar::-webkit-scrollbar-thumb,.outline-panel::-webkit-scrollbar-thumb{
-background:var(--line);border-radius:5px}
+.sidebar,
+.outline-panel {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.sidebar::-webkit-scrollbar,
+.outline-panel::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.sidebar::-webkit-scrollbar-track,
+.outline-panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb,
+.outline-panel::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 5px;
+}
+
 .sidebar::-webkit-scrollbar-thumb:hover,
-.outline-panel::-webkit-scrollbar-thumb:hover{background:var(--muted)}
-.side-search{position:relative;margin-bottom:8px}
-.side-search input[type=search]{width:100%;padding:7px 10px;font-size:.92rem}
-.side-q-list{position:absolute;left:0;right:0;top:100%;z-index:30;display:none;
-background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);
-box-shadow:0 6px 18px rgba(0,0,0,.15);max-height:320px;overflow:auto}
-.side-q-list.open{display:block}
-.side-q-list a{display:block;padding:6px 10px;color:var(--fg)}
-.side-q-list a:hover,.side-q-list a.sel{background:var(--current);text-decoration:none}
-.side-q-list .q-label{font-weight:700;display:block}
-.side-q-list .q-path{color:var(--muted);font-size:.78rem;display:block}
-.side-tabs{display:flex;gap:4px;margin-bottom:10px}
-.side-tabs a{flex:1;text-align:center;padding:4px 2px;border:1px solid var(--line);
-border-radius:var(--radius);background:var(--panel);color:var(--fg);font-size:.82rem;
-white-space:nowrap}
+.outline-panel::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+.side-search {
+  position: relative;
+  margin-bottom: 8px;
+}
+
+.side-search input[type=search] {
+  width: 100%;
+  padding: 7px 10px;
+  font-size: .92rem;
+}
+
+.side-q-list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  z-index: 30;
+  display: none;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .15);
+  max-height: 320px;
+  overflow: auto;
+}
+
+.side-q-list.open {
+  display: block;
+}
+
+.side-q-list a {
+  display: block;
+  padding: 6px 10px;
+  color: var(--fg);
+}
+
+.side-q-list a:hover,
+.side-q-list a.sel {
+  background: var(--current);
+  text-decoration: none;
+}
+
+.side-q-list .q-label {
+  font-weight: 700;
+  display: block;
+}
+
+.side-q-list .q-path {
+  color: var(--muted);
+  font-size: .78rem;
+  display: block;
+}
+
+.side-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.side-tabs a {
+  flex: 1;
+  text-align: center;
+  padding: 4px 2px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--fg);
+  font-size: .82rem;
+  white-space: nowrap;
+}
+
 /* the help tab is a single glyph linking to the search-usage page, so
    it takes only the width it needs and leaves the rest of the 204px
    sidebar measure to the two search tabs (their five-glyph labels
    would otherwise wrap inside an equal third). */
-.side-tabs a.tab-help{flex:0 0 auto;padding-left:8px;padding-right:8px}
-.side-tabs a.on{background:#4a4a4a;color:#fff;border-color:#4a4a4a}
-.sidebar .sidebar-title{font-weight:700;margin:0 0 8px}
-.sidebar ul{list-style:none;margin:0;padding:0}
-.sidebar li{margin:2px 0}
-.sidebar a{display:inline-block;padding:2px 4px;border-radius:0;overflow-wrap:anywhere}
-.sidebar a.current{background:none;font-weight:700;color:var(--navy)}
+.side-tabs a.tab-help {
+  flex: 0 0 auto;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.side-tabs a.on {
+  background: #4a4a4a;
+  color: #fff;
+  border-color: #4a4a4a;
+}
+
+.sidebar .sidebar-title {
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar li {
+  margin: 2px 0;
+}
+
+.sidebar a {
+  display: inline-block;
+  padding: 2px 4px;
+  border-radius: 0;
+  overflow-wrap: anywhere;
+}
+
+.sidebar a.current {
+  background: none;
+  font-weight: 700;
+  color: var(--navy);
+}
+
 /* toc.js tree: book headings on top, a grey "…" chip on the right of
    every branch row toggling its children inline (the chip itself does
    not change), bullet/circle markers by depth, and the current page in
    dark-navy bold with a small shield mark instead of a filled
    background (modelled on the PRD editions' sidebars). */
-#toc-tree ul.toc-kids{display:none;padding-left:8px}
+#toc-tree ul.toc-kids {
+  display: none;
+  padding-left: 8px;
+}
+
 /* A book's direct children sit almost flush with the book
    heading (design review 2026-12-20-c, A): the top level needs
    no indent of its own; deeper levels keep theirs. */
-#toc-tree .toc-top>ul.toc-kids{padding-left:0}
-#toc-tree li.toc-open>ul.toc-kids{display:block}
-.toc-row{display:flex;align-items:center;gap:4px;padding:0;}
+#toc-tree .toc-top>ul.toc-kids {
+  padding-left: 0;
+}
+
+#toc-tree li.toc-open>ul.toc-kids {
+  display: block;
+}
+
+.toc-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+}
+
 /* Menu labels never wrap (mage 2026-12-21: 改行は悪 — a wrapped
    label breaks the menu's scan rhythm): branch names and leaf
    links alike stay on one line, and a label longer than the
    sidebar measure is cut with an ellipsis (the full label
    is on the element's title, set by toc.js). */
-.toc-name{flex:1;min-width:0;font-weight:600;cursor:pointer;
-white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-a.toc-name{color:inherit;text-decoration:none;padding:0px;}
-a.toc-name:hover{text-decoration:underline}
-a.toc-name.current{color:var(--navy);font-weight:600}
+.toc-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+a.toc-name {
+  color: inherit;
+  text-decoration: none;
+  padding: 0px;
+}
+
+a.toc-name:hover {
+  text-decoration: underline;
+}
+
+a.toc-name.current {
+  color: var(--navy);
+  font-weight: 600;
+}
+
 /* Branch and leaf markers share one fixed slot so that, at any
    level, a branch name and a leaf name start on the same line
    (mage 2026-12-21: toc-branch と toc-leaf がずれる).  The branch
@@ -181,39 +495,124 @@ a.toc-name.current{color:var(--navy);font-weight:600}
    weight (600; the current page stays 700 on both shapes).
    Only the glyph colour may differ, which mage explicitly
    allowed.  tests/toc-align-check.py asserts all of it. */
-.toc-branch.lvl1>.toc-row .toc-name::before{content:"•";
-display:inline-flex;align-items:center;justify-content:center;
-width:12px;font-size:.68rem;line-height:1;vertical-align:0.12em;color:var(--muted)}
+.toc-branch.lvl1>.toc-row .toc-name::before {
+  content: "•";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  font-size: .68rem;
+  line-height: 1;
+  vertical-align: 0.12em;
+  color: var(--muted);
+}
+
 .toc-branch.lvl2>.toc-row .toc-name::before,
-.toc-branch.lvl3>.toc-row .toc-name::before{content:"◦";
-display:inline-flex;align-items:center;justify-content:center;
-width:12px;font-size:.68rem;line-height:1;vertical-align:0.12em;color:var(--muted)}
-.toc-top>.toc-row{border-bottom:1px solid var(--line);margin-bottom:0px;padding:6px 0}
-.toc-top>.toc-row .toc-chip{line-height:1.7}
-.toc-top>.toc-row .toc-name{font-size:1.02rem;font-weight:700}
+.toc-branch.lvl3>.toc-row .toc-name::before {
+  content: "◦";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  font-size: .68rem;
+  line-height: 1;
+  vertical-align: 0.12em;
+  color: var(--muted);
+}
+
+.toc-top>.toc-row {
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 0px;
+  padding: 6px 0;
+}
+
+.toc-top>.toc-row .toc-chip {
+  line-height: 1.7;
+}
+
+.toc-top>.toc-row .toc-name {
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
 /* book headings in the tree carry a coloured left bar, one colour
    per book family (the PRD edition colours its book headings the
    same way); --book-color is set inline by toc.js from the tree
    data.  The currently open book's heading is emphasised. */
-.toc-top{border-left:4px solid var(--book-color,transparent);
-padding-left:4px}
-.toc-top.toc-open>.toc-row .toc-name{color:var(--navy)}
+.toc-top {
+  border-left: 4px solid var(--book-color, transparent);
+  padding-left: 4px;
+}
+
+.toc-top.toc-open>.toc-row .toc-name {
+  color: var(--navy);
+}
+
 /* the same colour bar on book headings of the index-page tree */
-.content details.book-node>summary{border-left:4px solid var(--book-color,#ccc);
-padding-left:6px;font-weight:700}
-.toc-chip{flex:none;background:var(--panel);border:1px solid var(--line);
-color:var(--muted);border-radius:0;padding:0 8px;font-size:.75rem;
-line-height:1.35;letter-spacing:.08em}
-.toc-chip:hover{color:var(--fg);border-color:var(--muted)}
-.toc-leaf{position:relative;padding-left:8px}
-#toc-tree .toc-leaf a{display:flex;align-items:center;padding:2px 2px 2px 4px;
-line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
-.toc-leaf::before{content:"◦";position:absolute;left:0;top:50%;
-transform:translateY(-50%);width:12px;text-align:center;
-font-size:.68rem;line-height:1;color:var(--muted)}
-.toc-leaf.lvl1::before{content:"•"}
-.toc-leaf.toc-current::before{content:"";width:12px;height:13px;top:50%;
-background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14'%3E%3Cpath d='M6 0l5 2v5c0 3.2-2.1 5.6-5 7C3.1 12.6 1 10.2 1 7V2z' fill='%232f6daa'/%3E%3C/svg%3E") no-repeat center/contain}
+.content details.book-node>summary {
+  border-left: 4px solid var(--book-color, #ccc);
+  padding-left: 6px;
+  font-weight: 700;
+}
+
+.toc-chip {
+  flex: none;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  border-radius: 0;
+  padding: 0 8px;
+  font-size: .75rem;
+  line-height: 1.35;
+  letter-spacing: .08em;
+}
+
+.toc-chip:hover {
+  color: var(--fg);
+  border-color: var(--muted);
+}
+
+.toc-leaf {
+  position: relative;
+  padding-left: 8px;
+}
+
+#toc-tree .toc-leaf a {
+  display: flex;
+  align-items: center;
+  padding: 2px 2px 2px 4px;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}
+
+.toc-leaf::before {
+  content: "◦";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  text-align: center;
+  font-size: .68rem;
+  line-height: 1;
+  color: var(--muted);
+}
+
+.toc-leaf.lvl1::before {
+  content: "•";
+}
+
+.toc-leaf.toc-current::before {
+  content: "";
+  width: 12px;
+  height: 13px;
+  top: 50%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14'%3E%3Cpath d='M6 0l5 2v5c0 3.2-2.1 5.6-5 7C3.1 12.6 1 10.2 1 7V2z' fill='%232f6daa'/%3E%3C/svg%3E") no-repeat center/contain;
+}
+
 /* content: the two layout columns carry a thin frame each so the
    sidebar / content boundary reads as a system division even where
    the theme backgrounds nearly coincide (design review 2026-12-21,
@@ -222,22 +621,60 @@ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vie
    (gap 0), so the frames are square — rounded corners cannot meet
    cleanly at the seam — and the sidebar's right border is dropped,
    leaving this frame's left border as the seam's single line. */
-.content{min-width:0;background:var(--content-bg);
-border:1px solid var(--line);border-radius:0;
-padding:4px 8px 24px 34px}
-.content h1{font-size:2rem;line-height:1.25;margin:8px 0 16px;
-text-align:center;color:var(--title);
-border-bottom:2px solid var(--band);padding-bottom:10px}
-.content h2{font-size:1.18rem;line-height:1.35;background:var(--band);color:var(--band-fg);
-padding:5px 12px;margin-top:1.2em;margin-bottom:0.4em;position:relative;border-radius:0}
-.content h2 a{color:var(--band-fg)}
-.content h2 .en-name{color:inherit;opacity:.85}
+.content {
+  min-width: 0;
+  background: var(--content-bg);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: 4px 8px 24px 34px;
+}
+
+.content h1 {
+  font-size: 2rem;
+  line-height: 1.25;
+  margin: 8px 0 16px;
+  text-align: center;
+  color: var(--title);
+  border-bottom: 2px solid var(--band);
+  padding-bottom: 10px;
+}
+
+.content h2 {
+  font-size: 1.18rem;
+  line-height: 1.35;
+  background: var(--band);
+  color: var(--band-fg);
+  padding: 5px 12px;
+  margin-top: 1.2em;
+  margin-bottom: 0.4em;
+  position: relative;
+  border-radius: 0;
+}
+
+.content h2 a {
+  color: var(--band-fg);
+}
+
+.content h2 .en-name {
+  color: inherit;
+  opacity: .85;
+}
+
 /* h3 gets a pale band of its own, a step lighter than the h2 band,
    so the heading hierarchy reads at a glance (the PRD edition puts
    a light background behind both its h2 and h3). */
-.content h3{font-size:1.12rem;line-height:1.45;margin-top:1.0em;margin-bottom:0.4em;position:relative;
-color:var(--navy);background:var(--band-soft);
-padding:4px 10px;border-radius:0}
+.content h3 {
+  font-size: 1.12rem;
+  line-height: 1.45;
+  margin-top: 1.0em;
+  margin-bottom: 0.4em;
+  position: relative;
+  color: var(--navy);
+  background: var(--band-soft);
+  padding: 4px 10px;
+  border-radius: 0;
+}
+
 /* h4 / h5 (design review 2026-12-20-b, E1): until now these had
    no rules at all and fell back to the browser default — bold
    text with large default margins that did not read as headings
@@ -274,14 +711,31 @@ padding:4px 10px;border-radius:0}
    and the PRD gives its body h5 none).  h4's margins and
    padding are unchanged once more, so F2's spacing still does
    not move. */
-.content h4{font-size:1.05rem;line-height:1.45;margin:1.3em 0 .35em;
-position:relative;color:var(--title);font-weight:700;
-border-top:0px solid var(--title);
-border-left:0px solid color-mix(in srgb, var(--title) 70%, transparent);
-border-bottom:1px solid color-mix(in srgb, var(--title) 70%, transparent);padding:2px 4px}
-.content h5{font-size:1rem;line-height:1.5;margin:1.1em 0 .3em;
-position:relative;color:var(--title);font-weight:700;
-border-bottom:1px solid var(--line);padding-bottom:2px;padding-left:4px;}
+.content h4 {
+  font-size: 1.05rem;
+  line-height: 1.45;
+  margin: 1.3em 0 .35em;
+  position: relative;
+  color: var(--title);
+  font-weight: 700;
+  border-top: 0px solid var(--title);
+  border-left: 0px solid color-mix(in srgb, var(--title) 70%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--title) 70%, transparent);
+  padding: 2px 4px;
+}
+
+.content h5 {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 1.1em 0 .3em;
+  position: relative;
+  color: var(--title);
+  font-weight: 700;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2px;
+  padding-left: 4px;
+}
+
 /* heading anchor marks sit fully outside the heading box, in the
    content column's left padding, so they never indent or overlap
    the heading text; they stay faintly visible at all times (an
@@ -292,47 +746,153 @@ border-bottom:1px solid var(--line);padding-bottom:2px;padding-left:4px;}
    clears both the heading text and the column's outer edge —
    with the old 20px/12px padding it straddled the edge and read
    as eating into the text column (trial feedback 2026-12-20). */
-.h-anchor{position:absolute;left:-26px;top:50%;transform:translateY(-50%);
-display:inline-flex;align-items:center;color:var(--muted);opacity:.55}
-.h-anchor svg{width:15px;height:15px;display:block}
-.h-anchor:hover,.h-anchor:focus-visible{opacity:1}
-.check-notes h2{background:none;color:var(--fg);padding:0 0 .2em;
-border-bottom:1px solid var(--line);border-radius:0}
-table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse;margin:1em 0}
-th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top}
-th{background:var(--panel)}
-pre,blockquote{background:var(--panel);padding:12px;overflow:auto}
-blockquote{
-  margin:0.2em 0;
-  padding:8px 14px;
-  border-left:4px solid var(--muted);
+.h-anchor {
+  position: absolute;
+  left: -26px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  color: var(--muted);
+  opacity: .55;
 }
-:root[data-theme=dark] blockquote{
-  background:var(--current);
+
+.h-anchor svg {
+  width: 15px;
+  height: 15px;
+  display: block;
 }
-@media(prefers-color-scheme:dark){
-  :root:not([data-theme=light]) blockquote{
-    background:var(--current);
+
+.h-anchor:hover,
+.h-anchor:focus-visible {
+  opacity: 1;
+}
+
+.check-notes h2 {
+  background: none;
+  color: var(--fg);
+  padding: 0 0 .2em;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+
+table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 1em 0;
+}
+
+th,
+td {
+  border: 1px solid var(--line);
+  padding: 6px 9px;
+  vertical-align: top;
+}
+
+th {
+  background: var(--panel);
+}
+
+pre,
+blockquote {
+  background: var(--panel);
+  padding: 12px;
+  overflow: auto;
+}
+
+blockquote {
+  margin: 0.2em 0;
+  padding: 8px 14px;
+  border-left: 4px solid var(--muted);
+}
+
+:root[data-theme=dark] blockquote {
+  background: var(--current);
+}
+
+@media(prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) blockquote {
+    background: var(--current);
   }
 }
-.meta,.muted{color:var(--muted);font-size:.9rem}
-details{margin:.25rem 0}summary{cursor:pointer;font-weight:600}
-ul{padding-left:1.35rem}
-input[type=search]{width:100%;font-size:1.05rem;padding:12px;border:1px solid var(--line);
-border-radius:var(--radius);background:var(--bg);color:var(--fg)}
-.result{border-bottom:1px solid var(--line);padding:12px 0}
-.snippet{color:var(--muted);font-size:.92rem}
+
+.meta,
+.muted {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+details {
+  margin: .25rem 0;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+ul {
+  padding-left: 1.35rem;
+}
+
+input[type=search] {
+  width: 100%;
+  font-size: 1.05rem;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.result {
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+}
+
+.snippet {
+  color: var(--muted);
+  font-size: .92rem;
+}
+
 /* search results are fixed-format cards (design review
    2026-12-20, P0): title, one meta line, and a snippet clamped
    to two lines (three on wide screens) with the matched terms
    highlighted. */
-.result .r-meta{color:var(--muted);font-size:.82rem;margin:2px 0}
-.result .snippet{display:-webkit-box;-webkit-line-clamp:2;
--webkit-box-orient:vertical;overflow:hidden}
-@media(min-width:861px){.result .snippet{-webkit-line-clamp:3}}
-.result mark{background:#ffe58a;color:inherit;font-weight:700;
-padding:0 1px;border-radius:0}
-:root[data-theme=dark] .result mark{background:#7a5c00;color:#ffe9a8}
+.result .r-meta {
+  color: var(--muted);
+  font-size: .82rem;
+  margin: 2px 0;
+}
+
+.result .snippet {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media(min-width: 861px) {
+  .result .snippet {
+    -webkit-line-clamp: 3;
+  }
+}
+
+.result mark {
+  background: #ffe58a;
+  color: inherit;
+  font-weight: 700;
+  padding: 0 1px;
+  border-radius: 0;
+}
+
+:root[data-theme=dark] .result mark {
+  background: #7a5c00;
+  color: #ffe9a8;
+}
+
 /* Dark-value component rules under prefers-color-scheme are
    guarded with :root:not([data-theme=light]): the theme toggle
    stores an explicit data-theme, and an explicit light choice
@@ -341,28 +901,68 @@ padding:0 1px;border-radius:0}
    site showed dark bands carrying the light theme's dark text
    (the top page's note box, 2026-12-21).  Every dark component
    rule below follows this pattern. */
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .result mark{background:#7a5c00;color:#ffe9a8}}
+@media(prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) .result mark {
+    background: #7a5c00;
+    color: #ffe9a8;
+  }
+}
+
 /* search help sits directly under the search box as a collapsible
    section (the sidebar's "？" tab is gone). */
-.search-help{margin:10px 0;border:1px solid var(--line);
-border-radius:var(--radius);padding:8px 12px}
-.search-help summary{cursor:pointer;font-weight:700}
-.help-table{font-size:.9rem}
-.help-table th,.help-table td{white-space:normal}
+.search-help {
+  margin: 10px 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 8px 12px;
+}
+
+.search-help summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.help-table {
+  font-size: .9rem;
+}
+
+.help-table th,
+.help-table td {
+  white-space: normal;
+}
+
 /* English names in body headings (design review 2026-12-20-b,
    E3): no parentheses and a small muted face, the p2rdj manner —
    the Japanese name leads, the original is an annotation.  Index
    rows keep the parenthesised bilingual label (they are data
    rows, read for lookup).  On the h2 band the colour stays the
    band's own (see the h2 rule above). */
-.en-name{font-weight:600;font-style:normal;font-size:.78em;color:var(--muted);margin-left:.2em;}
-.entry-meta{color:var(--muted);font-size:.85em}
+.en-name {
+  font-weight: 600;
+  font-style: normal;
+  font-size: .78em;
+  color: var(--muted);
+  margin-left: .2em;
+}
+
+.entry-meta {
+  color: var(--muted);
+  font-size: .85em;
+}
+
 /* Entry headings carry their level notation at the row's right
    end, stat-block style (design review 2026-12-20-c, H): the meta
    and the AoN symbol travel together in one floated group, the
    symbol staying after the meta. */
-.entry-right{float:right;margin-left:.8em}
-.entries{font-size:.92rem}
+.entry-right {
+  float: right;
+  margin-left: .8em;
+}
+
+.entries {
+  font-size: .92rem;
+}
+
 /* trait chips: colours and gold double border follow Archives of Nethys
    (Styles/Typography.css): normal #531004, uncommon #c45500, rare #0c1466,
    unique #800080, size #478c42, alignment #4287f5; white bold text on the
@@ -371,20 +971,42 @@ border-radius:var(--radius);padding:8px 12px}
    official books / AoN (their tags are rectangular and separated
    by a hairline); the 1px right margin is the whole gap, and the
    renderers emit no whitespace text between chips. */
-.tchip{display:inline-block;background:#531004;color:#fff;
-border:2px double #d5c489;border-radius:0;padding:0 4px;
-margin:.08em 1px .08em 0;font-weight:700;font-style:normal;
-font-size:.84em;line-height:1.45;text-indent:0}
-.tchip a{color:#fff}
+.tchip {
+  display: inline-block;
+  background: #531004;
+  color: #fff;
+  border: 2px double #d5c489;
+  border-radius: 0;
+  padding: 0 4px;
+  margin: .08em 1px .08em 0;
+  font-weight: 700;
+  font-style: normal;
+  font-size: .84em;
+  line-height: 1.45;
+  text-indent: 0;
+}
+
+.tchip a {
+  color: #fff;
+}
+
 /* linked chips keep the chip colours and carry no underline at
    rest — a chip in a trait row is visibly a link by shape alone —
    and the underline appears only while the chip is hovered,
    active or keyboard-focused.  (Plain text links in body copy
    keep their always-on dotted underline; the two are told apart
    on purpose.) */
-a.tchip{text-decoration:none}
-a.tchip:hover,a.tchip:active,a.tchip:focus-visible{
-text-decoration:underline;text-underline-offset:2px}
+a.tchip {
+  text-decoration: none;
+}
+
+a.tchip:hover,
+a.tchip:active,
+a.tchip:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 /* Archives of Nethys link on entry headings: Mage's eye symbol
    (trial feedback, 2026-12-20) in place of the old bronze text
    badge — a small icon set apart from the English name by its
@@ -394,150 +1016,584 @@ text-decoration:underline;text-underline-offset:2px}
    below swap to the dark-theme glyph under data-theme=dark or a
    dark OS preference (an explicit data-theme=light wins over the
    OS, mirroring the theme variables at the top of this sheet). */
-a.aon{display:inline-block;margin-left:.6em;line-height:0;
-vertical-align:-.16em;text-decoration:none;white-space:nowrap}
-a.aon svg{display:block;height:1.02em;width:auto}
-a.aon .aon-ic-d{display:none}
-:root[data-theme=dark] a.aon .aon-ic-l{display:none}
-:root[data-theme=dark] a.aon .aon-ic-d{display:block}
-@media (prefers-color-scheme:dark){
-a.aon .aon-ic-l{display:none}
-a.aon .aon-ic-d{display:block}
-:root[data-theme=light] a.aon .aon-ic-l{display:block}
-:root[data-theme=light] a.aon .aon-ic-d{display:none}}
-a.aon:hover svg,a.aon:active svg{opacity:.72}
-.tchip.rarity-uncommon{background:#c45500}
-.tchip.rarity-rare{background:#0c1466}
-.tchip.rarity-unique{background:#800080}
-.tchip.size{background:#478c42}
-.tchip.alignment{background:#4287f5}
-.atwiki_plugin_divclass.trait{margin:.15em 0 .15em;line-height:1.75}
+a.aon {
+  display: inline-block;
+  margin-left: .6em;
+  line-height: 0;
+  vertical-align: -.16em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+a.aon svg {
+  display: block;
+  height: 1.02em;
+  width: auto;
+}
+
+a.aon .aon-ic-d {
+  display: none;
+}
+
+:root[data-theme=dark] a.aon .aon-ic-l {
+  display: none;
+}
+
+:root[data-theme=dark] a.aon .aon-ic-d {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  a.aon .aon-ic-l {
+    display: none;
+  }
+  a.aon .aon-ic-d {
+    display: block;
+  }
+  :root[data-theme=light] a.aon .aon-ic-l {
+    display: block;
+  }
+  :root[data-theme=light] a.aon .aon-ic-d {
+    display: none;
+  }
+}
+
+a.aon:hover svg,
+a.aon:active svg {
+  opacity: .72;
+}
+
+.tchip.rarity-uncommon {
+  background: #c45500;
+}
+
+.tchip.rarity-rare {
+  background: #0c1466;
+}
+
+.tchip.rarity-unique {
+  background: #800080;
+}
+
+.tchip.size {
+  background: #478c42;
+}
+
+.tchip.alignment {
+  background: #4287f5;
+}
+
+.atwiki_plugin_divclass.trait {
+  margin: .15em 0 .15em;
+  line-height: 1.75;
+}
+
 /* a rule between an entry's data block and its prose (design
    review 2026-12-20-b, F1; the honke p2rdj draws the same line):
    "this far is data, from here is the description". */
-.atwiki_plugin_divclass.datablock{border-bottom:1px solid var(--line);
-padding-bottom:.15em;margin-bottom:.4em}
+.atwiki_plugin_divclass.datablock {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: .15em;
+  margin-bottom: .4em;
+}
+
 /* action symbols: inline SVGs drawn in currentColor (not images and
    not font glyphs), so they inherit the surrounding colour in both
    themes — a dark-mode extension inverting colours cannot make them
    vanish.  The glyph character remains as visually-hidden text so a
    copied passage keeps the text symbol. */
-.pf-act{display:inline-block;font-style:normal;white-space:nowrap;line-height:0}
-.pf-act svg{height:.95em;width:auto;fill:currentColor;vertical-align:-.12em}
-.pf-act-txt{position:absolute;width:1px;height:1px;margin:-1px;padding:0;
-overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.pf-act {
+  display: inline-block;
+  font-style: normal;
+  white-space: nowrap;
+  line-height: 0;
+}
+
+.pf-act svg {
+  height: .95em;
+  width: auto;
+  fill: currentColor;
+  vertical-align: -.12em;
+}
+
+.pf-act-txt {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* hover preview tooltip for trait/condition links: one shared
    popover, themed by the same variables, never intercepts events. */
-#tip-pop{position:fixed;z-index:60;max-width:min(360px,86vw);
-background:var(--panel);color:var(--fg);border:1px solid var(--line);
-border-radius:var(--radius-lg);box-shadow:0 8px 24px rgba(0,0,0,.22);
-padding:8px 12px;font-size:.85rem;line-height:1.6;pointer-events:none;
-opacity:0;transition:opacity .12s ease}
-#tip-pop.open{opacity:1}
-#tip-pop .tip-en{display:block;font-size:.78rem;color:var(--muted);
-margin-bottom:2px}
-.check-notes{border:1px solid var(--line);border-radius:var(--radius-lg);
-background:var(--panel);padding:8px 16px;margin:16px 0}
+#tip-pop {
+  position: fixed;
+  z-index: 60;
+  max-width: min(360px, 86vw);
+  background: var(--panel);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .22);
+  padding: 8px 12px;
+  font-size: .85rem;
+  line-height: 1.6;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .12s ease;
+}
+
+#tip-pop.open {
+  opacity: 1;
+}
+
+#tip-pop .tip-en {
+  display: block;
+  font-size: .78rem;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.check-notes {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+  padding: 8px 16px;
+  margin: 16px 0;
+}
+
 /* right-edge TOC tab and the in-page outline panel it opens.
    The tab's width is declared, not left to its content: 2rem,
    the PRD edition's own tab width, and the layout's right lane
    is the same 2rem, so the tab sits exactly in the margin kept
    for it (mage 2026-12-21: the TOC's width and the width of
    the margin behind it must agree, per the PRD edition). */
-#toc-tab{position:fixed;right:0;top:0;z-index:40;width:2rem;
-box-sizing:border-box;text-align:center;
-writing-mode:vertical-rl;letter-spacing:.35em;padding:14px 5px;
-background:var(--band);color:var(--band-fg);border:1px solid var(--band);
-border-right:none;border-radius:0;font-size:.8rem;font-weight:700}
-.outline-panel{position:fixed;top:0;right:0;z-index:39;width:35%;
-min-width:270px;max-width:92vw;
-height:100vh;height:100dvh;background:var(--bg);border-left:1px solid var(--line);
-box-shadow:-4px 0 16px rgba(0,0,0,.12);padding:16px 44px 24px 20px;overflow:auto;
-transform:translateX(105%);transition:transform .18s ease;
-font-size:.88rem;line-height:1.55}
-.outline-panel.open{transform:none}
-.outline-head{display:flex;align-items:flex-start;gap:8px;
-border-bottom:1px solid var(--line);padding-bottom:6px;margin:0 0 8px}
-.outline-title{flex:1;font-weight:700;font-size:1rem;overflow-wrap:anywhere}
-#outline-close{flex:none;padding:0 10px;line-height:1.9}
-.outline-panel ul{list-style:none;margin:0;padding:0}
-.outline-panel li{margin:3px 0;position:relative;padding-left:16px}
-.outline-panel li::before{position:absolute;left:2px;color:var(--muted)}
-.outline-panel li.lvl2::before{content:"◦"}
-.outline-panel li.lvl3{margin-left:14px}
-.outline-panel li.lvl3::before{content:"■";font-size:.55rem;top:.45em}
-.outline-panel li.lvl4{margin-left:28px}
-.outline-panel li.lvl5{margin-left:42px}
-.outline-panel li.now{background:#dbe4f0}
-:root[data-theme=dark] .outline-panel li.now{background:#2a3648}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .outline-panel li.now{background:#2a3648}}
-.outline-panel a{overflow-wrap:anywhere}
+#toc-tab {
+  position: fixed;
+  right: 0;
+  top: 0;
+  z-index: 40;
+  width: 2rem;
+  box-sizing: border-box;
+  text-align: center;
+  writing-mode: vertical-rl;
+  letter-spacing: .35em;
+  padding: 14px 5px;
+  background: var(--band);
+  color: var(--band-fg);
+  border: 1px solid var(--band);
+  border-right: none;
+  border-radius: 0;
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.outline-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 39;
+  width: 35%;
+  min-width: 270px;
+  max-width: 92vw;
+  height: 100vh;
+  height: 100dvh;
+  background: var(--bg);
+  border-left: 1px solid var(--line);
+  box-shadow: -4px 0 16px rgba(0, 0, 0, .12);
+  padding: 16px 44px 24px 20px;
+  overflow: auto;
+  transform: translateX(105%);
+  transition: transform .18s ease;
+  font-size: .88rem;
+  line-height: 1.55;
+}
+
+.outline-panel.open {
+  transform: none;
+}
+
+.outline-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 6px;
+  margin: 0 0 8px;
+}
+
+.outline-title {
+  flex: 1;
+  font-weight: 700;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+#outline-close {
+  flex: none;
+  padding: 0 10px;
+  line-height: 1.9;
+}
+
+.outline-panel ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.outline-panel li {
+  margin: 3px 0;
+  position: relative;
+  padding-left: 16px;
+}
+
+.outline-panel li::before {
+  position: absolute;
+  left: 2px;
+  color: var(--muted);
+}
+
+.outline-panel li.lvl2::before {
+  content: "◦";
+}
+
+.outline-panel li.lvl3 {
+  margin-left: 14px;
+}
+
+.outline-panel li.lvl3::before {
+  content: "■";
+  font-size: .55rem;
+  top: .45em;
+}
+
+.outline-panel li.lvl4 {
+  margin-left: 28px;
+}
+
+.outline-panel li.lvl5 {
+  margin-left: 42px;
+}
+
+.outline-panel li.now {
+  background: #dbe4f0;
+}
+
+:root[data-theme=dark] .outline-panel li.now {
+  background: #2a3648;
+}
+
+@media(prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) .outline-panel li.now {
+    background: #2a3648;
+  }
+}
+
+.outline-panel a {
+  overflow-wrap: anywhere;
+}
+
 /* index page */
-.lead{font-size:1.02rem}
-.book-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));
-gap:8px 24px;list-style:none;margin:8px 0 24px;padding:0}
-.book-list li{border-bottom:1px solid var(--line);padding:6px 0}
-.book-list .count{color:var(--muted);font-size:.85rem}
+.lead {
+  font-size: 1.02rem;
+}
+
+.book-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 8px 24px;
+  list-style: none;
+  margin: 8px 0 24px;
+  padding: 0;
+}
+
+.book-list li {
+  border-bottom: 1px solid var(--line);
+  padding: 6px 0;
+}
+
+.book-list .count {
+  color: var(--muted);
+  font-size: .85rem;
+}
+
 /* The full table of contents carries entry labels whose text
    includes unbroken AoN URLs; let them wrap anywhere so the
    tree can never push the top page wider than the viewport
    (the overflow half of the 2026-12-21 top-page report). */
-.full-toc a,.full-toc summary{overflow-wrap:anywhere}
+.full-toc a,
+.full-toc summary {
+  overflow-wrap: anywhere;
+}
+
 /* footer */
-.note-box{background:#f5eedd;border:1px solid var(--line);
-border-radius:var(--radius-lg);padding:10px 14px}
-:root[data-theme=dark] .note-box{background:#26241c}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .note-box{background:#26241c}}
+.note-box {
+  background: #f5eedd;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 10px 14px;
+}
+
+:root[data-theme=dark] .note-box {
+  background: #26241c;
+}
+
+@media(prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) .note-box {
+    background: #26241c;
+  }
+}
+
 /* full-text search: page-size pills and paging buttons */
-.page-pills{display:flex;gap:6px;align-items:center;margin:10px 0;flex-wrap:wrap}
-.page-pills button{border-radius:0;padding:2px 14px}
-.page-pills button.on{background:var(--band);color:#fff;border-color:var(--band)}
-.page-pills button:disabled{opacity:.45;cursor:default}
+.page-pills {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 10px 0;
+  flex-wrap: wrap;
+}
+
+.page-pills button {
+  border-radius: 0;
+  padding: 2px 14px;
+}
+
+.page-pills button.on {
+  background: var(--band);
+  color: #fff;
+  border-color: var(--band);
+}
+
+.page-pills button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
 /* subject index: category tabs, filter tools, result tables */
-.subj-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
-.subj-tabs button{border-radius:var(--radius);padding:4px 14px}
-.subj-tabs button.on{background:#d7e0ec;border-color:#b9c8dc;color:var(--fg)}
-.feat-tabs,.creature-sort,.list-sort{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
-.feat-archrow{margin:-6px 0 12px}
-.feat-tabs button,.creature-sort button,.list-sort button{border-radius:var(--radius);padding:4px 14px}
-.feat-tabs button.on,.creature-sort button.on,.list-sort button.on{background:#d7e0ec;border-color:#b9c8dc;color:var(--fg)}
-.creature-filters{margin:12px 0}
-.cfilter-line{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
-.cfilter-name{font-weight:700;padding:4px 0;white-space:nowrap}
-.cfilter-chips{display:flex;gap:6px;flex-wrap:wrap}
-.cfilter-chips button{border-radius:var(--radius);padding:4px 12px}
-.trait-filter{padding:5px 8px;font-size:.92rem;max-width:100%}
-.cfilter-chips button.on{background:#d7e0ec;border-color:#b9c8dc;color:var(--fg)}
-:root[data-theme=dark] .cfilter-chips button.on{background:#2a3648;border-color:#3a4a63}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cfilter-chips button.on{background:#2a3648;border-color:#3a4a63}}
+.subj-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+
+.subj-tabs button {
+  border-radius: var(--radius);
+  padding: 4px 14px;
+}
+
+.subj-tabs button.on {
+  background: #d7e0ec;
+  border-color: #b9c8dc;
+  color: var(--fg);
+}
+
+.feat-tabs,
+.creature-sort,
+.list-sort {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+
+.feat-archrow {
+  margin: -6px 0 12px;
+}
+
+.feat-tabs button,
+.creature-sort button,
+.list-sort button {
+  border-radius: var(--radius);
+  padding: 4px 14px;
+}
+
+.feat-tabs button.on,
+.creature-sort button.on,
+.list-sort button.on {
+  background: #d7e0ec;
+  border-color: #b9c8dc;
+  color: var(--fg);
+}
+
+.creature-filters {
+  margin: 12px 0;
+}
+
+.cfilter-line {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 6px 0;
+}
+
+.cfilter-name {
+  font-weight: 700;
+  padding: 4px 0;
+  white-space: nowrap;
+}
+
+.cfilter-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cfilter-chips button {
+  border-radius: var(--radius);
+  padding: 4px 12px;
+}
+
+.trait-filter {
+  padding: 5px 8px;
+  font-size: .92rem;
+  max-width: 100%;
+}
+
+.cfilter-chips button.on {
+  background: #d7e0ec;
+  border-color: #b9c8dc;
+  color: var(--fg);
+}
+
+:root[data-theme=dark] .cfilter-chips button.on {
+  background: #2a3648;
+  border-color: #3a4a63;
+}
+
+@media(prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) .cfilter-chips button.on {
+    background: #2a3648;
+    border-color: #3a4a63;
+  }
+}
+
 /* filter panels (design review 2026-12-20, P1): the controls
    live in a collapsible panel; the bar above it is always
    visible and carries the result count, one removable chip per
    applied filter, and a clear-all button. */
-.filters-box{margin:10px 0}
-.filters-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.filters-toggle{border-radius:var(--radius);padding:5px 14px;font-weight:700}
-.filters-count{color:var(--muted);font-size:.9rem}
-.active-filters{display:flex;gap:6px;flex-wrap:wrap}
-.active-chip{border-radius:0;padding:3px 10px;font-size:.85rem;
-background:#d7e0ec;border:1px solid #b9c8dc;color:var(--fg);cursor:pointer}
-:root[data-theme=dark] .active-chip{background:#2a3648;border-color:#3a4a63}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .active-chip{background:#2a3648;border-color:#3a4a63}}
-.filters-clear{border-radius:var(--radius);padding:4px 10px;font-size:.88rem}
-.filters-panel{border:1px solid var(--line);border-radius:var(--radius);
-padding:6px 12px;margin-top:8px}
-.filters-panel[hidden]{display:none}
+.filters-box {
+  margin: 10px 0;
+}
+
+.filters-bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.filters-toggle {
+  border-radius: var(--radius);
+  padding: 5px 14px;
+  font-weight: 700;
+}
+
+.filters-count {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.active-filters {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.active-chip {
+  border-radius: 0;
+  padding: 3px 10px;
+  font-size: .85rem;
+  background: #d7e0ec;
+  border: 1px solid #b9c8dc;
+  color: var(--fg);
+  cursor: pointer;
+}
+
+:root[data-theme=dark] .active-chip {
+  background: #2a3648;
+  border-color: #3a4a63;
+}
+
+@media(prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) .active-chip {
+    background: #2a3648;
+    border-color: #3a4a63;
+  }
+}
+
+.filters-clear {
+  border-radius: var(--radius);
+  padding: 4px 10px;
+  font-size: .88rem;
+}
+
+.filters-panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 6px 12px;
+  margin-top: 8px;
+}
+
+.filters-panel[hidden] {
+  display: none;
+}
+
 /* range combos: two number inputs + preset buttons. */
-.range-box{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.range-box input[type=number]{width:5.2em;padding:5px 6px;
-border:1px solid var(--line);border-radius:var(--radius);
-background:var(--bg);color:var(--fg)}
-.range-box select{padding:5px 6px}
-.range-presets{display:flex;gap:6px;flex-wrap:wrap}
-.range-presets button{border-radius:var(--radius);padding:4px 10px;font-size:.88rem}
-.range-note{color:var(--muted);font-size:.88rem}
-.range-none{font-size:.92rem;display:inline-flex;gap:5px;align-items:center}
-.src-sel{padding:5px 8px;font-size:.92rem;max-width:100%}
+.range-box {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.range-box input[type=number] {
+  width: 5.2em;
+  padding: 5px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.range-box select {
+  padding: 5px 6px;
+}
+
+.range-presets {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.range-presets button {
+  border-radius: var(--radius);
+  padding: 4px 10px;
+  font-size: .88rem;
+}
+
+.range-note {
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+.range-none {
+  font-size: .92rem;
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.src-sel {
+  padding: 5px 8px;
+  font-size: .92rem;
+  max-width: 100%;
+}
+
 /* checkbox comboboxes (design review 2026-12-20-b, B): the
    multi-value facets that used single-value selects — 出典,
    weapon group, the trait filters, the spell deity filter — are
@@ -546,51 +1602,219 @@ background:var(--bg);color:var(--fg)}
    allowing several values; the panel lists every value with
    its row count, and the button reads "value" / "first ほかN件"
    so the current selection is visible at a glance. */
-.combo{position:relative;display:inline-block;max-width:100%}
-.combo-btn{max-width:240px;overflow:hidden;text-overflow:ellipsis;
-white-space:nowrap;padding:4px 10px;font-size:.9rem;cursor:pointer}
-.combo-panel{position:absolute;top:calc(100% + 4px);left:0;z-index:40;
-min-width:230px;max-width:min(320px,86vw);max-height:46vh;overflow:auto;
-background:var(--panel);border:1px solid var(--line);border-radius:0;
-box-shadow:0 8px 24px rgba(0,0,0,.18);padding:6px}
-.combo-panel[hidden]{display:none}
-.combo-tools{display:flex;gap:8px;margin-bottom:4px}
-.combo-tools button{font-size:.8rem;padding:3px 10px}
-.combo-opt{display:flex;align-items:center;gap:8px;padding:6px 8px;
-cursor:pointer;border-radius:0;font-size:.9rem}
-.combo-opt:hover{background:var(--panel)}
-.combo-opt input{width:18px;height:18px;flex:none}
-.combo-opt .cnt{margin-left:auto;color:var(--muted);font-size:.8em}
+.combo {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.combo-btn {
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 4px 10px;
+  font-size: .9rem;
+  cursor: pointer;
+}
+
+.combo-panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 40;
+  min-width: 230px;
+  max-width: min(320px, 86vw);
+  max-height: 46vh;
+  overflow: auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+  padding: 6px;
+}
+
+.combo-panel[hidden] {
+  display: none;
+}
+
+.combo-tools {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.combo-tools button {
+  font-size: .8rem;
+  padding: 3px 10px;
+}
+
+.combo-opt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  cursor: pointer;
+  border-radius: 0;
+  font-size: .9rem;
+}
+
+.combo-opt:hover {
+  background: var(--panel);
+}
+
+.combo-opt input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.combo-opt .cnt {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: .8em;
+}
+
 /* single-select combobox (design review 2026-12-21-c, 課題3):
    the archetype facet's variant of the same component — the
    panel rows are buttons, not checkboxes, a click chooses and
    closes, and a filter input at the panel's top narrows the
    73 candidates by name.  The chosen row carries .on in the
    tab buttons' colours. */
-.combo-search{display:block;margin-bottom:4px}
-.combo-search input{width:100%;padding:6px 8px;font-size:.92rem;
-border:1px solid var(--line);border-radius:var(--radius);
-background:var(--bg);color:var(--fg)}
-.arch-opt{width:100%;background:none;border:0;text-align:left}
-.arch-opt:hover{background:var(--bg)}
-.arch-opt.on{background:#d7e0ec;font-weight:700}
-:root[data-theme=dark] .arch-opt.on{background:#2a3648}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .arch-opt.on{background:#2a3648}}
+.combo-search {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.combo-search input {
+  width: 100%;
+  padding: 6px 8px;
+  font-size: .92rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.arch-opt {
+  width: 100%;
+  background: none;
+  border: 0;
+  text-align: left;
+}
+
+.arch-opt:hover {
+  background: var(--bg);
+}
+
+.arch-opt.on {
+  background: #d7e0ec;
+  font-weight: 700;
+}
+
+:root[data-theme=dark] .arch-opt.on {
+  background: #2a3648;
+}
+
+@media(prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) .arch-opt.on {
+    background: #2a3648;
+  }
+}
+
 /* one visible keyboard-focus style everywhere (design review
    2026-12-20, P1: the edition had no unified :focus-visible
    policy). */
-:focus-visible{outline:2px solid var(--link);outline-offset:2px}
-.spell-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
-.spell-tabs button{border-radius:var(--radius);padding:4px 14px}
-.spell-tabs button.on{background:#d7e0ec;border-color:#b9c8dc;color:var(--fg)}
-:root[data-theme=dark] .spell-tabs button.on{background:#2a3648;border-color:#3a4a63}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .spell-tabs button.on{background:#2a3648;border-color:#3a4a63}}
-.equip-tabs,.equip-subtabs,.equip-kindtabs,.equip-gsubtabs,.bg-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
-.equip-tabs button,.equip-subtabs button,.equip-kindtabs button,.equip-gsubtabs button,.bg-tabs button{border-radius:var(--radius);padding:4px 14px}
-.equip-tabs button.on,.equip-subtabs button.on,.equip-kindtabs button.on,.equip-gsubtabs button.on,.bg-tabs button.on{background:#d7e0ec;border-color:#b9c8dc;color:var(--fg)}
-:root[data-theme=dark] .equip-tabs button.on,:root[data-theme=dark] .equip-subtabs button.on,:root[data-theme=dark] .equip-kindtabs button.on,:root[data-theme=dark] .equip-gsubtabs button.on,:root[data-theme=dark] .bg-tabs button.on{background:#2a3648;border-color:#3a4a63}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .equip-tabs button.on,:root:not([data-theme=light]) .equip-subtabs button.on,:root:not([data-theme=light]) .equip-kindtabs button.on,:root:not([data-theme=light]) .equip-gsubtabs button.on,:root:not([data-theme=light]) .bg-tabs button.on{background:#2a3648;border-color:#3a4a63}}
-.idx-table tr.grp td{background:var(--panel);font-weight:700}
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+.spell-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+
+.spell-tabs button {
+  border-radius: var(--radius);
+  padding: 4px 14px;
+}
+
+.spell-tabs button.on {
+  background: #d7e0ec;
+  border-color: #b9c8dc;
+  color: var(--fg);
+}
+
+:root[data-theme=dark] .spell-tabs button.on {
+  background: #2a3648;
+  border-color: #3a4a63;
+}
+
+@media(prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) .spell-tabs button.on {
+    background: #2a3648;
+    border-color: #3a4a63;
+  }
+}
+
+.equip-tabs,
+.equip-subtabs,
+.equip-kindtabs,
+.equip-gsubtabs,
+.bg-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+
+.equip-tabs button,
+.equip-subtabs button,
+.equip-kindtabs button,
+.equip-gsubtabs button,
+.bg-tabs button {
+  border-radius: var(--radius);
+  padding: 4px 14px;
+}
+
+.equip-tabs button.on,
+.equip-subtabs button.on,
+.equip-kindtabs button.on,
+.equip-gsubtabs button.on,
+.bg-tabs button.on {
+  background: #d7e0ec;
+  border-color: #b9c8dc;
+  color: var(--fg);
+}
+
+:root[data-theme=dark] .equip-tabs button.on,
+:root[data-theme=dark] .equip-subtabs button.on,
+:root[data-theme=dark] .equip-kindtabs button.on,
+:root[data-theme=dark] .equip-gsubtabs button.on,
+:root[data-theme=dark] .bg-tabs button.on {
+  background: #2a3648;
+  border-color: #3a4a63;
+}
+
+@media(prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) .equip-tabs button.on,
+  :root:not([data-theme=light]) .equip-subtabs button.on,
+  :root:not([data-theme=light]) .equip-kindtabs button.on,
+  :root:not([data-theme=light]) .equip-gsubtabs button.on,
+  :root:not([data-theme=light]) .bg-tabs button.on {
+    background: #2a3648;
+    border-color: #3a4a63;
+  }
+}
+
+.idx-table tr.grp td {
+  background: var(--panel);
+  font-weight: 700;
+}
+
 /* subject-index columns (desktop only; the phone card layout
    below re-flows the same cells and is untouched).  The column
    set, order and widths of every index table come from the
@@ -608,13 +1832,26 @@ background:var(--bg);color:var(--fg)}
    value columns (level / rank / price) keep their no-wrap
    treatment via .c-meta, as the PRD edition keeps such values
    on one line. */
-@media(min-width:861px){
-.idx-table{width:100%;display:table;table-layout:fixed}
-.idx-table td{overflow-wrap:break-word}
-.idx-table .c-meta{white-space:nowrap}
-.idx-table .wstats,.idx-table .astats{display:block;font-size:.82em;opacity:.75;
-white-space:normal}
-/* zebra striping for every table — body data tables and the
+@media(min-width: 861px) {
+  .idx-table {
+    width: 100%;
+    display: table;
+    table-layout: fixed;
+  }
+  .idx-table td {
+    overflow-wrap: break-word;
+  }
+  .idx-table .c-meta {
+    white-space: nowrap;
+  }
+  .idx-table .wstats,
+  .idx-table .astats {
+    display: block;
+    font-size: .82em;
+    opacity: .75;
+    white-space: normal;
+  }
+  /* zebra striping for every table — body data tables and the
    subject-index lists alike — in a tint light enough to read as
    row grouping in both themes.  Group heading rows keep their
    stronger panel background (their rule outranks this one), and
@@ -625,10 +1862,17 @@ white-space:normal}
    two visible rows in a row could share one background — so
    subject.js / glossary.js instead re-stripe the visible rows
    with a .zebra class after every filter change. */
-table:not(.idx-table) tbody tr:nth-child(even)>td{background:var(--zebra)}
-.idx-table tbody tr.zebra>td{background:var(--zebra)}
-.idx-table tbody tr:not(.grp):hover>td{background:var(--current)}
+  table:not(.idx-table) tbody tr:nth-child(even)>td {
+    background: var(--zebra);
+  }
+  .idx-table tbody tr.zebra>td {
+    background: var(--zebra);
+  }
+  .idx-table tbody tr:not(.grp):hover>td {
+    background: var(--current);
+  }
 }
+
 /* Optional columns (design review 2026-12-21-b, 課題1) start
    hidden — the col, the header cell and every body cell of the
    column carry .col-off together — and subject.js lifts the
@@ -637,32 +1881,111 @@ table:not(.idx-table) tbody tr:nth-child(even)>td{background:var(--zebra)}
    visible columns' widths are recomputed by subject.js from
    the same INDEX_COLUMNS definition, so the row always sums
    to 100%. */
-.idx-table .col-off{display:none}
+.idx-table .col-off {
+  display: none;
+}
+
 /* the column menu sits at the filter bar's right end, apart
    from the filter controls it is not part of */
-.filters-bar .cols-slot{margin-left:auto}
-:root[data-theme=dark] .feat-tabs button.on,:root[data-theme=dark] .creature-sort button.on,:root[data-theme=dark] .list-sort button.on{background:#2a3648;border-color:#3a4a63}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .feat-tabs button.on,:root:not([data-theme=light]) .creature-sort button.on,:root:not([data-theme=light]) .list-sort button.on{background:#2a3648;border-color:#3a4a63}}
-:root[data-theme=dark] .subj-tabs button.on{background:#2a3648;border-color:#3a4a63}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .subj-tabs button.on{background:#2a3648;border-color:#3a4a63}}
-.subj-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:8px 0 16px}
-.subj-tools input[type=search]{flex:1;min-width:200px;padding:8px 12px;font-size:.95rem}
-.pill-check{display:inline-flex;gap:6px;align-items:center;background:var(--band);
-color:#fff;border-radius:0;padding:4px 14px;font-size:.85rem;cursor:pointer}
-.pill-check input{accent-color:#fff}
-.pill-check.off{background:var(--panel);color:var(--muted)}
-.subj-sec{display:none}
-.subj-sec.on{display:block}
+.filters-bar .cols-slot {
+  margin-left: auto;
+}
+
+:root[data-theme=dark] .feat-tabs button.on,
+:root[data-theme=dark] .creature-sort button.on,
+:root[data-theme=dark] .list-sort button.on {
+  background: #2a3648;
+  border-color: #3a4a63;
+}
+
+@media(prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) .feat-tabs button.on,
+  :root:not([data-theme=light]) .creature-sort button.on,
+  :root:not([data-theme=light]) .list-sort button.on {
+    background: #2a3648;
+    border-color: #3a4a63;
+  }
+}
+
+:root[data-theme=dark] .subj-tabs button.on {
+  background: #2a3648;
+  border-color: #3a4a63;
+}
+
+@media(prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) .subj-tabs button.on {
+    background: #2a3648;
+    border-color: #3a4a63;
+  }
+}
+
+.subj-tools {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 8px 0 16px;
+}
+
+.subj-tools input[type=search] {
+  flex: 1;
+  min-width: 200px;
+  padding: 8px 12px;
+  font-size: .95rem;
+}
+
+.pill-check {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  background: var(--band);
+  color: #fff;
+  border-radius: 0;
+  padding: 4px 14px;
+  font-size: .85rem;
+  cursor: pointer;
+}
+
+.pill-check input {
+  accent-color: #fff;
+}
+
+.pill-check.off {
+  background: var(--panel);
+  color: var(--muted);
+}
+
+.subj-sec {
+  display: none;
+}
+
+.subj-sec.on {
+  display: block;
+}
+
 /* Subject-index name cells (design review 2026-12-20-c, D/E/F):
    the English name is its own column on desktop and a sub-row
    under the name on phones; a row's affiliation / location (feat
    kind, family or chapter name) is a small sub-row under the
    name.  The sub-rows stay inside the row, so the index text
    search (which reads the whole row) still hits them. */
-.idx-table .c-sub{display:block;font-size:.8em;color:var(--muted);
-font-weight:400;line-height:1.5}
-.idx-table .c-eng{color:var(--muted);font-size:.88em}
-.idx-table .c-eng-inline{display:none}
+.idx-table .c-sub {
+  display: block;
+  font-size: .8em;
+  color: var(--muted);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.idx-table .c-eng {
+  color: var(--muted);
+  font-size: .88em;
+}
+
+.idx-table .c-eng-inline {
+  display: none;
+}
+
 /* 出典 column (mage 2026-12-21): permanent rightmost column of
    every subject-index table — the value the section's 出典
    filter works on, shown in the table itself.  Muted like the
@@ -670,99 +1993,243 @@ font-weight:400;line-height:1.5}
    definitions like every other column's (2026-12-21-b, 課題4),
    and it is never an optional column: the 列 menu's candidates
    are the facets that are NOT permanent columns. */
-.idx-table .c-src{color:var(--muted);font-size:.88em}
+.idx-table .c-src {
+  color: var(--muted);
+  font-size: .88em;
+}
+
 /* optional-column cells carry facet values (rarity, weapon
    category, …) in the filter facets' own display labels */
-.idx-table .c-opt{color:var(--muted);font-size:.88em}
+.idx-table .c-opt {
+  color: var(--muted);
+  font-size: .88em;
+}
+
 /* monster index (design review 2026-12-20-c, B) */
-.mi-family{font-weight:700;margin:.9em 0 .15em}
-.mi-members{margin:.1em 0 .5em 1em}
+.mi-family {
+  font-weight: 700;
+  margin: .9em 0 .15em;
+}
+
+.mi-members {
+  margin: .1em 0 .5em 1em;
+}
+
 /* equipment classification column: under the magic tab only the
    sub-classification shows (G) */
-.subj-sec[data-sec="equipment"][data-etab-now="magic"] .cls-top{display:none}
+.subj-sec[data-sec="equipment"][data-etab-now="magic"] .cls-top {
+  display: none;
+}
+
 /* glossary （対訳表）: category tabs reuse .subj-tabs and paging
    reuses .page-pills; the editor badge marks rows the editor coined
    for passages p2rdj has not translated — those rows are not p2rdj
    pairs, are labelled as such, and never appear in the public
    edition. */
-.editor-badge{display:inline-block;background:var(--band);color:#fff;
-border-radius:0;padding:0 8px;font-size:.72rem;font-weight:700;
-vertical-align:.12em;margin-left:6px}
-@media(min-width:861px){
-.gloss-table th:nth-child(1){width:34%}
-.gloss-table th:nth-child(2){width:32%}
+.editor-badge {
+  display: inline-block;
+  background: var(--band);
+  color: #fff;
+  border-radius: 0;
+  padding: 0 8px;
+  font-size: .72rem;
+  font-weight: 700;
+  vertical-align: .12em;
+  margin-left: 6px;
 }
-.site-footer{border-top:1px solid var(--line);margin-top:40px;padding:12px 0 4px;
-text-align:center;
-color:var(--muted);font-size:.85rem;line-height:1.6}
+
+@media(min-width: 861px) {
+  .gloss-table th:nth-child(1) {
+    width: 34%;
+  }
+  .gloss-table th:nth-child(2) {
+    width: 32%;
+  }
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  margin-top: 40px;
+  padding: 12px 0 4px;
+  text-align: center;
+  color: var(--muted);
+  font-size: .85rem;
+  line-height: 1.6;
+}
+
 /* responsive: sidebar collapses behind the toggle button */
-@media(max-width:860px){
-.layout{grid-template-columns:minmax(0,1fr);gap:0;padding:0 0 24px}
-.content{padding:4px 8px 20px 28px}
-/* the PRD-basis margins of design review 2026-12-21-c (課題2)
+@media(max-width: 860px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 0 0 24px;
+  }
+  .content {
+    padding: 4px 8px 20px 28px;
+  }
+  /* the PRD-basis margins of design review 2026-12-21-c (課題2)
    hold on phones too: no layout margin at all (the PRD's
    full-bleed mobile measure), and the content right padding
    is the same 8px as on desktop. */
-/* on phones the heading anchor tucks a little closer; the
+  /* on phones the heading anchor tucks a little closer; the
    content column's left padding grows to 28px so the anchor
    still lives inside the padding instead of straddling the
    column's left edge (see the .h-anchor note). */
-.h-anchor{left:-21px}
-#toc-toggle{display:inline-block}
-.sidebar{display:none;position:static;max-height:none}
-body.toc-open .sidebar{display:block}
-body{font-size:15px;line-height:1.8}.content h1{font-size:1.5rem}
-.content h2{font-size:1.08rem}
-th,td{padding:5px 7px}
-.utility-bar{gap:6px 10px}.utility-bar .util-actions{margin-left:0}
-/* finger-sized tap targets (mobile only; desktop metrics unchanged):
+  .h-anchor {
+    left: -21px;
+  }
+  #toc-toggle {
+    display: inline-block;
+  }
+  .sidebar {
+    display: none;
+    position: static;
+    max-height: none;
+  }
+  body.toc-open .sidebar {
+    display: block;
+  }
+  body {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+  .content h1 {
+    font-size: 1.5rem;
+  }
+  .content h2 {
+    font-size: 1.08rem;
+  }
+  th,
+  td {
+    padding: 5px 7px;
+  }
+  .utility-bar {
+    gap: 6px 10px;
+  }
+  .utility-bar .util-actions {
+    margin-left: 0;
+  }
+  /* finger-sized tap targets (mobile only; desktop metrics unchanged):
    tree rows, chips, tab buttons and utility controls get taller
    hit areas, and sidebar links gain vertical padding. */
-.utility-bar nav a{padding:8px 6px}
-.utility-bar button{padding:8px 14px;font-size:.9rem}
-.side-tabs a{padding:10px 2px}
-.side-tabs a.tab-help{padding-left:8px;padding-right:8px}
-.side-q-list a{padding:10px}
-.sidebar li{margin:0}
-.sidebar a{padding-top:5px;padding-bottom:5px}
-.toc-row{min-height:42px;padding-top:4px;padding-bottom:4px}
-.toc-chip{min-height:36px;padding:5px 14px;font-size:.85rem}
-.toc-leaf{padding-top:7px;padding-bottom:7px}
-.toc-leaf a{padding:6px 4px}
-/* the leaf marker is absolutely positioned from the row's top,
+  .utility-bar nav a {
+    padding: 8px 6px;
+  }
+  .utility-bar button {
+    padding: 8px 14px;
+    font-size: .9rem;
+  }
+  .side-tabs a {
+    padding: 10px 2px;
+  }
+  .side-tabs a.tab-help {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .side-q-list a {
+    padding: 10px;
+  }
+  .sidebar li {
+    margin: 0;
+  }
+  .sidebar a {
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+  .toc-row {
+    min-height: 42px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+  .toc-chip {
+    min-height: 36px;
+    padding: 5px 14px;
+    font-size: .85rem;
+  }
+  .toc-leaf {
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+  .toc-leaf a {
+    padding: 6px 4px;
+  }
+  /* the leaf marker is absolutely positioned from the row's top,
    so the taller mobile row (7px row padding + 6px link padding)
    moves the text line down without moving the marker: re-centre
    both marker shapes on the mobile text line (mage 2026-12-21:
    branch/leaf appearance alignment, all levels). */
-/* .toc-leaf::before{top:12px}
+  /* .toc-leaf::before{top:12px}
 .toc-leaf.toc-current::before{top:16px} */
-.subj-tabs button,.feat-tabs button,
-.creature-sort button,.cfilter-chips button,.spell-tabs button,
-.equip-tabs button,.equip-subtabs button,.equip-kindtabs button,.equip-gsubtabs button,.bg-tabs button,
-.filters-toggle,.range-presets button,
-.page-pills button{padding:10px 14px;min-height:42px}
-.active-chip{padding:8px 12px}
-.combo-opt{min-height:42px}
-.combo-btn{padding:10px 14px;min-height:42px}
-.pill-check{padding:10px 16px}
-.index-nav a{padding:6px 2px}
-/* search inputs at 16px: smaller sizes make iOS Safari auto-zoom
+  .subj-tabs button,
+  .feat-tabs button,
+  .creature-sort button,
+  .cfilter-chips button,
+  .spell-tabs button,
+  .equip-tabs button,
+  .equip-subtabs button,
+  .equip-kindtabs button,
+  .equip-gsubtabs button,
+  .bg-tabs button,
+  .filters-toggle,
+  .range-presets button,
+  .page-pills button {
+    padding: 10px 14px;
+    min-height: 42px;
+  }
+  .active-chip {
+    padding: 8px 12px;
+  }
+  .combo-opt {
+    min-height: 42px;
+  }
+  .combo-btn {
+    padding: 10px 14px;
+    min-height: 42px;
+  }
+  .pill-check {
+    padding: 10px 16px;
+  }
+  .index-nav a {
+    padding: 6px 2px;
+  }
+  /* search inputs at 16px: smaller sizes make iOS Safari auto-zoom
    on focus, which breaks the layout while typing. */
-input[type=search],input[type=text],input[type=number]{font-size:16px}
-.subj-tools input[type=search]{font-size:16px}
-/* outline panel: on a phone it takes most of the width but keeps a
+  input[type=search],
+  input[type=text],
+  input[type=number] {
+    font-size: 16px;
+  }
+  .subj-tools input[type=search] {
+    font-size: 16px;
+  }
+  /* outline panel: on a phone it takes most of the width but keeps a
    visible margin, instead of the desktop 35% / 270px minimum. */
-.outline-panel{width:min(86vw,360px);min-width:0;
-padding:16px 40px 24px 16px}
-.outline-panel li{margin:6px 0}
-.outline-panel a{display:inline-block;padding:4px 0}
-/* tables stay horizontally scrollable (the base rule makes every
+  .outline-panel {
+    width: min(86vw, 360px);
+    min-width: 0;
+    padding: 16px 40px 24px 16px;
+  }
+  .outline-panel li {
+    margin: 6px 0;
+  }
+  .outline-panel a {
+    display: inline-block;
+    padding: 4px 0;
+  }
+  /* tables stay horizontally scrollable (the base rule makes every
    table a scroll box); inside cells, long words may wrap so fewer
    tables need scrolling at all, and cell text shrinks a step. */
-table{font-size:.9rem}
-th,td{overflow-wrap:break-word}
-.tchip{line-height:1.7}
-/* subject-index lists become cards on phones: squeezed into 360px,
+  table {
+    font-size: .9rem;
+  }
+  th,
+  td {
+    overflow-wrap: break-word;
+  }
+  .tchip {
+    line-height: 1.7;
+  }
+  /* subject-index lists become cards on phones: squeezed into 360px,
    the desktop table's columns wrap one character per line and the
    trait chips pile up vertically, so each row of an .idx-table
    (subject index / spell list only — body-page tables keep the
@@ -773,43 +2240,123 @@ th,td{overflow-wrap:break-word}
    field visible on desktop is reachable in the card.  subject.js
    hides rows with inline display ''/'none', which composes with
    the flex/block displays below. */
-.idx-table{display:block;overflow:visible}
-.idx-table thead{display:none}
-.idx-table tbody{display:block}
-.idx-table tr{display:flex;flex-wrap:wrap;align-items:baseline;
-column-gap:.9em;row-gap:3px;border:1px solid var(--line);
-border-radius:var(--radius);padding:9px 11px;margin:0 0 8px;
-background:var(--bg)}
-.idx-table td{border:0;padding:0}
-.idx-table .c-name{flex:1 1 100%;font-size:1.07rem;font-weight:700;
-line-height:1.5}
-.idx-table .c-meta{font-size:.86rem}
-/* an enabled optional column joins the card's meta flow at the
+  .idx-table {
+    display: block;
+    overflow: visible;
+  }
+  .idx-table thead {
+    display: none;
+  }
+  .idx-table tbody {
+    display: block;
+  }
+  .idx-table tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: .9em;
+    row-gap: 3px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 9px 11px;
+    margin: 0 0 8px;
+    background: var(--bg);
+  }
+  .idx-table td {
+    border: 0;
+    padding: 0;
+  }
+  .idx-table .c-name {
+    flex: 1 1 100%;
+    font-size: 1.07rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  .idx-table .c-meta {
+    font-size: .86rem;
+  }
+  /* an enabled optional column joins the card's meta flow at the
    same small size (design review 2026-12-21-b, 課題1) instead
    of taking a line of its own */
-.idx-table .c-opt{font-size:.86rem}
-.idx-table .c-traits{flex:1 1 100%;line-height:1.75}
-.idx-table .c-prereq{flex:1 1 100%;font-size:.9rem;line-height:1.65}
-.idx-table .c-prereq:empty{display:none}
-.subj-sec[data-sec="feat"] .idx-table .c-prereq:not(:empty)::before{
-content:"前提条件：";color:var(--muted);font-size:.82rem}
-.idx-table .c-sum{flex:1 1 100%;font-size:.9rem;line-height:1.65}
-.idx-table .c-page{margin-left:auto;font-size:.78rem}
-.idx-table .c-src{margin-left:auto;font-size:.78rem}
-.idx-table .c-eng{display:none}
-.idx-table .c-eng-inline{display:block;font-size:.85em;
-color:var(--muted);font-weight:400;line-height:1.5}
-.idx-table tr.grp{display:block;border:0;border-radius:0;padding:0;
-margin:18px 0 8px;background:none}
-.idx-table tr.grp td{display:block;border:0;
-border-radius:var(--radius);padding:6px 10px}
+  .idx-table .c-opt {
+    font-size: .86rem;
+  }
+  .idx-table .c-traits {
+    flex: 1 1 100%;
+    line-height: 1.75;
+  }
+  .idx-table .c-prereq {
+    flex: 1 1 100%;
+    font-size: .9rem;
+    line-height: 1.65;
+  }
+  .idx-table .c-prereq:empty {
+    display: none;
+  }
+  .subj-sec[data-sec="feat"] .idx-table .c-prereq:not(:empty)::before {
+    content: "前提条件：";
+    color: var(--muted);
+    font-size: .82rem;
+  }
+  .idx-table .c-sum {
+    flex: 1 1 100%;
+    font-size: .9rem;
+    line-height: 1.65;
+  }
+  .idx-table .c-page {
+    margin-left: auto;
+    font-size: .78rem;
+  }
+  .idx-table .c-src {
+    margin-left: auto;
+    font-size: .78rem;
+  }
+  .idx-table .c-eng {
+    display: none;
+  }
+  .idx-table .c-eng-inline {
+    display: block;
+    font-size: .85em;
+    color: var(--muted);
+    font-weight: 400;
+    line-height: 1.5;
+  }
+  .idx-table tr.grp {
+    display: block;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    margin: 18px 0 8px;
+    background: none;
+  }
+  .idx-table tr.grp td {
+    display: block;
+    border: 0;
+    border-radius: var(--radius);
+    padding: 6px 10px;
+  }
 }
+
 /* xref term links: dotted underline in a muted tone, distinct from
    ordinary links (solid, full link colour), as in the PRD edition. */
-a.xref{color:var(--xref);text-decoration:underline dotted;
-text-underline-offset:3px}
-a.xref:hover{color:var(--link)}
-.index-nav{font-size:.92rem;line-height:2}
+a.xref {
+  color: var(--xref);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+a.xref:hover {
+  color: var(--link);
+}
+
+.index-nav {
+  font-size: .92rem;
+  line-height: 2;
+}
 
 /* まげ追加 */
-sup{font-size:.75em;line-height:0;vertical-align:super}
+sup {
+  font-size: .75em;
+  line-height: 0;
+  vertical-align: super;
+}
