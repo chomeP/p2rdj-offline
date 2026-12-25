@@ -304,14 +304,11 @@
       initToc(host, window.P2RDJ_TOC_TREE);
       return;
     }
-    var script = document.createElement('script');
-    script.src = (window.P2RDJ_BASE || '') + TOC_DATA_SRC;
-    script.onload = function() {
+    var loadScriptOnce = window.P2RDJ_UTILS.loadScriptOnce;
+    loadScriptOnce((window.P2RDJ_BASE || '') + TOC_DATA_SRC, function() {
       if (window.P2RDJ_TOC_TREE) {
         initToc(host, window.P2RDJ_TOC_TREE);
       }
-    };
-    script.onerror = function() {};
-    document.head.appendChild(script);
+    });
   });
 })();

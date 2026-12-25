@@ -1069,168 +1069,181 @@
     return name + ' ' + (minVal === null ? '' : minVal) + '～' + (maxVal === null ? '' : maxVal);
   }
 
+  function collectSourceActive(sec, push) {
+    if (!sourceFilters[sec] || !sourceFilters[sec].length) {
+      return;
+    }
+    sourceFilters[sec].slice().forEach(function(val) {
+      push('出典: ' + srcLabel(sec, val), function() {
+        toggleVal(sourceFilters[sec], val);
+        if (comboSync['src:' + sec]) {
+          comboSync['src:' + sec]();
+        }
+      });
+    });
+  }
+
+  function collectFeatActive(push) {
+    featRarities.forEach(function(val) {
+      push('レアリティ: ' + (RARITY_LABELS[val] || val), function() {
+        toggleVal(featRarities, val);
+        chipMarks['frarf']();
+      });
+    });
+    featTraits.forEach(function(val) {
+      push('特性: ' + val, function() {
+        toggleVal(featTraits, val);
+        if (comboSync['ftrait']) {
+          comboSync['ftrait']();
+        }
+      });
+    });
+    if (featLvMin !== null || featLvMax !== null) {
+      push(rangeLabel('レベル', featLvMin, featLvMax), function() {
+        featLvMin = null;
+        featLvMax = null;
+        if (featRange) {
+          featRange.set(null, null);
+        }
+      });
+    }
+  }
+
+  function collectSpellActive(push) {
+    spellRanks.forEach(function(val) {
+      push('ランク: ' + chipLabel('srvf', val), function() {
+        toggleVal(spellRanks, val);
+        chipMarks['srvf']();
+      });
+    });
+    spellRarities.forEach(function(val) {
+      push('レアリティ: ' + (RARITY_LABELS[val] || val), function() {
+        toggleVal(spellRarities, val);
+        chipMarks['srarf']();
+      });
+    });
+    spellTraits.forEach(function(val) {
+      push('特性: ' + val, function() {
+        toggleVal(spellTraits, val);
+        if (comboSync['strait']) {
+          comboSync['strait']();
+        }
+      });
+    });
+    spellDeities.forEach(function(val) {
+      push('神格: ' + val, function() {
+        toggleVal(spellDeities, val);
+        if (comboSync['sdeity']) {
+          comboSync['sdeity']();
+        }
+      });
+    });
+  }
+
+  function collectEquipmentActive(push) {
+    equipRarities.forEach(function(val) {
+      push('レアリティ: ' + (RARITY_LABELS[val] || val), function() {
+        toggleVal(equipRarities, val);
+        chipMarks['erarf']();
+      });
+    });
+    if (equipLvMin !== null || equipLvMax !== null) {
+      push(rangeLabel('レベル', equipLvMin, equipLvMax), function() {
+        equipLvMin = null;
+        equipLvMax = null;
+        if (equipRange) {
+          equipRange.set(null, null);
+        }
+      });
+    }
+    if (equipPriceMin !== null || equipPriceMax !== null) {
+      var priceText = '価格 ' +
+        (equipPriceMin === null ? '' : fmtNum(equipPriceMin)) + '～' +
+        (equipPriceMax === null ? '' : fmtNum(equipPriceMax)) + 'gp';
+      push(priceText, clearPrice);
+    }
+    weaponCats.forEach(function(val) {
+      push('武器カテゴリ: ' + chipLabel('wcatf', val), function() {
+        toggleVal(weaponCats, val);
+        chipMarks['wcatf']();
+      });
+    });
+    weaponGroups.forEach(function(val) {
+      push('武器グループ: ' + comboLabelFor('wgrp', val), function() {
+        toggleVal(weaponGroups, val);
+        if (comboSync['wgrp']) {
+          comboSync['wgrp']();
+        }
+      });
+    });
+    weaponTypes.forEach(function(val) {
+      push('種別: ' + chipLabel('wtypef', val), function() {
+        toggleVal(weaponTypes, val);
+        chipMarks['wtypef']();
+      });
+    });
+    weaponHands.forEach(function(val) {
+      push('持ち手: ' + chipLabel('whandsf', val), function() {
+        toggleVal(weaponHands, val);
+        chipMarks['whandsf']();
+      });
+    });
+    armorCats.forEach(function(val) {
+      push('防具カテゴリ: ' + chipLabel('acatf', val), function() {
+        toggleVal(armorCats, val);
+        chipMarks['acatf']();
+      });
+    });
+    weaponDmgs.forEach(function(val) {
+      push('ダメージ: ' + val, function() {
+        toggleVal(weaponDmgs, val);
+        chipMarks['wdmgf']();
+      });
+    });
+  }
+
+  function collectCreatureActive(push) {
+    creatureTypes.forEach(function(val) {
+      push('種別: ' + val, function() {
+        toggleVal(creatureTypes, val);
+        markCfilters();
+      });
+    });
+    if (creatureLvMin !== null || creatureLvMax !== null) {
+      push(rangeLabel('レベル', creatureLvMin, creatureLvMax), function() {
+        creatureLvMin = null;
+        creatureLvMax = null;
+        if (creatureRange) {
+          creatureRange.set(null, null);
+        }
+      });
+    }
+    if (creatureLvNone && (creatureLvMin !== null || creatureLvMax !== null)) {
+      push('不明を含む', function() {
+        creatureLvNone = false;
+        if (creatureLvNoneEl) {
+          creatureLvNoneEl.checked = false;
+        }
+      });
+    }
+  }
+
   function activeFor(sec) {
     var list = [];
     function push(label, clear) {
       list.push({ label: label, clear: clear });
     }
 
-    if (sourceFilters[sec] && sourceFilters[sec].length) {
-      sourceFilters[sec].slice().forEach(function(val) {
-        push('出典: ' + srcLabel(sec, val), function() {
-          toggleVal(sourceFilters[sec], val);
-          if (comboSync['src:' + sec]) {
-            comboSync['src:' + sec]();
-          }
-        });
-      });
-    }
-
+    collectSourceActive(sec, push);
     if (sec === 'feat') {
-      featRarities.forEach(function(val) {
-        push('レアリティ: ' + (RARITY_LABELS[val] || val), function() {
-          toggleVal(featRarities, val);
-          chipMarks['frarf']();
-        });
-      });
-      featTraits.forEach(function(val) {
-        push('特性: ' + val, function() {
-          toggleVal(featTraits, val);
-          if (comboSync['ftrait']) {
-            comboSync['ftrait']();
-          }
-        });
-      });
-      if (featLvMin !== null || featLvMax !== null) {
-        push(rangeLabel('レベル', featLvMin, featLvMax), function() {
-          featLvMin = null;
-          featLvMax = null;
-          if (featRange) {
-            featRange.set(null, null);
-          }
-        });
-      }
+      collectFeatActive(push);
+    } else if (sec === 'spell') {
+      collectSpellActive(push);
+    } else if (sec === 'equipment') {
+      collectEquipmentActive(push);
+    } else if (sec === 'creature') {
+      collectCreatureActive(push);
     }
-
-    if (sec === 'spell') {
-      spellRanks.forEach(function(val) {
-        push('ランク: ' + chipLabel('srvf', val), function() {
-          toggleVal(spellRanks, val);
-          chipMarks['srvf']();
-        });
-      });
-      spellRarities.forEach(function(val) {
-        push('レアリティ: ' + (RARITY_LABELS[val] || val), function() {
-          toggleVal(spellRarities, val);
-          chipMarks['srarf']();
-        });
-      });
-      spellTraits.forEach(function(val) {
-        push('特性: ' + val, function() {
-          toggleVal(spellTraits, val);
-          if (comboSync['strait']) {
-            comboSync['strait']();
-          }
-        });
-      });
-      spellDeities.forEach(function(val) {
-        push('神格: ' + val, function() {
-          toggleVal(spellDeities, val);
-          if (comboSync['sdeity']) {
-            comboSync['sdeity']();
-          }
-        });
-      });
-    }
-
-    if (sec === 'equipment') {
-      equipRarities.forEach(function(val) {
-        push('レアリティ: ' + (RARITY_LABELS[val] || val), function() {
-          toggleVal(equipRarities, val);
-          chipMarks['erarf']();
-        });
-      });
-      if (equipLvMin !== null || equipLvMax !== null) {
-        push(rangeLabel('レベル', equipLvMin, equipLvMax), function() {
-          equipLvMin = null;
-          equipLvMax = null;
-          if (equipRange) {
-            equipRange.set(null, null);
-          }
-        });
-      }
-      if (equipPriceMin !== null || equipPriceMax !== null) {
-        var priceText = '価格 ' +
-          (equipPriceMin === null ? '' : fmtNum(equipPriceMin)) + '～' +
-          (equipPriceMax === null ? '' : fmtNum(equipPriceMax)) + 'gp';
-        push(priceText, clearPrice);
-      }
-      weaponCats.forEach(function(val) {
-        push('武器カテゴリ: ' + chipLabel('wcatf', val), function() {
-          toggleVal(weaponCats, val);
-          chipMarks['wcatf']();
-        });
-      });
-      weaponGroups.forEach(function(val) {
-        push('武器グループ: ' + comboLabelFor('wgrp', val), function() {
-          toggleVal(weaponGroups, val);
-          if (comboSync['wgrp']) {
-            comboSync['wgrp']();
-          }
-        });
-      });
-      weaponTypes.forEach(function(val) {
-        push('種別: ' + chipLabel('wtypef', val), function() {
-          toggleVal(weaponTypes, val);
-          chipMarks['wtypef']();
-        });
-      });
-      weaponHands.forEach(function(val) {
-        push('持ち手: ' + chipLabel('whandsf', val), function() {
-          toggleVal(weaponHands, val);
-          chipMarks['whandsf']();
-        });
-      });
-      armorCats.forEach(function(val) {
-        push('防具カテゴリ: ' + chipLabel('acatf', val), function() {
-          toggleVal(armorCats, val);
-          chipMarks['acatf']();
-        });
-      });
-      weaponDmgs.forEach(function(val) {
-        push('ダメージ: ' + val, function() {
-          toggleVal(weaponDmgs, val);
-          chipMarks['wdmgf']();
-        });
-      });
-    }
-
-    if (sec === 'creature') {
-      creatureTypes.forEach(function(val) {
-        push('種別: ' + val, function() {
-          toggleVal(creatureTypes, val);
-          markCfilters();
-        });
-      });
-      if (creatureLvMin !== null || creatureLvMax !== null) {
-        push(rangeLabel('レベル', creatureLvMin, creatureLvMax), function() {
-          creatureLvMin = null;
-          creatureLvMax = null;
-          if (creatureRange) {
-            creatureRange.set(null, null);
-          }
-        });
-      }
-      if (creatureLvNone && (creatureLvMin !== null || creatureLvMax !== null)) {
-        push('不明を含む', function() {
-          creatureLvNone = false;
-          if (creatureLvNoneEl) {
-            creatureLvNoneEl.checked = false;
-          }
-        });
-      }
-    }
-
     return list;
   }
 
@@ -1485,181 +1498,192 @@
     });
   }
 
-  // Apply all active filters to rows
-  function apply() {
-    var textQuery = searchInput ? searchInput.value.trim().toLowerCase() : '';
-    var onlyEn = !!(enCheckbox && enCheckbox.checked);
-
-    document.querySelectorAll('.subj-sec tbody tr').forEach(function(tr) {
-      if (tr.classList.contains('grp')) {
-        return;
+  function matchesFeat(tr) {
+    if (tr.dataset.ftabs === undefined) {
+      return true;
+    }
+    if (featClass) {
+      if ((tr.dataset.fcls || '').split(' ').indexOf(featClass) < 0) {
+        return false;
       }
-
-      var okText = !textQuery || tr.textContent.toLowerCase().indexOf(textQuery) >= 0;
-      var okEn = !onlyEn || tr.dataset.en === '1';
-
-      var okFeat = true;
-      if (tr.dataset.ftabs !== undefined) {
-        if (featClass) {
-          okFeat = (tr.dataset.fcls || '').split(' ').indexOf(featClass) >= 0;
-        } else if (featKey !== 'all') {
-          okFeat = (tr.dataset.ftabs || '').split(' ').indexOf(featKey) >= 0;
-          if (okFeat && featKey === 'archetype' && featArch !== 'all') {
-            var archList = (tr.dataset.farchs || '').split(' ').filter(function(s) {
-              return !!s;
-            });
-            okFeat = featArch === '__other'
-              ? archList.length === 0
-              : archList.indexOf(featArch) >= 0;
-          }
-        }
-        if (okFeat && (featLvMin !== null || featLvMax !== null)) {
-          var fv = parseInt(tr.dataset.flv, 10);
-          okFeat = inRange(isNaN(fv) ? null : fv, featLvMin, featLvMax);
-        }
-        if (okFeat && featTraits.length) {
-          var rowFeatTraits = (tr.dataset.ftraits || '').split('｜');
-          okFeat = featTraits.some(function(val) {
-            return rowFeatTraits.indexOf(val) >= 0;
-          });
-        }
-        if (okFeat && featRarities.length) {
-          okFeat = featRarities.indexOf(tr.dataset.frar) >= 0;
+    } else if (featKey !== 'all') {
+      if ((tr.dataset.ftabs || '').split(' ').indexOf(featKey) < 0) {
+        return false;
+      }
+      if (featKey === 'archetype' && featArch !== 'all') {
+        var archList = (tr.dataset.farchs || '').split(' ').filter(Boolean);
+        var archOk = featArch === '__other'
+          ? archList.length === 0
+          : archList.indexOf(featArch) >= 0;
+        if (!archOk) {
+          return false;
         }
       }
-
-      var okSpell = true;
-      if (tr.dataset.stabs !== undefined) {
-        okSpell = spellKey === 'all' ||
-          (tr.dataset.stabs || '').split(' ').indexOf(spellKey) >= 0;
+    }
+    if (featLvMin !== null || featLvMax !== null) {
+      var fv = parseInt(tr.dataset.flv, 10);
+      if (!inRange(isNaN(fv) ? null : fv, featLvMin, featLvMax)) {
+        return false;
       }
-      if (okSpell && tr.dataset.srank !== undefined) {
-        if (spellRanks.length) {
-          okSpell = spellRanks.indexOf(tr.dataset.srank) >= 0;
-        }
-        if (okSpell && spellTraits.length) {
-          var rowSpellTraits = (tr.dataset.straits || '').split('｜');
-          okSpell = spellTraits.some(function(val) {
-            return rowSpellTraits.indexOf(val) >= 0;
-          });
-        }
-        if (okSpell && spellRarities.length) {
-          okSpell = spellRarities.indexOf(tr.dataset.srar) >= 0;
-        }
-        if (okSpell && spellDeities.length) {
-          var rowDeities = (tr.dataset.sdeities || '').split('｜');
-          okSpell = spellDeities.some(function(val) {
-            return rowDeities.indexOf(val) >= 0;
-          });
-        }
+    }
+    if (featTraits.length) {
+      var rowFeatTraits = (tr.dataset.ftraits || '').split('｜');
+      if (!featTraits.some(function(val) { return rowFeatTraits.indexOf(val) >= 0; })) {
+        return false;
       }
+    }
+    if (featRarities.length && featRarities.indexOf(tr.dataset.frar) < 0) {
+      return false;
+    }
+    return true;
+  }
 
-      var okEquip = true;
-      if (tr.dataset.etabs !== undefined) {
-        if (equipKey === 'all') {
-          okEquip = true;
-        } else if (equipKey === 'magic') {
-          okEquip = tr.dataset.etabs === 'magic' &&
-            (equipSub === 'all' || (tr.dataset.esub || '') === equipSub);
-        } else {
-          okEquip = tr.dataset.etabs === equipKey;
-        }
-        if (okEquip && (equipKey === 'weapon' || equipKey === 'armor') && equipKind !== 'all') {
-          okEquip = (tr.dataset.ekind || '') === equipKind;
-        }
-        if (okEquip && equipKey === 'alchemy' && equipGsub !== 'all') {
-          okEquip = (tr.dataset.gsub || 'plain') === equipGsub;
-        }
-        if (okEquip && (equipLvMin !== null || equipLvMax !== null)) {
-          var ev = parseInt(tr.dataset.elv, 10);
-          okEquip = inRange(isNaN(ev) ? null : ev, equipLvMin, equipLvMax);
-        }
-        if (okEquip && (equipPriceMin !== null || equipPriceMax !== null)) {
-          var epv = parseFloat(tr.dataset.eprice);
-          okEquip = inRange(isNaN(epv) ? null : epv, equipPriceMin, equipPriceMax);
-        }
-        if (okEquip && equipRarities.length) {
-          okEquip = equipRarities.indexOf(tr.dataset.erar) >= 0;
-        }
-        if (okEquip && (weaponCats.length || weaponTypes.length || weaponHands.length || weaponGroups.length)) {
-          var hasWeapon = tr.dataset.wcat !== undefined ||
-            tr.dataset.wgrp !== undefined ||
-            tr.dataset.wtype !== undefined ||
-            tr.dataset.whands !== undefined;
-          if (!hasWeapon) {
-            okEquip = false;
-          }
-          if (okEquip && weaponCats.length) {
-            okEquip = tr.dataset.wcat !== undefined && weaponCats.indexOf(tr.dataset.wcat) >= 0;
-          }
-          if (okEquip && weaponGroups.length) {
-            var rowGroups = (tr.dataset.wgrp || '').split(' ');
-            okEquip = weaponGroups.some(function(val) {
-              return rowGroups.indexOf(val) >= 0;
-            });
-          }
-          if (okEquip && weaponTypes.length) {
-            var rowTypes = (tr.dataset.wtype || '').split(' ');
-            okEquip = rowTypes.some(function(val) {
-              return weaponTypes.indexOf(val) >= 0;
-            });
-          }
-          if (okEquip && weaponHands.length) {
-            okEquip = tr.dataset.whands !== undefined && weaponHands.indexOf(tr.dataset.whands) >= 0;
-          }
-        }
-        if (okEquip && weaponDmgs.length) {
-          var rowDmgs = (tr.dataset.wdmg || '').split(' ').filter(function(s) {
-            return !!s;
-          });
-          okEquip = rowDmgs.some(function(val) {
-            return weaponDmgs.indexOf(val) >= 0;
-          });
-        }
-        if (okEquip && armorCats.length) {
-          okEquip = tr.dataset.acat !== undefined && armorCats.indexOf(tr.dataset.acat) >= 0;
-        }
+  function matchesSpell(tr) {
+    if (tr.dataset.stabs !== undefined && spellKey !== 'all') {
+      if ((tr.dataset.stabs || '').split(' ').indexOf(spellKey) < 0) {
+        return false;
       }
-
-      var okBg = true;
-      if (tr.dataset.babs !== undefined) {
-        okBg = bgKey === 'all' || (tr.dataset.babs || '').split(' ').indexOf(bgKey) >= 0;
+    }
+    if (tr.dataset.srank === undefined) {
+      return true;
+    }
+    if (spellRanks.length && spellRanks.indexOf(tr.dataset.srank) < 0) {
+      return false;
+    }
+    if (spellTraits.length) {
+      var rowSpellTraits = (tr.dataset.straits || '').split('｜');
+      if (!spellTraits.some(function(val) { return rowSpellTraits.indexOf(val) >= 0; })) {
+        return false;
       }
+    }
+    if (spellRarities.length && spellRarities.indexOf(tr.dataset.srar) < 0) {
+      return false;
+    }
+    if (spellDeities.length) {
+      var rowDeities = (tr.dataset.sdeities || '').split('｜');
+      if (!spellDeities.some(function(val) { return rowDeities.indexOf(val) >= 0; })) {
+        return false;
+      }
+    }
+    return true;
+  }
 
-      var okCreature = true;
-      if (tr.dataset.ctypes !== undefined) {
-        if (creatureTypes.length) {
-          var rowCreatureTypes = (tr.dataset.ctypes || '').split(' ').filter(function(s) {
-            return !!s;
-          });
-          okCreature = rowCreatureTypes.some(function(type) {
-            return creatureTypes.indexOf(type) >= 0;
-          });
-        }
-        if (okCreature && (creatureLvMin !== null || creatureLvMax !== null)) {
-          var cv = (tr.dataset.clv === undefined || tr.dataset.clv === '')
-            ? null
-            : parseInt(tr.dataset.clv, 10);
-          if (cv === null || isNaN(cv)) {
-            okCreature = creatureLvNone;
-          } else {
-            okCreature = inRange(cv, creatureLvMin, creatureLvMax);
-          }
+  function matchesEquipment(tr) {
+    if (tr.dataset.etabs === undefined) {
+      return true;
+    }
+    if (equipKey === 'magic') {
+      if (tr.dataset.etabs !== 'magic' ||
+          (equipSub !== 'all' && (tr.dataset.esub || '') !== equipSub)) {
+        return false;
+      }
+    } else if (equipKey !== 'all' && tr.dataset.etabs !== equipKey) {
+      return false;
+    }
+    if ((equipKey === 'weapon' || equipKey === 'armor') &&
+        equipKind !== 'all' && (tr.dataset.ekind || '') !== equipKind) {
+      return false;
+    }
+    if (equipKey === 'alchemy' &&
+        equipGsub !== 'all' && (tr.dataset.gsub || 'plain') !== equipGsub) {
+      return false;
+    }
+    if (equipLvMin !== null || equipLvMax !== null) {
+      var ev = parseInt(tr.dataset.elv, 10);
+      if (!inRange(isNaN(ev) ? null : ev, equipLvMin, equipLvMax)) {
+        return false;
+      }
+    }
+    if (equipPriceMin !== null || equipPriceMax !== null) {
+      var epv = parseFloat(tr.dataset.eprice);
+      if (!inRange(isNaN(epv) ? null : epv, equipPriceMin, equipPriceMax)) {
+        return false;
+      }
+    }
+    if (equipRarities.length && equipRarities.indexOf(tr.dataset.erar) < 0) {
+      return false;
+    }
+    if (weaponCats.length || weaponTypes.length || weaponHands.length || weaponGroups.length) {
+      var hasWeapon = tr.dataset.wcat !== undefined ||
+        tr.dataset.wgrp !== undefined ||
+        tr.dataset.wtype !== undefined ||
+        tr.dataset.whands !== undefined;
+      if (!hasWeapon) {
+        return false;
+      }
+      if (weaponCats.length &&
+          (tr.dataset.wcat === undefined || weaponCats.indexOf(tr.dataset.wcat) < 0)) {
+        return false;
+      }
+      if (weaponGroups.length) {
+        var rowGroups = (tr.dataset.wgrp || '').split(' ');
+        if (!weaponGroups.some(function(val) { return rowGroups.indexOf(val) >= 0; })) {
+          return false;
         }
       }
-
-      var okSrc = true;
-      var secEl = tr.closest ? tr.closest('.subj-sec') : null;
-      var secKey = secEl ? secEl.dataset.sec : '';
-      if (secKey && sourceFilters[secKey] && sourceFilters[secKey].length) {
-        okSrc = sourceFilters[secKey].indexOf(tr.dataset.src || '') >= 0;
+      if (weaponTypes.length) {
+        var rowTypes = (tr.dataset.wtype || '').split(' ');
+        if (!weaponTypes.some(function(val) { return rowTypes.indexOf(val) >= 0; })) {
+          return false;
+        }
       }
+      if (weaponHands.length &&
+          (tr.dataset.whands === undefined || weaponHands.indexOf(tr.dataset.whands) < 0)) {
+        return false;
+      }
+    }
+    if (weaponDmgs.length) {
+      var rowDmgs = (tr.dataset.wdmg || '').split(' ').filter(Boolean);
+      if (!rowDmgs.some(function(val) { return weaponDmgs.indexOf(val) >= 0; })) {
+        return false;
+      }
+    }
+    if (armorCats.length &&
+        (tr.dataset.acat === undefined || armorCats.indexOf(tr.dataset.acat) < 0)) {
+      return false;
+    }
+    return true;
+  }
 
-      tr.style.display = (okText && okEn && okFeat && okSpell && okEquip && okBg && okCreature && okSrc)
-        ? ''
-        : 'none';
-    });
+  function matchesBackground(tr) {
+    if (tr.dataset.babs === undefined) {
+      return true;
+    }
+    return bgKey === 'all' || (tr.dataset.babs || '').split(' ').indexOf(bgKey) >= 0;
+  }
 
+  function matchesCreature(tr) {
+    if (tr.dataset.ctypes === undefined) {
+      return true;
+    }
+    if (creatureTypes.length) {
+      var rowCreatureTypes = (tr.dataset.ctypes || '').split(' ').filter(Boolean);
+      if (!rowCreatureTypes.some(function(type) { return creatureTypes.indexOf(type) >= 0; })) {
+        return false;
+      }
+    }
+    if (creatureLvMin !== null || creatureLvMax !== null) {
+      var cv = (tr.dataset.clv === undefined || tr.dataset.clv === '')
+        ? null
+        : parseInt(tr.dataset.clv, 10);
+      if (cv === null || isNaN(cv)) {
+        return creatureLvNone;
+      }
+      return inRange(cv, creatureLvMin, creatureLvMax);
+    }
+    return true;
+  }
+
+  function matchesSource(tr) {
+    var secEl = tr.closest ? tr.closest('.subj-sec') : null;
+    var secKey = secEl ? secEl.dataset.sec : '';
+    if (!secKey || !sourceFilters[secKey] || !sourceFilters[secKey].length) {
+      return true;
+    }
+    return sourceFilters[secKey].indexOf(tr.dataset.src || '') >= 0;
+  }
+
+  function updateGroupRows() {
     document.querySelectorAll('.subj-sec tbody').forEach(function(tbody) {
       var groupRow = null;
       var hasVisible = false;
@@ -1678,12 +1702,49 @@
         groupRow.style.display = hasVisible ? '' : 'none';
       }
     });
+  }
 
+  // Apply all active filters to rows
+  function apply() {
+    var textQuery = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    var onlyEn = !!(enCheckbox && enCheckbox.checked);
+
+    document.querySelectorAll('.subj-sec tbody tr').forEach(function(tr) {
+      if (tr.classList.contains('grp')) {
+        return;
+      }
+      var visible =
+        (!textQuery || tr.textContent.toLowerCase().indexOf(textQuery) >= 0) &&
+        (!onlyEn || tr.dataset.en === '1') &&
+        matchesFeat(tr) &&
+        matchesSpell(tr) &&
+        matchesEquipment(tr) &&
+        matchesBackground(tr) &&
+        matchesCreature(tr) &&
+        matchesSource(tr);
+      tr.style.display = visible ? '' : 'none';
+    });
+
+    updateGroupRows();
     if (enPill) {
       enPill.classList.toggle('off', !onlyEn);
     }
     stripeAll();
     refreshBars();
+  }
+
+  function pushCsvParam(parts, key, arr) {
+    if (arr.length) {
+      parts.push(key + '=' + encodeURIComponent(arr.join(',')));
+    }
+  }
+
+  function pushRangeParam(parts, key, minVal, maxVal, formatFn) {
+    if (minVal === null && maxVal === null) {
+      return;
+    }
+    var fmt = formatFn || function(v) { return v; };
+    parts.push(key + '=' + (minVal === null ? '' : fmt(minVal)) + ',' + (maxVal === null ? '' : fmt(maxVal)));
   }
 
   // Store active tab and filter state in location.hash via replaceState
@@ -1720,67 +1781,31 @@
     if (bgKey && bgKey !== 'all') {
       parts.push('bg=' + encodeURIComponent(bgKey));
     }
-    if (creatureTypes.length) {
-      parts.push('ctype=' + encodeURIComponent(creatureTypes.join(',')));
-    }
-    if (creatureLvMin !== null || creatureLvMax !== null) {
-      parts.push('clvr=' + (creatureLvMin === null ? '' : creatureLvMin) + ',' + (creatureLvMax === null ? '' : creatureLvMax));
-    }
+    pushCsvParam(parts, 'ctype', creatureTypes);
+    pushRangeParam(parts, 'clvr', creatureLvMin, creatureLvMax);
     if (creatureLvNone) {
       parts.push('clvnone=1');
     }
-    if (featLvMin !== null || featLvMax !== null) {
-      parts.push('flvr=' + (featLvMin === null ? '' : featLvMin) + ',' + (featLvMax === null ? '' : featLvMax));
-    }
-    if (featTraits.length) {
-      parts.push('ftrait=' + encodeURIComponent(featTraits.join(',')));
-    }
-    if (spellRanks.length) {
-      parts.push('srank=' + encodeURIComponent(spellRanks.join(',')));
-    }
-    if (spellTraits.length) {
-      parts.push('strait=' + encodeURIComponent(spellTraits.join(',')));
-    }
-    if (equipLvMin !== null || equipLvMax !== null) {
-      parts.push('elvr=' + (equipLvMin === null ? '' : equipLvMin) + ',' + (equipLvMax === null ? '' : equipLvMax));
-    }
-    if (equipPriceMin !== null || equipPriceMax !== null) {
-      parts.push('epr=' + (equipPriceMin === null ? '' : fmtNum(equipPriceMin)) + ',' + (equipPriceMax === null ? '' : fmtNum(equipPriceMax)));
-    }
-    if (featRarities.length) {
-      parts.push('frar=' + encodeURIComponent(featRarities.join(',')));
-    }
-    if (spellRarities.length) {
-      parts.push('srar=' + encodeURIComponent(spellRarities.join(',')));
-    }
-    if (equipRarities.length) {
-      parts.push('erar=' + encodeURIComponent(equipRarities.join(',')));
-    }
-    if (weaponCats.length) {
-      parts.push('wcat=' + encodeURIComponent(weaponCats.join(',')));
-    }
-    if (weaponGroups.length) {
-      parts.push('wgrp=' + encodeURIComponent(weaponGroups.join(',')));
-    }
-    if (weaponTypes.length) {
-      parts.push('wtype=' + encodeURIComponent(weaponTypes.join(',')));
-    }
-    if (weaponHands.length) {
-      parts.push('whands=' + encodeURIComponent(weaponHands.join(',')));
-    }
-    if (weaponDmgs.length) {
-      parts.push('wdmg=' + encodeURIComponent(weaponDmgs.join(',')));
-    }
-    if (armorCats.length) {
-      parts.push('acat=' + encodeURIComponent(armorCats.join(',')));
-    }
-    if (spellDeities.length) {
-      parts.push('sdeity=' + encodeURIComponent(spellDeities.join(',')));
-    }
+    pushRangeParam(parts, 'flvr', featLvMin, featLvMax);
+    pushCsvParam(parts, 'ftrait', featTraits);
+    pushCsvParam(parts, 'srank', spellRanks);
+    pushCsvParam(parts, 'strait', spellTraits);
+    pushRangeParam(parts, 'elvr', equipLvMin, equipLvMax);
+    pushRangeParam(parts, 'epr', equipPriceMin, equipPriceMax, fmtNum);
+    pushCsvParam(parts, 'frar', featRarities);
+    pushCsvParam(parts, 'srar', spellRarities);
+    pushCsvParam(parts, 'erar', equipRarities);
+    pushCsvParam(parts, 'wcat', weaponCats);
+    pushCsvParam(parts, 'wgrp', weaponGroups);
+    pushCsvParam(parts, 'wtype', weaponTypes);
+    pushCsvParam(parts, 'whands', weaponHands);
+    pushCsvParam(parts, 'wdmg', weaponDmgs);
+    pushCsvParam(parts, 'acat', armorCats);
+    pushCsvParam(parts, 'sdeity', spellDeities);
 
     Object.keys(sourceFilters).forEach(function(key) {
-      if (sourceFilters[key] && sourceFilters[key].length) {
-        parts.push('src_' + key + '=' + encodeURIComponent(sourceFilters[key].join(',')));
+      if (sourceFilters[key]) {
+        pushCsvParam(parts, 'src_' + key, sourceFilters[key]);
       }
     });
 
@@ -1877,6 +1902,16 @@
       return [parseBound(parts[0]), parseBound(parts[1])];
     }
 
+    function restoreCsvParam(key, arr, syncFn) {
+      if (!kv[key]) {
+        return;
+      }
+      setArr(arr, kv[key]);
+      if (syncFn) {
+        syncFn();
+      }
+    }
+
     if (kv.flvr) {
       var fRange = parseRange(kv.flvr);
       featLvMin = fRange[0];
@@ -1885,22 +1920,9 @@
         featRange.set(fRange[0], fRange[1]);
       }
     }
-    if (kv.ftrait) {
-      setArr(featTraits, kv.ftrait);
-      if (comboSync['ftrait']) {
-        comboSync['ftrait']();
-      }
-    }
-    if (kv.srank) {
-      setArr(spellRanks, kv.srank);
-      chipMarks['srvf']();
-    }
-    if (kv.strait) {
-      setArr(spellTraits, kv.strait);
-      if (comboSync['strait']) {
-        comboSync['strait']();
-      }
-    }
+    restoreCsvParam('ftrait', featTraits, comboSync['ftrait']);
+    restoreCsvParam('srank', spellRanks, chipMarks['srvf']);
+    restoreCsvParam('strait', spellTraits, comboSync['strait']);
     if (kv.elvr) {
       var eRange = parseRange(kv.elvr);
       equipLvMin = eRange[0];
@@ -1939,50 +1961,16 @@
         creatureLvNoneEl.checked = true;
       }
     }
-    if (kv.frar) {
-      setArr(featRarities, kv.frar);
-      chipMarks['frarf']();
-    }
-    if (kv.srar) {
-      setArr(spellRarities, kv.srar);
-      chipMarks['srarf']();
-    }
-    if (kv.erar) {
-      setArr(equipRarities, kv.erar);
-      chipMarks['erarf']();
-    }
-    if (kv.wcat) {
-      setArr(weaponCats, kv.wcat);
-      chipMarks['wcatf']();
-    }
-    if (kv.wgrp) {
-      setArr(weaponGroups, kv.wgrp);
-      if (comboSync['wgrp']) {
-        comboSync['wgrp']();
-      }
-    }
-    if (kv.wtype) {
-      setArr(weaponTypes, kv.wtype);
-      chipMarks['wtypef']();
-    }
-    if (kv.whands) {
-      setArr(weaponHands, kv.whands);
-      chipMarks['whandsf']();
-    }
-    if (kv.wdmg) {
-      setArr(weaponDmgs, kv.wdmg);
-      chipMarks['wdmgf']();
-    }
-    if (kv.acat) {
-      setArr(armorCats, kv.acat);
-      chipMarks['acatf']();
-    }
-    if (kv.sdeity) {
-      setArr(spellDeities, kv.sdeity);
-      if (comboSync['sdeity']) {
-        comboSync['sdeity']();
-      }
-    }
+    restoreCsvParam('frar', featRarities, chipMarks['frarf']);
+    restoreCsvParam('srar', spellRarities, chipMarks['srarf']);
+    restoreCsvParam('erar', equipRarities, chipMarks['erarf']);
+    restoreCsvParam('wcat', weaponCats, chipMarks['wcatf']);
+    restoreCsvParam('wgrp', weaponGroups, comboSync['wgrp']);
+    restoreCsvParam('wtype', weaponTypes, chipMarks['wtypef']);
+    restoreCsvParam('whands', weaponHands, chipMarks['whandsf']);
+    restoreCsvParam('wdmg', weaponDmgs, chipMarks['wdmgf']);
+    restoreCsvParam('acat', armorCats, chipMarks['acatf']);
+    restoreCsvParam('sdeity', spellDeities, comboSync['sdeity']);
 
     Object.keys(kv).forEach(function(key) {
       if (key.indexOf('src_') === 0) {

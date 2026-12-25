@@ -1,4 +1,9 @@
 (function() {
+  var utils = window.P2RDJ_UTILS;
+  var escapeHtml = utils.escapeHtml;
+  var findNextMatch = utils.findNextMatch;
+  var loadScriptOnce = utils.loadScriptOnce;
+
   var INDEX_SRC = 'assets/search-index.js';
   var DEBOUNCE_MS = 150;
   var NARROW_VIEWPORT_WIDTH = 860;
@@ -7,14 +12,6 @@
   var SNIPPET_LENGTH = 95;
   var SNIPPET_LEAD = 30;
   var SNIPPET_TAIL = 65;
-
-  var HTML_ESCAPE_MAP = {
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    '\'': '&#39;'
-  };
 
   var CATEGORY_ALIASES = {
     '呪文': 'spell',
@@ -85,17 +82,7 @@
   var shownCount = 0;
   var lastHits = null;
   var currentQuery = null;
-
-  // Index loading state: 0 = idle, 1 = loading, 2 = loaded
-  var indexState = 0;
-  var indexWaiters = [];
   var searchTimer = null;
-
-  function escapeHtml(text) {
-    return text.replace(/[&<>"']/g, function(ch) {
-      return HTML_ESCAPE_MAP[ch];
-    });
-  }
 
   function parseQuery(rawQuery) {
     var section = [];
@@ -176,23 +163,14 @@
     var pos = 0;
 
     while (pos < text.length) {
-      var hitIndex = -1;
-      var hitLen = 0;
-      for (var k = 0; k < patterns.length; k++) {
-        var found = lower.indexOf(patterns[k], pos);
-        if (found >= 0 && (hitIndex < 0 || found < hitIndex ||
-            (found === hitIndex && patterns[k].length > hitLen))) {
-          hitIndex = found;
-          hitLen = patterns[k].length;
-        }
-      }
-      if (hitIndex < 0) {
+      var match = findNextMatch(lower, patterns, pos);
+      if (!match) {
         outHtml += escapeHtml(text.slice(pos));
         break;
       }
-      outHtml += escapeHtml(text.slice(pos, hitIndex))
-        + '<mark>' + escapeHtml(text.slice(hitIndex, hitIndex + hitLen)) + '</mark>';
-      pos = hitIndex + hitLen;
+      outHtml += escapeHtml(text.slice(pos, match.index))
+        + '<mark>' + escapeHtml(text.slice(match.index, match.index + match.length)) + '</mark>';
+      pos = match.index + match.length;
     }
 
     return outHtml;
@@ -366,30 +344,9 @@
       }
       return;
     }
-    if (callback) {
-      indexWaiters.push(callback);
-    }
-    if (indexState) {
-      return;
-    }
-
-    indexState = 1;
-    var script = document.createElement('script');
-    script.src = INDEX_SRC;
-    script.onload = function() {
-      indexState = 2;
-      var waiters = indexWaiters;
-      indexWaiters = [];
-      waiters.forEach(function(waiter) {
-        waiter();
-      });
-    };
-    script.onerror = function() {
-      indexState = 0;
-      indexWaiters = [];
+    loadScriptOnce(INDEX_SRC, callback, function() {
       countEl.textContent = '検索索引の読み込みに失敗しました';
-    };
-    document.head.appendChild(script);
+    });
   }
 
   function scheduleSearch() {

@@ -14,6 +14,92 @@
     '<path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>' +
     '</svg>';
 
+  var HTML_ESCAPE_MAP = {
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    '\'': '&#39;'
+  };
+
+  // Shared helpers exposed for page scripts (search.js, glossary.js, toc.js).
+  // Kept on common.js so no HTML changes are needed across generated pages.
+  var scriptLoadStates = {};
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, function(ch) {
+      return HTML_ESCAPE_MAP[ch];
+    });
+  }
+
+  function findNextMatch(lowerText, lowerPatterns, startPos) {
+    var hitIndex = -1;
+    var hitLen = 0;
+    for (var i = 0; i < lowerPatterns.length; i++) {
+      var pattern = lowerPatterns[i];
+      var found = lowerText.indexOf(pattern, startPos);
+      if (found >= 0 && (hitIndex < 0 || found < hitIndex ||
+          (found === hitIndex && pattern.length > hitLen))) {
+        hitIndex = found;
+        hitLen = pattern.length;
+      }
+    }
+    return hitIndex < 0 ? null : { index: hitIndex, length: hitLen };
+  }
+
+  function loadScriptOnce(src, onLoad, onError) {
+    var entry = scriptLoadStates[src];
+    if (!entry) {
+      entry = { state: 0, loadWaiters: [], errorWaiters: [] };
+      scriptLoadStates[src] = entry;
+    }
+
+    if (entry.state === 2) {
+      if (onLoad) {
+        onLoad();
+      }
+      return;
+    }
+    if (onLoad) {
+      entry.loadWaiters.push(onLoad);
+    }
+    if (onError) {
+      entry.errorWaiters.push(onError);
+    }
+    if (entry.state === 1) {
+      return;
+    }
+
+    entry.state = 1;
+    var script = document.createElement('script');
+    script.src = src;
+    script.onload = function() {
+      entry.state = 2;
+      var waiters = entry.loadWaiters;
+      entry.loadWaiters = [];
+      entry.errorWaiters = [];
+      waiters.forEach(function(fn) {
+        fn();
+      });
+    };
+    script.onerror = function() {
+      entry.state = 0;
+      var waiters = entry.errorWaiters;
+      entry.loadWaiters = [];
+      entry.errorWaiters = [];
+      waiters.forEach(function(fn) {
+        fn();
+      });
+    };
+    document.head.appendChild(script);
+  }
+
+  window.P2RDJ_UTILS = {
+    escapeHtml: escapeHtml,
+    findNextMatch: findNextMatch,
+    loadScriptOnce: loadScriptOnce
+  };
+
   // Apply stored theme before DOMContentLoaded to avoid theme flash.
   try {
     var savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
@@ -150,16 +236,16 @@
         return;
       }
       isLoading = true;
-      var script = document.createElement('script');
-      script.src = base + HEADINGS_SRC;
-      script.onload = function() {
-        headings = window.P2RDJ_HEADINGS || [];
-        updateCandidates();
-      };
-      script.onerror = function() {
-        headings = [];
-      };
-      document.head.appendChild(script);
+      loadScriptOnce(
+        base + HEADINGS_SRC,
+        function() {
+          headings = window.P2RDJ_HEADINGS || [];
+          updateCandidates();
+        },
+        function() {
+          headings = [];
+        }
+      );
     }
 
     input.addEventListener('focus', ensureHeadings);
@@ -257,33 +343,24 @@
       var pos = 0;
 
       while (pos < text.length) {
-        var hitIndex = -1;
-        var hitLen = 0;
-        for (var k = 0; k < lowerWords.length; k++) {
-          var found = lowerText.indexOf(lowerWords[k], pos);
-          if (found >= 0 && (hitIndex < 0 || found < hitIndex ||
-              (found === hitIndex && lowerWords[k].length > hitLen))) {
-            hitIndex = found;
-            hitLen = lowerWords[k].length;
-          }
-        }
-        if (hitIndex < 0) {
+        var match = findNextMatch(lowerText, lowerWords, pos);
+        if (!match) {
           break;
         }
         if (!fragment) {
           fragment = document.createDocumentFragment();
         }
-        if (hitIndex > pos) {
-          fragment.appendChild(document.createTextNode(text.slice(pos, hitIndex)));
+        if (match.index > pos) {
+          fragment.appendChild(document.createTextNode(text.slice(pos, match.index)));
         }
         var markEl = document.createElement('mark');
-        markEl.textContent = text.slice(hitIndex, hitIndex + hitLen);
+        markEl.textContent = text.slice(match.index, match.index + match.length);
         fragment.appendChild(markEl);
         if (!firstMark) {
           firstMark = markEl;
         }
         markCount++;
-        pos = hitIndex + hitLen;
+        pos = match.index + match.length;
         if (markCount >= MAX_HIGHLIGHT_MARKS) {
           break;
         }
@@ -446,18 +523,18 @@
         return;
       }
       isLoading = true;
-      var script = document.createElement('script');
-      script.src = (window.P2RDJ_BASE || '') + TOOLTIPS_SRC;
-      script.onload = function() {
-        tooltipData = window.P2RDJ_TIPS || {};
-        if (activeTarget) {
-          showTooltip(activeTarget);
+      loadScriptOnce(
+        (window.P2RDJ_BASE || '') + TOOLTIPS_SRC,
+        function() {
+          tooltipData = window.P2RDJ_TIPS || {};
+          if (activeTarget) {
+            showTooltip(activeTarget);
+          }
+        },
+        function() {
+          tooltipData = {};
         }
-      };
-      script.onerror = function() {
-        tooltipData = {};
-      };
-      document.head.appendChild(script);
+      );
     }
 
     if (window.matchMedia && matchMedia('(hover: hover)').matches) {

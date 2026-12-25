@@ -25,6 +25,12 @@
   --current: #f7e8d5;
   --side-bg: #f3f1ea;
   --content-bg: #fff;
+  --blockquote-bg: var(--panel);
+  --mark-bg: #ffe58a;
+  --now-bg: #dbe4f0;
+  --note-bg: #f5eedd;
+  --tab-on-bg: #d7e0ec;
+  --tab-on-border: #b9c8dc;
   --radius: 0;
   --radius-lg: 2px;
   --pad: 8px;
@@ -50,6 +56,13 @@
     --current: #33302a;
     --side-bg: #201f1a;
     --content-bg: #1e1e1a;
+    --blockquote-bg: var(--current);
+    --mark-bg: #7a5c00;
+    --mark-fg: #ffe9a8;
+    --now-bg: #2a3648;
+    --note-bg: #26241c;
+    --tab-on-bg: #2a3648;
+    --tab-on-border: #3a4a63;
   }
 }
 
@@ -73,6 +86,13 @@
   --current: #f7e8d5;
   --side-bg: #f3f1ea;
   --content-bg: #fff;
+  --blockquote-bg: var(--panel);
+  --mark-bg: #ffe58a;
+  --mark-fg: initial;
+  --now-bg: #dbe4f0;
+  --note-bg: #f5eedd;
+  --tab-on-bg: #d7e0ec;
+  --tab-on-border: #b9c8dc;
 }
 
 :root[data-theme=dark] {
@@ -94,6 +114,13 @@
   --current: #33302a;
   --side-bg: #201f1a;
   --content-bg: #1e1e1a;
+  --blockquote-bg: var(--current);
+  --mark-bg: #7a5c00;
+  --mark-fg: #ffe9a8;
+  --now-bg: #2a3648;
+  --note-bg: #26241c;
+  --tab-on-bg: #2a3648;
+  --tab-on-border: #3a4a63;
 }
 
 * {
@@ -676,19 +703,10 @@ blockquote {
 }
 
 blockquote {
+  background: var(--blockquote-bg);
   margin: 0.2em 0;
   padding: 8px 14px;
   border-left: 4px solid var(--muted);
-}
-
-:root[data-theme=dark] blockquote {
-  background: var(--current);
-}
-
-@media(prefers-color-scheme: dark) {
-  :root:not([data-theme=light]) blockquote {
-    background: var(--current);
-  }
 }
 
 .meta,
@@ -751,24 +769,11 @@ input[type=search] {
 }
 
 .result mark {
-  background: #ffe58a;
-  color: inherit;
+  background: var(--mark-bg);
+  color: var(--mark-fg, inherit);
   font-weight: 700;
   padding: 0 1px;
   border-radius: 0;
-}
-
-:root[data-theme=dark] .result mark {
-  background: #7a5c00;
-  color: #ffe9a8;
-}
-
-/* Guard dark media-query component overrides so explicit data-theme=light wins. */
-@media(prefers-color-scheme: dark) {
-  :root:not([data-theme=light]) .result mark {
-    background: #7a5c00;
-    color: #ffe9a8;
-  }
 }
 
 /* Collapsible search help directly under the search input. */
@@ -1119,17 +1124,7 @@ a.aon:active svg {
 }
 
 .outline-panel li.now {
-  background: #dbe4f0;
-}
-
-:root[data-theme=dark] .outline-panel li.now {
-  background: #2a3648;
-}
-
-@media(prefers-color-scheme: dark) {
-  :root:not([data-theme=light]) .outline-panel li.now {
-    background: #2a3648;
-  }
+  background: var(--now-bg);
 }
 
 .outline-panel a {
@@ -1168,20 +1163,10 @@ a.aon:active svg {
 
 /* footer */
 .note-box {
-  background: #f5eedd;
+  background: var(--note-bg);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: 10px 14px;
-}
-
-:root[data-theme=dark] .note-box {
-  background: #26241c;
-}
-
-@media(prefers-color-scheme: dark) {
-  :root:not([data-theme=light]) .note-box {
-    background: #26241c;
-  }
 }
 
 /* full-text search: page-size pills and paging buttons */
@@ -1210,25 +1195,14 @@ a.aon:active svg {
 }
 
 /* subject index: category tabs, filter tools, result tables */
-.subj-tabs {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin: 12px 0;
-}
-
-.subj-tabs button {
-  border-radius: var(--radius);
-  padding: 4px 14px;
-}
-
-.subj-tabs button.on {
-  background: #d7e0ec;
-  border-color: #b9c8dc;
-  color: var(--fg);
-}
-
+.subj-tabs,
 .feat-tabs,
+.spell-tabs,
+.equip-tabs,
+.equip-subtabs,
+.equip-kindtabs,
+.equip-gsubtabs,
+.bg-tabs,
 .creature-sort,
 .list-sort {
   display: flex;
@@ -1237,23 +1211,37 @@ a.aon:active svg {
   margin: 12px 0;
 }
 
-.feat-archrow {
-  margin: -6px 0 12px;
-}
-
+.subj-tabs button,
 .feat-tabs button,
+.spell-tabs button,
+.equip-tabs button,
+.equip-subtabs button,
+.equip-kindtabs button,
+.equip-gsubtabs button,
+.bg-tabs button,
 .creature-sort button,
 .list-sort button {
   border-radius: var(--radius);
   padding: 4px 14px;
 }
 
+.subj-tabs button.on,
 .feat-tabs button.on,
+.spell-tabs button.on,
+.equip-tabs button.on,
+.equip-subtabs button.on,
+.equip-kindtabs button.on,
+.equip-gsubtabs button.on,
+.bg-tabs button.on,
 .creature-sort button.on,
 .list-sort button.on {
-  background: #d7e0ec;
-  border-color: #b9c8dc;
+  background: var(--tab-on-bg);
+  border-color: var(--tab-on-border);
   color: var(--fg);
+}
+
+.feat-archrow {
+  margin: -6px 0 12px;
 }
 
 .creature-filters {
@@ -1291,21 +1279,9 @@ a.aon:active svg {
 }
 
 .cfilter-chips button.on {
-  background: #d7e0ec;
-  border-color: #b9c8dc;
+  background: var(--tab-on-bg);
+  border-color: var(--tab-on-border);
   color: var(--fg);
-}
-
-:root[data-theme=dark] .cfilter-chips button.on {
-  background: #2a3648;
-  border-color: #3a4a63;
-}
-
-@media(prefers-color-scheme: dark) {
-  :root:not([data-theme=light]) .cfilter-chips button.on {
-    background: #2a3648;
-    border-color: #3a4a63;
-  }
 }
 
 /* Collapsible filter panel with always-visible active-filter bar. */
@@ -1341,22 +1317,10 @@ a.aon:active svg {
   border-radius: 0;
   padding: 3px 10px;
   font-size: .85rem;
-  background: #d7e0ec;
-  border: 1px solid #b9c8dc;
+  background: var(--tab-on-bg);
+  border: 1px solid var(--tab-on-border);
   color: var(--fg);
   cursor: pointer;
-}
-
-:root[data-theme=dark] .active-chip {
-  background: #2a3648;
-  border-color: #3a4a63;
-}
-
-@media(prefers-color-scheme: dark) {
-  :root:not([data-theme=light]) .active-chip {
-    background: #2a3648;
-    border-color: #3a4a63;
-  }
 }
 
 .filters-clear {
@@ -1529,104 +1493,14 @@ a.aon:active svg {
 }
 
 .arch-opt.on {
-  background: #d7e0ec;
+  background: var(--tab-on-bg);
   font-weight: 700;
-}
-
-:root[data-theme=dark] .arch-opt.on {
-  background: #2a3648;
-}
-
-@media(prefers-color-scheme: dark) {
-  :root:not([data-theme=light]) .arch-opt.on {
-    background: #2a3648;
-  }
 }
 
 /* Unified visible keyboard-focus ring. */
 :focus-visible {
   outline: 2px solid var(--link);
   outline-offset: 2px;
-}
-
-.spell-tabs {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin: 12px 0;
-}
-
-.spell-tabs button {
-  border-radius: var(--radius);
-  padding: 4px 14px;
-}
-
-.spell-tabs button.on {
-  background: #d7e0ec;
-  border-color: #b9c8dc;
-  color: var(--fg);
-}
-
-:root[data-theme=dark] .spell-tabs button.on {
-  background: #2a3648;
-  border-color: #3a4a63;
-}
-
-@media(prefers-color-scheme: dark) {
-  :root:not([data-theme=light]) .spell-tabs button.on {
-    background: #2a3648;
-    border-color: #3a4a63;
-  }
-}
-
-.equip-tabs,
-.equip-subtabs,
-.equip-kindtabs,
-.equip-gsubtabs,
-.bg-tabs {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin: 12px 0;
-}
-
-.equip-tabs button,
-.equip-subtabs button,
-.equip-kindtabs button,
-.equip-gsubtabs button,
-.bg-tabs button {
-  border-radius: var(--radius);
-  padding: 4px 14px;
-}
-
-.equip-tabs button.on,
-.equip-subtabs button.on,
-.equip-kindtabs button.on,
-.equip-gsubtabs button.on,
-.bg-tabs button.on {
-  background: #d7e0ec;
-  border-color: #b9c8dc;
-  color: var(--fg);
-}
-
-:root[data-theme=dark] .equip-tabs button.on,
-:root[data-theme=dark] .equip-subtabs button.on,
-:root[data-theme=dark] .equip-kindtabs button.on,
-:root[data-theme=dark] .equip-gsubtabs button.on,
-:root[data-theme=dark] .bg-tabs button.on {
-  background: #2a3648;
-  border-color: #3a4a63;
-}
-
-@media(prefers-color-scheme: dark) {
-  :root:not([data-theme=light]) .equip-tabs button.on,
-  :root:not([data-theme=light]) .equip-subtabs button.on,
-  :root:not([data-theme=light]) .equip-kindtabs button.on,
-  :root:not([data-theme=light]) .equip-gsubtabs button.on,
-  :root:not([data-theme=light]) .bg-tabs button.on {
-    background: #2a3648;
-    border-color: #3a4a63;
-  }
 }
 
 .idx-table tr.grp td {
@@ -1687,34 +1561,6 @@ a.aon:active svg {
    from the filter controls it is not part of */
 .filters-bar .cols-slot {
   margin-left: auto;
-}
-
-:root[data-theme=dark] .feat-tabs button.on,
-:root[data-theme=dark] .creature-sort button.on,
-:root[data-theme=dark] .list-sort button.on {
-  background: #2a3648;
-  border-color: #3a4a63;
-}
-
-@media(prefers-color-scheme: dark) {
-  :root:not([data-theme=light]) .feat-tabs button.on,
-  :root:not([data-theme=light]) .creature-sort button.on,
-  :root:not([data-theme=light]) .list-sort button.on {
-    background: #2a3648;
-    border-color: #3a4a63;
-  }
-}
-
-:root[data-theme=dark] .subj-tabs button.on {
-  background: #2a3648;
-  border-color: #3a4a63;
-}
-
-@media(prefers-color-scheme: dark) {
-  :root:not([data-theme=light]) .subj-tabs button.on {
-    background: #2a3648;
-    border-color: #3a4a63;
-  }
 }
 
 .subj-tools {

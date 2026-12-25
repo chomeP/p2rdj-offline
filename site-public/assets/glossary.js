@@ -1,15 +1,11 @@
 (function() {
+  var utils = window.P2RDJ_UTILS;
+  var escapeHtml = utils.escapeHtml;
+  var loadScriptOnce = utils.loadScriptOnce;
+
   var DATA_SRC = 'assets/glossary-data.js';
   var DEFAULT_PAGE_SIZE = 100;
   var DEBOUNCE_MS = 150;
-
-  var HTML_ESCAPE_MAP = {
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    '\'': '&#39;'
-  };
 
   // Row tuple layout in window.P2RDJ_GLOSSARY:
   // [0] englishName, [1] japaneseName, [2] categoryCsv,
@@ -26,17 +22,7 @@
   var matchedRows = null;
   var pageSize = DEFAULT_PAGE_SIZE;
   var shownCount = 0;
-
-  // Data loading state: 0 = idle, 1 = loading, 2 = loaded
-  var dataState = 0;
-  var dataWaiters = [];
   var searchTimer = null;
-
-  function escapeHtml(value) {
-    return String(value).replace(/[&<>"']/g, function(ch) {
-      return HTML_ESCAPE_MAP[ch];
-    });
-  }
 
   function normalizeText(value) {
     return String(value).toLowerCase().replace(/[\s〈〉《》【】「」]/g, '');
@@ -130,30 +116,9 @@
       }
       return;
     }
-    if (callback) {
-      dataWaiters.push(callback);
-    }
-    if (dataState) {
-      return;
-    }
-
-    dataState = 1;
-    var script = document.createElement('script');
-    script.src = DATA_SRC;
-    script.onload = function() {
-      dataState = 2;
-      var waiters = dataWaiters;
-      dataWaiters = [];
-      waiters.forEach(function(waiter) {
-        waiter();
-      });
-    };
-    script.onerror = function() {
-      dataState = 0;
-      dataWaiters = [];
+    loadScriptOnce(DATA_SRC, callback, function() {
       countEl.textContent = '対訳表データの読み込みに失敗しました';
-    };
-    document.head.appendChild(script);
+    });
   }
 
   function scheduleSearch() {
