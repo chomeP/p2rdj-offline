@@ -31,7 +31,8 @@
   - `AGENTS.md`（エージェント向けプロジェクトルール）
   - `classification-index.md`（ファイル分類インデックス）
   - `.editorconfig`（コーディング規約・自動整形保護ルール）
-  - ※ 上記3ファイルを含めることで、受け取り側が展開したフォルダを Muse 等のエージェントで開いた際にルールと分類をそのまま読み込める。
+  - `RELEASE_NOTES.md`（ビルドごとの変更内容・リリースノート）
+  - ※ 上記ファイルを含めることで、受け取り側が展開したフォルダを Muse 等のエージェントで開いた際にルール・分類・変更履歴をそのまま参照できる。
 - **除外するもの**:
   - `.git/`（Git履歴・内部データ）
   - `dist/`（出力先ディレクトリ）
@@ -47,7 +48,7 @@
 #### 実行前チェック
 1. `git status` を確認し、未コミット変更がある場合は「そのまま含めるか／先にコミットするか」をユーザーに確認する。
 2. 同名の出力ファイルが既に存在する場合は、上書きするか別名にするか確認する。
-3. `site-public/index.html`、`AGENTS.md`、`classification-index.md`、`.editorconfig` が存在することを確認する。
+3. `site-public/index.html`、`AGENTS.md`、`classification-index.md`、`.editorconfig`、`RELEASE_NOTES.md` が存在することを確認する。
 
 #### 実行コマンド例（Windows PowerShell 5.1）
 ```powershell
@@ -68,8 +69,8 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 
 $zip = [System.IO.Compression.ZipFile]::Open($zipPath, [System.IO.Compression.ZipArchiveMode]::Create)
 try {
-  # ルート直下のルール・設定ファイルを追加
-  foreach ($metaFile in @('AGENTS.md', 'classification-index.md', '.editorconfig')) {
+  # ルート直下のルール・設定・リリースノートを追加
+  foreach ($metaFile in @('AGENTS.md', 'classification-index.md', '.editorconfig', 'RELEASE_NOTES.md')) {
     $fullPath = Join-Path $repoRoot $metaFile
     if (Test-Path $fullPath) {
       [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile(
@@ -106,7 +107,7 @@ try {
    try {
      $entries = $zip.Entries | Select-Object -ExpandProperty FullName
      Write-Output "Entry count: $($entries.Count)"
-     foreach ($req in @('AGENTS.md', 'classification-index.md', '.editorconfig', 'site-public/index.html')) {
+     foreach ($req in @('AGENTS.md', 'classification-index.md', '.editorconfig', 'RELEASE_NOTES.md', 'site-public/index.html')) {
        Write-Output "Has ${req}: $($entries -contains $req)"
      }
      Write-Output "Excluded check (should be 0): $(($entries | Where-Object { $_ -match '^(\.git|dist)|\.zip$' }).Count)"
