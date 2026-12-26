@@ -1,0 +1,119 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'build-*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'リリース対象の既存タグ名（例: build-2026.12.26.001）'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TAG_NAME: ${{ inputs.tag || github.ref_name }}
+
+    steps:
+      - name: Checkout target tag
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG_NAME }}
+
+      - name: Build distribution ZIP
+        run: |
+          set -euo pipefail
+          # AGENTS.md 2-1 の命名規則に準拠:
+          #   同日1回目（001）: p2rdj-offline-<YYYY-MM-DD>.zip
+          #   同日2回目以降（002+）: p2rdj-offline-<YYYY-MM-DD>-<HHmm>.zip（JST）
+          if [[ "$TAG_NAME" =~ ^build-([0-9]{4})\.([0-9]{2})\.([0-9]{2})\.([0-9]{3})$ ]]; then
+            DATE_STAMP="${BASH_REMATCH[1]}-${BASH_REMATCH[2]}-${BASH_REMATCH[3]}"
+            BUILD_SEQ="${BASH_REMATCH[4]}"
+          else
+            DATE_STAMP="$(TZ=Asia/Tokyo date +%Y-%m-%d)"
+            BUILD_SEQ="001"
+          fi
+
+          if [ "$BUILD_SEQ" = "001" ]; then
+            ZIP_NAME="p2rdj-offline-${DATE_STAMP}.zip"
+          else
+            EXISTING_ASSET="$(gh release view "$TAG_NAME" --json assets --jq ".assets[].name | select(startswith(\"p2rdj-offline-${DATE_STAMP}-\") and endswith(\".zip\"))" 2>/dev/null | head -n 1 || true)"
+            if [ -n "$EXISTING_ASSET" ]; then
+              ZIP_NAME="$EXISTING_ASSET"
+            else
+              HHMM="$(TZ=Asia/Tokyo date +%H%M)"
+              ZIP_NAME="p2rdj-offline-${DATE_STAMP}-${HHMM}.zip"
+            fi
+          fi
+          echo "ZIP_NAME=${ZIP_NAME}" >> "$GITHUB_ENV"
+
+          mkdir -p dist
+          zip -r "dist/${ZIP_NAME}" \
+            RELEASE_NOTES.md \
+            site-public \
+            -x '*.zip'
+
+          echo "ZIP size:"
+          ls -lh "dist/${ZIP_NAME}"
+          echo "Entry count: $(zipinfo -1 "dist/${ZIP_NAME}" | wc -l)"
+
+      - name: Extract release notes
+        run: |
+          set -euo pipefail
+          BODY_FILE="dist/release-body.md"
+          rm -f "$BODY_FILE"
+
+          if [ -f RELEASE_NOTES.md ]; then
+            awk -v tag="$TAG_NAME" '
+              BEGIN { found = 0 }
+              /^##[[:space:]]+/ {
+                if (found) exit
+                if (index($0, "## " tag) == 1) {
+                  rest = substr($0, length("## " tag) + 1)
+                  if (rest == "" || rest ~ /^([[:space:]]|（)/) {
+                    found = 1
+                    next
+                  }
+                }
+              }
+              found { print }
+            ' RELEASE_NOTES.md > "$BODY_FILE"
+          fi
+
+          if [ -s "$BODY_FILE" ]; then
+            echo "HAS_NOTES=true" >> "$GITHUB_ENV"
+            echo "Extracted release notes:"
+            cat "$BODY_FILE"
+          else
+            echo "HAS_NOTES=false" >> "$GITHUB_ENV"
+            echo "No matching section found in RELEASE_NOTES.md for ${TAG_NAME}; falling back to generated notes."
+          fi
+
+      - name: Create or update GitHub Release
+        run: |
+          set -euo pipefail
+          ASSET="dist/${ZIP_NAME}"
+
+          if gh release view "$TAG_NAME" >/dev/null 2>&1; then
+            gh release upload "$TAG_NAME" "$ASSET" --clobber
+            if [ "$HAS_NOTES" = "true" ]; then
+              gh release edit "$TAG_NAME" --title "$TAG_NAME" --notes-file dist/release-body.md
+            fi
+          else
+            if [ "$HAS_NOTES" = "true" ]; then
+              gh release create "$TAG_NAME" "$ASSET" \
+                --title "$TAG_NAME" \
+                --notes-file dist/release-body.md
+            else
+              gh release create "$TAG_NAME" "$ASSET" \
+                --title "$TAG_NAME" \
+                --generate-notes
+            fi
+          fi
