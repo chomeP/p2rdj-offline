@@ -666,24 +666,31 @@
     // chips keep it visible).  Opening the panel resets it, like
     // the archetype combo's input.
     var cq = panel.querySelector('.combo-q');
-    var comboOpts = Array.prototype.slice.call(panel.querySelectorAll('.combo-opt'));
+    var comboOpts = cq
+      ? Array.prototype.slice.call(panel.querySelectorAll('.combo-opt')).map(function(opt) {
+          var label = opt.querySelector('span');
+          return {
+            el: opt,
+            text: label ? label.textContent : ''
+          };
+        })
+      : [];
 
     function resetComboSearch() {
       if (!cq) {
         return;
       }
       cq.value = '';
-      comboOpts.forEach(function(opt) {
-        opt.style.display = '';
+      comboOpts.forEach(function(item) {
+        item.el.style.display = '';
       });
     }
 
     if (cq) {
       cq.addEventListener('input', function() {
         var value = cq.value.trim();
-        comboOpts.forEach(function(opt) {
-          var label = opt.querySelector('span');
-          opt.style.display = (!value || (label && label.textContent.indexOf(value) >= 0)) ? '' : 'none';
+        comboOpts.forEach(function(item) {
+          item.el.style.display = (!value || item.text.indexOf(value) >= 0) ? '' : 'none';
         });
       });
       cq.addEventListener('keydown', function(event) {
