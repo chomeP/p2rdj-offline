@@ -21,6 +21,12 @@ Paizo Inc. および p2rdj 運営の公式製品ではありません。
 
 ## オフライン版のダウンロード・使い方
 
+> [!IMPORTANT]
+> **正式版の配布元は <https://w.atwiki.jp/p2rdj/pages/3028.html> です。**  
+> 通常の利用には、上記ページで配布されている正式版をご利用ください。
+
+以下は、**試験的な最新リリースをダウンロードしたい方向け**の手順です。
+
 1. [Releases](https://github.com/magelixir/p2rdj-offline/releases) ページから最新の配布 ZIP（`p2rdj-offline-YYYY-MM-DD.zip` 等）をダウンロードします。
    - ※ 右上の `Code` → `Download ZIP` ではなく、**Releases** の配布 ZIP を利用してください。
 2. ZIP を任意のフォルダに展開します。
