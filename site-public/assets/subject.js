@@ -65,6 +65,7 @@
   var equipGsub = 'all';
   var bgKey = 'all';
   var creatureTypes = [];
+  var creatureTraits = [];
   var creatureLvMin = null;
   var creatureLvMax = null;
   var creatureLvNone = false;
@@ -81,6 +82,7 @@
   var featRarities = [];
   var spellRarities = [];
   var equipRarities = [];
+  var equipTraits = [];
   var spellDeities = [];
   var weaponCats = [];
   var weaponTypes = [];
@@ -597,12 +599,16 @@
   var comboState = {
     ftrait: featTraits,
     strait: spellTraits,
+    etrait: equipTraits,
+    ctrait: creatureTraits,
     sdeity: spellDeities,
     wgrp: weaponGroups
   };
   var comboSecs = {
     ftrait: 'feat',
     strait: 'spell',
+    etrait: 'equipment',
+    ctrait: 'creature',
     sdeity: 'spell',
     wgrp: 'equipment'
   };
@@ -652,6 +658,41 @@
     }
     var boxes = Array.prototype.slice.call(panel.querySelectorAll('input[type=checkbox]'));
 
+    // Panel-top name filter (.combo-search, the part the archetype
+    // combo carries): narrows the option rows by label substring.
+    // Display only — it never touches the checked state, the hash
+    // or the matching, and a checked row hidden by the filter
+    // stays selected (the button summary and the active-filter
+    // chips keep it visible).  Opening the panel resets it, like
+    // the archetype combo's input.
+    var cq = panel.querySelector('.combo-q');
+    var comboOpts = Array.prototype.slice.call(panel.querySelectorAll('.combo-opt'));
+
+    function resetComboSearch() {
+      if (!cq) {
+        return;
+      }
+      cq.value = '';
+      comboOpts.forEach(function(opt) {
+        opt.style.display = '';
+      });
+    }
+
+    if (cq) {
+      cq.addEventListener('input', function() {
+        var value = cq.value.trim();
+        comboOpts.forEach(function(opt) {
+          var label = opt.querySelector('span');
+          opt.style.display = (!value || (label && label.textContent.indexOf(value) >= 0)) ? '' : 'none';
+        });
+      });
+      cq.addEventListener('keydown', function(event) {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+        }
+      });
+    }
+
     function sync() {
       boxes.forEach(function(box) {
         box.checked = arr.indexOf(box.value) >= 0;
@@ -669,6 +710,9 @@
 
     btn.addEventListener('click', function() {
       var willOpen = panel.hidden;
+      if (willOpen) {
+        resetComboSearch();
+      }
       document.querySelectorAll('.combo-panel').forEach(function(otherPanel) {
         otherPanel.hidden = true;
       });
@@ -1254,6 +1298,14 @@
         chipMarks['erarf']();
       });
     });
+    equipTraits.forEach(function(val) {
+      push('特性: ' + val, function() {
+        toggleVal(equipTraits, val);
+        if (comboSync['etrait']) {
+          comboSync['etrait']();
+        }
+      });
+    });
     if (equipLvMin !== null || equipLvMax !== null) {
       push(rangeLabel('レベル', equipLvMin, equipLvMax), function() {
         equipLvMin = null;
@@ -1314,6 +1366,14 @@
       push('種別: ' + val, function() {
         toggleVal(creatureTypes, val);
         markCfilters();
+      });
+    });
+    creatureTraits.forEach(function(val) {
+      push('特性: ' + val, function() {
+        toggleVal(creatureTraits, val);
+        if (comboSync['ctrait']) {
+          comboSync['ctrait']();
+        }
       });
     });
     if (creatureLvMin !== null || creatureLvMax !== null) {
@@ -1671,6 +1731,7 @@
         var epv = parseFloat(d.eprice);
         meta.eprice = isNaN(epv) ? null : epv;
         meta.erar = d.erar;
+        meta.etraits = d.etraits ? d.etraits.split('｜') : [];
         meta.hasWeapon = d.wcat !== undefined ||
           d.wgrp !== undefined ||
           d.wtype !== undefined ||
@@ -1691,6 +1752,7 @@
       meta.hasCtypes = d.ctypes !== undefined;
       if (meta.hasCtypes) {
         meta.ctypes = d.ctypes ? d.ctypes.split(' ').filter(Boolean) : [];
+        meta.ctraits = d.ctraits ? d.ctraits.split('｜') : [];
         var cv = (d.clv === undefined || d.clv === '') ? null : parseInt(d.clv, 10);
         meta.clv = (cv === null || isNaN(cv)) ? null : cv;
       }
@@ -1815,6 +1877,12 @@
     if (equipRarities.length && equipRarities.indexOf(meta.erar) < 0) {
       return false;
     }
+    if (equipTraits.length) {
+      var rowEquipTraits = meta.etraits;
+      if (!equipTraits.some(function(val) { return rowEquipTraits.indexOf(val) >= 0; })) {
+        return false;
+      }
+    }
     if (weaponCats.length || weaponTypes.length || weaponHands.length || weaponGroups.length) {
       if (!meta.hasWeapon) {
         return false;
@@ -1867,6 +1935,12 @@
     if (creatureTypes.length) {
       var rowCreatureTypes = meta.ctypes;
       if (!rowCreatureTypes.some(function(type) { return creatureTypes.indexOf(type) >= 0; })) {
+        return false;
+      }
+    }
+    if (creatureTraits.length) {
+      var rowCreatureTraits = meta.ctraits;
+      if (!creatureTraits.some(function(val) { return rowCreatureTraits.indexOf(val) >= 0; })) {
         return false;
       }
     }
@@ -2045,6 +2119,7 @@
       parts.push('bg=' + encodeURIComponent(bgKey));
     }
     pushCsvParam(parts, 'ctype', creatureTypes);
+    pushCsvParam(parts, 'ctrait', creatureTraits);
     pushRangeParam(parts, 'clvr', creatureLvMin, creatureLvMax);
     if (creatureLvNone) {
       parts.push('clvnone=1');
@@ -2058,6 +2133,7 @@
     pushCsvParam(parts, 'frar', featRarities);
     pushCsvParam(parts, 'srar', spellRarities);
     pushCsvParam(parts, 'erar', equipRarities);
+    pushCsvParam(parts, 'etrait', equipTraits);
     pushCsvParam(parts, 'wcat', weaponCats);
     pushCsvParam(parts, 'wgrp', weaponGroups);
     pushCsvParam(parts, 'wtype', weaponTypes);
@@ -2227,6 +2303,8 @@
     restoreCsvParam('frar', featRarities, chipMarks['frarf']);
     restoreCsvParam('srar', spellRarities, chipMarks['srarf']);
     restoreCsvParam('erar', equipRarities, chipMarks['erarf']);
+    restoreCsvParam('etrait', equipTraits, comboSync['etrait']);
+    restoreCsvParam('ctrait', creatureTraits, comboSync['ctrait']);
     restoreCsvParam('wcat', weaponCats, chipMarks['wcatf']);
     restoreCsvParam('wgrp', weaponGroups, comboSync['wgrp']);
     restoreCsvParam('wtype', weaponTypes, chipMarks['wtypef']);
