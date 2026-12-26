@@ -14,7 +14,10 @@
 - **変更時の検証**:
   - JavaScript を変更した場合は `node --check` で構文を確認し、可能な範囲で動作等価性を検証する。
   - 既存の振る舞いや表示を変えないリファクタリングでは、変更範囲をセクション 4 に限定する。
-- **Git 運用**: 意図しないバイナリや一時生成物をコミットしない。
+- **Git 運用・コントリビューション規約**: [`CONTRIBUTING.md`](./CONTRIBUTING.md)
+  - ブランチ命名規則（`fix/`・`data/<内容>-<YYYYMMDD>`・`feat/`・`docs/`）、コミットメッセージ推奨形式（`<prefix>: <要約>`）、PR手順の正本。
+  - **管理者アカウント以外は、必ず `CONTRIBUTING.md` の手順（Fork → `master` からの作業ブランチ作成 → `master` 宛て PR）に従って作業すること**（`production` への直接変更・PR送信は不可）。
+  - 意図しないバイナリや一時生成物をコミットしない。
 
 ---
 
@@ -149,6 +152,14 @@ try {
 
 `master` を開発用トランク、`production` をリリース用ブランチとして運用する。  
 **`origin/production` へ `push` した瞬間に自動デプロイが走るため、明示的なリリース指示があるまで `production` への反映・`push` は行わない。**
+
+#### Cloudflare Pages 配信仕様（参考: [`docs/p2rdj-offline_deploy_architecture.md`](./docs/p2rdj-offline_deploy_architecture.md)）
+- **公開 URL**: `https://azlantlab.com/p2rdj/`（ルート `/` は配信対象外・404）
+- **プロジェクト名**: `p2rdj-offline`（Cloudflare Pages / Legacy workflow / Framework preset: `None`）
+- **監視ブランチ**: `production`（`master` は監視対象外）
+- **Build command**: `mkdir -p dist/p2rdj && cp -r site-public/* dist/p2rdj/`
+- **Build output directory**: `dist`（`site-public/` 配下のみを `/p2rdj/` として公開。`docs/`・`AGENTS.md`・`CONTRIBUTING.md` 等は非公開）
+- **補足**: ローカルの `.gitignore` は ZIP 出力先の `dist/` を除外しているが、Cloudflare Pages 側ではビルド時に生成するため干渉しない。
 
 #### ブランチの役割と基本原則
 - **`master`（開発トランク）**:
