@@ -8,7 +8,7 @@ Paizo Inc. および p2rdj 運営の公式製品ではありません。
 - **出典**: <https://w.atwiki.jp/p2rdj/>（翻訳は p2rdj 有志）
 - **許諾**: 本オフライン版は、p2rdj 管理者の許諾を得て作成しています。
 - **対象範囲**: 目録で出典書籍を特定できた ORC のルール機能テキストのみ（OGL 由来・設定本文・混在ページ・Legacy・協会プレイ・PRD 外・Player's Guide・アドベンチャー内容・画像・添付・広告・サイトメニューは含みません）
-- **オフライン編集者**: 2XXP（ちょめP）（連絡先: `kurakikuraki@gmail.com`）
+- **オフライン編集者**: 2XXP（ちょめP）（連絡先: `kurakikurakikurakikuraki@gmail.com`）
 - **データ取得日・版情報**: 最新のビルド番号・版は [`site-public/license.html`](./site-public/license.html) をご覧ください。
 
 有志翻訳と機械的な整形を含むため、誤訳・未更新・表示崩れの可能性があります。内容が食い違う場合は公式書籍が正です。
