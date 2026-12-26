@@ -1,6 +1,15 @@
 # リリースノート
 
-ビルド（`build-YYYY.MM.DD.NNN`）ごとの変更内容を、前回ビルドからの差分で記録します。
+ビルド（`build-YYYY.MM.DD.NNN`）ごとの変更内容を、前回ビルドからの差分で記録します。  
+配布 ZIP に含まれるもの（`site-public/` および配布 ZIP 構成）の変更のみを記載します。
+
+## build-2026.12.26.002（2026-12-26）
+
+比較対象: `build-2026.12.26.001` ～ `a734607`
+
+- `site-public/license.html` のビルド番号を `2026.12.26.002` に更新
+- 配布 ZIP の収録対象を `site-public/` と `RELEASE_NOTES.md` のみに整理（ルール・設定ファイルを除外）
+- ※ その他の掲載内容（HTML / CSS / JS / データ）に変更なし
 
 ## build-2026.12.26.001（2026-12-26）
 
@@ -14,7 +23,6 @@
 - 共通処理（`common.js`）の見出し検索をゼロメモリ化・デバウンス化し、検索語ハイライトの `TreeWalker` を枝刈り
 - `site-public/license.html` にビルド番号表示（`ビルド: 2026.12.26.001`）を追加
 
-### 整理・保守・運用
+### 整理・保守
 - JS 共通処理の集約、`subject.js` の関数分割、`style.css` の重複ルール整理、不要コメントの整理
-- 可読性向上のためのコード整形と、`.editorconfig` / `classification-index.md` / `AGENTS.md` / `.gitignore`（`dist/` 除外）を追加
-- `master` / `production` のブランチ運用とリリース・タグ付け手順を `AGENTS.md` に整備
+- `site-public/` 内の対象コード・軽量 HTML を可読性向上のため整形
