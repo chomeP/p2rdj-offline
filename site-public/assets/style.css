@@ -1508,6 +1508,13 @@ a.aon:active svg {
   font-weight: 700;
 }
 
+/* Defer off-screen row layout/paint on long index tables.  Progressive
+   enhancement: ignored safely by browsers without content-visibility. */
+.idx-table tbody tr:not(.grp) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 48px;
+}
+
 /* Subject-index tables (desktop): fixed layout using <colgroup> widths
    generated from INDEX_COLUMNS; short meta values stay on one line. */
 @media(min-width: 861px) {
@@ -1885,6 +1892,9 @@ a.aon:active svg {
     padding: 9px 11px;
     margin: 0 0 8px;
     background: var(--bg);
+  }
+  .idx-table tbody tr:not(.grp) {
+    contain-intrinsic-size: auto 110px;
   }
   .idx-table td {
     border: 0;

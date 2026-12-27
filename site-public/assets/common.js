@@ -154,30 +154,30 @@
     }
   } catch (e) {}
 
-  function setupThemeToggle() {
-    var themeButton = document.getElementById('theme');
-    if (!themeButton) {
-      return;
-    }
-    themeButton.addEventListener('click', function() {
-      var root = document.documentElement;
-      var nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      root.dataset.theme = nextTheme;
-      try {
-        localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
-      } catch (e) {}
+  // Delegate theme and sidebar toggles on document immediately so header
+  // controls work even before DOMContentLoaded finishes on huge pages.
+  function setupEarlyHeaderControls() {
+    document.addEventListener('click', function(event) {
+      var target = event.target;
+      if (!target || !target.closest) {
+        return;
+      }
+      if (target.closest('#theme')) {
+        var root = document.documentElement;
+        var nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = nextTheme;
+        try {
+          localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+        } catch (e) {}
+        return;
+      }
+      if (target.closest('#toc-toggle') && document.body) {
+        document.body.classList.toggle('toc-open');
+      }
     });
   }
 
-  function setupSidebarToggle() {
-    var toggleButton = document.getElementById('toc-toggle');
-    if (!toggleButton) {
-      return;
-    }
-    toggleButton.addEventListener('click', function() {
-      document.body.classList.toggle('toc-open');
-    });
-  }
+  setupEarlyHeaderControls();
 
   // Right-edge TOC tab: open/close the in-page outline panel.  Closing
   // is explicit: the tab again, the panel's close button, or a link.
@@ -656,8 +656,6 @@
   }
 
   document.addEventListener('DOMContentLoaded', function() {
-    setupThemeToggle();
-    setupSidebarToggle();
     setupOutlinePanel();
     setupSidebarHeadingSearch();
     highlightSearchTerms();
