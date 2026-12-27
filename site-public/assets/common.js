@@ -154,6 +154,31 @@
     }
   } catch (e) {}
 
+  // Hide default subject-index rows while a non-default URL hash filter/tab
+  // waits for subject.js at the end of the large HTML document.
+  (function() {
+    var rawHash = (location.hash || '').replace(/^#/, '');
+    if (!rawHash || rawHash === 'cat=feat') {
+      return;
+    }
+    var path = location.pathname || '';
+    if (path.indexOf('subject-index.html') < 0 && path.indexOf('spell-list.html') < 0) {
+      return;
+    }
+    if (/(?:^|&)(?:cat|cls|feat|farch|spell|equip|esub|ekind|gsub|bg|ctype|ctrait|clvr|clvnone|flvr|ftrait|srank|strait|elvr|epr|frar|srar|erar|etrait|wcat|wgrp|wtype|whands|wdmg|acat|sdeity|src_|sort_|fsort|ssort|esort|csort)/.test(rawHash)) {
+      var catMatch = /(?:^|&)cat=([^&]+)/.exec(rawHash);
+      var pendingCat = path.indexOf('spell-list.html') >= 0
+        ? 'spell'
+        : (catMatch ? decodeURIComponent(catMatch[1]) : 'feat');
+      document.documentElement.dataset.pendingCat = pendingCat;
+      document.documentElement.classList.add('subj-pending');
+      window.addEventListener('load', function() {
+        document.documentElement.classList.remove('subj-pending');
+        delete document.documentElement.dataset.pendingCat;
+      });
+    }
+  })();
+
   // Delegate theme and sidebar toggles on document immediately so header
   // controls work even before DOMContentLoaded finishes on huge pages.
   function setupEarlyHeaderControls() {

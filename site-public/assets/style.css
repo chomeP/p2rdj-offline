@@ -140,6 +140,11 @@ body {
   overflow-x: clip;
 }
 
+/* Reserve vertical scrollbar gutter so dynamic content changes do not shift width. */
+html {
+  scrollbar-gutter: stable;
+}
+
 a {
   color: var(--link);
   text-decoration: none;
@@ -1305,6 +1310,15 @@ a.aon:active svg {
 .filters-count {
   color: var(--muted);
   font-size: .9rem;
+  display: inline-block;
+  min-width: 6.2em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.filters-count:empty::before {
+  content: "結果 ----件";
+  opacity: .7;
 }
 
 .active-filters {
@@ -1558,6 +1572,20 @@ a.aon:active svg {
   .idx-table.js-ready tbody tr.zebra>td {
     background: var(--zebra);
   }
+  /* Show default sort indicator immediately before subject.js runs. */
+  .idx-table:not(.js-ready) th[data-sort="data-flv"]::after,
+  .idx-table:not(.js-ready) th[data-sort="data-sord"]::after,
+  .idx-table:not(.js-ready) th[data-sort="data-elv"]::after,
+  .subj-sec[data-sec="creature"] .idx-table:not(.js-ready) th[data-sort="data-kana"]::after {
+    content: "▲";
+    position: absolute;
+    right: 3px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: .78em;
+    line-height: 1;
+    pointer-events: none;
+  }
   .idx-table tbody tr:not(.grp):hover>td {
     background: var(--current);
   }
@@ -1617,6 +1645,67 @@ a.aon:active svg {
 
 .subj-sec.on {
   display: block;
+}
+
+/* Hide default rows until subject.js restores URL hash filters/tab. */
+html.subj-pending main {
+  min-height: 100vh;
+}
+
+html.subj-pending .subj-sec {
+  display: none;
+}
+
+/* Neutralize default active tab highlight while restoring a hash tab. */
+html.subj-pending .subj-tabs button.on {
+  background: var(--panel);
+  border-color: var(--line);
+}
+
+/* Place a matching h2 band where the section heading appears so layout stays fixed. */
+html.subj-pending main::after {
+  content: "条件を復元中…";
+  display: block;
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.35;
+  background: var(--band);
+  color: var(--band-fg);
+  padding: 5px 12px;
+  margin-top: 1.2em;
+  margin-bottom: 0.4em;
+}
+
+html.subj-pending[data-pending-cat="feat"] main::after {
+  content: "特技（条件を復元中…）";
+}
+
+html.subj-pending[data-pending-cat="spell"] main::after {
+  content: "呪文リスト（条件を復元中…）";
+}
+
+html.subj-pending[data-pending-cat="action"] main::after {
+  content: "アクション（条件を復元中…）";
+}
+
+html.subj-pending[data-pending-cat="background"] main::after {
+  content: "来歴（条件を復元中…）";
+}
+
+html.subj-pending[data-pending-cat="equipment"] main::after {
+  content: "アイテム（条件を復元中…）";
+}
+
+html.subj-pending[data-pending-cat="condition"] main::after {
+  content: "状態（条件を復元中…）";
+}
+
+html.subj-pending[data-pending-cat="creature"] main::after {
+  content: "クリーチャー（条件を復元中…）";
+}
+
+html.subj-pending[data-pending-cat="trait"] main::after {
+  content: "特性（条件を復元中…）";
 }
 
 /* Name cell sub-rows stay inside the row so text search matches them. */

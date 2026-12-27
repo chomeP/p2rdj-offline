@@ -2389,7 +2389,11 @@
       restoreHash();
       isInitializing = false;
       apply();
+      document.documentElement.classList.remove('subj-pending');
+      delete document.documentElement.dataset.pendingCat;
     }
   });
   apply();
+  document.documentElement.classList.remove('subj-pending');
+  delete document.documentElement.dataset.pendingCat;
 })();
