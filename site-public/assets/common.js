@@ -161,13 +161,14 @@
     if (!rawHash || rawHash === 'cat=feat') {
       return;
     }
+    // Match both .html paths (local/offline) and extensionless Clean URLs (Cloudflare Pages).
     var path = location.pathname || '';
-    if (path.indexOf('subject-index.html') < 0 && path.indexOf('spell-list.html') < 0) {
+    if (path.indexOf('subject-index') < 0 && path.indexOf('spell-list') < 0) {
       return;
     }
     if (/(?:^|&)(?:cat|cls|feat|farch|spell|equip|esub|ekind|gsub|bg|ctype|ctrait|clvr|clvnone|flvr|ftrait|srank|strait|elvr|epr|frar|srar|erar|etrait|wcat|wgrp|wtype|whands|wdmg|acat|sdeity|src_|sort_|fsort|ssort|esort|csort)/.test(rawHash)) {
       var catMatch = /(?:^|&)cat=([^&]+)/.exec(rawHash);
-      var pendingCat = path.indexOf('spell-list.html') >= 0
+      var pendingCat = path.indexOf('spell-list') >= 0
         ? 'spell'
         : (catMatch ? decodeURIComponent(catMatch[1]) : 'feat');
       document.documentElement.dataset.pendingCat = pendingCat;

@@ -26,7 +26,8 @@ window.P2RDJ_TOC_TREE={"d":[["Player Core",{"d":[["種族",{"d":[],"p":[["エル
     var currentPath = decodeURIComponent(location.pathname);
 
     function isCurrent(relPath) {
-      return currentPath.endsWith('/' + relPath);
+      return currentPath.endsWith('/' + relPath) ||
+        (relPath.endsWith('.html') && currentPath.endsWith('/' + relPath.slice(0, -5)));
     }
 
     // Book order is a pure function of state: the open book sits at

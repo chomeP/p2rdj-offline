@@ -156,6 +156,9 @@ try {
 - **Build command**: `mkdir -p dist/p2rdj && cp -r site-public/* dist/p2rdj/`
 - **Build output directory**: `dist`（`site-public/` 配下のみを `/p2rdj/` として公開。`docs/`・`AGENTS.md`・`CONTRIBUTING.md` 等は非公開）
 - **補足**: ローカルの `.gitignore` は ZIP 出力先の `dist/` を除外しているが、Cloudflare Pages 側ではビルド時に生成するため干渉しない。
+- **Clean URLs（拡張子 `.html` 省略）への配慮**:
+  - Cloudflare Pages では `/subject-index.html` → `/subject-index` や `/pages/1866.html` → `/pages/1866` のように拡張子なし URL へリダイレクトされる。
+  - JavaScript で `location.pathname` を判定する際は `.html` 付きに固定せず、拡張子あり（ローカル `file://`）・なし（Web 版）の両方に一致させ、テストでも両形式を確認する。
 
 #### ブランチの役割と基本原則
 - **`master`（開発トランク）**:
