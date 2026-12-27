@@ -2046,6 +2046,11 @@
       setMetaHidden(groupMeta, !groupHasVisible);
     }
 
+    var tableEl = info.tbody.parentNode;
+    if (tableEl && tableEl.classList) {
+      tableEl.classList.add('js-ready');
+    }
+
     dirtySecs[sec] = false;
     refreshBar(sec, visibleCount);
   }

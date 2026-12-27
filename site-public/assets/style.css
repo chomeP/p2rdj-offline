@@ -1550,7 +1550,12 @@ a.aon:active svg {
   table:not(.idx-table) tbody tr:nth-child(even)>td {
     background: var(--zebra);
   }
-  .idx-table tbody tr.zebra>td {
+  /* Paint alternating rows immediately with nth-child before subject.js runs;
+     once subject.js marks the table .js-ready, switch to visible-row .zebra. */
+  .idx-table:not(.js-ready) tbody tr:not(.grp):nth-child(even)>td {
+    background: var(--zebra);
+  }
+  .idx-table.js-ready tbody tr.zebra>td {
     background: var(--zebra);
   }
   .idx-table tbody tr:not(.grp):hover>td {
