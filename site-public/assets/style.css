@@ -1656,7 +1656,12 @@ html.subj-pending .subj-sec {
   display: none;
 }
 
-/* Neutralize default active tab highlight while restoring a hash tab. */
+/* Neutralize default active tab highlight and show wait state while restoring. */
+html.subj-pending .subj-tabs button {
+  cursor: wait;
+  opacity: .7;
+}
+
 html.subj-pending .subj-tabs button.on {
   background: var(--panel);
   border-color: var(--line);
