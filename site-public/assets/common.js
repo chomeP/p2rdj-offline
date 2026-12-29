@@ -572,6 +572,8 @@
         && !!window.P2RDJ_TRAIT_INDEX;
     }
 
+    var BRIDGE_HIDE_MS = 160;
+
     function cancelHideTimer() {
       if (hideTimer) {
         clearTimeout(hideTimer);
@@ -579,12 +581,20 @@
       }
     }
 
-    function hideTooltipSoon() {
+    function hideTooltipSoon(delayMs) {
       cancelHideTimer();
       hideTimer = setTimeout(function() {
         hideTimer = null;
         hideTooltip();
-      }, 180);
+      }, delayMs || 180);
+    }
+
+    function isInPopoverBridge(event) {
+      if (!popoverEl || !popoverEl.classList.contains('tip-interactive')) {
+        return false;
+      }
+      var rect = popoverEl.getBoundingClientRect();
+      return event.clientY < rect.top || event.clientY > rect.bottom;
     }
 
     var TRAIT_INDEX_CATS = [
@@ -657,7 +667,13 @@
       }
       var style = document.createElement('style');
       style.id = 'tip-idx-style';
-      style.textContent = '#tip-pop .tip-idx{border-top:1px solid var(--line);'
+      style.textContent = '#tip-pop.open.tip-interactive{pointer-events:auto}'
+        + '#tip-pop.open.tip-interactive::before{content:"";position:absolute;'
+        + 'left:0;right:0;top:-' + TOOLTIP_MARGIN + 'px;'
+        + 'height:' + TOOLTIP_MARGIN + 'px}'
+        + '#tip-pop.open.tip-interactive.tip-above::before{top:auto;'
+        + 'bottom:-' + TOOLTIP_MARGIN + 'px}'
+        + '#tip-pop .tip-idx{border-top:1px solid var(--line);'
         + 'margin-top:6px;padding-top:4px;font-size:.76rem;'
         + 'color:var(--muted)}'
         + '#tip-pop .tip-idx a{color:var(--muted);text-decoration:none}'
@@ -683,6 +699,18 @@
       if (!popoverEl) {
         popoverEl = document.createElement('div');
         popoverEl.id = 'tip-pop';
+        popoverEl.addEventListener('mousemove', function(event) {
+          if (!tipLinksActive() || !popoverEl.classList.contains('open')) {
+            return;
+          }
+          if (isInPopoverBridge(event)) {
+            if (!hideTimer) {
+              hideTooltipSoon(BRIDGE_HIDE_MS);
+            }
+          } else {
+            cancelHideTimer();
+          }
+        });
         document.body.appendChild(popoverEl);
       }
       popoverEl.textContent = '';
@@ -699,7 +727,7 @@
         ensureFooterStyle();
         popoverEl.appendChild(footer);
       }
-      popoverEl.style.pointerEvents = footer ? 'auto' : '';
+      popoverEl.classList.toggle('tip-interactive', !!footer);
       popoverEl.classList.add('open');
 
       var rect = el.getBoundingClientRect();
@@ -708,9 +736,12 @@
       var maxLeft = Math.max(TOOLTIP_MARGIN, window.innerWidth - width - TOOLTIP_MARGIN);
       var left = Math.min(Math.max(TOOLTIP_MARGIN, rect.left), maxLeft);
       var top = rect.bottom + TOOLTIP_MARGIN;
+      var above = false;
       if (top + height > window.innerHeight - TOOLTIP_MARGIN) {
         top = Math.max(TOOLTIP_MARGIN, rect.top - height - TOOLTIP_MARGIN);
+        above = true;
       }
+      popoverEl.classList.toggle('tip-above', above);
       popoverEl.style.left = left + 'px';
       popoverEl.style.top = top + 'px';
     }
@@ -757,16 +788,22 @@
            the popover closes at once, as before. */
         if (tipLinksActive() && popoverEl && event.target
             && popoverEl.contains(event.target)) {
-          cancelHideTimer();
+          if (isInPopoverBridge(event)) {
+            if (!hideTimer) {
+              hideTooltipSoon(BRIDGE_HIDE_MS);
+            }
+          } else {
+            cancelHideTimer();
+          }
           return;
         }
         var target = event.target.closest ? event.target.closest('[data-tip]') : null;
         if (target) {
+          cancelHideTimer();
           if (target === activeTarget) {
             return;
           }
           activeTarget = target;
-          cancelHideTimer();
           ensureTooltipData(target);
           return;
         }
