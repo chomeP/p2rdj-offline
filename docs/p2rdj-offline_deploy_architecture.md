@@ -90,6 +90,7 @@ flowchart LR
 | **Build command** | `mkdir -p dist/p2rdj && cp -r site-public/* dist/p2rdj/` |
 | **Build output directory** | `dist` |
 | **配信パス / 公開 URL** | `/p2rdj/`（`https://azlantlab.com/p2rdj/`、ルート `/` は 404） |
+| **キャッシュ制御** | HTML / JS / CSS とも `Cache-Control: public, max-age=0, must-revalidate` + `ETag`（未変更時は `304 Not Modified`）<br/>※ Cloudflare ダッシュボード側の **Browser Cache TTL** を既定（4 時間）ではなく **Respect Existing Headers**（または `/p2rdj/assets/` 向け Cache Rule で `Respect origin` / `Override origin: 0`）に設定。`_headers` だけではゾーン既定の `14400` 秒に上書きされるため注意 |
 | **非公開対象** | `docs/`、`AGENTS.md`、`CONTRIBUTING.md`、`RELEASE_NOTES.md`、`.github/` 等 |
 
 ### 配布 ZIP / Release 自動公開（GitHub Actions）
@@ -130,6 +131,7 @@ flowchart LR
 ### 設計のポイント
 - 開発（`master`）・本番配信（`production` → Cloudflare Pages）・配布物公開（`build-*` → GitHub Actions）の責務をトリガー別に分離。
 - ローカルの `.gitignore` は `dist/`（ZIP 出力先）を除外しているが、Cloudflare Pages と GitHub Actions は各ビルド環境内で都度 `dist/` を生成するため干渉しない。
+- 静的アセット（特に遅延読込される `assets/tooltips.js` など）にクエリ文字列のバージョン付与を持たせない代わりに、`max-age=0, must-revalidate` + `ETag`（`304`）でデプロイ直後の即時反映と未変更時の軽量性を両立。
 - `RELEASE_NOTES.md` と配布 ZIP をタグ単位で管理し、Web 公開とダウンロード配布の整合性を維持。
 
 ---
