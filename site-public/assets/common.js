@@ -550,6 +550,7 @@
     var tooltipData = null;
     var isLoading = false;
     var activeTarget = null;
+    var armedTarget = null;
     var hideTimer = null;
     /* Issue #11: an index-link footer in the popover, gated by
        the localStorage flag p2rdj-tip-links (default on).  With
@@ -628,6 +629,7 @@
         a.href = indexBase + '#cat='
           + cat[1] + '&' + cat[2] + '=' + encodeURIComponent(hit[0]);
         a.textContent = cat[3] + '(' + count + ')';
+        a.addEventListener('click', hideTooltip);
         links.push(a);
       });
       if (!links.length) {
@@ -715,6 +717,7 @@
 
     function hideTooltip() {
       activeTarget = null;
+      armedTarget = null;
       cancelHideTimer();
       if (popoverEl) {
         popoverEl.classList.remove('open');
@@ -803,12 +806,12 @@
           hideTooltip();
         }
       });
+      window.addEventListener('hashchange', hideTooltip);
     } else if (window.matchMedia && matchMedia('(hover: none)').matches) {
       /* Touch devices: the first tap on a preview link shows its summary
          instead of navigating; a second tap on the same link follows it.
          Tapping anywhere else, or scrolling, dismisses the preview, so
          navigation is never blocked beyond the one preview tap. */
-      var armedTarget = null;
       document.addEventListener('click', function(event) {
         // Keep popover open while tapping footer links inside it.
         if (tipLinksActive() && popoverEl && event.target
@@ -827,14 +830,11 @@
           return;
         }
         if (target !== armedTarget) {
-          armedTarget = null;
           hideTooltip();
         }
       }, true);
-      window.addEventListener('scroll', function() {
-        armedTarget = null;
-        hideTooltip();
-      }, { passive: true });
+      window.addEventListener('scroll', hideTooltip, { passive: true });
+      window.addEventListener('hashchange', hideTooltip);
     }
   }
 
