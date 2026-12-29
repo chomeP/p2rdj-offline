@@ -27,6 +27,8 @@
   var secOrder = [];
   var dirtySecs = {};
   var activeCat = '';
+  var appliedQuery = '';
+  var appliedEn = false;
   secs.forEach(function(secEl) {
     var secKey = secEl.dataset.sec;
     if (!secKey) {
@@ -2062,6 +2064,8 @@
       return;
     }
     var onlyEn = !!(enCheckbox && enCheckbox.checked);
+    appliedQuery = searchInput ? searchInput.value : '';
+    appliedEn = onlyEn;
     if (enPill) {
       enPill.classList.toggle('off', !onlyEn);
     }
@@ -2103,6 +2107,12 @@
     var activeTab = document.querySelector('.subj-tabs button.on');
     if (activeTab) {
       parts.push('cat=' + encodeURIComponent(activeTab.dataset.cat));
+    }
+    if (searchInput && searchInput.value.trim()) {
+      parts.push('q=' + encodeURIComponent(searchInput.value.trim()));
+    }
+    if (enCheckbox && enCheckbox.checked) {
+      parts.push('en=1');
     }
     if (featClass) {
       parts.push('cls=' + encodeURIComponent(featClass));
@@ -2196,6 +2206,12 @@
 
     if (kv.cat) {
       setCat(kv.cat);
+    }
+    if (searchInput && kv.q !== undefined) {
+      searchInput.value = kv.q;
+    }
+    if (enCheckbox && kv.en === '1') {
+      enCheckbox.checked = true;
     }
     if (kv.cls) {
       setFeat('all', kv.cls);
@@ -2370,11 +2386,15 @@
   }
 
   if (searchInput) {
-    searchInput.addEventListener('input', debounce(apply, SEARCH_DEBOUNCE_MS));
+    searchInput.addEventListener('input', debounce(function() {
+      apply();
+      saveHash();
+    }, SEARCH_DEBOUNCE_MS));
   }
   if (enCheckbox) {
     enCheckbox.addEventListener('change', function() {
       apply();
+      saveHash();
     });
   }
 
@@ -2385,6 +2405,12 @@
   // saveHash writes with replaceState, which never fires
   // hashchange, so ordinary filter edits do not pass through here.
   function resetFacets() {
+    if (searchInput) {
+      searchInput.value = '';
+    }
+    if (enCheckbox) {
+      enCheckbox.checked = false;
+    }
     featKey = 'all';
     featClass = '';
     featArch = 'all';
@@ -2467,6 +2493,12 @@
       apply();
       document.documentElement.classList.remove('subj-pending');
       delete document.documentElement.dataset.pendingCat;
+      return;
+    }
+    var curQuery = searchInput ? searchInput.value : '';
+    var curEn = !!(enCheckbox && enCheckbox.checked);
+    if (curQuery !== appliedQuery || curEn !== appliedEn) {
+      apply();
     }
   });
   apply();

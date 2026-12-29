@@ -166,7 +166,7 @@
     if (path.indexOf('subject-index') < 0 && path.indexOf('spell-list') < 0) {
       return;
     }
-    if (/(?:^|&)(?:cat|cls|feat|farch|spell|equip|esub|ekind|gsub|bg|ctype|ctrait|clvr|clvnone|flvr|ftrait|srank|strait|elvr|epr|frar|srar|erar|etrait|wcat|wgrp|wtype|whands|wdmg|acat|sdeity|src_|sort_|fsort|ssort|esort|csort)/.test(rawHash)) {
+    if (/(?:^|&)(?:cat|cls|feat|farch|spell|equip|esub|ekind|gsub|bg|ctype|ctrait|clvr|clvnone|flvr|ftrait|srank|strait|elvr|epr|frar|srar|erar|etrait|wcat|wgrp|wtype|whands|wdmg|acat|sdeity|src_|sort_|fsort|ssort|esort|csort|q=|en=)/.test(rawHash)) {
       var catMatch = /(?:^|&)cat=([^&]+)/.exec(rawHash);
       var pendingCat = path.indexOf('spell-list') >= 0
         ? 'spell'
