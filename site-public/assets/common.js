@@ -614,6 +614,10 @@
       if (!hit) {
         return null;
       }
+      var isSubjectIndex = (location.pathname || '').indexOf('subject-index') >= 0;
+      var indexBase = isSubjectIndex
+        ? ''
+        : ((window.P2RDJ_BASE || '') + 'subject-index.html');
       var links = [];
       TRAIT_INDEX_CATS.forEach(function(cat) {
         var count = hit[1][cat[0]];
@@ -621,7 +625,7 @@
           return;
         }
         var a = document.createElement('a');
-        a.href = (window.P2RDJ_BASE || '') + 'subject-index.html#cat='
+        a.href = indexBase + '#cat='
           + cat[1] + '&' + cat[2] + '=' + encodeURIComponent(hit[0]);
         a.textContent = cat[3] + '(' + count + ')';
         links.push(a);
@@ -806,6 +810,11 @@
          navigation is never blocked beyond the one preview tap. */
       var armedTarget = null;
       document.addEventListener('click', function(event) {
+        // Keep popover open while tapping footer links inside it.
+        if (tipLinksActive() && popoverEl && event.target
+            && popoverEl.contains(event.target)) {
+          return;
+        }
         var target = event.target.closest ? event.target.closest('[data-tip]') : null;
         if (target && target.tagName === 'A' && target !== armedTarget) {
           event.preventDefault();
