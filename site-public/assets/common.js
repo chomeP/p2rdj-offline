@@ -550,8 +550,118 @@
     var tooltipData = null;
     var isLoading = false;
     var activeTarget = null;
+    var hideTimer = null;
+    /* Issue #11: an index-link footer in the popover, gated by
+       the localStorage flag p2rdj-tip-links (default on).  With
+       the flag off, no footer is built and the popover keeps the
+       pointer-events:none, close-at-once behaviour described
+       above.  The trait dictionary the footer reads is appended
+       to tooltips.js; when it is missing (older cached copy) the
+       popover behaves exactly as before. */
+    var tipLinksOn = true;
+    try {
+      tipLinksOn = localStorage.getItem('p2rdj-tip-links') !== 'off';
+    } catch (e) {
+      tipLinksOn = true;
+    }
+
+    function tipLinksActive() {
+      return tipLinksOn
+        && typeof window.P2RDJ_TRAIT_INDEX !== 'undefined'
+        && !!window.P2RDJ_TRAIT_INDEX;
+    }
+
+    function cancelHideTimer() {
+      if (hideTimer) {
+        clearTimeout(hideTimer);
+        hideTimer = null;
+      }
+    }
+
+    function hideTooltipSoon() {
+      cancelHideTimer();
+      hideTimer = setTimeout(function() {
+        hideTimer = null;
+        hideTooltip();
+      }, 180);
+    }
+
+    var TRAIT_INDEX_CATS = [
+      ['f', 'feat', 'ftrait', '特技'],
+      ['s', 'spell', 'strait', '呪文'],
+      ['e', 'equipment', 'etrait', 'アイテム'],
+      ['c', 'creature', 'ctrait', 'クリーチャー']
+    ];
+
+    /* The footer: "索引: 特技(142) · 呪文(318)" as ordinary
+       anchors into subject-index.html, carrying the same hash
+       state subject.js itself saves.  The dictionary is keyed
+       by the trait's display name (the chip's own text); a
+       value-carrying chip ("致命的：d8") falls back to the part
+       before the colon when the full string is not a key. */
+    function buildIndexFooter(el) {
+      var index = window.P2RDJ_TRAIT_INDEX;
+      var key = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      var hit = null;
+      if (index[key]) {
+        hit = [key, index[key]];
+      } else {
+        var base = key.split(/[：:]/)[0];
+        if (base && base !== key && index[base]) {
+          hit = [base, index[base]];
+        }
+      }
+      if (!hit) {
+        return null;
+      }
+      var links = [];
+      TRAIT_INDEX_CATS.forEach(function(cat) {
+        var count = hit[1][cat[0]];
+        if (!count) {
+          return;
+        }
+        var a = document.createElement('a');
+        a.href = (window.P2RDJ_BASE || '') + 'subject-index.html#cat='
+          + cat[1] + '&' + cat[2] + '=' + encodeURIComponent(hit[0]);
+        a.textContent = cat[3] + '(' + count + ')';
+        links.push(a);
+      });
+      if (!links.length) {
+        return null;
+      }
+      var box = document.createElement('div');
+      box.className = 'tip-idx';
+      box.appendChild(document.createTextNode('索引: '));
+      links.forEach(function(a, i) {
+        if (i) {
+          box.appendChild(document.createTextNode(' · '));
+        }
+        box.appendChild(a);
+      });
+      return box;
+    }
+
+    /* The footer's styling rides in a script-injected style
+       element: the canonical stylesheet (#tip-pop and its
+       .tip-en line) stays untouched, and with the flag off
+       nothing is injected at all. */
+    function ensureFooterStyle() {
+      if (document.getElementById('tip-idx-style')) {
+        return;
+      }
+      var style = document.createElement('style');
+      style.id = 'tip-idx-style';
+      style.textContent = '#tip-pop .tip-idx{border-top:1px solid var(--line);'
+        + 'margin-top:6px;padding-top:4px;font-size:.76rem;'
+        + 'color:var(--muted)}'
+        + '#tip-pop .tip-idx a{color:var(--muted);text-decoration:none}'
+        + '#tip-pop .tip-idx a:hover,#tip-pop .tip-idx a:focus-visible'
+        + '{color:var(--link);text-decoration:underline}';
+      document.head.appendChild(style);
+    }
 
     function showTooltip(el) {
+      cancelHideTimer();
       var entry = tooltipData && tooltipData[el.getAttribute('data-tip')];
       if (!entry) {
         return;
@@ -578,6 +688,12 @@
         popoverEl.appendChild(enSpan);
       }
       popoverEl.appendChild(document.createTextNode(text));
+      var footer = tipLinksActive() ? buildIndexFooter(el) : null;
+      if (footer) {
+        ensureFooterStyle();
+        popoverEl.appendChild(footer);
+      }
+      popoverEl.style.pointerEvents = footer ? 'auto' : '';
       popoverEl.classList.add('open');
 
       var rect = el.getBoundingClientRect();
@@ -595,6 +711,7 @@
 
     function hideTooltip() {
       activeTarget = null;
+      cancelHideTimer();
       if (popoverEl) {
         popoverEl.classList.remove('open');
       }
@@ -625,26 +742,57 @@
 
     if (window.matchMedia && matchMedia('(hover: hover)').matches) {
       document.addEventListener('mouseover', function(event) {
+        /* With the footer active the popover itself is
+           hoverable: moving the pointer from the chip onto the
+           card keeps it open (the 180ms grace in hideTooltipSoon
+           covers the gap between the two), and leaving both
+           closes it.  With the flag off none of this runs and
+           the popover closes at once, as before. */
+        if (tipLinksActive() && popoverEl && event.target
+            && popoverEl.contains(event.target)) {
+          cancelHideTimer();
+          return;
+        }
         var target = event.target.closest ? event.target.closest('[data-tip]') : null;
-        if (target === activeTarget) {
+        if (target) {
+          if (target === activeTarget) {
+            return;
+          }
+          activeTarget = target;
+          cancelHideTimer();
+          ensureTooltipData(target);
           return;
         }
-        activeTarget = target;
-        if (!target) {
-          hideTooltip();
+        activeTarget = null;
+        if (tipLinksActive()) {
+          if (popoverEl && popoverEl.classList.contains('open')
+              && !hideTimer) {
+            hideTooltipSoon();
+          }
           return;
         }
-        ensureTooltipData(target);
+        hideTooltip();
       });
       document.addEventListener('focusin', function(event) {
         var target = event.target.closest ? event.target.closest('[data-tip]') : null;
         if (!target) {
+          if (tipLinksActive() && popoverEl && event.target
+              && popoverEl.contains(event.target)) {
+            cancelHideTimer();
+          }
           return;
         }
         activeTarget = target;
+        cancelHideTimer();
         ensureTooltipData(target);
       });
-      document.addEventListener('focusout', hideTooltip);
+      document.addEventListener('focusout', function(event) {
+        if (tipLinksActive() && popoverEl && event.relatedTarget
+            && popoverEl.contains(event.relatedTarget)) {
+          return;
+        }
+        hideTooltip();
+      });
       window.addEventListener('scroll', hideTooltip, { passive: true });
       document.addEventListener('keydown', function(event) {
         if (event.key === 'Escape') {
