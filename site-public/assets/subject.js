@@ -2378,6 +2378,82 @@
     });
   }
 
+  // Trait-footer links (issue #11) navigate by hash alone, also
+  // from inside the index page itself: reset every facet to its
+  // default and restore from the new hash, reproducing the state
+  // a fresh load of that URL would show, without a reload.
+  // saveHash writes with replaceState, which never fires
+  // hashchange, so ordinary filter edits do not pass through here.
+  function resetFacets() {
+    featKey = 'all';
+    featClass = '';
+    featArch = 'all';
+    spellKey = 'all';
+    equipKey = 'all';
+    equipSub = 'all';
+    equipKind = 'all';
+    equipGsub = 'all';
+    bgKey = 'all';
+    [creatureTypes, creatureTraits, featTraits, spellRanks,
+     spellTraits, equipTraits, featRarities, spellRarities,
+     equipRarities, spellDeities, weaponCats, weaponTypes,
+     weaponHands, weaponGroups, armorCats, weaponDmgs].forEach(
+      function(arr) { arr.length = 0; });
+    Object.keys(sourceFilters).forEach(function(sec) {
+      sourceFilters[sec].length = 0;
+    });
+    featLvMin = featLvMax = null;
+    equipLvMin = equipLvMax = null;
+    equipPriceMin = equipPriceMax = null;
+    equipPriceUnit = 'gp';
+    creatureLvMin = creatureLvMax = null;
+    creatureLvNone = false;
+    if (featRange) {
+      featRange.set(null, null);
+    }
+    if (equipRange) {
+      equipRange.set(null, null);
+    }
+    if (creatureRange) {
+      creatureRange.set(null, null);
+    }
+    if (priceUnitEl) {
+      priceUnitEl.value = 'gp';
+    }
+    if (priceMinEl) {
+      priceMinEl.value = '';
+    }
+    if (priceMaxEl) {
+      priceMaxEl.value = '';
+    }
+    if (priceMinEl) {
+      priceConvText();
+    }
+    if (creatureLvNoneEl) {
+      creatureLvNoneEl.checked = false;
+    }
+    markFeat();
+    markFarch();
+    markSpell();
+    markEquip();
+    markBg();
+    markCfilters();
+    Object.keys(chipMarks).forEach(function(key) {
+      chipMarks[key]();
+    });
+    Object.keys(comboSync).forEach(function(key) {
+      comboSync[key]();
+    });
+  }
+
+  window.addEventListener('hashchange', function() {
+    isInitializing = true;
+    resetFacets();
+    restoreHash();
+    isInitializing = false;
+    apply();
+  });
+
   Object.keys(sortState).forEach(function(sec) {
     markSortHeads(sec);
   });
