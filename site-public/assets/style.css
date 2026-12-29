@@ -837,6 +837,7 @@ input[type=search] {
    renderers emit no whitespace text between chips. */
 .tchip {
   display: inline-block;
+  vertical-align: .09em;
   background: #531004;
   color: #fff;
   border: 2px double #d5c489;
@@ -1958,6 +1959,7 @@ html.subj-pending[data-pending-cat="trait"] main::after {
   }
   .tchip {
     line-height: 1.7;
+    vertical-align: .05em;
   }
   /* subject-index lists become cards on phones: squeezed into 360px,
    the desktop table's columns wrap one character per line and the
