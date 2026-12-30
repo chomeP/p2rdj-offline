@@ -1670,7 +1670,7 @@ html.subj-pending .subj-tabs button.on {
 
 /* Place a matching h2 band where the section heading appears so layout stays fixed. */
 html.subj-pending main::after {
-  content: "条件を復元中…";
+  content: "読み込み中…";
   display: block;
   font-size: 1.18rem;
   font-weight: 700;
@@ -1683,35 +1683,35 @@ html.subj-pending main::after {
 }
 
 html.subj-pending[data-pending-cat="feat"] main::after {
-  content: "特技（条件を復元中…）";
+  content: "特技（読み込み中…）";
 }
 
 html.subj-pending[data-pending-cat="spell"] main::after {
-  content: "呪文リスト（条件を復元中…）";
+  content: "呪文リスト（読み込み中…）";
 }
 
 html.subj-pending[data-pending-cat="action"] main::after {
-  content: "アクション（条件を復元中…）";
+  content: "アクション（読み込み中…）";
 }
 
 html.subj-pending[data-pending-cat="background"] main::after {
-  content: "来歴（条件を復元中…）";
+  content: "来歴（読み込み中…）";
 }
 
 html.subj-pending[data-pending-cat="equipment"] main::after {
-  content: "アイテム（条件を復元中…）";
+  content: "アイテム（読み込み中…）";
 }
 
 html.subj-pending[data-pending-cat="condition"] main::after {
-  content: "状態（条件を復元中…）";
+  content: "状態（読み込み中…）";
 }
 
 html.subj-pending[data-pending-cat="creature"] main::after {
-  content: "クリーチャー（条件を復元中…）";
+  content: "クリーチャー（読み込み中…）";
 }
 
 html.subj-pending[data-pending-cat="trait"] main::after {
-  content: "特性（条件を復元中…）";
+  content: "特性（読み込み中…）";
 }
 
 /* Name cell sub-rows stay inside the row so text search matches them. */
