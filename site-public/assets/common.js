@@ -605,35 +605,43 @@
       ['c', 'creature', 'ctrait', 'クリーチャー']
     ];
 
-    /* The footer: "索引: 特技(142) · 呪文(318)" as ordinary
-       anchors into subject-index.html, carrying the same hash
-       state subject.js itself saves.  The dictionary is keyed
-       by the trait's display name (the chip's own text); a
-       value-carrying chip ("致命的：d8") falls back to the part
-       before the colon when the full string is not a key. */
-    function buildIndexFooter(el) {
+    /* Resolve a chip's display text to [canonicalKey, slot] in
+       P2RDJ_TRAIT_INDEX, applying P2RDJ_TRAIT_ALIASES (Issue #20)
+       and falling back from colon-parameterized ("致命的：d8") or
+       trailing-digit ("添加2") forms to an existing base key
+       (Issue #26). */
+    function resolveTraitIndexHit(el) {
       var index = window.P2RDJ_TRAIT_INDEX;
       var key = (el.textContent || '').replace(/\s+/g, ' ').trim();
-      /* Issue #20: fold a variant spelling to the canonical
-         label the index facets speak (the alias map rides in
-         tooltips.js as P2RDJ_TRAIT_ALIASES; absent on older
-         cached copies, where the chip text is used as-is). */
       var aliases = window.P2RDJ_TRAIT_ALIASES || null;
       if (aliases && aliases[key]) {
         key = aliases[key];
       }
-      var hit = null;
       if (index[key]) {
-        hit = [key, index[key]];
-      } else {
-        var base = key.split(/[：:]/)[0];
-        if (aliases && base && aliases[base]) {
-          base = aliases[base];
-        }
-        if (base && base !== key && index[base]) {
-          hit = [base, index[base]];
-        }
+        return [key, index[key]];
       }
+      var base = key.split(/[：:]/)[0];
+      if (aliases && base && aliases[base]) {
+        base = aliases[base];
+      }
+      if (base && base !== key && index[base]) {
+        return [base, index[base]];
+      }
+      var numBase = key.replace(/[0-9０-９]+$/, '');
+      if (aliases && numBase && aliases[numBase]) {
+        numBase = aliases[numBase];
+      }
+      if (numBase && numBase !== key && index[numBase]) {
+        return [numBase, index[numBase]];
+      }
+      return null;
+    }
+
+    /* The footer: "索引: 特技(142) · 呪文(318)" as ordinary
+       anchors into subject-index.html, carrying the same hash
+       state subject.js itself saves. */
+    function buildIndexFooter(el) {
+      var hit = resolveTraitIndexHit(el);
       if (!hit) {
         return null;
       }
@@ -710,27 +718,11 @@
       if (!tipLinksActive()) {
         return null;
       }
-      var index = window.P2RDJ_TRAIT_INDEX;
-      var key = (el.textContent || '').replace(/\s+/g, ' ').trim();
-      var aliases = window.P2RDJ_TRAIT_ALIASES || null;
-      if (aliases && aliases[key]) {
-        key = aliases[key];
-      }
-      var slot = index[key] || null;
-      if (!slot) {
-        var base = key.split(/[：:]/)[0];
-        if (aliases && base && aliases[base]) {
-          base = aliases[base];
-        }
-        if (base && base !== key && index[base]) {
-          key = base;
-          slot = index[base];
-        }
-      }
-      if (!slot || (!slot.en && !slot.u)) {
+      var hit = resolveTraitIndexHit(el);
+      if (!hit || (!hit[1].en && !hit[1].u)) {
         return null;
       }
-      return [key, slot];
+      return hit;
     }
 
     function isInteractivePopover() {
