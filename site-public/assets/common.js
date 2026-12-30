@@ -6,6 +6,7 @@
   var HEADING_DEBOUNCE_MS = 100;
   var MAX_HIGHLIGHT_MARKS = 1000;
   var TOOLTIP_MARGIN = 8;
+  var TOOLTIP_GAP = 5;
   var HIGHLIGHT_SKIP_TAGS = {
     A: 1,
     SCRIPT: 1,
@@ -682,10 +683,10 @@
       style.id = 'tip-idx-style';
       style.textContent = '#tip-pop.open.tip-interactive{pointer-events:auto}'
         + '#tip-pop.open.tip-interactive::before{content:"";position:absolute;'
-        + 'left:0;right:0;top:-' + TOOLTIP_MARGIN + 'px;'
-        + 'height:' + TOOLTIP_MARGIN + 'px}'
+        + 'left:0;right:0;top:-' + TOOLTIP_GAP + 'px;'
+        + 'height:' + TOOLTIP_GAP + 'px}'
         + '#tip-pop.open.tip-interactive.tip-above::before{top:auto;'
-        + 'bottom:-' + TOOLTIP_MARGIN + 'px}'
+        + 'bottom:-' + TOOLTIP_GAP + 'px}'
         + '#tip-pop .tip-idx{border-top:1px solid var(--line);'
         + 'margin-top:6px;padding-top:4px;font-size:.76rem;'
         + 'color:var(--muted)}'
@@ -825,6 +826,8 @@
         ensureFooterStyle();
       }
       popoverEl.classList.toggle('tip-interactive', interactive);
+      popoverEl.style.left = '0px';
+      popoverEl.style.top = '0px';
       popoverEl.classList.add('open');
 
       var rect = el.getBoundingClientRect();
@@ -832,10 +835,10 @@
       var height = popoverEl.offsetHeight;
       var maxLeft = Math.max(TOOLTIP_MARGIN, window.innerWidth - width - TOOLTIP_MARGIN);
       var left = Math.min(Math.max(TOOLTIP_MARGIN, rect.left), maxLeft);
-      var top = rect.bottom + TOOLTIP_MARGIN;
+      var top = rect.bottom + TOOLTIP_GAP;
       var above = false;
       if (top + height > window.innerHeight - TOOLTIP_MARGIN) {
-        top = Math.max(TOOLTIP_MARGIN, rect.top - height - TOOLTIP_MARGIN);
+        top = Math.max(TOOLTIP_MARGIN, rect.top - height - TOOLTIP_GAP);
         above = true;
       }
       popoverEl.classList.toggle('tip-above', above);
