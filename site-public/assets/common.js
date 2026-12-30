@@ -613,11 +613,22 @@
     function buildIndexFooter(el) {
       var index = window.P2RDJ_TRAIT_INDEX;
       var key = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      /* Issue #20: fold a variant spelling to the canonical
+         label the index facets speak (the alias map rides in
+         tooltips.js as P2RDJ_TRAIT_ALIASES; absent on older
+         cached copies, where the chip text is used as-is). */
+      var aliases = window.P2RDJ_TRAIT_ALIASES || null;
+      if (aliases && aliases[key]) {
+        key = aliases[key];
+      }
       var hit = null;
       if (index[key]) {
         hit = [key, index[key]];
       } else {
         var base = key.split(/[：:]/)[0];
+        if (aliases && base && aliases[base]) {
+          base = aliases[base];
+        }
         if (base && base !== key && index[base]) {
           hit = [base, index[base]];
         }
@@ -701,9 +712,16 @@
       }
       var index = window.P2RDJ_TRAIT_INDEX;
       var key = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      var aliases = window.P2RDJ_TRAIT_ALIASES || null;
+      if (aliases && aliases[key]) {
+        key = aliases[key];
+      }
       var slot = index[key] || null;
       if (!slot) {
         var base = key.split(/[：:]/)[0];
+        if (aliases && base && aliases[base]) {
+          base = aliases[base];
+        }
         if (base && base !== key && index[base]) {
           key = base;
           slot = index[base];
