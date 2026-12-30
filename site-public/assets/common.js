@@ -672,8 +672,8 @@
        element: the canonical stylesheet (#tip-pop and its
        .tip-en line) stays untouched, and with the flag off
        nothing is injected at all.  Issue #14 adds the .tip-en
-       link and .tip-name rules here: they only matter on a
-       card the same change made interactive. */
+       link rule here: it only matters on a card the same
+       change made interactive. */
     function ensureFooterStyle() {
       if (document.getElementById('tip-idx-style')) {
         return;
@@ -694,8 +694,7 @@
         + '{color:var(--link);text-decoration:underline}'
         + '#tip-pop .tip-en a{color:inherit;text-decoration:none}'
         + '#tip-pop .tip-en a:hover,#tip-pop .tip-en a:focus-visible'
-        + '{color:var(--link);text-decoration:underline}'
-        + '#tip-pop .tip-name{display:block;font-weight:600}';
+        + '{color:var(--link);text-decoration:underline}';
       document.head.appendChild(style);
     }
 
@@ -746,14 +745,15 @@
         /* Issue #14: a chip without data-tip (its trait has no
            description entry) still gets a mini card when the
            trait dictionary knows its English name / AoN path:
-           the name line, the English name as an AoN link, and
-           the index footer.  Chips the dictionary does not
-           know keep showing nothing. */
+           the English name as an AoN link and the index footer.
+           Chips the dictionary does not know keep showing nothing. */
         if (!el.classList || !el.classList.contains('tchip')) {
+          hideTooltip();
           return;
         }
         dictHit = tipDictHit(el);
         if (!dictHit) {
+          hideTooltip();
           return;
         }
       }
@@ -768,6 +768,7 @@
         englishName = (typeof entry === 'string') ? '' : (entry.e || '');
         aonPath = (typeof entry === 'string') ? '' : (entry.u || '');
         if (!text && !englishName) {
+          hideTooltip();
           return;
         }
       } else {
@@ -794,12 +795,6 @@
         document.body.appendChild(popoverEl);
       }
       popoverEl.textContent = '';
-      if (dictHit) {
-        var nameEl = document.createElement('span');
-        nameEl.className = 'tip-name';
-        nameEl.textContent = dictHit[0];
-        popoverEl.appendChild(nameEl);
-      }
       if (englishName) {
         var enSpan = document.createElement('span');
         enSpan.className = 'tip-en';
@@ -825,7 +820,7 @@
          the index footer, or (Issue #14) the AoN name link —
          a link that cannot be reached would be broken, so the
          AoN link alone also makes the popover hoverable. */
-      var interactive = !!footer || !!aonPath;
+      var interactive = !!footer || !!(englishName && aonPath);
       if (interactive) {
         ensureFooterStyle();
       }
