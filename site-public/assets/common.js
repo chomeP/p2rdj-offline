@@ -660,7 +660,9 @@
     /* The footer's styling rides in a script-injected style
        element: the canonical stylesheet (#tip-pop and its
        .tip-en line) stays untouched, and with the flag off
-       nothing is injected at all. */
+       nothing is injected at all.  Issue #14 adds the .tip-en
+       link and .tip-name rules here: they only matter on a
+       card the same change made interactive. */
     function ensureFooterStyle() {
       if (document.getElementById('tip-idx-style')) {
         return;
@@ -678,29 +680,89 @@
         + 'color:var(--muted)}'
         + '#tip-pop .tip-idx a{color:var(--muted);text-decoration:none}'
         + '#tip-pop .tip-idx a:hover,#tip-pop .tip-idx a:focus-visible'
-        + '{color:var(--link);text-decoration:underline}';
+        + '{color:var(--link);text-decoration:underline}'
+        + '#tip-pop .tip-en a{color:inherit;text-decoration:none}'
+        + '#tip-pop .tip-en a:hover,#tip-pop .tip-en a:focus-visible'
+        + '{color:var(--link);text-decoration:underline}'
+        + '#tip-pop .tip-name{display:block;font-weight:600}';
       document.head.appendChild(style);
+    }
+
+    /* Issue #14: the dictionary hit for a chip that has no
+       data-tip of its own — [key, slot] when the trait
+       dictionary carries an English name or an AoN path for
+       the chip's label (the traits that have no description
+       entry: the size traits and friends, registered in
+       trait-nodesc-links.json on the generator side), else
+       null.  The key derivation mirrors buildIndexFooter's. */
+    function tipDictHit(el) {
+      if (!tipLinksActive()) {
+        return null;
+      }
+      var index = window.P2RDJ_TRAIT_INDEX;
+      var key = (el.textContent || '').replace(/\s+/g, ' ').trim();
+      var slot = index[key] || null;
+      if (!slot) {
+        var base = key.split(/[：:]/)[0];
+        if (base && base !== key && index[base]) {
+          key = base;
+          slot = index[base];
+        }
+      }
+      if (!slot || (!slot.en && !slot.u)) {
+        return null;
+      }
+      return [key, slot];
+    }
+
+    function isInteractivePopover() {
+      return !!popoverEl
+        && popoverEl.classList.contains('tip-interactive');
     }
 
     function showTooltip(el) {
       cancelHideTimer();
       var entry = tooltipData && tooltipData[el.getAttribute('data-tip')];
+      var dictHit = null;
       if (!entry) {
-        return;
+        /* Issue #14: a chip without data-tip (its trait has no
+           description entry) still gets a mini card when the
+           trait dictionary knows its English name / AoN path:
+           the name line, the English name as an AoN link, and
+           the index footer.  Chips the dictionary does not
+           know keep showing nothing. */
+        if (!el.classList || !el.classList.contains('tchip')) {
+          return;
+        }
+        dictHit = tipDictHit(el);
+        if (!dictHit) {
+          return;
+        }
       }
-      /* Tooltip data is {t: excerpt, e: English name}; plain strings are
-         still accepted for compatibility with cached tooltips.js. */
-      var text = (typeof entry === 'string') ? entry : (entry.t || '');
-      var englishName = (typeof entry === 'string') ? '' : (entry.e || '');
-      if (!text && !englishName) {
-        return;
+      /* Tooltip data is {t: excerpt, e: English name, u: AoN
+         short path}; plain strings are still accepted for
+         compatibility with cached tooltips.js. */
+      var text = '';
+      var englishName = '';
+      var aonPath = '';
+      if (entry) {
+        text = (typeof entry === 'string') ? entry : (entry.t || '');
+        englishName = (typeof entry === 'string') ? '' : (entry.e || '');
+        aonPath = (typeof entry === 'string') ? '' : (entry.u || '');
+        if (!text && !englishName) {
+          return;
+        }
+      } else {
+        englishName = dictHit[1].en || '';
+        aonPath = dictHit[1].u || '';
       }
 
       if (!popoverEl) {
         popoverEl = document.createElement('div');
         popoverEl.id = 'tip-pop';
         popoverEl.addEventListener('mousemove', function(event) {
-          if (!tipLinksActive() || !popoverEl.classList.contains('open')) {
+          if (!isInteractivePopover()
+              || !popoverEl.classList.contains('open')) {
             return;
           }
           if (isInPopoverBridge(event)) {
@@ -714,20 +776,42 @@
         document.body.appendChild(popoverEl);
       }
       popoverEl.textContent = '';
+      if (dictHit) {
+        var nameEl = document.createElement('span');
+        nameEl.className = 'tip-name';
+        nameEl.textContent = dictHit[0];
+        popoverEl.appendChild(nameEl);
+      }
       if (englishName) {
         var enSpan = document.createElement('span');
         enSpan.className = 'tip-en';
         enSpan.lang = 'en';
-        enSpan.textContent = englishName;
+        if (aonPath) {
+          var enLink = document.createElement('a');
+          enLink.href = 'https://2e.aonprd.com/' + aonPath;
+          enLink.target = '_blank';
+          enLink.rel = 'noopener';
+          enLink.textContent = englishName;
+          enSpan.appendChild(enLink);
+        } else {
+          enSpan.textContent = englishName;
+        }
         popoverEl.appendChild(enSpan);
       }
       popoverEl.appendChild(document.createTextNode(text));
       var footer = tipLinksActive() ? buildIndexFooter(el) : null;
       if (footer) {
-        ensureFooterStyle();
         popoverEl.appendChild(footer);
       }
-      popoverEl.classList.toggle('tip-interactive', !!footer);
+      /* Interactive when the card carries anything clickable:
+         the index footer, or (Issue #14) the AoN name link —
+         a link that cannot be reached would be broken, so the
+         AoN link alone also makes the popover hoverable. */
+      var interactive = !!footer || !!aonPath;
+      if (interactive) {
+        ensureFooterStyle();
+      }
+      popoverEl.classList.toggle('tip-interactive', interactive);
       popoverEl.classList.add('open');
 
       var rect = el.getBoundingClientRect();
@@ -786,7 +870,7 @@
            covers the gap between the two), and leaving both
            closes it.  With the flag off none of this runs and
            the popover closes at once, as before. */
-        if (tipLinksActive() && popoverEl && event.target
+        if (isInteractivePopover() && event.target
             && popoverEl.contains(event.target)) {
           if (isInPopoverBridge(event)) {
             if (!hideTimer) {
@@ -797,7 +881,7 @@
           }
           return;
         }
-        var target = event.target.closest ? event.target.closest('[data-tip]') : null;
+        var target = event.target.closest ? event.target.closest('[data-tip],.tchip') : null;
         if (target) {
           cancelHideTimer();
           if (target === activeTarget) {
@@ -808,8 +892,8 @@
           return;
         }
         activeTarget = null;
-        if (tipLinksActive()) {
-          if (popoverEl && popoverEl.classList.contains('open')
+        if (isInteractivePopover()) {
+          if (popoverEl.classList.contains('open')
               && !hideTimer) {
             hideTooltipSoon();
           }
@@ -818,9 +902,9 @@
         hideTooltip();
       });
       document.addEventListener('focusin', function(event) {
-        var target = event.target.closest ? event.target.closest('[data-tip]') : null;
+        var target = event.target.closest ? event.target.closest('[data-tip],.tchip') : null;
         if (!target) {
-          if (tipLinksActive() && popoverEl && event.target
+          if (isInteractivePopover() && event.target
               && popoverEl.contains(event.target)) {
             cancelHideTimer();
           }
@@ -831,7 +915,7 @@
         ensureTooltipData(target);
       });
       document.addEventListener('focusout', function(event) {
-        if (tipLinksActive() && popoverEl && event.relatedTarget
+        if (isInteractivePopover() && event.relatedTarget
             && popoverEl.contains(event.relatedTarget)) {
           return;
         }
