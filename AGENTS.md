@@ -160,11 +160,8 @@ try {
   - **Production branch**: `production`
   - **Preview deployments**: Custom branches で `develop` のみ有効（`master`・作業ブランチはビルド対象外）
   - **カスタムドメイン**: `azlantlab.com`（本番）、`p2rdj-test.azlantlab.com`（DNS CNAME を `develop.p2rdj-offline.pages.dev`・Proxied へ設定、Preview Access policy は `Bypass: Everyone`）
-- **Build command**（ブランチ分岐）:
-  ```sh
-  if [ "$CF_PAGES_BRANCH" = "production" ]; then mkdir -p dist/p2rdj && cp -r site-public/* dist/p2rdj/; else mkdir -p dist && cp -r site-public/* dist/ && printf '/*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: public, max-age=0, must-revalidate\n' > dist/_headers; fi
-  ```
-- **Build output directory**: `dist`（`site-public/` 配下のみを公開。`docs/`・`AGENTS.md`・`CONTRIBUTING.md` 等は非公開）
+- **Build command**: `sh scripts/build-pages.sh`（`production` は `dist/p2rdj/` のみ出力、`develop` は `dist/` に出力し `_headers` の `noindex` / `Cache-Control` と `scripts/test-env-banner.js` のテスト環境バッジ・`[TEST] ` タイトルを `dist/assets/common.js` 末尾へビルド時注入。`site-public/` や配布 ZIP には含めない）
+- **Build output directory**: `dist`（`site-public/` 配下のみを公開。`scripts/`・`docs/`・`AGENTS.md`・`CONTRIBUTING.md` 等は非公開）
 - **補足**: ローカルの `.gitignore` は ZIP 出力先の `dist/` を除外しているが、Cloudflare Pages 側ではビルド時に生成するため干渉しない。
 - **Clean URLs（拡張子 `.html` 省略）への配慮**:
   - Cloudflare Pages では `/subject-index.html` → `/subject-index` や `/pages/1866.html` → `/pages/1866` のように拡張子なし URL へリダイレクトされる。

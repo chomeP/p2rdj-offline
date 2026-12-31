@@ -39,8 +39,8 @@ flowchart LR
 
     subgraph CF["Cloudflare Pages（Web配信）<br/>Project: p2rdj-offline / Framework: None"]
         direction TB
-        CF_Dev["<b>Preview Build（develop）</b><br/>出力: dist/ + _headers（noindex）"]
-        CF_Prod["<b>Production Build（production）</b><br/>出力: dist/p2rdj/"]
+        CF_Dev["<b>Preview Build（develop）</b><br/>sh scripts/build-pages.sh<br/>出力: dist/ + _headers + TESTバッジ注入"]
+        CF_Prod["<b>Production Build（production）</b><br/>sh scripts/build-pages.sh<br/>出力: dist/p2rdj/（無改変）"]
     end
 
     subgraph GHA["GitHub Actions（配布ZIP公開）<br/>.github/workflows/release.yml"]
@@ -98,13 +98,13 @@ flowchart LR
 | **プロジェクト名** | `p2rdj-offline`（本番・テストを単一プロジェクトの Production / Preview ブランチで分離） |
 | **Framework preset** | `None`（静的 HTML / CSS / JS） |
 | **監視ブランチ** | **Production**: `production` ／ **Preview**: Custom branches で `develop` のみ有効（`master`・作業ブランチは除外） |
-| **Build command** | `if [ "$CF_PAGES_BRANCH" = "production" ]; then mkdir -p dist/p2rdj && cp -r site-public/* dist/p2rdj/; else mkdir -p dist && cp -r site-public/* dist/ && printf '/*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: public, max-age=0, must-revalidate\n' > dist/_headers; fi` |
+| **Build command** | `sh scripts/build-pages.sh`（`production` は `site-public/` を `dist/p2rdj/` へ無改変コピー、`develop` は `dist/` へコピーし `_headers` と `scripts/test-env-banner.js` を `dist/assets/common.js` 末尾へビルド時注入） |
 | **Build output directory** | `dist` |
 | **本番 URL** | `https://azlantlab.com/p2rdj/`（ルート `/` は 404） |
 | **テスト URL** | `https://p2rdj-test.azlantlab.com/`（サブパスなし / DNS CNAME を `develop.p2rdj-offline.pages.dev` Proxied へ設定 / Preview Access policy は `Bypass: Everyone`） |
 | **検索エンジン除外（テスト）** | `develop` ビルド時のみ `dist/_headers` で `X-Robots-Tag: noindex, nofollow` を付与（本番には付与しない） |
 | **キャッシュ制御** | HTML / JS / CSS とも `Cache-Control: public, max-age=0, must-revalidate` + `ETag`（未変更時は `304 Not Modified`）<br/>※ Cloudflare ダッシュボード側の **Browser Cache TTL** を既定（4 時間）ではなく **Respect Existing Headers**（または `/p2rdj/assets/` 向け Cache Rule で `Respect origin` / `Override origin: 0`）に設定。`_headers` だけではゾーン既定の `14400` 秒に上書きされるため注意 |
-| **非公開対象** | `docs/`、`AGENTS.md`、`CONTRIBUTING.md`、`RELEASE_NOTES.md`、`.github/` 等 |
+| **非公開対象** | `scripts/`、`docs/`、`AGENTS.md`、`CONTRIBUTING.md`、`RELEASE_NOTES.md`、`.github/` 等 |
 
 ### 配布 ZIP / Release 自動公開（GitHub Actions）
 | 項目 | 設定値・仕様 |
