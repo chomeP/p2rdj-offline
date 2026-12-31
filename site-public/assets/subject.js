@@ -1,6 +1,8 @@
 (function() {
   var COLS_STORAGE_KEY = 'p2rdj-idx-cols';
   var SEARCH_DEBOUNCE_MS = 150;
+  var SUBJECT_DATA_PREFIX = 'assets/subject-data-';
+  var AON_LINK_TITLE = 'Archives of Nethys でこのエントリを開く';
   var PRICE_IN_GP = { pp: 10, gp: 1, sp: 0.1, cp: 0.01 };
   var RARITY_LABELS = {
     common: '通常',
@@ -35,16 +37,22 @@
       return;
     }
     var box = secEl.querySelector('.filters-box');
+    var tbody = secEl.querySelector('tbody');
+    var hasInlineRows = !!(tbody && tbody.rows && tbody.rows.length > 0);
     secCache[secKey] = {
       key: secKey,
       el: secEl,
-      tbody: secEl.querySelector('tbody'),
+      tbody: tbody,
       box: box,
       countEl: box ? box.querySelector('.filters-count') : null,
       wrapEl: box ? box.querySelector('.active-filters') : null,
       clearBtn: box ? box.querySelector('.filters-clear') : null,
       items: null,
-      parsed: false
+      parsed: false,
+      loaded: hasInlineRows,
+      loading: false,
+      needsSort: false,
+      hasEngSort: !!secEl.querySelector('th[data-sort="data-engkey"]')
     };
     secOrder.push(secKey);
     dirtySecs[secKey] = true;
@@ -322,6 +330,13 @@
   var gsubCountsCache = null;
 
   function getKindCounts() {
+    var equipInfo = secCache['equipment'];
+    if (equipInfo && !equipInfo.loaded) {
+      return {
+        weapon: { all: 0, normal: 0, magic: 0, other: 0 },
+        armor: { all: 0, normal: 0, magic: 0, other: 0 }
+      };
+    }
     if (kindCountsCache) {
       return kindCountsCache;
     }
@@ -329,7 +344,6 @@
       weapon: { all: 0, normal: 0, magic: 0, other: 0 },
       armor: { all: 0, normal: 0, magic: 0, other: 0 }
     };
-    var equipInfo = secCache['equipment'];
     if (equipInfo && equipInfo.tbody) {
       var rows = equipInfo.tbody.rows;
       for (var i = 0; i < rows.length; i++) {
@@ -349,11 +363,14 @@
   }
 
   function getGsubCounts() {
+    var equipInfo = secCache['equipment'];
+    if (equipInfo && !equipInfo.loaded) {
+      return { all: 0 };
+    }
     if (gsubCountsCache) {
       return gsubCountsCache;
     }
     gsubCountsCache = { all: 0 };
-    var equipInfo = secCache['equipment'];
     if (equipInfo && equipInfo.tbody) {
       var rows = equipInfo.tbody.rows;
       for (var i = 0; i < rows.length; i++) {
@@ -1562,6 +1579,11 @@
 
   function sortSectionRows(sec) {
     var info = secCache[sec];
+    if (info && !info.loaded) {
+      info.needsSort = true;
+      markSortHeads(sec);
+      return;
+    }
     var tbody = info ? info.tbody : document.querySelector('.subj-sec[data-sec="' + sec + '"] tbody');
     if (!tbody) {
       return;
@@ -1625,15 +1647,123 @@
   });
 
   // Precompute lowercased English sort keys from .c-eng cells.
-  document.querySelectorAll('.subj-sec').forEach(function(secEl) {
-    if (!secEl.querySelector('th[data-sort="data-engkey"]')) {
+  function precomputeEngKeys(info) {
+    if (!info || !info.hasEngSort || !info.tbody) {
       return;
     }
-    secEl.querySelectorAll('tbody tr').forEach(function(tr) {
+    var rows = info.tbody.rows;
+    for (var i = 0; i < rows.length; i++) {
+      var tr = rows[i];
       var cell = tr.querySelector('.c-eng');
       tr.dataset.engkey = cell ? cell.textContent.trim().toLowerCase() : '';
-    });
+    }
+  }
+
+  secOrder.forEach(function(secKey) {
+    if (secCache[secKey].loaded) {
+      precomputeEngKeys(secCache[secKey]);
+    }
   });
+
+  // Issue #5 (Option A): hydrate empty <tbody> sections from per-tab JS
+  // files (assets/subject-data-<sec>.js -> window.P2RDJ_SUBJECT_ROWS[sec]).
+  // Inline sections (spell-list.html and pre-split HTML) start loaded=true.
+  function hydrateSection(info, htmlStr) {
+    if (!info || !info.tbody || info.loaded) {
+      return;
+    }
+    info.tbody.innerHTML = htmlStr || '';
+    info.loaded = true;
+    info.loading = false;
+    info.parsed = false;
+    info.items = null;
+    info.el.classList.remove('sec-loading', 'sec-load-err');
+    precomputeEngKeys(info);
+    if (info.key === 'equipment') {
+      kindCountsCache = null;
+      gsubCountsCache = null;
+      markKind();
+      markGsub();
+    }
+    if ((colState[info.key] || []).length > 0) {
+      applyCols(info.key);
+    }
+    if (info.needsSort) {
+      info.needsSort = false;
+      sortSectionRows(info.key);
+    }
+    dirtySecs[info.key] = true;
+  }
+
+  function ensureSectionLoaded(sec, onReady) {
+    var info = secCache[sec];
+    if (!info || !info.tbody || info.loaded) {
+      if (onReady) {
+        onReady();
+      }
+      return true;
+    }
+    var rowsMap = window.P2RDJ_SUBJECT_ROWS;
+    if (rowsMap && Object.prototype.hasOwnProperty.call(rowsMap, sec)) {
+      hydrateSection(info, rowsMap[sec]);
+      if (onReady) {
+        onReady();
+      }
+      return true;
+    }
+    var utils = window.P2RDJ_UTILS;
+    if (!utils || !utils.loadScriptOnce) {
+      info.loaded = true;
+      if (onReady) {
+        onReady();
+      }
+      return true;
+    }
+    info.loading = true;
+    info.el.classList.remove('sec-load-err');
+    info.el.classList.add('sec-loading');
+    var src = (window.P2RDJ_BASE || '')
+      + SUBJECT_DATA_PREFIX + encodeURIComponent(sec) + '.js';
+    utils.loadScriptOnce(
+      src,
+      function() {
+        var map = window.P2RDJ_SUBJECT_ROWS;
+        if (map && Object.prototype.hasOwnProperty.call(map, sec)) {
+          hydrateSection(info, map[sec]);
+        } else {
+          info.loading = false;
+          info.el.classList.remove('sec-loading');
+          info.el.classList.add('sec-load-err');
+        }
+        if (onReady) {
+          onReady();
+        }
+      },
+      function() {
+        info.loading = false;
+        info.el.classList.remove('sec-loading');
+        info.el.classList.add('sec-load-err');
+        if (onReady) {
+          onReady();
+        }
+      }
+    );
+    return false;
+  }
+
+  // Issue #5 (Option B-2): lazily populate the standard AoN tooltip title on
+  // hover/focus instead of repeating the identical title attribute on every link.
+  function ensureAonTitle(event) {
+    var target = event.target;
+    var link = target && target.closest
+      ? target.closest('.idx-table .c-eng a, .idx-table .c-eng-inline a')
+      : null;
+    if (link && !link.title) {
+      link.title = AON_LINK_TITLE;
+    }
+  }
+  document.addEventListener('mouseover', ensureAonTitle);
+  document.addEventListener('focusin', ensureAonTitle);
 
   function legacySort(sec, attr) {
     // Support legacy hash sort keys (fsort/ssort/esort/csort).
@@ -2000,6 +2130,14 @@
   function applySection(sec) {
     var info = secCache[sec];
     if (!info || !info.tbody) {
+      return;
+    }
+    if (!info.loaded) {
+      ensureSectionLoaded(sec, function() {
+        if (info.loaded && activeCat === sec) {
+          applySection(sec);
+        }
+      });
       return;
     }
     ensureSectionParsed(info);
@@ -2480,6 +2618,12 @@
     apply();
   });
 
+  function finishInitialLoad() {
+    document.documentElement.classList.remove('subj-pending');
+    delete document.documentElement.dataset.pendingCat;
+  }
+
+  window._p2rdjSubjBooted = true;
   Object.keys(sortState).forEach(function(sec) {
     markSortHeads(sec);
   });
@@ -2491,8 +2635,7 @@
       restoreHash();
       isInitializing = false;
       apply();
-      document.documentElement.classList.remove('subj-pending');
-      delete document.documentElement.dataset.pendingCat;
+      finishInitialLoad();
       return;
     }
     var curQuery = searchInput ? searchInput.value : '';
@@ -2501,7 +2644,16 @@
       apply();
     }
   });
-  apply();
-  document.documentElement.classList.remove('subj-pending');
-  delete document.documentElement.dataset.pendingCat;
+  var initInfo = activeCat ? secCache[activeCat] : null;
+  if (initInfo && !initInfo.loaded) {
+    ensureSectionLoaded(activeCat, function() {
+      if (activeCat && secCache[activeCat] && secCache[activeCat].loaded) {
+        apply();
+      }
+      finishInitialLoad();
+    });
+  } else {
+    apply();
+    finishInitialLoad();
+  }
 })();

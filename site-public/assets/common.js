@@ -175,8 +175,10 @@
       document.documentElement.dataset.pendingCat = pendingCat;
       document.documentElement.classList.add('subj-pending');
       window.addEventListener('load', function() {
-        document.documentElement.classList.remove('subj-pending');
-        delete document.documentElement.dataset.pendingCat;
+        if (!window._p2rdjSubjBooted) {
+          document.documentElement.classList.remove('subj-pending');
+          delete document.documentElement.dataset.pendingCat;
+        }
       });
     }
   })();

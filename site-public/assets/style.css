@@ -1531,7 +1531,8 @@ a.aon:active svg {
 }
 
 /* Subject-index tables (desktop): fixed layout using <colgroup> widths
-   generated from INDEX_COLUMNS; short meta values stay on one line. */
+   generated from INDEX_COLUMNS; meta cells wrap cleanly at <wbr> / spaces
+   (Issue #5 B-1: replaces per-cell inline style="white-space:normal"). */
 @media(min-width: 861px) {
   .idx-table {
     width: 100%;
@@ -1542,7 +1543,7 @@ a.aon:active svg {
     overflow-wrap: break-word;
   }
   .idx-table .c-meta {
-    white-space: nowrap;
+    white-space: normal;
   }
   .idx-table .wstats,
   .idx-table .astats {
@@ -1646,6 +1647,23 @@ a.aon:active svg {
 
 .subj-sec.on {
   display: block;
+}
+
+/* Loading and error states while per-tab row data (Issue #5) is fetched. */
+.subj-sec.sec-loading::after {
+  content: "読み込み中…";
+  display: block;
+  padding: 18px 12px;
+  color: var(--muted);
+  font-size: .92rem;
+}
+
+.subj-sec.sec-load-err::after {
+  content: "データの読み込みに失敗しました。再読み込みをお試しください。";
+  display: block;
+  padding: 18px 12px;
+  color: var(--muted);
+  font-size: .92rem;
 }
 
 /* Hide default rows until subject.js restores URL hash filters/tab. */
