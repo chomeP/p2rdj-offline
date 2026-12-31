@@ -76,7 +76,6 @@
   var showAllButton = document.getElementById('all');
   var pageSizeButtons = document.querySelectorAll('#pills button[data-n]');
 
-  /* Default result count: 10 on narrow viewports, 20 on desktop. */
   var pageSize = (window.innerWidth && window.innerWidth <= NARROW_VIEWPORT_WIDTH)
     ? DEFAULT_PAGE_SIZE_NARROW
     : DEFAULT_PAGE_SIZE_WIDE;
@@ -149,7 +148,6 @@
     return false;
   }
 
-  /* Escape text, wrapping query terms/phrases in <mark>. */
   function highlightAndEscape(text, query) {
     var patterns = (query.phrases || []).concat(query.terms || [])
       .filter(Boolean)
@@ -182,8 +180,6 @@
     var page = hit[1];
     var matchedEntries = hit[2];
 
-    /* Result card format: title, one meta line (category / source /
-       extra heading hits), and a short highlighted snippet. */
     var hitPos = snippetMatcher ? snippetMatcher.find(page.x) : -1;
     var rawSnippet = hitPos < 0
       ? page.x.slice(0, SNIPPET_LENGTH)
@@ -192,8 +188,7 @@
     var suffix = (hitPos >= 0 && hitPos + SNIPPET_TAIL < page.x.length) ? '…' : '';
     var snippet = prefix + rawSnippet.replace(/\s+/g, ' ') + suffix;
 
-    /* Carry searched terms/phrases as ?q= before any fragment so the
-       landing page can highlight matches (see common.js). */
+    // Pass ?q= before any fragment so common.js can highlight matches on arrival.
     var handoffTerms = (query.terms || []).concat(query.phrases || []).join(' ');
     var queryString = handoffTerms ? ('?q=' + encodeURIComponent(handoffTerms)) : '';
     var link = page.u + queryString;
@@ -343,11 +338,6 @@
     render();
   }
 
-  /* The full-text index (assets/search-index.js) is large, so it is
-     no longer loaded with the page: it is fetched lazily the first
-     time the box is focused or a query is typed, and keystrokes are
-     debounced so a phone CPU does not rescan the index per character.
-     Until the index arrives, the count line reports the loading. */
   function ensureIndex(callback) {
     if (window.P2RDJ_INDEX) {
       if (callback) {

@@ -34,8 +34,6 @@
     '\'': '&#39;'
   };
 
-  // Shared helpers exposed for page scripts (search.js, glossary.js, toc.js).
-  // Kept on common.js so no HTML changes are needed across generated pages.
   var scriptLoadStates = {};
 
   function escapeHtml(value) {
@@ -52,9 +50,6 @@
     return value.toLowerCase() !== value.toUpperCase();
   }
 
-  // Case-insensitive matcher without allocating lowercased copies of
-  // large target strings: non-cased terms (e.g. Japanese) use indexOf
-  // directly; cased terms use a case-insensitive RegExp.
   function createTextMatcher(term) {
     var needle = String(term);
     if (!hasCaseFolding(needle)) {
@@ -155,14 +150,13 @@
     }
   } catch (e) {}
 
-  // Hide default subject-index rows while a non-default URL hash filter/tab
-  // waits for subject.js at the end of the large HTML document.
+  // Hide default subject-index rows until subject.js restores a hash filter/tab.
   (function() {
     var rawHash = (location.hash || '').replace(/^#/, '');
     if (!rawHash || rawHash === 'cat=feat') {
       return;
     }
-    // Match both .html paths (local/offline) and extensionless Clean URLs (Cloudflare Pages).
+    // Match both .html paths (local) and extensionless Clean URLs (Cloudflare Pages).
     var path = location.pathname || '';
     if (path.indexOf('subject-index') < 0 && path.indexOf('spell-list') < 0) {
       return;
@@ -183,8 +177,7 @@
     }
   })();
 
-  // Delegate theme and sidebar toggles on document immediately so header
-  // controls work even before DOMContentLoaded finishes on huge pages.
+  // Delegate early so header controls work before DOMContentLoaded on large pages.
   function setupEarlyHeaderControls() {
     document.addEventListener('click', function(event) {
       var target = event.target;
@@ -208,8 +201,6 @@
 
   setupEarlyHeaderControls();
 
-  // Right-edge TOC tab: open/close the in-page outline panel.  Closing
-  // is explicit: the tab again, the panel's close button, or a link.
   function setupOutlinePanel() {
     var tabButton = document.getElementById('toc-tab');
     var panel = document.getElementById('outline-panel');
@@ -250,9 +241,6 @@
     window.addEventListener('hashchange', markCurrentItem);
   }
 
-  // Sidebar heading search: the heading index is loaded lazily on first
-  // focus, then candidates drop down (bold heading word over its grey
-  // breadcrumb path), as in the PRD Web edition's sidebar.
   function setupSidebarHeadingSearch() {
     var input = document.getElementById('side-q');
     if (!input) {
@@ -368,11 +356,6 @@
     }
   }
 
-  // Search-term hand-off: result links carry ?q=<terms>. On arrival,
-  // matches in <main> are wrapped in <mark> and, only when the URL has
-  // no fragment, the first match is scrolled into view. The query is
-  // untrusted and only matched/inserted via text nodes. The search page
-  // (#q) and pages without <main> are skipped.
   function highlightSearchTerms() {
     var queryParam = null;
     try {
@@ -468,8 +451,6 @@
     }
   }
 
-  // Anchor marks on content headings. At h4/h5, only entry headings
-  // (.entry-h) receive anchors; in-prose subheads are excluded.
   function injectHeadingAnchors() {
     var selector = '.content h2[id],.content h3[id],.content h4[id].entry-h,.content h5[id].entry-h';
     document.querySelectorAll(selector).forEach(function(heading) {
@@ -485,11 +466,6 @@
     });
   }
 
-  // Arriving at index.html#toc-... : open the target tree section and its
-  // ancestors so the jumped-to section is actually visible.  The
-  // __p2rdjTocJump flag tells the full-contents behaviour below that
-  // the toggle events fired by these programmatic opens are not a
-  // reader opening a book, so the deep link still lands on its target.
   function handleTocDeepLink() {
     if (location.hash.indexOf('#toc-') !== 0) {
       return;
@@ -498,6 +474,7 @@
     if (!target) {
       return;
     }
+    // Suppress the full-toc accordion listener during programmatic opens.
     window.__p2rdjTocJump = true;
     var node = target;
     while (node) {
@@ -512,10 +489,6 @@
     }, 0);
   }
 
-  // Index page, full table of contents: the same behaviour as the
-  // sidebar tree (and the PRD edition's contents) — opening a book
-  // closes the other books, the opened book moves to the head of the
-  // contents, and the view scrolls back to the contents heading.
   function setupFullTocAccordion() {
     var fullToc = document.querySelector('.full-toc');
     if (!fullToc) {
@@ -543,11 +516,6 @@
     });
   }
 
-  // Hover preview tooltips: trait-chip links and condition links carry
-  // data-tip="page_id#anchor"; the summaries live in the single shared
-  // assets/tooltips.js, loaded lazily on first use.  The popover is
-  // pointer-events:none and only activates on devices with a real
-  // hover, so taps and navigation are never disturbed.
   function setupTooltips() {
     var popoverEl = null;
     var tooltipData = null;
@@ -555,13 +523,6 @@
     var activeTarget = null;
     var armedTarget = null;
     var hideTimer = null;
-    /* Issue #11: an index-link footer in the popover, gated by
-       the localStorage flag p2rdj-tip-links (default on).  With
-       the flag off, no footer is built and the popover keeps the
-       pointer-events:none, close-at-once behaviour described
-       above.  The trait dictionary the footer reads is appended
-       to tooltips.js; when it is missing (older cached copy) the
-       popover behaves exactly as before. */
     var tipLinksOn = true;
     try {
       tipLinksOn = localStorage.getItem('p2rdj-tip-links') !== 'off';
@@ -607,11 +568,6 @@
       ['c', 'creature', 'ctrait', 'クリーチャー']
     ];
 
-    /* Resolve a chip's display text to [canonicalKey, slot] in
-       P2RDJ_TRAIT_INDEX, applying P2RDJ_TRAIT_ALIASES (Issue #20)
-       and falling back from colon-parameterized ("致命的：d8") or
-       trailing-digit ("添加2") forms to an existing base key
-       (Issue #26). */
     function resolveTraitIndexHit(el) {
       var index = window.P2RDJ_TRAIT_INDEX;
       var key = (el.textContent || '').replace(/\s+/g, ' ').trim();
@@ -639,9 +595,6 @@
       return null;
     }
 
-    /* The footer: "索引: 特技(142) · 呪文(318)" as ordinary
-       anchors into subject-index.html, carrying the same hash
-       state subject.js itself saves. */
     function buildIndexFooter(el) {
       var hit = resolveTraitIndexHit(el);
       if (!hit) {
@@ -679,12 +632,6 @@
       return box;
     }
 
-    /* The footer's styling rides in a script-injected style
-       element: the canonical stylesheet (#tip-pop and its
-       .tip-en line) stays untouched, and with the flag off
-       nothing is injected at all.  Issue #14 adds the .tip-en
-       link rule here: it only matters on a card the same
-       change made interactive. */
     function ensureFooterStyle() {
       if (document.getElementById('tip-idx-style')) {
         return;
@@ -709,13 +656,6 @@
       document.head.appendChild(style);
     }
 
-    /* Issue #14: the dictionary hit for a chip that has no
-       data-tip of its own — [key, slot] when the trait
-       dictionary carries an English name or an AoN path for
-       the chip's label (the traits that have no description
-       entry: the size traits and friends, registered in
-       trait-nodesc-links.json on the generator side), else
-       null.  The key derivation mirrors buildIndexFooter's. */
     function tipDictHit(el) {
       if (!tipLinksActive()) {
         return null;
@@ -737,11 +677,6 @@
       var entry = tooltipData && tooltipData[el.getAttribute('data-tip')];
       var dictHit = null;
       if (!entry) {
-        /* Issue #14: a chip without data-tip (its trait has no
-           description entry) still gets a mini card when the
-           trait dictionary knows its English name / AoN path:
-           the English name as an AoN link and the index footer.
-           Chips the dictionary does not know keep showing nothing. */
         if (!el.classList || !el.classList.contains('tchip')) {
           hideTooltip();
           return;
@@ -752,9 +687,7 @@
           return;
         }
       }
-      /* Tooltip data is {t: excerpt, e: English name, u: AoN
-         short path}; plain strings are still accepted for
-         compatibility with cached tooltips.js. */
+      // Also accept legacy string entries from cached tooltips.js.
       var text = '';
       var englishName = '';
       var aonPath = '';
@@ -811,10 +744,6 @@
       if (footer) {
         popoverEl.appendChild(footer);
       }
-      /* Interactive when the card carries anything clickable:
-         the index footer, or (Issue #14) the AoN name link —
-         a link that cannot be reached would be broken, so the
-         AoN link alone also makes the popover hoverable. */
       var interactive = !!footer || !!(englishName && aonPath);
       if (interactive) {
         ensureFooterStyle();
@@ -874,12 +803,6 @@
 
     if (window.matchMedia && matchMedia('(hover: hover)').matches) {
       document.addEventListener('mouseover', function(event) {
-        /* With the footer active the popover itself is
-           hoverable: moving the pointer from the chip onto the
-           card keeps it open (the 180ms grace in hideTooltipSoon
-           covers the gap between the two), and leaving both
-           closes it.  With the flag off none of this runs and
-           the popover closes at once, as before. */
         if (isInteractivePopover() && event.target
             && popoverEl.contains(event.target)) {
           if (isInPopoverBridge(event)) {
@@ -939,12 +862,8 @@
       });
       window.addEventListener('hashchange', hideTooltip);
     } else if (window.matchMedia && matchMedia('(hover: none)').matches) {
-      /* Touch devices: the first tap on a preview link shows its summary
-         instead of navigating; a second tap on the same link follows it.
-         Tapping anywhere else, or scrolling, dismisses the preview, so
-         navigation is never blocked beyond the one preview tap. */
+      // Touch devices: first tap previews, second tap navigates.
       document.addEventListener('click', function(event) {
-        // Keep popover open while tapping footer links inside it.
         if (tipLinksActive() && popoverEl && event.target
             && popoverEl.contains(event.target)) {
           return;

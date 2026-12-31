@@ -1,10 +1,3 @@
-/* Layout written for this converter, following the reading layout of
-   the PRD Japanese offline edition as a model: a thin utility row and
-   breadcrumb line at the top, a centred blue page title, a full tree
-   sidebar rendered from the shared assets/toc.js, blue-band section
-   headings with anchor marks, dotted-underline term links, and a
-   right-edge TOC tab that opens the in-page outline panel.  Spacing
-   follows a 4/8px scale. */
 :root {
   color-scheme: light dark;
   --bg: #fdfcf8;
@@ -140,7 +133,7 @@ body {
   overflow-x: clip;
 }
 
-/* Reserve vertical scrollbar gutter so dynamic content changes do not shift width. */
+/* Reserve vertical scrollbar gutter to avoid layout shift. */
 html {
   scrollbar-gutter: stable;
 }
@@ -207,7 +200,6 @@ button {
   display: none;
 }
 
-/* breadcrumb: one small centred line at the top of the content */
 .breadcrumbs {
   font-size: .82rem;
   color: var(--title);
@@ -224,8 +216,7 @@ button {
   font-weight: 600;
 }
 
-/* Layout grid: fixed 230px sidebar flush with fluid content column;
-   right padding (2rem) reserves space for the fixed TOC tab. */
+/* Reserve 2rem right padding for the fixed TOC tab. */
 .layout {
   display: grid;
   grid-template-columns: 230px minmax(0, 1fr);
@@ -234,8 +225,6 @@ button {
   align-items: start;
 }
 
-/* sidebar: heading search + tabs on top, then the toc.js tree; light
-   grey column scrolling independently of the content. */
 .sidebar {
   position: sticky;
   top: 0;
@@ -251,7 +240,6 @@ button {
   padding: 8px 4px 8px 2px;
 }
 
-/* Themed scrollbars for navigation columns (Firefox + WebKit). */
 .sidebar,
 .outline-panel {
   scrollbar-width: thin;
@@ -351,10 +339,6 @@ button {
   white-space: nowrap;
 }
 
-/* the help tab is a single glyph linking to the search-usage page, so
-   it takes only the width it needs and leaves the rest of the 204px
-   sidebar measure to the two search tabs (their five-glyph labels
-   would otherwise wrap inside an equal third). */
 .side-tabs a.tab-help {
   flex: 0 0 auto;
   padding-left: 8px;
@@ -395,17 +379,11 @@ button {
   color: var(--navy);
 }
 
-/* toc.js tree: book headings on top, a grey "…" chip on the right of
-   every branch row toggling its children inline (the chip itself does
-   not change), bullet/circle markers by depth, and the current page in
-   dark-navy bold with a small shield mark instead of a filled
-   background (modelled on the PRD editions' sidebars). */
 #toc-tree ul.toc-kids {
   display: none;
   padding-left: 8px;
 }
 
-/* Keep a book's direct children flush with the book heading. */
 #toc-tree .toc-top>ul.toc-kids {
   padding-left: 0;
 }
@@ -421,7 +399,6 @@ button {
   padding: 0;
 }
 
-/* Keep menu labels on a single line with ellipsis; full label is on title. */
 .toc-name {
   flex: 1;
   min-width: 0;
@@ -447,8 +424,6 @@ a.toc-name.current {
   font-weight: 600;
 }
 
-/* Branch and leaf markers share a 12px slot and matching font metrics
-   so sibling labels align vertically at every depth. */
 .toc-branch.lvl1>.toc-row .toc-name::before {
   content: "•";
   display: inline-flex;
@@ -489,10 +464,6 @@ a.toc-name.current {
   font-weight: 700;
 }
 
-/* book headings in the tree carry a coloured left bar, one colour
-   per book family (the PRD edition colours its book headings the
-   same way); --book-color is set inline by toc.js from the tree
-   data.  The currently open book's heading is emphasised. */
 .toc-top {
   border-left: 4px solid var(--book-color, transparent);
   padding-left: 4px;
@@ -502,7 +473,6 @@ a.toc-name.current {
   color: var(--navy);
 }
 
-/* the same colour bar on book headings of the index-page tree */
 .content details.book-node>summary {
   border-left: 4px solid var(--book-color, #ccc);
   padding-left: 6px;
@@ -567,7 +537,6 @@ a.toc-name.current {
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14'%3E%3Cpath d='M6 0l5 2v5c0 3.2-2.1 5.6-5 7C3.1 12.6 1 10.2 1 7V2z' fill='%232f6daa'/%3E%3C/svg%3E") no-repeat center/contain;
 }
 
-/* Content frame: sits flush with sidebar (sidebar drops right border). */
 .content {
   min-width: 0;
   background: var(--content-bg);
@@ -607,9 +576,6 @@ a.toc-name.current {
   opacity: .85;
 }
 
-/* h3 gets a pale band of its own, a step lighter than the h2 band,
-   so the heading hierarchy reads at a glance (the PRD edition puts
-   a light background behind both its h2 and h3). */
 .content h3 {
   font-size: 1.12rem;
   line-height: 1.45;
@@ -622,8 +588,6 @@ a.toc-name.current {
   border-radius: 0;
 }
 
-/* h4 / h5: differentiated from body text and each other via --title color,
-   rule count/strength, and size (no background band). */
 .content h4 {
   font-size: 1.05rem;
   line-height: 1.45;
@@ -649,8 +613,7 @@ a.toc-name.current {
   padding-left: 4px;
 }
 
-/* Heading anchors sit in .content left padding (34px desktop / 28px mobile)
-   so they never overlap heading text. */
+/* Sits in .content left padding (34px desktop / 28px mobile). */
 .h-anchor {
   position: absolute;
   left: -26px;
@@ -753,7 +716,6 @@ input[type=search] {
   font-size: .92rem;
 }
 
-/* Search result cards: title, meta line, and clamped snippet. */
 .result .r-meta {
   color: var(--muted);
   font-size: .82rem;
@@ -781,7 +743,6 @@ input[type=search] {
   border-radius: 0;
 }
 
-/* Collapsible search help directly under the search input. */
 .search-help {
   margin: 10px 0;
   border: 1px solid var(--line);
@@ -803,7 +764,6 @@ input[type=search] {
   white-space: normal;
 }
 
-/* English annotations in body headings (muted; inherits color on h2 band). */
 .en-name {
   font-weight: 600;
   font-style: normal;
@@ -817,7 +777,6 @@ input[type=search] {
   font-size: .85em;
 }
 
-/* Right-aligned level metadata and AoN icon on entry headings. */
 .entry-right {
   float: right;
   margin-left: .8em;
@@ -827,14 +786,6 @@ input[type=search] {
   font-size: .92rem;
 }
 
-/* trait chips: colours and gold double border follow Archives of Nethys
-   (Styles/Typography.css): normal #531004, uncommon #c45500, rare #0c1466,
-   unique #800080, size #478c42, alignment #4287f5; white bold text on the
-   chip's own background, so both themes read the same. */
-/* Chips sit almost edge to edge with square corners, as in the
-   official books / AoN (their tags are rectangular and separated
-   by a hairline); the 1px right margin is the whole gap, and the
-   renderers emit no whitespace text between chips. */
 .tchip {
   display: inline-block;
   vertical-align: .09em;
@@ -855,12 +806,6 @@ input[type=search] {
   color: #fff;
 }
 
-/* linked chips keep the chip colours and carry no underline at
-   rest — a chip in a trait row is visibly a link by shape alone —
-   and the underline appears only while the chip is hovered,
-   active or keyboard-focused.  (Plain text links in body copy
-   keep their always-on dotted underline; the two are told apart
-   on purpose.) */
 a.tchip {
   text-decoration: none;
 }
@@ -872,7 +817,6 @@ a.tchip:focus-visible {
   text-underline-offset: 2px;
 }
 
-/* Archives of Nethys icon link: swaps light/dark SVG variants by theme. */
 a.aon {
   display: inline-block;
   margin-left: .6em;
@@ -945,18 +889,12 @@ a.aon:active svg {
   line-height: 1.75;
 }
 
-/* Divider between an entry's data block and its description prose. */
 .atwiki_plugin_divclass.datablock {
   border-bottom: 1px solid var(--line);
   padding-bottom: .15em;
   margin-bottom: .4em;
 }
 
-/* action symbols: inline SVGs drawn in currentColor (not images and
-   not font glyphs), so they inherit the surrounding colour in both
-   themes — a dark-mode extension inverting colours cannot make them
-   vanish.  The glyph character remains as visually-hidden text so a
-   copied passage keeps the text symbol. */
 .pf-act {
   display: inline-block;
   font-style: normal;
@@ -983,8 +921,6 @@ a.aon:active svg {
   border: 0;
 }
 
-/* hover preview tooltip for trait/condition links: one shared
-   popover, themed by the same variables, never intercepts events. */
 #tip-pop {
   position: fixed;
   z-index: 60;
@@ -1021,7 +957,6 @@ a.aon:active svg {
   margin: 16px 0;
 }
 
-/* Right-edge TOC tab (2rem wide, matching .layout right padding) and outline panel. */
 #toc-tab {
   position: fixed;
   right: 0;
@@ -1137,7 +1072,6 @@ a.aon:active svg {
   overflow-wrap: anywhere;
 }
 
-/* index page */
 .lead {
   font-size: 1.02rem;
 }
@@ -1161,13 +1095,11 @@ a.aon:active svg {
   font-size: .85rem;
 }
 
-/* Allow long AoN URLs inside full-toc labels to wrap without overflow. */
 .full-toc a,
 .full-toc summary {
   overflow-wrap: anywhere;
 }
 
-/* footer */
 .note-box {
   background: var(--note-bg);
   border: 1px solid var(--line);
@@ -1175,7 +1107,6 @@ a.aon:active svg {
   padding: 10px 14px;
 }
 
-/* full-text search: page-size pills and paging buttons */
 .page-pills {
   display: flex;
   gap: 6px;
@@ -1200,7 +1131,6 @@ a.aon:active svg {
   cursor: default;
 }
 
-/* subject index: category tabs, filter tools, result tables */
 .subj-tabs,
 .feat-tabs,
 .spell-tabs,
@@ -1290,7 +1220,6 @@ a.aon:active svg {
   color: var(--fg);
 }
 
-/* Collapsible filter panel with always-visible active-filter bar. */
 .filters-box {
   margin: 10px 0;
 }
@@ -1355,7 +1284,6 @@ a.aon:active svg {
   display: none;
 }
 
-/* range combos: two number inputs + preset buttons. */
 .range-box {
   display: flex;
   gap: 6px;
@@ -1406,7 +1334,6 @@ a.aon:active svg {
   max-width: 100%;
 }
 
-/* Multi-select checkbox comboboxes for filter facets. */
 .combo {
   position: relative;
   display: inline-block;
@@ -1480,7 +1407,6 @@ a.aon:active svg {
   font-size: .8em;
 }
 
-/* Single-select combobox variant (archetype filter). */
 .combo-search {
   display: block;
   margin-bottom: 4px;
@@ -1512,7 +1438,6 @@ a.aon:active svg {
   font-weight: 700;
 }
 
-/* Unified visible keyboard-focus ring. */
 :focus-visible {
   outline: 2px solid var(--link);
   outline-offset: 2px;
@@ -1523,16 +1448,11 @@ a.aon:active svg {
   font-weight: 700;
 }
 
-/* Defer off-screen row layout/paint on long index tables.  Progressive
-   enhancement: ignored safely by browsers without content-visibility. */
 .idx-table tbody tr:not(.grp) {
   content-visibility: auto;
   contain-intrinsic-size: auto 48px;
 }
 
-/* Subject-index tables (desktop): fixed layout using <colgroup> widths
-   generated from INDEX_COLUMNS; meta cells wrap cleanly at <wbr> / spaces
-   (Issue #5 B-1: replaces per-cell inline style="white-space:normal"). */
 @media(min-width: 861px) {
   .idx-table {
     width: 100%;
@@ -1552,29 +1472,16 @@ a.aon:active svg {
     opacity: .75;
     white-space: normal;
   }
-  /* zebra striping for every table — body data tables and the
-   subject-index lists alike — in a tint light enough to read as
-   row grouping in both themes.  Group heading rows keep their
-   stronger panel background (their rule outranks this one), and
-   the striping is desktop-only: on phones the index lists are
-   cards, whose cells must keep one flat card background.  Body
-   tables are static, so nth-child is exact there; the index lists
-   filter rows with display:none, which nth-child still counts —
-   two visible rows in a row could share one background — so
-   subject.js / glossary.js instead re-stripe the visible rows
-   with a .zebra class after every filter change. */
   table:not(.idx-table) tbody tr:nth-child(even)>td {
     background: var(--zebra);
   }
-  /* Paint alternating rows immediately with nth-child before subject.js runs;
-     once subject.js marks the table .js-ready, switch to visible-row .zebra. */
+  /* Switch from nth-child to .zebra once subject.js sets .js-ready (nth-child counts hidden rows). */
   .idx-table:not(.js-ready) tbody tr:not(.grp):nth-child(even)>td {
     background: var(--zebra);
   }
   .idx-table.js-ready tbody tr.zebra>td {
     background: var(--zebra);
   }
-  /* Show default sort indicator immediately before subject.js runs. */
   .idx-table:not(.js-ready) th[data-sort="data-flv"]::after,
   .idx-table:not(.js-ready) th[data-sort="data-sord"]::after,
   .idx-table:not(.js-ready) th[data-sort="data-elv"]::after,
@@ -1593,14 +1500,10 @@ a.aon:active svg {
   }
 }
 
-/* Optional columns start hidden (.col-off); subject.js toggles visibility
-   and recalculates visible column widths from window.IDXCOLS. */
 .idx-table .col-off {
   display: none;
 }
 
-/* the column menu sits at the filter bar's right end, apart
-   from the filter controls it is not part of */
 .filters-bar .cols-slot {
   margin-left: auto;
 }
@@ -1674,7 +1577,6 @@ a.aon:active svg {
   display: block;
 }
 
-/* Loading and error states while per-tab row data (Issue #5) is fetched. */
 .subj-sec.sec-loading::after {
   content: "読み込み中…";
   display: block;
@@ -1691,7 +1593,6 @@ a.aon:active svg {
   font-size: .92rem;
 }
 
-/* Hide default rows until subject.js restores URL hash filters/tab. */
 html.subj-pending main {
   min-height: 100vh;
 }
@@ -1700,7 +1601,6 @@ html.subj-pending .subj-sec {
   display: none;
 }
 
-/* Neutralize default active tab highlight and show wait state while restoring. */
 html.subj-pending .subj-tabs button {
   cursor: wait;
   opacity: .7;
@@ -1711,7 +1611,6 @@ html.subj-pending .subj-tabs button.on {
   border-color: var(--line);
 }
 
-/* Place a matching h2 band where the section heading appears so layout stays fixed. */
 html.subj-pending main::after {
   content: "読み込み中…";
   display: block;
@@ -1757,7 +1656,6 @@ html.subj-pending[data-pending-cat="trait"] main::after {
   content: "特性（読み込み中…）";
 }
 
-/* Name cell sub-rows stay inside the row so text search matches them. */
 .idx-table .c-sub {
   display: block;
   font-size: .8em;
@@ -1775,20 +1673,16 @@ html.subj-pending[data-pending-cat="trait"] main::after {
   display: none;
 }
 
-/* Source (出典) column: permanent rightmost column in subject-index tables. */
 .idx-table .c-src {
   color: var(--muted);
   font-size: .88em;
 }
 
-/* optional-column cells carry facet values (rarity, weapon
-   category, …) in the filter facets' own display labels */
 .idx-table .c-opt {
   color: var(--muted);
   font-size: .88em;
 }
 
-/* Monster index */
 .mi-family {
   font-weight: 700;
   margin: .9em 0 .15em;
@@ -1798,17 +1692,10 @@ html.subj-pending[data-pending-cat="trait"] main::after {
   margin: .1em 0 .5em 1em;
 }
 
-/* equipment classification column: under the magic tab only the
-   sub-classification shows (G) */
 .subj-sec[data-sec="equipment"][data-etab-now="magic"] .cls-top {
   display: none;
 }
 
-/* glossary （対訳表）: category tabs reuse .subj-tabs and paging
-   reuses .page-pills; the editor badge marks rows the editor coined
-   for passages p2rdj has not translated — those rows are not p2rdj
-   pairs, are labelled as such, and never appear in the public
-   edition. */
 .editor-badge {
   display: inline-block;
   background: var(--band);
@@ -1840,7 +1727,6 @@ html.subj-pending[data-pending-cat="trait"] main::after {
   line-height: 1.6;
 }
 
-/* responsive: sidebar collapses behind the toggle button */
 @media(max-width: 860px) {
   .layout {
     grid-template-columns: minmax(0, 1fr);
@@ -1850,11 +1736,6 @@ html.subj-pending[data-pending-cat="trait"] main::after {
   .content {
     padding: 4px 8px 20px 28px;
   }
-  /* Mobile layout: full width with matching 8px right padding. */
-  /* on phones the heading anchor tucks a little closer; the
-   content column's left padding grows to 28px so the anchor
-   still lives inside the padding instead of straddling the
-   column's left edge (see the .h-anchor note). */
   .h-anchor {
     left: -21px;
   }
@@ -1889,9 +1770,6 @@ html.subj-pending[data-pending-cat="trait"] main::after {
   .utility-bar .util-actions {
     margin-left: 0;
   }
-  /* finger-sized tap targets (mobile only; desktop metrics unchanged):
-   tree rows, chips, tab buttons and utility controls get taller
-   hit areas, and sidebar links gain vertical padding. */
   .utility-bar nav a {
     padding: 8px 6px;
   }
@@ -1967,8 +1845,7 @@ html.subj-pending[data-pending-cat="trait"] main::after {
   .index-nav a {
     padding: 6px 2px;
   }
-  /* search inputs at 16px: smaller sizes make iOS Safari auto-zoom
-   on focus, which breaks the layout while typing. */
+  /* Keep 16px on mobile inputs to prevent iOS Safari auto-zoom on focus. */
   input[type=search],
   input[type=text],
   input[type=number] {
@@ -1977,8 +1854,6 @@ html.subj-pending[data-pending-cat="trait"] main::after {
   .subj-tools input[type=search] {
     font-size: 16px;
   }
-  /* outline panel: on a phone it takes most of the width but keeps a
-   visible margin, instead of the desktop 35% / 270px minimum. */
   .outline-panel {
     width: min(86vw, 360px);
     min-width: 0;
@@ -1991,9 +1866,6 @@ html.subj-pending[data-pending-cat="trait"] main::after {
     display: inline-block;
     padding: 4px 0;
   }
-  /* tables stay horizontally scrollable (the base rule makes every
-   table a scroll box); inside cells, long words may wrap so fewer
-   tables need scrolling at all, and cell text shrinks a step. */
   table {
     font-size: .9rem;
   }
@@ -2005,17 +1877,6 @@ html.subj-pending[data-pending-cat="trait"] main::after {
     line-height: 1.7;
     vertical-align: .05em;
   }
-  /* subject-index lists become cards on phones: squeezed into 360px,
-   the desktop table's columns wrap one character per line and the
-   trait chips pile up vertically, so each row of an .idx-table
-   (subject index / spell list only — body-page tables keep the
-   scroll-box treatment above) turns into a card: name large on
-   top, rank/level/system/price on one small meta line, trait chips
-   flowing sideways, the summary under them, and the source page
-   small at the end of the meta line.  No cell is dropped, so every
-   field visible on desktop is reachable in the card.  subject.js
-   hides rows with inline display ''/'none', which composes with
-   the flex/block displays below. */
   .idx-table {
     display: block;
     overflow: visible;
@@ -2054,7 +1915,6 @@ html.subj-pending[data-pending-cat="trait"] main::after {
   .idx-table .c-meta {
     font-size: .86rem;
   }
-  /* Enabled optional columns join the card meta row on mobile. */
   .idx-table .c-opt {
     font-size: .86rem;
   }
@@ -2114,8 +1974,6 @@ html.subj-pending[data-pending-cat="trait"] main::after {
   }
 }
 
-/* xref term links: dotted underline in a muted tone, distinct from
-   ordinary links (solid, full link colour), as in the PRD edition. */
 a.xref {
   color: var(--xref);
   text-decoration: underline dotted;

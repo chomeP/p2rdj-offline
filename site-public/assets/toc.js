@@ -30,10 +30,6 @@ window.P2RDJ_TOC_TREE={"d":[["Player Core",{"d":[["種族",{"d":[],"p":[["エル
         (relPath.endsWith('.html') && currentPath.endsWith('/' + relPath.slice(0, -5)));
     }
 
-    // Book order is a pure function of state: the open book sits at
-    // the head, and all other books keep their load-time order.
-    // Only DOM node order changes; classes, attributes, and styles
-    // are untouched.
     function restoreOrder() {
       var list = host.querySelector(':scope > ul');
       if (!list) {
@@ -72,14 +68,6 @@ window.P2RDJ_TOC_TREE={"d":[["Player Core",{"d":[["種族",{"d":[],"p":[["エル
         chip.textContent = isOpen ? '：' : '…';
       }
 
-      // Book level is an exclusive accordion (the PRD edition's table
-      // of contents behaves this way): opening one book closes the
-      // others, so the sidebar never grows into several open books.
-      // The opened book sits at the head of the tree and the sidebar
-      // scrolls back to the top (the PRD edition's accordion does the
-      // same), so the book being browsed is always the first one;
-      // restoreOrder() puts every other book back in release order,
-      // and closing the open book restores the full release order.
       if (isOpen && item.classList.contains('toc-top')) {
         host.querySelectorAll('.toc-top.toc-open').forEach(function(other) {
           if (other !== item) {
@@ -95,7 +83,6 @@ window.P2RDJ_TOC_TREE={"d":[["Player Core",{"d":[["種族",{"d":[],"p":[["エル
         restoreOrder();
       }
 
-      // Within one book, opening a section closes other open sections.
       if (isOpen && item.classList.contains('lvl1')) {
         var siblings = item.parentNode ? item.parentNode.children : [];
         for (var i = 0; i < siblings.length; i++) {
@@ -146,9 +133,6 @@ window.P2RDJ_TOC_TREE={"d":[["Player Core",{"d":[["種族",{"d":[],"p":[["エル
           nameEl.title = dir[0];
           row.appendChild(nameEl);
 
-          // Every branch starts closed with a toggle chip; only the path
-          // to the current page opens automatically (see findPath).
-          // Children are built lazily on first open.
           item._kidsData = branchData;
           item._kidsLevel = level + 1;
           item._kidsBuilt = false;
@@ -209,8 +193,6 @@ window.P2RDJ_TOC_TREE={"d":[["Player Core",{"d":[["種族",{"d":[],"p":[["エル
 
     host.appendChild(buildList(tree, 0));
 
-    // Record the load-time (release) order of the books;
-    // restoreOrder() keeps every non-open book in this order.
     Array.prototype.forEach.call(
       host.querySelector(':scope > ul').children,
       function(item, index) {
@@ -218,12 +200,6 @@ window.P2RDJ_TOC_TREE={"d":[["Player Core",{"d":[["種族",{"d":[],"p":[["エル
       }
     );
 
-    // Book-level guarantee, independent of how the tree data is shaped:
-    // every book row carries a working chip.  buildList() already arranges
-    // this, but the invariant is what the accordion and the click
-    // handler rely on, so it is enforced here over the finished tree
-    // rather than trusted to one branch condition while the tree is
-    // being built.
     host.querySelectorAll('.toc-top').forEach(function(item) {
       var row = item.querySelector(':scope > .toc-row');
       if (row && !row.querySelector('.toc-chip')) {
@@ -259,10 +235,6 @@ window.P2RDJ_TOC_TREE={"d":[["Player Core",{"d":[["種族",{"d":[],"p":[["エル
       }
     });
 
-    // Open only the path to the current page.  Under lazy rendering
-    // the current leaf may not exist in the DOM yet, so the path is
-    // found in the tree data first and each branch on it is opened
-    // (which builds its children) in turn.
     var path = findPath(tree, []);
     if (!path) {
       return;
@@ -295,9 +267,7 @@ window.P2RDJ_TOC_TREE={"d":[["Player Core",{"d":[["種族",{"d":[],"p":[["エル
     }
   }
 
-  // Render as soon as #toc-tree appears during HTML parsing instead of
-  // waiting for DOMContentLoaded (large pages like index.html and
-  // subject-index.html spend most of their parse time after #toc-tree).
+  // Render as soon as #toc-tree appears instead of waiting for DOMContentLoaded on large pages.
   var isInitialized = false;
   var observer = null;
 

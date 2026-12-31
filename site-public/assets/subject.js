@@ -33,7 +33,6 @@
     toolsEl.appendChild(toolsClearBtn);
   }
 
-  // Section cache and lazy apply state
   var isInitializing = true;
   var secCache = {};
   var secOrder = [];
@@ -74,7 +73,6 @@
     activeCat = secOrder[0];
   }
 
-  // Filter state
   var featKey = 'all';
   var featClass = '';
   var featArch = 'all';
@@ -149,9 +147,7 @@
     return (Math.round(value * 100) / 100).toString();
   }
 
-  // Category tabs
   function setCat(cat) {
-    // Fall back to the first tab if a hash names an unknown category.
     var exists = false;
     tabs.forEach(function(tab) {
       if (tab.dataset.cat === cat) {
@@ -184,7 +180,6 @@
     });
   });
 
-  // Feat tabs
   var featButtons = document.querySelectorAll('.feat-tabs button');
 
   function markFeat() {
@@ -215,7 +210,6 @@
     });
   });
 
-  // Single-select archetype combobox shown only under the アーキタイプ tab.
   var archCombo = document.querySelector('.arch-combo');
   var archBtn = archCombo ? archCombo.querySelector('.combo-btn') : null;
   var archPanel = archCombo ? archCombo.querySelector('.combo-panel') : null;
@@ -309,7 +303,6 @@
     });
   }
 
-  // Spell tabs
   var spellButtons = document.querySelectorAll('.spell-tabs button');
 
   function markSpell() {
@@ -327,9 +320,7 @@
     });
   });
 
-  // Equipment tabs
   var equipButtons = document.querySelectorAll('.equip-tabs button');
-  // Equipment sub-tabs (kept separate from other control groups).
   var equipSubButtons = document.querySelectorAll('.equip-subtabs button');
   var equipSubRow = document.querySelector('.equip-subtabs');
   var equipKindButtons = document.querySelectorAll('.equip-kindtabs button');
@@ -410,8 +401,6 @@
       return;
     }
 
-    // Counts are derived from rows of the active weapon/armor tab
-    // (every row carries normal, magic, or other).
     var counts = getKindCounts()[equipKey] || { all: 0 };
     equipKindRow.querySelectorAll('[data-ekind-n]').forEach(function(span) {
       span.textContent = counts[span.dataset.ekindN] || 0;
@@ -426,7 +415,6 @@
       return;
     }
 
-    // Alchemy sub-category row; counts come from alchemy rows only.
     var showGsub = equipKey === 'alchemy';
     equipGsubRow.style.display = showGsub ? '' : 'none';
     if (!showGsub) {
@@ -492,7 +480,6 @@
     });
   });
 
-  // Background tabs
   var bgButtons = document.querySelectorAll('.bg-tabs button');
 
   function markBg() {
@@ -510,7 +497,6 @@
     });
   });
 
-  // Creature type filters
   var creatureTypeButtons = document.querySelectorAll('[data-ctype]');
 
   function markCfilters() {
@@ -549,13 +535,6 @@
     });
   });
 
-  // Slim chip filters shared by the feat / spell / equipment lists:
-  // multi-select chips (OR within a group), wired by data attribute
-  // name; 全 selects every chip of the group, 解 clears it.  The
-  // trait filters are checkbox comboboxes instead (the trait
-  // vocabulary is far too large for chips) — see wireCombo below.
-  // Numeric facets (levels, price) are range combos — see
-  // wireRange below.
   var chipArrs = {
     srvf: spellRanks,
     frarf: featRarities,
@@ -624,8 +603,6 @@
     });
   });
 
-  // Multi-select checkbox comboboxes (OR matching within each facet).
-  // Hash values are comma-joined under each facet's parameter name.
   var comboState = {
     ftrait: featTraits,
     strait: spellTraits,
@@ -688,13 +665,6 @@
     }
     var boxes = Array.prototype.slice.call(panel.querySelectorAll('input[type=checkbox]'));
 
-    // Panel-top name filter (.combo-search, the part the archetype
-    // combo carries): narrows the option rows by label substring.
-    // Display only — it never touches the checked state, the hash
-    // or the matching, and a checked row hidden by the filter
-    // stays selected (the button summary and the active-filter
-    // chips keep it visible).  Opening the panel resets it, like
-    // the archetype combo's input.
     var cq = panel.querySelector('.combo-q');
     var comboOpts = cq
       ? Array.prototype.slice.call(panel.querySelectorAll('.combo-opt')).map(function(opt) {
@@ -824,8 +794,6 @@
     }
   });
 
-  // Optional column menu: reads column definitions from window.IDXCOLS
-  // and persists reader preferences in localStorage (kept out of hash).
   var colState = {};
   try {
     var savedCols = JSON.parse(localStorage.getItem(COLS_STORAGE_KEY) || '{}');
@@ -852,8 +820,7 @@
       return;
     }
     var enabled = colState[sec] || [];
-    // Initial HTML already ships with optional columns hidden (.col-off);
-    // skip scanning tens of thousands of cells while still in default state.
+    // Initial HTML ships optional columns as .col-off; skip full scan while default.
     if (!enabled.length && !colAppliedCustom[sec]) {
       return;
     }
@@ -900,10 +867,6 @@
 
     if (needed > 0) {
       var remaining = needed;
-      // flexible columns first (特性 / 概要 — they hold the slack),
-      // then the name column down to its 18% floor, then the other
-      // permanent columns down to 4%; if even that is not enough,
-      // scale every visible column proportionally.
       remaining = take(defs.filter(function(c) { return c[2] && isVisible(c); }), 8, remaining);
       remaining = take(defs.filter(function(c) { return c[0] === 'name'; }), 18, remaining);
       remaining = take(defs.filter(function(c) { return !c[2] && isVisible(c) && c[0] !== 'name'; }), 4, remaining);
@@ -920,8 +883,6 @@
           }
         });
       }
-      // round to 0.1 and let the widest visible flexible column
-      // absorb the drift, so the row always sums to 100
       var sum = 0;
       defs.forEach(function(colDef) {
         if (isVisible(colDef)) {
@@ -1024,8 +985,6 @@
 
   document.querySelectorAll('[data-colmenu]').forEach(wireColMenu);
 
-  // Numeric range inputs: non-numeric values are ignored, values clamp
-  // to min/max attributes, reversed pairs swap, and input is debounced.
   function readRange(minInput, maxInput) {
     function readInput(el) {
       if (!el) {
@@ -1133,9 +1092,6 @@
     });
   }
 
-  // Price range: the inputs are in the unit the reader picked
-  // (gp/pp/sp/cp); the state is always the gp equivalent, and the
-  // note next to the inputs shows that conversion.
   var priceMinEl = document.getElementById('equip-pr-min');
   var priceMaxEl = document.getElementById('equip-pr-max');
   var priceUnitEl = document.getElementById('equip-pr-unit');
@@ -1232,8 +1188,6 @@
     priceConvText();
   }
 
-  // Collapsible filter panels and active-filter bar (shows result
-  // count and removable chips for applied panel filters).
   document.querySelectorAll('.filters-box').forEach(function(box) {
     var toggle = box.querySelector('.filters-toggle');
     var panel = box.querySelector('.filters-panel');
@@ -1490,11 +1444,6 @@
     }
   }
 
-  // Header-click sorting: clicking a th[data-sort] sorts its section;
-  // clicking again reverses direction. Ties fall back to kana ascending,
-  // then the section's numeric key ascending. Missing values stay last
-  // in both directions. The ▲/▼ indicator is positioned out of flow so
-  // active headers do not widen.
   var sortState = {};
   Object.keys(SORT_DEFS).forEach(function(sec) {
     sortState[sec] = {
@@ -1657,7 +1606,6 @@
     });
   });
 
-  // Precompute lowercased English sort keys from .c-eng cells.
   function precomputeEngKeys(info) {
     if (!info || !info.hasEngSort || !info.tbody) {
       return;
@@ -1676,9 +1624,6 @@
     }
   });
 
-  // Issue #5 (Option A): hydrate empty <tbody> sections from per-tab JS
-  // files (assets/subject-data-<sec>.js -> window.P2RDJ_SUBJECT_ROWS[sec]).
-  // Inline sections (spell-list.html and pre-split HTML) start loaded=true.
   function hydrateSection(info, htmlStr) {
     if (!info || !info.tbody || info.loaded) {
       return;
@@ -1762,8 +1707,6 @@
     return false;
   }
 
-  // Issue #5 (Option B-2): lazily populate the standard AoN tooltip title on
-  // hover/focus instead of repeating the identical title attribute on every link.
   function ensureAonTitle(event) {
     var target = event.target;
     var link = target && target.closest
@@ -1792,9 +1735,7 @@
     sortSectionRows(sec);
   }
 
-  // Zebra striping counts visible rows only: nth-child would also
-  // count rows the filters hid (and group heading rows), leaving two
-  // same-background rows in a row.
+  // Re-stripe visible rows because CSS nth-child counts display:none rows.
   function stripeSection(sec) {
     var info = secCache[sec];
     if (!info || !info.tbody) {
@@ -2129,8 +2070,6 @@
     }
   }
 
-  // Lazily cache lowercased row text so repeated filtering avoids
-  // rebuilding temporary strings from DOM textContent on every call.
   function getRowSearchText(tr) {
     if (tr._searchText === undefined) {
       tr._searchText = tr.textContent.toLowerCase();
@@ -2295,8 +2234,6 @@
     toolsClearBtn.addEventListener('click', clearActiveTabConditions);
   }
 
-  // Apply active filters to the visible section immediately and mark
-  // inactive sections dirty so they update lazily on tab switch.
   function apply(targetSec) {
     if (isInitializing) {
       return;
@@ -2339,9 +2276,6 @@
     parts.push(key + '=' + (minVal === null ? '' : fmt(minVal)) + ',' + (maxVal === null ? '' : fmt(maxVal)));
   }
 
-  // Store active tab and its filter state (plus common q/en) in location.hash
-  // via replaceState so browser Back and shared URLs stay clean and scoped to
-  // the visible tab while inactive tabs keep their state in memory.
   function saveHash() {
     var parts = [];
     var activeTab = document.querySelector('.subj-tabs button.on');
@@ -2648,12 +2582,7 @@
     });
   }
 
-  // Trait-footer links (issue #11) navigate by hash alone, also
-  // from inside the index page itself: reset every facet to its
-  // default and restore from the new hash, reproducing the state
-  // a fresh load of that URL would show, without a reload.
-  // saveHash writes with replaceState, which never fires
-  // hashchange, so ordinary filter edits do not pass through here.
+  // replaceState does not fire hashchange; this handles in-page hash navigation.
   function resetFacets() {
     if (searchInput) {
       searchInput.value = '';

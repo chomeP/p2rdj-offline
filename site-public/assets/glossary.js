@@ -7,9 +7,7 @@
   var DEFAULT_PAGE_SIZE = 100;
   var DEBOUNCE_MS = 150;
 
-  // Row tuple layout in window.P2RDJ_GLOSSARY:
-  // [0] englishName, [1] japaneseName, [2] categoryCsv,
-  // [3] categoryLabel, [4] href, [5] isEditorTranslation (1 when true)
+  // Row tuple: [0] en, [1] jp, [2] categoryCsv, [3] categoryLabel, [4] href, [5] isEditor (1)
   var searchInput = document.getElementById('gq');
   var resultsContainer = document.getElementById('gresults');
   var countEl = document.getElementById('gcount');
@@ -153,9 +151,6 @@
     saveStateToHash();
   }
 
-  /* The glossary data (assets/glossary-data.js) is loaded lazily the
-     first time the box is focused or a query is typed, like the
-     full-text search index, and keystrokes are debounced. */
   function ensureData(callback) {
     if (window.P2RDJ_GLOSSARY) {
       if (callback) {
