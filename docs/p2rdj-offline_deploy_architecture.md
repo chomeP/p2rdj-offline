@@ -1,6 +1,6 @@
 # p2rdj-offline 開発・リリース・配信アーキテクチャ設計図
 
-コントリビューション（Fork → PR）、開発メインブランチ（`master`）、本番公開ブランチ（`production`）、および 2 つの自動パイプライン（Cloudflare Pages / GitHub Actions Release）の全体構成。
+コントリビューション（Fork → PR）、開発メインブランチ（`master`）、作業ブランチ（`feat/*` 等）、テスト環境ブランチ（`develop`）、本番公開ブランチ（`production`）、および 2 つの自動パイプライン（Cloudflare Pages / GitHub Actions Release）の全体構成。
 
 ---
 
@@ -17,15 +17,21 @@ flowchart LR
 
     subgraph Admin["管理者（ローカル環境 / Git SHA-1）"]
         direction TB
-        L_Master["<b>master（開発メイン）</b><br/>編集・検証・ビルド番号・リリースノート更新"]
+        L_Work["<b>作業ブランチ（都度作成）</b><br/>feat/ · fix/ 等の機能開発・UI改修"]
+        L_Dev["<b>develop（テスト環境専用）</b><br/>作業ブランチを反映（masterへは戻さない）"]
+        L_Master["<b>master（安定開発トランク）</b><br/>PR受入・作業ブランチ統合・リリース準備"]
         L_Prod["<b>production（本番リリース用）</b><br/>--ff-only で対象コミットを取り込み"]
         L_Tag["<b>注釈付きタグ作成</b><br/>build-YYYY.MM.DD.NNN"]
+        L_Master -->|"都度分岐"| L_Work
+        L_Work -->|"検証時のみ反映"| L_Dev
+        L_Work -->|"検証OK後マージ"| L_Master
         L_Master -->|"リリース時のみ --ff-only"| L_Prod
         L_Prod --> L_Tag
     end
 
     subgraph GitHub["GitHub リモート（magelixir/p2rdj-offline）"]
         direction TB
+        GH_Dev["<b>develop</b><br/>テスト環境デプロイ専用"]
         GH_Master["<b>master（Default）</b><br/>PR受け入れ先 / 自動配信対象外"]
         GH_Prod["<b>production</b><br/>管理者のみ反映・直接PR不可"]
         GH_Tag["<b>build-* タグ</b><br/>Release トリガー"]
@@ -33,9 +39,8 @@ flowchart LR
 
     subgraph CF["Cloudflare Pages（Web配信）<br/>Project: p2rdj-offline / Framework: None"]
         direction TB
-        CF_Build["<b>Build command 実行</b><br/>mkdir -p dist/p2rdj &&<br/>cp -r site-public/* dist/p2rdj/"]
-        CF_Out["<b>出力: dist/p2rdj/</b><br/>site-public/ 配下のみ公開"]
-        CF_Build --> CF_Out
+        CF_Dev["<b>Preview Build（develop）</b><br/>出力: dist/ + _headers（noindex）"]
+        CF_Prod["<b>Production Build（production）</b><br/>出力: dist/p2rdj/"]
     end
 
     subgraph GHA["GitHub Actions（配布ZIP公開）<br/>.github/workflows/release.yml"]
@@ -49,17 +54,21 @@ flowchart LR
 
     subgraph Live["公開先"]
         direction TB
+        Live_Test["<b>テスト Web サイト</b><br/>https://p2rdj-test.azlantlab.com/<br/>（noindex / localStorage独立）"]
         Live_Web["<b>本番 Web サイト</b><br/>https://azlantlab.com/p2rdj/<br/>（ルート / は 404）"]
         Live_Rel["<b>GitHub Releases</b><br/>変更履歴 + 配布 ZIP DL"]
     end
 
     C_Branch -->|"Fork へ Push → PR（master 宛て）"| GH_Master
     GH_Master -->|"レビュー後マージ / 同期"| L_Master
+    L_Dev -->|"Push（テスト確認時）"| GH_Dev
     L_Master -->|"Push（随時）"| GH_Master
     L_Prod -->|"Push（リリース時）"| GH_Prod
     L_Tag -->|"Push（リリース時）"| GH_Tag
-    GH_Prod -->|"自動検知（Webhook）"| CF_Build
-    CF_Out -->|"CDN 配信"| Live_Web
+    GH_Dev -->|"自動検知（Preview）"| CF_Dev
+    CF_Dev -->|"CNAME: develop.p2rdj-offline.pages.dev"| Live_Test
+    GH_Prod -->|"自動検知（Production）"| CF_Prod
+    CF_Prod -->|"CDN 配信"| Live_Web
     GH_Tag -->|"自動起動（build-*）"| GHA_Zip
     GH_Tag -->|"自動起動（build-*）"| GHA_Note
     GHA_Pub -->|"公開"| Live_Rel
@@ -74,22 +83,26 @@ flowchart LR
 | :--- | :--- |
 | **ソース管理（ローカル）** | Git（`SHA-1` 形式） |
 | **GitHub リポジトリ** | `magelixir/p2rdj-offline` |
-| **開発メインブランチ** | `master`（Default branch / PR受け入れ先 / 監視対象外） |
+| **安定開発トランク** | `master`（Default branch / PR受け入れ先 / 監視対象外） |
+| **作業ブランチ** | `feat/*`・`fix/*` 等（`master` から都度作成し、テスト検証後に `master` へマージして削除） |
+| **テスト環境専用ブランチ** | `develop`（テスト反映専用 / 直接コミット・`master` への逆マージ不可 / リセット更新可） |
 | **本番公開ブランチ** | `production`（`--ff-only` のみ / 管理者のみ操作 / 直接PR不可） |
 | **リリースタグ** | `build-<YYYY.MM.DD.NNN>`（`site-public/license.html` の `ビルド:` 値と一致させる注釈付きタグ） |
 | **コントリビューション規約** | `CONTRIBUTING.md`（Fork → 作業ブランチ → `master` 宛て PR） |
-| **作業・リリースルール正本** | `AGENTS.md`（ZIP仕様 2-1 / ビルド番号 2-2 / リリース手順 2-3） |
+| **作業・リリースルール正本** | `AGENTS.md`（ZIP仕様 2-1 / ビルド番号 2-2 / 本番リリース 2-3 / テスト反映 2-4） |
 
-### 本番 Web 配信（Cloudflare Pages）
+### Web 配信（Cloudflare Pages）
 | 項目 | 設定値・仕様 |
 | :--- | :--- |
 | **ホスティング基盤** | Cloudflare Pages（Legacy workflow） |
-| **プロジェクト名** | `p2rdj-offline` |
+| **プロジェクト名** | `p2rdj-offline`（本番・テストを単一プロジェクトの Production / Preview ブランチで分離） |
 | **Framework preset** | `None`（静的 HTML / CSS / JS） |
-| **監視ブランチ** | `production` |
-| **Build command** | `mkdir -p dist/p2rdj && cp -r site-public/* dist/p2rdj/` |
+| **監視ブランチ** | **Production**: `production` ／ **Preview**: Custom branches で `develop` のみ有効（`master`・作業ブランチは除外） |
+| **Build command** | `if [ "$CF_PAGES_BRANCH" = "production" ]; then mkdir -p dist/p2rdj && cp -r site-public/* dist/p2rdj/; else mkdir -p dist && cp -r site-public/* dist/ && printf '/*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: public, max-age=0, must-revalidate\n' > dist/_headers; fi` |
 | **Build output directory** | `dist` |
-| **配信パス / 公開 URL** | `/p2rdj/`（`https://azlantlab.com/p2rdj/`、ルート `/` は 404） |
+| **本番 URL** | `https://azlantlab.com/p2rdj/`（ルート `/` は 404） |
+| **テスト URL** | `https://p2rdj-test.azlantlab.com/`（サブパスなし / DNS CNAME を `develop.p2rdj-offline.pages.dev` Proxied へ設定 / Preview Access policy は `Bypass: Everyone`） |
+| **検索エンジン除外（テスト）** | `develop` ビルド時のみ `dist/_headers` で `X-Robots-Tag: noindex, nofollow` を付与（本番には付与しない） |
 | **キャッシュ制御** | HTML / JS / CSS とも `Cache-Control: public, max-age=0, must-revalidate` + `ETag`（未変更時は `304 Not Modified`）<br/>※ Cloudflare ダッシュボード側の **Browser Cache TTL** を既定（4 時間）ではなく **Respect Existing Headers**（または `/p2rdj/assets/` 向け Cache Rule で `Respect origin` / `Override origin: 0`）に設定。`_headers` だけではゾーン既定の `14400` 秒に上書きされるため注意 |
 | **非公開対象** | `docs/`、`AGENTS.md`、`CONTRIBUTING.md`、`RELEASE_NOTES.md`、`.github/` 等 |
 
@@ -114,7 +127,12 @@ flowchart LR
 
 ※ Public リポジトリ化すれば招待なし（Write 権限不要）で PR 受付ができ、Ruleset / Branch protection で `production` への誤 Push も技術的に防止できます。
 
-### B. 本番リリース（管理者: `master` → `production` & `build-*` タグ）
+### B. テスト環境検証（管理者: `作業ブランチ` → `develop`）
+1. **作業ブランチで開発**: `master` から `feat/*`・`fix/*` 等の作業ブランチを作成して編集・コミット。
+2. **`develop` へ反映・Push**: `develop` を作業ブランチへ合わせて `git push --force-with-lease origin develop` を実行（Cloudflare Pages の Preview ビルドが起動し、`https://p2rdj-test.azlantlab.com/` を自動更新）。
+3. **実機確認 → `master` 統合**: テスト環境で確認完了後、**作業ブランチを `master` へマージ**し作業ブランチを削除する（`develop` から `master` へはマージしない）。
+
+### C. 本番リリース（管理者: `master` → `production` & `build-*` タグ）
 1. **ビルド番号・リリースノート更新（`master`）**:
    - `site-public/license.html` の `ビルド: YYYY.MM.DD.NNN` を更新（同日初回は `001`、同日再更新は `+1`）。
    - `RELEASE_NOTES.md` の先頭に `## build-<YYYY.MM.DD.NNN>（<YYYY-MM-DD>）` を追記（**配布 ZIP に含まれるもの＝`site-public/` と配布 ZIP 構成の変更のみ**を記載）。

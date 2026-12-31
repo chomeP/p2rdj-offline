@@ -149,29 +149,43 @@ try {
 
 ### 2-3. ブランチ運用とリリース（`production` 反映・デプロイ）
 
-`master` を開発用トランク、`production` をリリース用ブランチとして運用する。  
-**`origin/production` へ `push` した瞬間に自動デプロイが走るため、明示的なリリース指示があるまで `production` への反映・`push` は行わない。**
+`master` を安定開発トランク、作業ブランチ（`feat/*` 等）を機能開発用、`develop` をテスト環境デプロイ専用、`production` を本番リリース用ブランチとして運用する。  
+**`origin/production` へ `push` した瞬間に本番自動デプロイが走るため、明示的なリリース指示があるまで `production` への反映・`push` は行わない。**
 
 #### Cloudflare Pages 配信仕様（参考: [`docs/p2rdj-offline_deploy_architecture.md`](./docs/p2rdj-offline_deploy_architecture.md)）
-- **公開 URL**: `https://azlantlab.com/p2rdj/`（ルート `/` は配信対象外・404）
+- **本番公開 URL**: `https://azlantlab.com/p2rdj/`（ルート `/` は配信対象外・404）
+- **テスト環境 URL**: `https://p2rdj-test.azlantlab.com/`（サブパスなし / `X-Robots-Tag: noindex, nofollow` 付与 / `localStorage` は本番と独立）
 - **プロジェクト名**: `p2rdj-offline`（Cloudflare Pages / Legacy workflow / Framework preset: `None`）
-- **監視ブランチ**: `production`（`master` は監視対象外）
-- **Build command**: `mkdir -p dist/p2rdj && cp -r site-public/* dist/p2rdj/`
-- **Build output directory**: `dist`（`site-public/` 配下のみを `/p2rdj/` として公開。`docs/`・`AGENTS.md`・`CONTRIBUTING.md` 等は非公開）
+- **監視ブランチ**:
+  - **Production branch**: `production`
+  - **Preview deployments**: Custom branches で `develop` のみ有効（`master`・作業ブランチはビルド対象外）
+  - **カスタムドメイン**: `azlantlab.com`（本番）、`p2rdj-test.azlantlab.com`（DNS CNAME を `develop.p2rdj-offline.pages.dev`・Proxied へ設定、Preview Access policy は `Bypass: Everyone`）
+- **Build command**（ブランチ分岐）:
+  ```sh
+  if [ "$CF_PAGES_BRANCH" = "production" ]; then mkdir -p dist/p2rdj && cp -r site-public/* dist/p2rdj/; else mkdir -p dist && cp -r site-public/* dist/ && printf '/*\n  X-Robots-Tag: noindex, nofollow\n  Cache-Control: public, max-age=0, must-revalidate\n' > dist/_headers; fi
+  ```
+- **Build output directory**: `dist`（`site-public/` 配下のみを公開。`docs/`・`AGENTS.md`・`CONTRIBUTING.md` 等は非公開）
 - **補足**: ローカルの `.gitignore` は ZIP 出力先の `dist/` を除外しているが、Cloudflare Pages 側ではビルド時に生成するため干渉しない。
 - **Clean URLs（拡張子 `.html` 省略）への配慮**:
   - Cloudflare Pages では `/subject-index.html` → `/subject-index` や `/pages/1866.html` → `/pages/1866` のように拡張子なし URL へリダイレクトされる。
   - JavaScript で `location.pathname` を判定する際は `.html` 付きに固定せず、拡張子あり（ローカル `file://`）・なし（Web 版）の両方に一致させ、テストでも両形式を確認する。
 
 #### ブランチの役割と基本原則
-- **`master`（開発トランク）**:
-  - 日常の編集・検証・コミットは必ず `master` で行う。
+- **`master`（安定開発トランク）**:
+  - PR 受け入れ先・小規模修正・リリース準備（ビルド番号・リリースノート更新）の正本。
   - `git push origin master` はデプロイされないため、区切りごとに反映してよい。
-- **`production`（リリース版 / 自動デプロイ）**:
+- **作業ブランチ（`feat/*`・`fix/*` 等）**:
+  - 複数コミットにわたる機能追加や UI 改修は `master` から都度作業ブランチを作成して進める。
+  - テスト環境で検証完了後、作業ブランチを `master` へマージして削除する。
+- **`develop`（テスト環境デプロイ専用 / 自動デプロイ）**:
+  - `develop` 上で直接編集・コミットしない。テスト環境（`https://p2rdj-test.azlantlab.com/`）へ載せたい作業ブランチ（または `master`）を反映して `push` する用途に限定する。
+  - **`develop` から `master` へはマージしない**（試作・検証途中コードの混入防止。正本は常に作業ブランチ → `master`）。
+  - テスト専用ブランチのため、検証対象の切り替え時は対象ブランチへリセット更新（`--force-with-lease`）してよい。作業後は必ず元の作業ブランチまたは `master` へ戻る。
+- **`production`（本番公開用 / 自動デプロイ）**:
   - `production` 上で直接編集・コミットしない。
   - 必ず `master` 上のコミットを `--ff-only`（fast-forward）で取り込む。
   - 作業後は必ず `master` へ戻る（`production` に居残ったまま編集・コミットしない）。
-- **切り戻し方針**:
+- **切り戻し方針（本番）**:
   - force-push で履歴を書き換えず、`master` で `git revert <対象コミット>` を作成し、通常リリース手順で反映する。
 
 #### チャット指示からのリリース（例: 「`9792a05` でリリースしてください」）
@@ -249,6 +263,41 @@ git checkout master
 3. `git show --stat --no-patch "build-<YYYY.MM.DD.NNN>"` でタグが対象コミットに作成され、リモートへ `push` 済みであることを確認する。
 4. `RELEASE_NOTES.md` に該当ビルドのセクション（前回ビルドからの差分箇条書き）が記載されていることを確認する。
 5. 完了後、反映したコミット・含まれる変更コミット一覧・ビルド番号・作成したタグ名・リリースノート更新内容を報告する。
+
+---
+
+### 2-4. テスト環境への反映（`develop` デプロイ）
+
+作業ブランチ（または `master`）のコミットをテスト環境（`https://p2rdj-test.azlantlab.com/`）へ反映する処理。  
+**明示的な指示があるまで `origin/develop` への反映・`push` は行わない。**
+
+#### 対象と除外
+- **対象**: 検証したい作業ブランチ（`feat/*`・`fix/*` 等）または `master` のコミット済み状態
+- **除外**: 未コミット変更、`develop` 上での直接コミット、`develop` → `master` への逆マージ
+
+#### 実行前チェック
+1. `git status` を確認し、未コミット変更が残っていないことを確認する。
+2. 対象ブランチ（またはコミット）がローカルに存在し、JS 変更がある場合は `node --check` を通過していることを確認する。
+
+#### 実行コマンド / 手順
+```powershell
+$sourceBranch = '<作業ブランチ名またはmaster>'
+$prevBranch = (git branch --show-current).Trim()
+
+git checkout develop
+if ($LASTEXITCODE -ne 0) { throw "checkout develop failed" }
+git reset --hard $sourceBranch
+if ($LASTEXITCODE -ne 0) { throw "reset develop failed" }
+git push --force-with-lease origin develop
+if ($LASTEXITCODE -ne 0) { throw "push develop failed" }
+git checkout $prevBranch
+if ($LASTEXITCODE -ne 0) { throw "checkout back failed" }
+```
+
+#### 実行後チェック
+1. 元の作業ブランチ（または `master`）へ戻っていることを確認する。
+2. `git log --oneline --decorate -n 3 develop` で `develop` と `origin/develop` が対象コミットを指していることを確認する。
+3. 完了後、反映コミットと確認 URL（`https://p2rdj-test.azlantlab.com/`）を報告する。
 
 ---
 

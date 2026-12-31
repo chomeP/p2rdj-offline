@@ -9,6 +9,7 @@
 | ブランチ名 | 役割 | PR送信可否 | 備考 |
 | :--- | :--- | :--- | :--- |
 | **`master`** | 開発メイン（Default branch） | **○ 可（ここへ送る）** | すべての変更・PRの受け入れ先です。 |
+| **`develop`** | テスト環境デプロイ専用 | **× 不可** | Cloudflare Pages のプレビュー監視ブランチ（`https://p2rdj-test.azlantlab.com/`）です。管理者のみ操作します。 |
 | **`production`** | 本番公開専用 | **× 不可** | Cloudflare Pages が監視しており、反映されると本番サイト（`https://azlantlab.com/p2rdj/`）が自動更新されます。管理者のみ操作します。 |
 
 * **公開対象ディレクトリ：** `site-public/` 配下のファイルのみがビルド時に `/p2rdj/` として配信されます。
@@ -38,7 +39,7 @@
 * **`docs/<変更内容>`** : README やガイドなどドキュメントの追加・修正
   * 例：`docs/update-readme`
 
-※ `production` ブランチへの直接変更・PR送信は行わないでください。
+※ `production`・`develop` ブランチへの直接変更・PR送信は行わないでください。
 ※ Pull Request のベースブランチ（送り先）は必ず **`master`** を指定してください。
 
 ## 4. コミットメッセージ（推奨）
