@@ -111,10 +111,32 @@ flowchart LR
 | :--- | :--- |
 | **ワークフロー** | `.github/workflows/release.yml` |
 | **トリガー** | `build-*` タグの Push（または `workflow_dispatch` で既存タグを指定して手動実行） |
-| **ZIP 収録対象** | `site-public/` 配下一式 + `RELEASE_NOTES.md` のみ（`*.zip`・ルール・設定ファイル・`docs/` 等は除外） |
+| **ZIP 収録対象** | `site-public/` 配下一式 + `RELEASE_NOTES.md` のみ（`*.zip`・`scripts/`・ルール・設定ファイル・`docs/` 等は除外） |
 | **ZIP 命名規則** | 同日 1 回目（`001`）: `p2rdj-offline-<YYYY-MM-DD>.zip`<br/>同日 2 回目以降（`002`+）: `p2rdj-offline-<YYYY-MM-DD>-<HHmm>.zip`（JST）<br/>※ 同タグ再実行時は既存アセット名を再利用して上書き（`--clobber`） |
 | **リリースノート本文** | `RELEASE_NOTES.md` から `## <タグ名>` のセクションを自動抽出（該当節がない場合は `--generate-notes` へフォールバック） |
 | **公開ツール** | GitHub CLI（`gh release create / upload / edit`、サードパーティ Action 不使用） |
+
+### テスト環境専用 UI のビルド時注入仕様（`scripts/`）
+
+本番コード・配布 ZIP（`site-public/`）およびカスタム CSS（`assets/custom.css`）へテスト専用コードを一切混入させず、テスト環境（`develop`）だけに識別 UI と検索エンジン除外設定を自動付与するための仕組み。
+
+| ファイル | 役割 | 公開・配布範囲 |
+| :--- | :--- | :--- |
+| `scripts/build-pages.sh` | Cloudflare Pages の Build command 本体。`$CF_PAGES_BRANCH` で本番／テストを分岐する | リポジトリ管理のみ（本番 Web・配布 ZIP には非公開） |
+| `scripts/test-env-banner.js` | テスト環境専用 UI スクリプト（独立 IIFE）。`develop` ビルド時のみ `dist/assets/common.js` 末尾へ連結される | テスト環境（`dist/assets/common.js`）のみ |
+
+- **`production` ビルド時の動作**: `site-public/` をそのまま `dist/p2rdj/` へコピーするのみ（バイト単位で無改変）。
+- **`develop` ビルド時の動作**:
+  1. `site-public/` を `dist/` へコピー（サブパスなし配信）。
+  2. `dist/_headers` を生成し、`X-Robots-Tag: noindex, nofollow` と `Cache-Control: public, max-age=0, must-revalidate` を全パスへ付与。
+  3. `scripts/test-env-banner.js` を `dist/assets/common.js` 末尾へ連結。
+- **テスト環境専用 UI の表示仕様**:
+  - ブラウザタブの `<title>` 先頭へ `[TEST] ` を自動付与。
+  - `.utility-bar .util-actions` に専用 `<style>` と `TEST` バッジ（`position: absolute`・`pointer-events: none`）を挿入（PC: 明暗ボタンの左 / スマホ: 明暗ボタンの右）。通常フローへ一切干渉せず、既存要素の座標・高さを 0px 変化させない。
+  - `assets/custom.css` は無改変のまま維持するため、カスタム CSS / スキン検証とも干渉しない。
+- **保守上の利点**:
+  - `develop` へのリセット更新や `master` とのマージを何度繰り返しても、テスト環境では常に自動で識別 UI が維持され、マージ競合も起きない。
+  - ヘッダー構造の変更に合わせてバッジ位置を調整したい場合も、Cloudflare ダッシュボードを触らず `scripts/test-env-banner.js` の編集のみで完結する。
 
 ---
 
@@ -147,7 +169,8 @@ flowchart LR
    - 誤コミット防止のため、作業後は必ず `git checkout master` で戻る。
 
 ### 設計のポイント
-- 開発（`master`）・本番配信（`production` → Cloudflare Pages）・配布物公開（`build-*` → GitHub Actions）の責務をトリガー別に分離。
+- 開発（`master` / 作業ブランチ）・テスト配信（`develop` → Cloudflare Pages Preview）・本番配信（`production` → Cloudflare Pages Production）・配布物公開（`build-*` → GitHub Actions）の責務をトリガー別に分離。
+- テスト環境向けの `noindex`・`TEST` バッジ・`[TEST] ` タイトル付与はすべて `scripts/build-pages.sh` / `scripts/test-env-banner.js` によるビルド時注入とし、`site-public/`（本番サイトおよび配布 ZIP）へテスト専用コードを 1 バイトも混入させない。
 - ローカルの `.gitignore` は `dist/`（ZIP 出力先）を除外しているが、Cloudflare Pages と GitHub Actions は各ビルド環境内で都度 `dist/` を生成するため干渉しない。
 - 静的アセット（特に遅延読込される `assets/tooltips.js` など）にクエリ文字列のバージョン付与を持たせない代わりに、`max-age=0, must-revalidate` + `ETag`（`304`）でデプロイ直後の即時反映と未変更時の軽量性を両立。
 - `RELEASE_NOTES.md` と配布 ZIP をタグ単位で管理し、Web 公開とダウンロード配布の整合性を維持。

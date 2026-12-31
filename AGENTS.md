@@ -216,7 +216,7 @@ try {
 - **見出し形式**: `## build-<YYYY.MM.DD.NNN>（<YYYY-MM-DD>）`
 - **記載対象（重要）**:
   - **配布 ZIP に含まれるもの（`site-public/` 配下および配布 ZIP 構成）の変更のみ**を記載する。
-  - `AGENTS.md` / `CONTRIBUTING.md` / `docs/` / `.github/` / `.editorconfig` / `.gitignore` / `classification-index.md` など、開発・運用・リポジトリ管理のみの変更は記載しない。
+  - `AGENTS.md` / `CONTRIBUTING.md` / `docs/` / `scripts/` / `.github/` / `.editorconfig` / `.gitignore` / `classification-index.md` など、開発・運用・ビルド・リポジトリ管理のみの変更は記載しない。
   - `site-public/` に内容変更がないリリースは、その旨（例: ビルド番号更新のみ／配布 ZIP 構成変更のみ）を簡潔に記載する。
 - **記載内容**:
   - `比較対象:` 前回ビルドタグ（例: `` `build-2026.12.26.001` ～ `<commit>` ``）。初回ビルドは初回コミットからの差分とする。
