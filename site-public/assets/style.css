@@ -1641,6 +1641,31 @@ a.aon:active svg {
   color: var(--muted);
 }
 
+.subj-clear {
+  display: inline-flex;
+  align-items: center;
+  background: var(--panel);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: 4px 14px;
+  font-size: .85rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.subj-clear:hover:not(:disabled),
+.subj-clear:focus-visible:not(:disabled) {
+  border-color: var(--band);
+  color: var(--band);
+}
+
+.subj-clear:disabled {
+  color: var(--muted);
+  opacity: .5;
+  cursor: default;
+}
+
 .subj-sec {
   display: none;
 }
@@ -1935,7 +1960,8 @@ html.subj-pending[data-pending-cat="trait"] main::after {
     padding: 10px 14px;
     min-height: 42px;
   }
-  .pill-check {
+  .pill-check,
+  .subj-clear {
     padding: 10px 16px;
   }
   .index-nav a {

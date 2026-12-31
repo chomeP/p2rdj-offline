@@ -22,6 +22,16 @@
   var searchInput = document.getElementById('subj-q');
   var enCheckbox = document.getElementById('subj-en');
   var enPill = document.getElementById('en-pill');
+  var toolsEl = document.querySelector('.subj-tools');
+  var toolsClearBtn = null;
+  if (toolsEl) {
+    toolsClearBtn = document.createElement('button');
+    toolsClearBtn.type = 'button';
+    toolsClearBtn.className = 'subj-clear';
+    toolsClearBtn.textContent = '条件をクリア';
+    toolsClearBtn.disabled = true;
+    toolsEl.appendChild(toolsClearBtn);
+  }
 
   // Section cache and lazy apply state
   var isInitializing = true;
@@ -161,6 +171,7 @@
       sec.classList.toggle('on', sec.dataset.sec === cat);
     });
     activeCat = cat;
+    updateToolsClearBtn();
     if (!isInitializing && dirtySecs[cat]) {
       applySection(cat);
     }
@@ -2195,6 +2206,95 @@
     refreshBar(sec, visibleCount);
   }
 
+  function hasActiveCondition(sec) {
+    if (searchInput && searchInput.value.trim()) {
+      return true;
+    }
+    if (enCheckbox && enCheckbox.checked) {
+      return true;
+    }
+    if (sec === 'feat') {
+      if (featClass || (featKey && featKey !== 'all') ||
+          (featKey === 'archetype' && featArch && featArch !== 'all')) {
+        return true;
+      }
+    } else if (sec === 'spell') {
+      if (spellKey && spellKey !== 'all') {
+        return true;
+      }
+    } else if (sec === 'equipment') {
+      if ((equipKey && equipKey !== 'all') ||
+          (equipKey === 'magic' && equipSub && equipSub !== 'all') ||
+          ((equipKey === 'weapon' || equipKey === 'armor') && equipKind && equipKind !== 'all') ||
+          (equipKey === 'alchemy' && equipGsub && equipGsub !== 'all')) {
+        return true;
+      }
+    } else if (sec === 'background') {
+      if (bgKey && bgKey !== 'all') {
+        return true;
+      }
+    }
+    return sec ? activeFor(sec).length > 0 : false;
+  }
+
+  function updateToolsClearBtn() {
+    if (!toolsClearBtn) {
+      return;
+    }
+    toolsClearBtn.disabled = !hasActiveCondition(activeCat);
+  }
+
+  function clearActiveTabConditions() {
+    var sec = activeCat;
+    var clearedCommon = !!(searchInput && searchInput.value) ||
+      !!(enCheckbox && enCheckbox.checked);
+    if (searchInput) {
+      searchInput.value = '';
+    }
+    if (enCheckbox) {
+      enCheckbox.checked = false;
+    }
+    if (sec === 'feat') {
+      featKey = 'all';
+      featClass = '';
+      featArch = 'all';
+      markFeat();
+      markFarch();
+    } else if (sec === 'spell') {
+      spellKey = 'all';
+      markSpell();
+    } else if (sec === 'equipment') {
+      equipKey = 'all';
+      equipSub = 'all';
+      equipKind = 'all';
+      equipGsub = 'all';
+      markEquip();
+    } else if (sec === 'background') {
+      bgKey = 'all';
+      markBg();
+    } else if (sec === 'creature') {
+      creatureLvNone = false;
+      if (creatureLvNoneEl) {
+        creatureLvNoneEl.checked = false;
+      }
+    }
+    if (sec) {
+      activeFor(sec).forEach(function(item) {
+        item.clear();
+      });
+    }
+    if (clearedCommon) {
+      apply();
+    } else {
+      apply(sec);
+    }
+    saveHash();
+  }
+
+  if (toolsClearBtn) {
+    toolsClearBtn.addEventListener('click', clearActiveTabConditions);
+  }
+
   // Apply active filters to the visible section immediately and mark
   // inactive sections dirty so they update lazily on tab switch.
   function apply(targetSec) {
@@ -2207,6 +2307,7 @@
     if (enPill) {
       enPill.classList.toggle('off', !onlyEn);
     }
+    updateToolsClearBtn();
 
     if (targetSec && secCache[targetSec]) {
       dirtySecs[targetSec] = true;
@@ -2238,13 +2339,15 @@
     parts.push(key + '=' + (minVal === null ? '' : fmt(minVal)) + ',' + (maxVal === null ? '' : fmt(maxVal)));
   }
 
-  // Store active tab and filter state in location.hash via replaceState
-  // so browser Back restores it; restored on load and bfcache pageshow.
+  // Store active tab and its filter state (plus common q/en) in location.hash
+  // via replaceState so browser Back and shared URLs stay clean and scoped to
+  // the visible tab while inactive tabs keep their state in memory.
   function saveHash() {
     var parts = [];
     var activeTab = document.querySelector('.subj-tabs button.on');
+    var sec = activeTab ? activeTab.dataset.cat : activeCat;
     if (activeTab) {
-      parts.push('cat=' + encodeURIComponent(activeTab.dataset.cat));
+      parts.push('cat=' + encodeURIComponent(sec));
     }
     if (searchInput && searchInput.value.trim()) {
       parts.push('q=' + encodeURIComponent(searchInput.value.trim()));
@@ -2252,70 +2355,75 @@
     if (enCheckbox && enCheckbox.checked) {
       parts.push('en=1');
     }
-    if (featClass) {
-      parts.push('cls=' + encodeURIComponent(featClass));
-    } else if (featKey && featKey !== 'all') {
-      parts.push('feat=' + encodeURIComponent(featKey));
-    }
-    if (featKey === 'archetype' && !featClass && featArch && featArch !== 'all') {
-      parts.push('farch=' + encodeURIComponent(featArch));
-    }
-    if (spellKey && spellKey !== 'all') {
-      parts.push('spell=' + encodeURIComponent(spellKey));
-    }
-    if (equipKey && equipKey !== 'all') {
-      parts.push('equip=' + encodeURIComponent(equipKey));
-    }
-    if (equipKey === 'magic' && equipSub && equipSub !== 'all') {
-      parts.push('esub=' + encodeURIComponent(equipSub));
-    }
-    if ((equipKey === 'weapon' || equipKey === 'armor') && equipKind && equipKind !== 'all') {
-      parts.push('ekind=' + encodeURIComponent(equipKind));
-    }
-    if (equipKey === 'alchemy' && equipGsub && equipGsub !== 'all') {
-      parts.push('gsub=' + encodeURIComponent(equipGsub));
-    }
-    if (bgKey && bgKey !== 'all') {
-      parts.push('bg=' + encodeURIComponent(bgKey));
-    }
-    pushCsvParam(parts, 'ctype', creatureTypes);
-    pushCsvParam(parts, 'ctrait', creatureTraits);
-    pushRangeParam(parts, 'clvr', creatureLvMin, creatureLvMax);
-    if (creatureLvNone) {
-      parts.push('clvnone=1');
-    }
-    pushRangeParam(parts, 'flvr', featLvMin, featLvMax);
-    pushCsvParam(parts, 'ftrait', featTraits);
-    pushCsvParam(parts, 'srank', spellRanks);
-    pushCsvParam(parts, 'strait', spellTraits);
-    pushRangeParam(parts, 'elvr', equipLvMin, equipLvMax);
-    pushRangeParam(parts, 'epr', equipPriceMin, equipPriceMax, fmtNum);
-    pushCsvParam(parts, 'frar', featRarities);
-    pushCsvParam(parts, 'srar', spellRarities);
-    pushCsvParam(parts, 'erar', equipRarities);
-    pushCsvParam(parts, 'etrait', equipTraits);
-    pushCsvParam(parts, 'wcat', weaponCats);
-    pushCsvParam(parts, 'wgrp', weaponGroups);
-    pushCsvParam(parts, 'wtype', weaponTypes);
-    pushCsvParam(parts, 'whands', weaponHands);
-    pushCsvParam(parts, 'wdmg', weaponDmgs);
-    pushCsvParam(parts, 'acat', armorCats);
-    pushCsvParam(parts, 'sdeity', spellDeities);
 
-    Object.keys(sourceFilters).forEach(function(key) {
-      if (sourceFilters[key]) {
-        pushCsvParam(parts, 'src_' + key, sourceFilters[key]);
+    if (sec === 'feat') {
+      if (featClass) {
+        parts.push('cls=' + encodeURIComponent(featClass));
+      } else if (featKey && featKey !== 'all') {
+        parts.push('feat=' + encodeURIComponent(featKey));
       }
-    });
+      if (featKey === 'archetype' && !featClass && featArch && featArch !== 'all') {
+        parts.push('farch=' + encodeURIComponent(featArch));
+      }
+      pushRangeParam(parts, 'flvr', featLvMin, featLvMax);
+      pushCsvParam(parts, 'ftrait', featTraits);
+      pushCsvParam(parts, 'frar', featRarities);
+    } else if (sec === 'spell') {
+      if (spellKey && spellKey !== 'all') {
+        parts.push('spell=' + encodeURIComponent(spellKey));
+      }
+      pushCsvParam(parts, 'srank', spellRanks);
+      pushCsvParam(parts, 'strait', spellTraits);
+      pushCsvParam(parts, 'srar', spellRarities);
+      pushCsvParam(parts, 'sdeity', spellDeities);
+    } else if (sec === 'equipment') {
+      if (equipKey && equipKey !== 'all') {
+        parts.push('equip=' + encodeURIComponent(equipKey));
+      }
+      if (equipKey === 'magic' && equipSub && equipSub !== 'all') {
+        parts.push('esub=' + encodeURIComponent(equipSub));
+      }
+      if ((equipKey === 'weapon' || equipKey === 'armor') && equipKind && equipKind !== 'all') {
+        parts.push('ekind=' + encodeURIComponent(equipKind));
+      }
+      if (equipKey === 'alchemy' && equipGsub && equipGsub !== 'all') {
+        parts.push('gsub=' + encodeURIComponent(equipGsub));
+      }
+      pushRangeParam(parts, 'elvr', equipLvMin, equipLvMax);
+      pushRangeParam(parts, 'epr', equipPriceMin, equipPriceMax, fmtNum);
+      pushCsvParam(parts, 'erar', equipRarities);
+      pushCsvParam(parts, 'etrait', equipTraits);
+      pushCsvParam(parts, 'wcat', weaponCats);
+      pushCsvParam(parts, 'wgrp', weaponGroups);
+      pushCsvParam(parts, 'wtype', weaponTypes);
+      pushCsvParam(parts, 'whands', weaponHands);
+      pushCsvParam(parts, 'wdmg', weaponDmgs);
+      pushCsvParam(parts, 'acat', armorCats);
+    } else if (sec === 'background') {
+      if (bgKey && bgKey !== 'all') {
+        parts.push('bg=' + encodeURIComponent(bgKey));
+      }
+    } else if (sec === 'creature') {
+      pushCsvParam(parts, 'ctype', creatureTypes);
+      pushCsvParam(parts, 'ctrait', creatureTraits);
+      pushRangeParam(parts, 'clvr', creatureLvMin, creatureLvMax);
+      if (creatureLvNone) {
+        parts.push('clvnone=1');
+      }
+    }
 
-    Object.keys(sortState).forEach(function(sec) {
+    if (sec && sourceFilters[sec]) {
+      pushCsvParam(parts, 'src_' + sec, sourceFilters[sec]);
+    }
+
+    if (sec && sortState[sec]) {
       var st = sortState[sec];
       var def = SORT_DEFS[sec];
       if (st.attr !== def.attr || st.type !== def.type || st.dir !== 1) {
         var dirLabel = st.dir > 0 ? 'asc' : 'desc';
         parts.push('sort_' + sec + '=' + encodeURIComponent(st.attr.replace(/^data-/, '') + ':' + dirLabel));
       }
-    });
+    }
 
     var url = parts.length ? ('#' + parts.join('&')) : (location.pathname + location.search);
     try {
@@ -2524,10 +2632,14 @@
   }
 
   if (searchInput) {
-    searchInput.addEventListener('input', debounce(function() {
+    var debouncedSearch = debounce(function() {
       apply();
       saveHash();
-    }, SEARCH_DEBOUNCE_MS));
+    }, SEARCH_DEBOUNCE_MS);
+    searchInput.addEventListener('input', function() {
+      updateToolsClearBtn();
+      debouncedSearch();
+    });
   }
   if (enCheckbox) {
     enCheckbox.addEventListener('change', function() {
