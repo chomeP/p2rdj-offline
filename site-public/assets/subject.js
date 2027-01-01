@@ -16,22 +16,134 @@
     equipment: { attr: 'data-elv', type: 'num', num: 'data-elv' },
     creature: { attr: 'data-kana', type: 'kana', num: 'data-clv' }
   };
+  var CAT_ICONS = {
+    feat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+    spell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M5 19l1-2.5L8.5 15.5 6 14.5 5 12l-1 2.5-2.5 1 2.5 1L5 19z"/></svg>',
+    action: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="12 3 21 12 12 21 3 12 12 3"/></svg>',
+    background: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+    equipment: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+    condition: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    creature: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19L10 5"/><path d="M12 20L15 4"/><path d="M18 19L20 7"/></svg>',
+    trait: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5" fill="currentColor" stroke="none"/></svg>'
+  };
 
   var tabs = document.querySelectorAll('.subj-tabs button');
   var secs = document.querySelectorAll('.subj-sec');
   var searchInput = document.getElementById('subj-q');
   var enCheckbox = document.getElementById('subj-en');
   var enPill = document.getElementById('en-pill');
+  if (enCheckbox) {
+    enCheckbox.checked = false;
+  }
+  if (enPill) {
+    enPill.hidden = true;
+  }
   var toolsEl = document.querySelector('.subj-tools');
   var toolsClearBtn = null;
   if (toolsEl) {
     toolsClearBtn = document.createElement('button');
     toolsClearBtn.type = 'button';
     toolsClearBtn.className = 'subj-clear';
-    toolsClearBtn.textContent = '条件をクリア';
+    toolsClearBtn.textContent = '条件全クリア';
+    toolsClearBtn.setAttribute('aria-label', '条件をすべてクリア');
     toolsClearBtn.disabled = true;
     toolsEl.appendChild(toolsClearBtn);
   }
+
+  tabs.forEach(function(button) {
+    var cat = button.dataset.cat || '';
+    var rawText = button.textContent.trim();
+    var m = rawText.match(/^(.+?)[（(](\d+)[）)]$/);
+    var label = m ? m[1] : rawText;
+    var count = m ? m[2] : '';
+    var icon = CAT_ICONS[cat] || '';
+    button.innerHTML =
+      (icon ? '<span class="cat-ic" aria-hidden="true">' + icon + '</span>' : '') +
+      '<span class="cat-lbl"></span>' +
+      (count ? '<span class="cat-cnt"></span>' : '');
+    var lblEl = button.querySelector('.cat-lbl');
+    if (lblEl) {
+      lblEl.textContent = label;
+    }
+    var cntEl = button.querySelector('.cat-cnt');
+    if (cntEl) {
+      cntEl.textContent = count;
+    }
+    button.setAttribute('title', rawText);
+  });
+
+  (function setupHelpToggles() {
+    var mainEl = document.querySelector('main');
+    if (mainEl) {
+      var introP = mainEl.querySelector(':scope > p.muted');
+      if (introP) {
+        introP.hidden = true;
+      }
+    }
+    secs.forEach(function(secEl) {
+      var h2 = secEl.querySelector(':scope > h2');
+      var ps = Array.prototype.slice.call(secEl.querySelectorAll(':scope > p.muted'));
+      if (!h2 || !ps.length) {
+        return;
+      }
+      var helpBody = document.createElement('div');
+      helpBody.className = 'sec-help-body';
+      helpBody.hidden = true;
+      h2.parentNode.insertBefore(helpBody, h2.nextSibling);
+      ps.forEach(function(p) {
+        helpBody.appendChild(p);
+      });
+      var titleSpan = document.createElement('span');
+      titleSpan.className = 'sec-h2-title';
+      titleSpan.textContent = h2.textContent.trim();
+      h2.textContent = '';
+      h2.classList.add('sec-h2-bar');
+      h2.appendChild(titleSpan);
+      var secBtn = document.createElement('button');
+      secBtn.type = 'button';
+      secBtn.className = 'sec-help-btn';
+      secBtn.setAttribute('aria-expanded', 'false');
+      secBtn.setAttribute('aria-label', titleSpan.textContent + 'の説明を表示');
+      secBtn.setAttribute('title', '説明を表示');
+      secBtn.textContent = '? 説明';
+      h2.appendChild(secBtn);
+      secBtn.addEventListener('click', function() {
+        var willOpen = helpBody.hidden;
+        helpBody.hidden = !willOpen;
+        secBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        secBtn.classList.toggle('on', willOpen);
+      });
+    });
+  })();
+
+  (function adjustDefaultColWidths() {
+    var overrides = {
+      feat: { lv: 7.5, sum: 19.5 },
+      spell: { rank: 8, sum: 28 },
+      equipment: { lv: 7.5, traits: 28.5 },
+      creature: { lv: 7.5, traits: 38.5 }
+    };
+    Object.keys(overrides).forEach(function(sec) {
+      var map = overrides[sec];
+      if (window.IDXCOLS && window.IDXCOLS[sec]) {
+        window.IDXCOLS[sec].forEach(function(def) {
+          if (map[def[0]] !== undefined) {
+            def[1] = map[def[0]];
+          }
+        });
+      }
+      var secEl = document.querySelector('.subj-sec[data-sec="' + sec + '"]');
+      if (!secEl) {
+        return;
+      }
+      Object.keys(map).forEach(function(colKey) {
+        var col = secEl.querySelector('col[data-col="' + colKey + '"]');
+        if (col && !col.classList.contains('col-off')) {
+          col.style.width = map[colKey] + '%';
+        }
+      });
+    });
+  })();
 
   var isInitializing = true;
   var secCache = {};
@@ -39,13 +151,25 @@
   var dirtySecs = {};
   var activeCat = '';
   var appliedQuery = '';
-  var appliedEn = false;
   secs.forEach(function(secEl) {
     var secKey = secEl.dataset.sec;
     if (!secKey) {
       return;
     }
     var box = secEl.querySelector('.filters-box');
+    var countEl = box ? box.querySelector('.filters-count') : null;
+    if (!box) {
+      var tbl = secEl.querySelector('table.idx-table');
+      if (tbl) {
+        var resBar = document.createElement('div');
+        resBar.className = 'idx-result-bar';
+        countEl = document.createElement('span');
+        countEl.className = 'filters-count';
+        countEl.setAttribute('aria-live', 'polite');
+        resBar.appendChild(countEl);
+        tbl.parentNode.insertBefore(resBar, tbl);
+      }
+    }
     var tbody = secEl.querySelector('tbody');
     var hasInlineRows = !!(tbody && tbody.rows && tbody.rows.length > 0);
     secCache[secKey] = {
@@ -53,9 +177,12 @@
       el: secEl,
       tbody: tbody,
       box: box,
-      countEl: box ? box.querySelector('.filters-count') : null,
+      toggleBtn: box ? box.querySelector('.filters-toggle') : null,
+      countEl: countEl,
       wrapEl: box ? box.querySelector('.active-filters') : null,
       clearBtn: box ? box.querySelector('.filters-clear') : null,
+      mobApplyBtn: null,
+      mobClearBtn: null,
       items: null,
       parsed: false,
       loaded: hasInlineRows,
@@ -167,6 +294,7 @@
       sec.classList.toggle('on', sec.dataset.sec === cat);
     });
     activeCat = cat;
+    closeMobileFilterSheet();
     updateToolsClearBtn();
     if (!isInitializing && dirtySecs[cat]) {
       applySection(cat);
@@ -181,22 +309,174 @@
   });
 
   var featButtons = document.querySelectorAll('.feat-tabs button');
+  var featClassButtons = Array.prototype.slice.call(
+    document.querySelectorAll('.feat-tabs button[data-fcls]')
+  );
+  var clsBtn = null;
+  var clsPanel = null;
+  var clsOpts = [];
+  var clsQuery = null;
+
+  (function migrateFeatClassAndArchToFilters() {
+    var featFilters = document.querySelector('.feat-filters');
+    if (!featFilters) {
+      return;
+    }
+    if (featClassButtons.length) {
+      var line = document.createElement('div');
+      line.className = 'cfilter-line';
+      var nameSpan = document.createElement('span');
+      nameSpan.className = 'cfilter-name';
+      nameSpan.textContent = 'クラス';
+      var combo = document.createElement('span');
+      combo.className = 'combo cls-combo';
+      clsBtn = document.createElement('button');
+      clsBtn.type = 'button';
+      clsBtn.className = 'combo-btn';
+      clsBtn.setAttribute('aria-haspopup', 'true');
+      clsBtn.setAttribute('aria-expanded', 'false');
+      clsBtn.textContent = 'すべてのクラス ▾';
+      clsPanel = document.createElement('span');
+      clsPanel.className = 'combo-panel';
+      clsPanel.hidden = true;
+      var searchWrap = document.createElement('span');
+      searchWrap.className = 'combo-search';
+      clsQuery = document.createElement('input');
+      clsQuery.type = 'search';
+      clsQuery.className = 'cls-q';
+      clsQuery.placeholder = 'クラス名で絞り込み';
+      clsQuery.setAttribute('aria-label', 'クラス名で絞り込み');
+      searchWrap.appendChild(clsQuery);
+      clsPanel.appendChild(searchWrap);
+
+      function addClsOpt(val, label) {
+        var opt = document.createElement('button');
+        opt.type = 'button';
+        opt.className = 'combo-opt arch-opt cls-opt' + (val === '' ? ' on' : '');
+        opt.dataset.clsVal = val;
+        var nm = document.createElement('span');
+        nm.className = 'arch-name';
+        nm.textContent = label;
+        opt.appendChild(nm);
+        clsPanel.appendChild(opt);
+        clsOpts.push(opt);
+      }
+
+      addClsOpt('', 'すべて');
+      featClassButtons.forEach(function(btn) {
+        btn.classList.add('feat-cls-migrated');
+        addClsOpt(btn.dataset.fcls || '', btn.textContent.trim());
+      });
+      combo.appendChild(clsBtn);
+      combo.appendChild(clsPanel);
+      line.appendChild(nameSpan);
+      line.appendChild(combo);
+      featFilters.insertBefore(line, featFilters.firstChild);
+    }
+
+    var archRowEl = document.querySelector('.feat-archrow');
+    var archComboEl = archRowEl ? archRowEl.querySelector('.arch-combo') : null;
+    if (archComboEl) {
+      var archLine = document.createElement('div');
+      archLine.className = 'cfilter-line';
+      var archName = document.createElement('span');
+      archName.className = 'cfilter-name';
+      archName.textContent = 'アーキタイプ';
+      archLine.appendChild(archName);
+      archLine.appendChild(archComboEl);
+      var firstLine = featFilters.firstChild;
+      if (firstLine && firstLine.nextSibling) {
+        featFilters.insertBefore(archLine, firstLine.nextSibling);
+      } else {
+        featFilters.appendChild(archLine);
+      }
+      archRowEl.hidden = true;
+      archRowEl.style.display = 'none';
+    }
+  })();
 
   function markFeat() {
     featButtons.forEach(function(button) {
-      var isOn = featClass
-        ? (button.dataset.fcls === featClass)
-        : (button.dataset.fcls === undefined && (button.dataset.ftab || 'all') === featKey);
+      if (button.classList.contains('feat-cls-migrated')) {
+        button.classList.toggle('on', !!featClass && button.dataset.fcls === featClass);
+        return;
+      }
+      var isOn = !featClass && (button.dataset.ftab || 'all') === featKey;
       button.classList.toggle('on', !!isOn);
+    });
+    if (clsBtn) {
+      clsBtn.textContent = (featClass ? featClass : 'すべてのクラス') + ' ▾';
+    }
+    clsOpts.forEach(function(opt) {
+      opt.classList.toggle('on', (opt.dataset.clsVal || '') === featClass);
     });
   }
 
   function setFeat(key, cls) {
     featKey = key || 'all';
     featClass = cls || '';
+    if (featClass) {
+      featArch = 'all';
+    }
     markFeat();
     markFarch();
     apply('feat');
+  }
+
+  if (clsBtn && clsPanel) {
+    clsBtn.addEventListener('click', function() {
+      var willOpen = clsPanel.hidden;
+      document.querySelectorAll('.combo-panel').forEach(function(panel) {
+        panel.hidden = true;
+      });
+      document.querySelectorAll('.combo-btn').forEach(function(btn) {
+        btn.setAttribute('aria-expanded', 'false');
+      });
+      if (willOpen) {
+        if (clsQuery) {
+          clsQuery.value = '';
+        }
+        clsOpts.forEach(function(opt) {
+          opt.style.display = '';
+        });
+      }
+      clsPanel.hidden = !willOpen;
+      clsBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    });
+  }
+
+  clsOpts.forEach(function(opt) {
+    opt.addEventListener('click', function() {
+      setFeat('all', opt.dataset.clsVal || '');
+      saveHash();
+      if (clsPanel) {
+        clsPanel.hidden = true;
+      }
+      if (clsBtn) {
+        clsBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+
+  if (clsQuery) {
+    clsQuery.addEventListener('input', function() {
+      var value = clsQuery.value.trim();
+      clsOpts.forEach(function(opt) {
+        if (!opt.dataset.clsVal) {
+          opt.style.display = '';
+          return;
+        }
+        var nameEl = opt.querySelector('.arch-name');
+        opt.style.display = (!value || (nameEl && nameEl.textContent.indexOf(value) >= 0))
+          ? ''
+          : 'none';
+      });
+    });
+    clsQuery.addEventListener('keydown', function(event) {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+      }
+    });
   }
 
   featButtons.forEach(function(button) {
@@ -217,7 +497,6 @@
     ? Array.prototype.slice.call(archCombo.querySelectorAll('.arch-opt'))
     : [];
   var archQuery = archCombo ? archCombo.querySelector('.arch-q') : null;
-  var archRow = document.querySelector('.feat-archrow');
 
   function markFarch() {
     var label = 'すべて';
@@ -237,11 +516,8 @@
       }
     });
     if (archBtn) {
-      archBtn.textContent = 'アーキタイプ: ' + label +
+      archBtn.textContent = (featArch === 'all' ? 'すべてのアーキタイプ' : label) +
         (countText ? '（' + countText + '）' : '') + ' ▾';
-    }
-    if (archRow) {
-      archRow.style.display = (featKey === 'archetype' && !featClass) ? '' : 'none';
     }
   }
 
@@ -270,6 +546,11 @@
   archOpts.forEach(function(opt) {
     opt.addEventListener('click', function() {
       featArch = opt.dataset.farch || 'all';
+      if (featArch !== 'all') {
+        featKey = 'archetype';
+        featClass = '';
+      }
+      markFeat();
       markFarch();
       apply('feat');
       saveHash();
@@ -327,6 +608,30 @@
   var equipKindRow = document.querySelector('.equip-kindtabs');
   var equipGsubButtons = document.querySelectorAll('.equip-gsubtabs button');
   var equipGsubRow = document.querySelector('.equip-gsubtabs');
+  var equipSubSlotEmpty = null;
+
+  (function buildEquipSubSlot() {
+    var equipTabsEl = document.querySelector('.equip-tabs');
+    if (!equipTabsEl || (!equipSubRow && !equipKindRow && !equipGsubRow)) {
+      return;
+    }
+    var slot = document.createElement('div');
+    slot.className = 'equip-subslot';
+    equipSubSlotEmpty = document.createElement('span');
+    equipSubSlotEmpty.className = 'equip-subslot-empty';
+    equipSubSlotEmpty.textContent = '細分類（武器・防具・魔法・錬金タブで表示）';
+    slot.appendChild(equipSubSlotEmpty);
+    if (equipKindRow) {
+      slot.appendChild(equipKindRow);
+    }
+    if (equipSubRow) {
+      slot.appendChild(equipSubRow);
+    }
+    if (equipGsubRow) {
+      slot.appendChild(equipGsubRow);
+    }
+    equipTabsEl.parentNode.insertBefore(slot, equipTabsEl.nextSibling);
+  })();
 
   var kindCountsCache = null;
   var gsubCountsCache = null;
@@ -439,6 +744,11 @@
     });
     if (equipSubRow) {
       equipSubRow.style.display = equipKey === 'magic' ? '' : 'none';
+    }
+    if (equipSubSlotEmpty) {
+      var hasSub = equipKey === 'magic' || equipKey === 'weapon' ||
+        equipKey === 'armor' || equipKey === 'alchemy';
+      equipSubSlotEmpty.hidden = hasSub;
     }
     markKind();
     markGsub();
@@ -1188,19 +1498,139 @@
     priceConvText();
   }
 
+  function isMobileViewport() {
+    return window.innerWidth <= 860;
+  }
+
+  function closeMobileFilterSheet() {
+    document.body.classList.remove('mob-filter-open');
+    document.querySelectorAll('.filters-box.mob-filter-active').forEach(function(box) {
+      box.classList.remove('mob-filter-active');
+      var panel = box.querySelector('.filters-panel');
+      var toggle = box.querySelector('.filters-toggle');
+      if (panel) {
+        panel.hidden = true;
+      }
+      if (toggle) {
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
   document.querySelectorAll('.filters-box').forEach(function(box) {
     var toggle = box.querySelector('.filters-toggle');
     var panel = box.querySelector('.filters-panel');
+    var sec = box.getAttribute('data-fbox') || '';
+    var info = secCache[sec];
     if (!toggle || !panel) {
       return;
     }
+
+    var bodyWrap = document.createElement('div');
+    bodyWrap.className = 'mob-filter-body';
+    while (panel.firstChild) {
+      bodyWrap.appendChild(panel.firstChild);
+    }
+
+    var secTitleEl = info && info.el
+      ? (info.el.querySelector('.sec-h2-title') || info.el.querySelector('h2'))
+      : null;
+    var secTitle = secTitleEl ? secTitleEl.textContent.trim() : '';
+
+    var sheetHead = document.createElement('div');
+    sheetHead.className = 'mob-filter-head';
+    var headTitle = document.createElement('span');
+    headTitle.className = 'mob-filter-title';
+    headTitle.textContent = secTitle ? ('絞り込み（' + secTitle + '）') : '絞り込み';
+    var headClose = document.createElement('button');
+    headClose.type = 'button';
+    headClose.className = 'mob-filter-close';
+    headClose.setAttribute('aria-label', '絞り込みを閉じる');
+    headClose.textContent = '×';
+    sheetHead.appendChild(headTitle);
+    sheetHead.appendChild(headClose);
+
+    var sheetFoot = document.createElement('div');
+    sheetFoot.className = 'mob-filter-foot';
+    var mobClear = document.createElement('button');
+    mobClear.type = 'button';
+    mobClear.className = 'mob-filter-clear';
+    mobClear.textContent = '条件をクリア';
+    mobClear.disabled = true;
+    var mobApply = document.createElement('button');
+    mobApply.type = 'button';
+    mobApply.className = 'mob-filter-apply';
+    mobApply.textContent = '結果を表示';
+    sheetFoot.appendChild(mobClear);
+    sheetFoot.appendChild(mobApply);
+
+    panel.appendChild(sheetHead);
+    panel.appendChild(bodyWrap);
+    panel.appendChild(sheetFoot);
+
+    if (info) {
+      info.mobApplyBtn = mobApply;
+      info.mobClearBtn = mobClear;
+    }
+
+    headClose.addEventListener('click', closeMobileFilterSheet);
+    mobApply.addEventListener('click', closeMobileFilterSheet);
+    mobClear.addEventListener('click', function() {
+      var list = activeFor(sec);
+      list.forEach(function(item) {
+        item.clear();
+      });
+      apply(sec);
+      saveHash();
+    });
+
     toggle.addEventListener('click', function() {
       var willOpen = panel.hidden;
+      if (isMobileViewport()) {
+        if (willOpen) {
+          closeMobileFilterSheet();
+          panel.hidden = false;
+          box.classList.add('mob-filter-active');
+          document.body.classList.add('mob-filter-open');
+          toggle.setAttribute('aria-expanded', 'true');
+        } else {
+          closeMobileFilterSheet();
+        }
+        return;
+      }
       panel.hidden = !willOpen;
       toggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-      toggle.textContent = willOpen ? '絞り込み（閉じる）' : '絞り込み';
+      updateFilterToggleLabel(sec);
     });
   });
+
+  document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape' && document.body.classList.contains('mob-filter-open')) {
+      closeMobileFilterSheet();
+    }
+  });
+
+  window.addEventListener('resize', function() {
+    if (!isMobileViewport() && document.body.classList.contains('mob-filter-open')) {
+      closeMobileFilterSheet();
+    }
+  });
+
+  function updateFilterToggleLabel(sec) {
+    var info = secCache[sec];
+    if (!info || !info.toggleBtn || !info.box) {
+      return;
+    }
+    var panel = info.box.querySelector('.filters-panel');
+    var isOpen = !!(panel && !panel.hidden && !isMobileViewport());
+    var count = activeFor(sec).length;
+    info.toggleBtn.classList.toggle('has-active', count > 0);
+    info.toggleBtn.classList.toggle('is-open', isOpen);
+    info.toggleBtn.innerHTML =
+      '<span class="ft-label">絞り込み</span>' +
+      (count > 0 ? '<span class="ft-badge">' + count + '</span>' : '') +
+      '<svg class="ft-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.5 6 8 10.5 12.5 6"/></svg>';
+  }
 
   function chipLabel(attr, value) {
     var button = document.querySelector('[data-' + attr + '="' + value + '"]');
@@ -1226,6 +1656,19 @@
   }
 
   function collectFeatActive(push) {
+    if (featClass) {
+      push('クラス: ' + featClass, function() {
+        featClass = '';
+        markFeat();
+      });
+    }
+    if (featKey === 'archetype' && !featClass && featArch && featArch !== 'all') {
+      var archLabel = featArch === '__other' ? 'その他' : featArch;
+      push('アーキタイプ: ' + archLabel, function() {
+        featArch = 'all';
+        markFarch();
+      });
+    }
     featRarities.forEach(function(val) {
       push('レアリティ: ' + (RARITY_LABELS[val] || val), function() {
         toggleVal(featRarities, val);
@@ -1407,14 +1850,24 @@
 
   function refreshBar(sec, visibleCount) {
     var info = secCache[sec];
-    if (!info || !info.box) {
+    if (!info) {
       return;
     }
     if (info.countEl) {
       info.countEl.textContent = '結果 ' + visibleCount + '件';
     }
+    if (!info.box) {
+      return;
+    }
 
     var list = activeFor(sec);
+    updateFilterToggleLabel(sec);
+    if (info.mobApplyBtn) {
+      info.mobApplyBtn.textContent = visibleCount + '件を表示';
+    }
+    if (info.mobClearBtn) {
+      info.mobClearBtn.disabled = list.length === 0;
+    }
     if (info.wrapEl) {
       info.wrapEl.innerHTML = '';
       list.forEach(function(item) {
@@ -1510,6 +1963,77 @@
     };
   }
 
+  var mobSortControls = {};
+
+  (function setupMobileSortControls() {
+    Object.keys(SORT_DEFS).forEach(function(sec) {
+      var info = secCache[sec];
+      if (!info || !info.box) {
+        return;
+      }
+      var bar = info.box.querySelector('.filters-bar');
+      var ths = info.el.querySelectorAll('th[data-sort]');
+      if (!bar || !ths.length) {
+        return;
+      }
+      var wrap = document.createElement('span');
+      wrap.className = 'mob-sort-wrap';
+      var sel = document.createElement('select');
+      sel.className = 'mob-sort-sel';
+      sel.setAttribute('aria-label', '並び順');
+      ths.forEach(function(th) {
+        var opt = document.createElement('option');
+        opt.value = th.getAttribute('data-sort') || '';
+        var clone = th.cloneNode(true);
+        var ind = clone.querySelector('.sort-ind');
+        if (ind) {
+          ind.remove();
+        }
+        opt.textContent = clone.textContent.trim();
+        sel.appendChild(opt);
+      });
+      var dirBtn = document.createElement('button');
+      dirBtn.type = 'button';
+      dirBtn.className = 'mob-sort-dir';
+      dirBtn.setAttribute('aria-label', '昇順・降順を切替');
+      dirBtn.textContent = '▲';
+
+      sel.addEventListener('change', function() {
+        var attr = sel.value;
+        var st = sortState[sec];
+        var th = info.el.querySelector('th[data-sort="' + attr + '"]');
+        if (!st || !th) {
+          return;
+        }
+        st.attr = attr;
+        st.type = th.getAttribute('data-sorttype') || 'num';
+        st.dir = 1;
+        sortSectionRows(sec);
+        saveHash();
+      });
+
+      dirBtn.addEventListener('click', function() {
+        var st = sortState[sec];
+        if (!st) {
+          return;
+        }
+        st.dir = -st.dir;
+        sortSectionRows(sec);
+        saveHash();
+      });
+
+      wrap.appendChild(sel);
+      wrap.appendChild(dirBtn);
+      var colsSlot = bar.querySelector('.cols-slot');
+      if (colsSlot) {
+        bar.insertBefore(wrap, colsSlot);
+      } else {
+        bar.appendChild(wrap);
+      }
+      mobSortControls[sec] = { sel: sel, dirBtn: dirBtn };
+    });
+  })();
+
   function markSortHeads(sec) {
     var st = sortState[sec];
     if (!st) {
@@ -1521,20 +2045,22 @@
         ind = document.createElement('span');
         ind.className = 'sort-ind';
         ind.setAttribute('aria-hidden', 'true');
-        ind.style.cssText =
-          'position:absolute;right:3px;top:50%;' +
-          'transform:translateY(-50%);font-size:.78em;line-height:1;' +
-          'pointer-events:none';
         th.appendChild(ind);
       }
       var isOn = th.getAttribute('data-sort') === st.attr;
-      ind.textContent = isOn ? (st.dir > 0 ? '▲' : '▼') : '';
+      ind.textContent = isOn ? (st.dir > 0 ? '▲' : '▼') : '⇅';
+      ind.classList.toggle('on', isOn);
       if (isOn) {
         th.setAttribute('aria-sort', st.dir > 0 ? 'ascending' : 'descending');
       } else {
         th.removeAttribute('aria-sort');
       }
     });
+    if (mobSortControls[sec]) {
+      mobSortControls[sec].sel.value = st.attr;
+      mobSortControls[sec].dirBtn.textContent = st.dir > 0 ? '▲' : '▼';
+      mobSortControls[sec].dirBtn.setAttribute('title', st.dir > 0 ? '昇順（タップで降順）' : '降順（タップで昇順）');
+    }
   }
 
   function sortSectionRows(sec) {
@@ -2093,7 +2619,6 @@
     ensureSectionParsed(info);
 
     var textQuery = searchInput ? searchInput.value.trim().toLowerCase() : '';
-    var onlyEn = !!(enCheckbox && enCheckbox.checked);
     var srcArr = sourceFilters[sec];
     var hasSrc = !!(srcArr && srcArr.length);
     var secMatcher = getSectionMatcher(sec);
@@ -2117,7 +2642,6 @@
 
       var visible =
         (!textQuery || getRowSearchText(meta.tr).indexOf(textQuery) >= 0) &&
-        (!onlyEn || meta.en) &&
         (!hasSrc || srcArr.indexOf(meta.src) >= 0) &&
         (!secMatcher || secMatcher(meta));
 
@@ -2147,9 +2671,6 @@
 
   function hasActiveCondition(sec) {
     if (searchInput && searchInput.value.trim()) {
-      return true;
-    }
-    if (enCheckbox && enCheckbox.checked) {
       return true;
     }
     if (sec === 'feat') {
@@ -2185,13 +2706,9 @@
 
   function clearActiveTabConditions() {
     var sec = activeCat;
-    var clearedCommon = !!(searchInput && searchInput.value) ||
-      !!(enCheckbox && enCheckbox.checked);
+    var clearedCommon = !!(searchInput && searchInput.value);
     if (searchInput) {
       searchInput.value = '';
-    }
-    if (enCheckbox) {
-      enCheckbox.checked = false;
     }
     if (sec === 'feat') {
       featKey = 'all';
@@ -2238,12 +2755,7 @@
     if (isInitializing) {
       return;
     }
-    var onlyEn = !!(enCheckbox && enCheckbox.checked);
     appliedQuery = searchInput ? searchInput.value : '';
-    appliedEn = onlyEn;
-    if (enPill) {
-      enPill.classList.toggle('off', !onlyEn);
-    }
     updateToolsClearBtn();
 
     if (targetSec && secCache[targetSec]) {
@@ -2285,9 +2797,6 @@
     }
     if (searchInput && searchInput.value.trim()) {
       parts.push('q=' + encodeURIComponent(searchInput.value.trim()));
-    }
-    if (enCheckbox && enCheckbox.checked) {
-      parts.push('en=1');
     }
 
     if (sec === 'feat') {
@@ -2389,9 +2898,6 @@
     }
     if (searchInput && kv.q !== undefined) {
       searchInput.value = kv.q;
-    }
-    if (enCheckbox && kv.en === '1') {
-      enCheckbox.checked = true;
     }
     if (kv.cls) {
       setFeat('all', kv.cls);
@@ -2575,20 +3081,11 @@
       debouncedSearch();
     });
   }
-  if (enCheckbox) {
-    enCheckbox.addEventListener('change', function() {
-      apply();
-      saveHash();
-    });
-  }
 
   // replaceState does not fire hashchange; this handles in-page hash navigation.
   function resetFacets() {
     if (searchInput) {
       searchInput.value = '';
-    }
-    if (enCheckbox) {
-      enCheckbox.checked = false;
     }
     featKey = 'all';
     featClass = '';
@@ -2665,6 +3162,8 @@
   }
 
   window._p2rdjSubjBooted = true;
+  markFeat();
+  markFarch();
   Object.keys(sortState).forEach(function(sec) {
     markSortHeads(sec);
   });
@@ -2680,8 +3179,7 @@
       return;
     }
     var curQuery = searchInput ? searchInput.value : '';
-    var curEn = !!(enCheckbox && enCheckbox.checked);
-    if (curQuery !== appliedQuery || curEn !== appliedEn) {
+    if (curQuery !== appliedQuery) {
       apply();
     }
   });
