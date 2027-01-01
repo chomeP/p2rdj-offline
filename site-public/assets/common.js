@@ -654,27 +654,58 @@
       });
     }
 
-    document.querySelectorAll(selector).forEach(function(heading) {
-      if (heading.querySelector('.h-anchor')) {
+    function wrapHeadingText(heading) {
+      if (heading.querySelector('.h-text')) {
         return;
       }
-      var anchor = document.createElement('a');
-      anchor.className = 'h-anchor';
-      anchor.href = '#' + heading.id;
-      anchor.setAttribute('aria-label', 'アンカーURLを表示');
-      anchor.setAttribute('aria-expanded', 'false');
-      anchor.title = 'アンカーURLを表示';
-      anchor.innerHTML = LINK_ANCHOR_SVG;
-      anchor.addEventListener('click', function(event) {
-        if (event.button !== 0 || event.metaKey || event.ctrlKey ||
-            event.shiftKey || event.altKey) {
+      var keep = [];
+      var insertBeforeNode = null;
+      Array.prototype.slice.call(heading.childNodes).forEach(function(node) {
+        if (node.nodeType === 1 && node.classList &&
+            (node.classList.contains('h-anchor') ||
+             node.classList.contains('anchor-alias') ||
+             node.classList.contains('aon') ||
+             node.classList.contains('entry-right'))) {
+          if (!insertBeforeNode &&
+              (node.classList.contains('aon') || node.classList.contains('entry-right'))) {
+            insertBeforeNode = node;
+          }
           return;
         }
-        event.preventDefault();
-        event.stopPropagation();
-        openAnchorDialog(anchor, heading);
+        keep.push(node);
       });
-      heading.insertBefore(anchor, heading.firstChild);
+      if (!keep.length) {
+        return;
+      }
+      var span = document.createElement('span');
+      span.className = 'h-text';
+      keep.forEach(function(node) {
+        span.appendChild(node);
+      });
+      heading.insertBefore(span, insertBeforeNode);
+    }
+
+    document.querySelectorAll(selector).forEach(function(heading) {
+      if (!heading.querySelector('.h-anchor')) {
+        var anchor = document.createElement('a');
+        anchor.className = 'h-anchor';
+        anchor.href = '#' + heading.id;
+        anchor.setAttribute('aria-label', 'アンカーURLを表示');
+        anchor.setAttribute('aria-expanded', 'false');
+        anchor.title = 'アンカーURLを表示';
+        anchor.innerHTML = LINK_ANCHOR_SVG;
+        anchor.addEventListener('click', function(event) {
+          if (event.button !== 0 || event.metaKey || event.ctrlKey ||
+              event.shiftKey || event.altKey) {
+            return;
+          }
+          event.preventDefault();
+          event.stopPropagation();
+          openAnchorDialog(anchor, heading);
+        });
+        heading.insertBefore(anchor, heading.firstChild);
+      }
+      wrapHeadingText(heading);
     });
 
     var content = document.querySelector('.content');
@@ -691,7 +722,11 @@
         if (target.closest('a, button, input, select, textarea, label, #anchor-dialog')) {
           return;
         }
-        var heading = target.closest(selector);
+        var hText = target.closest('.h-text');
+        if (!hText) {
+          return;
+        }
+        var heading = hText.closest(selector);
         if (!heading || !heading.id) {
           return;
         }

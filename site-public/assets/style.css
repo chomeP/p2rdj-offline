@@ -760,10 +760,7 @@ a.toc-name.current {
 }
 
 /* Sits in .content left padding (16px desktop; hidden on mobile). */
-.content h2[id],
-.content h3[id],
-.content h4[id].entry-h,
-.content h5[id].entry-h {
+.h-text {
   cursor: pointer;
 }
 
