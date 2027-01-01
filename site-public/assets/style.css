@@ -31,6 +31,7 @@
   --mob-bar-border: #1a232e;
   --mob-bar-active: #89c4ff;
   --mob-bar-active-bg: rgba(255, 255, 255, .1);
+  --rail-hover-bg: #173d63;
   --toc-chip-on-bg: #647b92;
   --toc-chip-on-border: #566b80;
   --toc-chip-on-fg: #f5f7fa;
@@ -77,6 +78,7 @@
     --mob-bar-border: #6e8099;
     --mob-bar-active: #9cc4ee;
     --mob-bar-active-bg: rgba(255, 255, 255, .08);
+    --rail-hover-bg: #4f88c7;
     --toc-chip-on-bg: #364557;
     --toc-chip-on-border: #4b5e75;
     --toc-chip-on-fg: #d8e2ee;
@@ -121,6 +123,7 @@
   --mob-bar-border: #1a232e;
   --mob-bar-active: #89c4ff;
   --mob-bar-active-bg: rgba(255, 255, 255, .1);
+  --rail-hover-bg: #173d63;
   --toc-chip-on-bg: #647b92;
   --toc-chip-on-border: #566b80;
   --toc-chip-on-fg: #f5f7fa;
@@ -163,6 +166,7 @@
   --mob-bar-border: #6e8099;
   --mob-bar-active: #9cc4ee;
   --mob-bar-active-bg: rgba(255, 255, 255, .08);
+  --rail-hover-bg: #4f88c7;
   --toc-chip-on-bg: #364557;
   --toc-chip-on-border: #4b5e75;
   --toc-chip-on-fg: #d8e2ee;
@@ -279,13 +283,13 @@ button {
   align-items: center;
   justify-content: center;
   gap: 2px;
-  background: var(--mob-bar-bg);
-  color: var(--mob-bar-fg);
-  border: 1px solid var(--mob-bar-border);
+  background: var(--band);
+  color: var(--band-fg);
+  border: 0;
   border-radius: 0;
   box-shadow: none;
   opacity: 1;
-  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+  transition: background-color .15s ease, color .15s ease;
 }
 
 #pc-scroll-top svg {
@@ -298,14 +302,12 @@ button {
 #pc-scroll-top span {
   font-size: 9px;
   line-height: 1;
-  color: var(--mob-bar-muted);
+  color: rgba(255, 255, 255, .86);
 }
 
 #pc-scroll-top:hover,
 #pc-scroll-top:focus-visible {
-  opacity: 1;
-  background: var(--band);
-  border-color: var(--band);
+  background: var(--rail-hover-bg);
   color: var(--band-fg);
 }
 
@@ -780,7 +782,7 @@ a.toc-name.current {
 
 .h-anchor {
   position: absolute;
-  left: -13px;
+  left: -11px;
   top: 50%;
   transform: translateY(-50%);
   display: inline-flex;
@@ -790,8 +792,8 @@ a.toc-name.current {
 }
 
 .h-anchor svg {
-  width: 10px;
-  height: 15px;
+  width: 8px;
+  height: 12px;
   display: block;
 }
 
@@ -1222,23 +1224,21 @@ a.aon:active svg {
   writing-mode: vertical-rl;
   letter-spacing: .28em;
   padding: 14px 0 10px;
-  background: var(--mob-bar-bg);
-  color: var(--mob-bar-fg);
-  border: 1px solid var(--mob-bar-border);
+  background: var(--band);
+  color: var(--band-fg);
+  border: 0;
   border-radius: 0;
   box-shadow: none;
   opacity: 1;
   font-size: .92rem;
   font-weight: 900;
-  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+  transition: background-color .15s ease, color .15s ease;
 }
 
 #toc-tab:hover,
 #toc-tab:focus-visible,
 #toc-tab[aria-expanded="true"] {
-  opacity: 1;
-  background: var(--band);
-  border-color: var(--band);
+  background: var(--rail-hover-bg);
   color: var(--band-fg);
 }
 

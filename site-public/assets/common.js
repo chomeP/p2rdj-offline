@@ -1425,10 +1425,6 @@
         if (nextSearch) {
           document.body.classList.add('mob-search-open');
           syncOverlayState();
-          var sideInput = document.getElementById('side-q');
-          if (sideInput) {
-            sideInput.focus();
-          }
         }
       }
     });

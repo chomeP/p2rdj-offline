@@ -401,6 +401,10 @@
   });
   searchInput.addEventListener('input', scheduleSearch);
 
+  if (window.innerWidth > NARROW_VIEWPORT_WIDTH) {
+    searchInput.focus();
+  }
+
   var initialQuery = new URLSearchParams(location.search).get('q');
   if (initialQuery) {
     searchInput.value = initialQuery;
