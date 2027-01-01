@@ -74,13 +74,11 @@ window.P2RDJ_TOC_TREE={"d":[["Player Core",{"d":[["種族",{"d":[],"p":[["エル
             setOpen(other, false);
           }
         });
+        restoreOrder();
         var sidebar = host.closest ? host.closest('.sidebar') : null;
         if (sidebar) {
           sidebar.scrollTop = 0;
         }
-      }
-      if (item.classList.contains('toc-top')) {
-        restoreOrder();
       }
 
       if (isOpen && item.classList.contains('lvl1')) {

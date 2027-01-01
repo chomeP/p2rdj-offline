@@ -240,12 +240,11 @@ button {
 
 #pc-scroll-top {
   position: fixed;
-  right: 12px;
-  bottom: 18px;
+  right: 0;
+  bottom: 0;
   z-index: 38;
-  width: 48px;
-  height: 48px;
-  padding: 4px 2px 3px;
+  width: 2rem;
+  padding: 7px 0 6px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -254,19 +253,23 @@ button {
   background: var(--mob-bar-bg);
   color: var(--mob-bar-fg);
   border: 1px solid var(--mob-bar-border);
-  box-shadow: 0 3px 12px rgba(0, 0, 0, .24);
-  opacity: .92;
+  border-right: none;
+  border-bottom: none;
+  border-radius: 0;
+  box-shadow: -2px -2px 10px rgba(0, 0, 0, .18);
+  opacity: .94;
   transition: opacity .15s ease, background-color .15s ease, border-color .15s ease, color .15s ease;
 }
 
 #pc-scroll-top svg {
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
+  stroke-width: 2.8;
   display: block;
 }
 
 #pc-scroll-top span {
-  font-size: 9.5px;
+  font-size: 9px;
   line-height: 1;
   color: var(--mob-bar-muted);
 }
@@ -539,10 +542,6 @@ a.toc-name.current {
   padding: 6px 0;
 }
 
-.toc-top>.toc-row .toc-chip {
-  line-height: 1.7;
-}
-
 .toc-top>.toc-row .toc-name {
   font-size: 1.02rem;
   font-weight: 700;
@@ -564,20 +563,54 @@ a.toc-name.current {
 }
 
 .toc-chip {
+  position: relative;
   flex: none;
+  width: 28px;
+  height: 22px;
+  padding: 0;
   background: var(--panel);
   border: 1px solid var(--line);
   color: var(--muted);
   border-radius: 0;
-  padding: 0 8px;
-  font-size: .75rem;
-  line-height: 1.35;
-  letter-spacing: .08em;
+  font-size: 0;
+  line-height: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.toc-chip:hover {
+.toc-chip::before {
+  content: "";
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: -6px 0 0 currentColor, 6px 0 0 currentColor;
+}
+
+.toc-chip:hover,
+.toc-chip:focus-visible {
+  background: var(--tab-on-bg);
+  border-color: var(--tab-on-border);
   color: var(--fg);
-  border-color: var(--muted);
+}
+
+.toc-chip[aria-expanded="true"] {
+  background: var(--band);
+  border-color: var(--band);
+  color: var(--band-fg);
+}
+
+.toc-chip[aria-expanded="true"]::before {
+  box-shadow: 0 -5px 0 currentColor, 0 5px 0 currentColor;
+}
+
+.toc-chip[aria-expanded="true"]:hover,
+.toc-chip[aria-expanded="true"]:focus-visible {
+  background: var(--band);
+  border-color: var(--band);
+  color: var(--band-fg);
+  filter: brightness(1.1);
 }
 
 .toc-leaf {
@@ -1048,17 +1081,32 @@ a.aon:active svg {
   z-index: 40;
   width: 2rem;
   box-sizing: border-box;
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   writing-mode: vertical-rl;
-  letter-spacing: .35em;
-  padding: 14px 5px;
-  background: var(--band);
-  color: var(--band-fg);
-  border: 1px solid var(--band);
+  letter-spacing: .28em;
+  padding: 14px 0 10px;
+  background: var(--mob-bar-bg);
+  color: var(--mob-bar-fg);
+  border: 1px solid var(--mob-bar-border);
+  border-top: none;
   border-right: none;
   border-radius: 0;
-  font-size: .8rem;
-  font-weight: 700;
+  box-shadow: -2px 2px 10px rgba(0, 0, 0, .18);
+  opacity: .94;
+  font-size: .92rem;
+  font-weight: 900;
+  transition: opacity .15s ease, background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+
+#toc-tab:hover,
+#toc-tab:focus-visible,
+#toc-tab[aria-expanded="true"] {
+  opacity: 1;
+  background: var(--band);
+  border-color: var(--band);
+  color: var(--band-fg);
 }
 
 .outline-panel {
@@ -2214,7 +2262,7 @@ html.subj-pending[data-pending-cat="trait"] main::after {
   }
   .toc-top>.toc-row {
     border-bottom: 0;
-    padding: 0 0 0 14px;
+    padding: 0 0 0 8px;
     min-height: 48px;
   }
   .toc-top.toc-open>.toc-row {
@@ -2243,41 +2291,55 @@ html.subj-pending[data-pending-cat="trait"] main::after {
   }
   .toc-row {
     min-height: 46px;
-    padding: 0 0 0 14px;
+    padding: 0 0 0 20px;
     gap: 0;
   }
   .toc-row .toc-name {
     padding: 11px 8px 11px 0;
   }
   .toc-chip {
-    position: relative;
     align-self: stretch;
-    min-width: 48px;
+    width: 48px;
+    height: auto;
     min-height: 46px;
-    padding: 0;
     border: 0;
     border-left: 1px solid var(--line);
-    background: var(--panel);
+    background: color-mix(in srgb, var(--fg) 5%, var(--side-bg));
     color: var(--muted);
-    font-size: 0;
-    line-height: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
   }
   .toc-chip::before {
-    content: "";
     width: 5px;
     height: 5px;
-    border-radius: 50%;
-    background: currentColor;
     box-shadow: -9px 0 0 currentColor, 9px 0 0 currentColor;
+  }
+  .toc-chip:hover,
+  .toc-chip:focus,
+  .toc-chip:focus-visible {
+    background: var(--tab-on-bg);
+    border-left-color: var(--tab-on-border);
+    color: var(--fg);
+  }
+  .toc-chip:focus-visible {
+    outline: 2px solid var(--band);
+    outline-offset: -2px;
+  }
+  .toc-chip:focus:not(:focus-visible) {
+    outline: none;
+  }
+  .toc-chip[aria-expanded="true"],
+  .toc-chip[aria-expanded="true"]:hover,
+  .toc-chip[aria-expanded="true"]:focus,
+  .toc-chip[aria-expanded="true"]:focus-visible {
+    background: var(--band);
+    border-left-color: var(--band);
+    color: var(--band-fg);
+    filter: none;
   }
   .toc-chip[aria-expanded="true"]::before {
     box-shadow: 0 -9px 0 currentColor, 0 9px 0 currentColor;
   }
   .toc-leaf {
-    padding: 0 12px 0 14px;
+    padding: 0 12px 0 20px;
     min-height: 46px;
     display: flex;
     align-items: center;
@@ -2285,12 +2347,9 @@ html.subj-pending[data-pending-cat="trait"] main::after {
   .toc-leaf::before {
     display: none;
   }
-  .toc-leaf.toc-current {
-    padding-left: 30px;
-  }
   .toc-leaf.toc-current::before {
     display: block;
-    left: 12px;
+    left: 4px;
   }
   #toc-tree .toc-leaf a {
     flex: 1;
