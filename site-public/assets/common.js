@@ -26,6 +26,39 @@
     '<path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>' +
     '</svg>';
 
+  var MOB_ICONS = {
+    more:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">' +
+      '<line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>',
+    toc:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v17H4.5A2.5 2.5 0 0 0 2 22V5.5z"/>' +
+      '<path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v17h7.5a2.5 2.5 0 0 1 2.5 2V5.5z"/></svg>',
+    outline:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">' +
+      '<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>' +
+      '<circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg>',
+    search:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16" y2="16"/></svg>',
+    fulltext:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h6"/><path d="M14 2v5h5"/><line x1="8" y1="9" x2="12" y2="9"/><line x1="8" y1="13" x2="11" y2="13"/>' +
+      '<circle cx="16.5" cy="16.5" r="3.5"/><line x1="21" y1="21" x2="19" y2="19"/></svg>',
+    subject:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<rect x="3" y="4" width="7.5" height="7" rx="1"/><rect x="13.5" y="4" width="7.5" height="7" rx="1"/>' +
+      '<rect x="3" y="13.5" width="7.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="7.5" height="6.5" rx="1"/></svg>',
+    top:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<line x1="5" y1="5" x2="19" y2="5"/><polyline points="7 13 12 8 17 13"/><line x1="12" y1="8" x2="12" y2="20"/></svg>',
+    theme:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>' +
+      '<line x1="4.2" y1="4.2" x2="5.6" y2="5.6"/><line x1="18.4" y1="18.4" x2="19.8" y2="19.8"/>' +
+      '<line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>'
+  };
+
   var HTML_ESCAPE_MAP = {
     '&': '&amp;',
     '<': '&lt;',
@@ -177,6 +210,30 @@
     }
   })();
 
+  function isDarkThemeActive() {
+    var rootTheme = document.documentElement.dataset.theme;
+    if (rootTheme) {
+      return rootTheme === 'dark';
+    }
+    return !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+
+  function syncThemeControls() {
+    var stateEl = document.getElementById('mob-theme-state');
+    if (stateEl) {
+      stateEl.textContent = isDarkThemeActive() ? 'ダーク' : 'ライト';
+    }
+  }
+
+  function toggleTheme() {
+    var nextTheme = isDarkThemeActive() ? 'light' : 'dark';
+    document.documentElement.dataset.theme = nextTheme;
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+    } catch (e) {}
+    syncThemeControls();
+  }
+
   // Delegate early so header controls work before DOMContentLoaded on large pages.
   function setupEarlyHeaderControls() {
     document.addEventListener('click', function(event) {
@@ -184,13 +241,8 @@
       if (!target || !target.closest) {
         return;
       }
-      if (target.closest('#theme')) {
-        var root = document.documentElement;
-        var nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-        root.dataset.theme = nextTheme;
-        try {
-          localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
-        } catch (e) {}
+      if (target.closest('#theme') || target.closest('#mob-theme-btn')) {
+        toggleTheme();
         return;
       }
       if (target.closest('#toc-toggle') && document.body) {
@@ -200,6 +252,8 @@
   }
 
   setupEarlyHeaderControls();
+
+  var outlineApi = null;
 
   function setupOutlinePanel() {
     var tabButton = document.getElementById('toc-tab');
@@ -222,7 +276,17 @@
       if (isOpen) {
         markCurrentItem();
       }
+      if (window._p2rdjSyncMobileOverlay) {
+        window._p2rdjSyncMobileOverlay();
+      }
     }
+
+    outlineApi = {
+      isOpen: function() {
+        return panel.classList.contains('open');
+      },
+      setOpen: setPanelOpen
+    };
 
     tabButton.addEventListener('click', function() {
       setPanelOpen(!panel.classList.contains('open'));
@@ -888,9 +952,223 @@
     }
   }
 
+  function setupMobileNavigation() {
+    var header = document.querySelector('.utility-bar');
+    if (!header || !document.body) {
+      return;
+    }
+
+    var base = window.P2RDJ_BASE || '';
+    var path = decodeURIComponent(location.pathname || '');
+    function isPage(slug) {
+      return new RegExp('(?:^|/)' + slug + '(?:\\.html)?$').test(path);
+    }
+
+    var crumbsEl = document.createElement('div');
+    crumbsEl.className = 'mob-crumbs';
+    var srcCrumbs = document.querySelector('.content > .breadcrumbs');
+    if (srcCrumbs) {
+      crumbsEl.innerHTML = srcCrumbs.innerHTML;
+      var firstLink = crumbsEl.querySelector('a');
+      if (firstLink) {
+        firstLink.classList.add('mob-home');
+      }
+    } else {
+      var homeLink = header.querySelector('.util-home');
+      var cloneHome = document.createElement('a');
+      cloneHome.className = 'mob-home';
+      cloneHome.href = homeLink ? homeLink.getAttribute('href') : (base + 'index.html');
+      cloneHome.textContent = homeLink ? homeLink.textContent : 'p2rdj オフライン版';
+      crumbsEl.appendChild(cloneHome);
+    }
+
+    var moreBtn = document.createElement('button');
+    moreBtn.type = 'button';
+    moreBtn.id = 'mob-more-btn';
+    moreBtn.setAttribute('aria-label', 'その他メニュー・設定');
+    moreBtn.setAttribute('aria-expanded', 'false');
+    moreBtn.setAttribute('aria-controls', 'mob-more-menu');
+    moreBtn.innerHTML = MOB_ICONS.more;
+
+    header.appendChild(crumbsEl);
+    header.appendChild(moreBtn);
+
+    var backdrop = document.createElement('div');
+    backdrop.id = 'mob-more-backdrop';
+    var moreMenu = document.createElement('nav');
+    moreMenu.id = 'mob-more-menu';
+    moreMenu.setAttribute('aria-label', 'その他メニュー・設定');
+    moreMenu.innerHTML =
+      '<div class="mob-menu-group">' +
+        '<a href="' + base + 'glossary.html"' + (isPage('glossary') ? ' class="on" aria-current="page"' : '') + '>対訳表</a>' +
+        '<a href="' + base + 'splash-index.html"' + (isPage('splash-index') ? ' class="on" aria-current="page"' : '') + '>見出し一覧</a>' +
+        '<a href="' + base + 'index.html"' + (isPage('index') || path === '/' ? ' class="on" aria-current="page"' : '') + '>総目次</a>' +
+        '<a href="' + base + 'license.html"' + (isPage('license') ? ' class="on" aria-current="page"' : '') + '>出典・ライセンス</a>' +
+      '</div>' +
+      '<div class="mob-menu-group mob-menu-settings">' +
+        '<button type="button" id="mob-theme-btn">' +
+          '<span class="mob-menu-item-left">' + MOB_ICONS.theme + '<span>明暗切替</span></span>' +
+          '<span id="mob-theme-state" class="mob-theme-state"></span>' +
+        '</button>' +
+      '</div>';
+    document.body.appendChild(backdrop);
+    document.body.appendChild(moreMenu);
+    syncThemeControls();
+
+    var hasOutline = !!outlineApi;
+    var hasSidebar = !!document.querySelector('.sidebar');
+    var hasHeadingSearch = !!document.getElementById('side-q');
+    var bar = document.createElement('nav');
+    bar.id = 'mob-bar';
+    bar.setAttribute('aria-label', 'モバイル操作メニュー');
+    bar.innerHTML =
+      '<button type="button" class="mob-bar-btn" data-mob-action="toc"' + (hasSidebar ? '' : ' disabled') + '>' +
+        MOB_ICONS.toc + '<span>目次</span></button>' +
+      '<button type="button" class="mob-bar-btn" data-mob-action="outline"' + (hasOutline ? '' : ' disabled') + '>' +
+        MOB_ICONS.outline + '<span>見出し</span></button>' +
+      '<button type="button" class="mob-bar-btn" data-mob-action="search"' + (hasHeadingSearch ? '' : ' disabled') + '>' +
+        MOB_ICONS.search + '<span>検索</span></button>' +
+      '<a class="mob-bar-btn' + (isPage('search') ? ' on' : '') + '" href="' + base + 'search.html">' +
+        MOB_ICONS.fulltext + '<span>全文</span></a>' +
+      '<a class="mob-bar-btn' + ((isPage('subject-index') || isPage('spell-list')) ? ' on' : '') + '" href="' + base + 'subject-index.html">' +
+        MOB_ICONS.subject + '<span>索引</span></a>' +
+      '<button type="button" class="mob-bar-btn mob-bar-top" data-mob-action="top" aria-label="ページ上部へ戻る">' +
+        MOB_ICONS.top + '<span>上部</span></button>';
+
+    var closeBar = document.createElement('button');
+    closeBar.type = 'button';
+    closeBar.id = 'mob-close-bar';
+    closeBar.textContent = '閉じる';
+
+    document.body.appendChild(bar);
+    document.body.appendChild(closeBar);
+
+    var tocBtn = bar.querySelector('[data-mob-action="toc"]');
+    var outlineBtn = bar.querySelector('[data-mob-action="outline"]');
+    var searchBtn = bar.querySelector('[data-mob-action="search"]');
+
+    function setMoreOpen(isOpen) {
+      moreMenu.classList.toggle('open', isOpen);
+      backdrop.classList.toggle('open', isOpen);
+      moreBtn.classList.toggle('on', isOpen);
+      moreBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+
+    function syncOverlayState() {
+      var tocOn = document.body.classList.contains('toc-open');
+      var searchOn = document.body.classList.contains('mob-search-open');
+      var outlineOn = !!(outlineApi && outlineApi.isOpen());
+      var anyOpen = tocOn || searchOn || outlineOn;
+      document.body.classList.toggle('mob-overlay-open', anyOpen);
+      if (tocBtn) {
+        tocBtn.classList.toggle('on', tocOn);
+      }
+      if (outlineBtn) {
+        outlineBtn.classList.toggle('on', outlineOn);
+      }
+      if (searchBtn) {
+        searchBtn.classList.toggle('on', searchOn);
+      }
+    }
+
+    window._p2rdjSyncMobileOverlay = syncOverlayState;
+
+    function closeAllOverlays() {
+      document.body.classList.remove('toc-open', 'mob-search-open');
+      if (outlineApi && outlineApi.isOpen()) {
+        outlineApi.setOpen(false);
+      }
+      setMoreOpen(false);
+      syncOverlayState();
+    }
+
+    moreBtn.addEventListener('click', function() {
+      var nextOpen = !moreMenu.classList.contains('open');
+      if (nextOpen) {
+        closeAllOverlays();
+      }
+      setMoreOpen(nextOpen);
+    });
+
+    backdrop.addEventListener('click', function() {
+      setMoreOpen(false);
+    });
+
+    bar.addEventListener('click', function(event) {
+      var btn = event.target.closest ? event.target.closest('[data-mob-action]') : null;
+      if (!btn || btn.disabled) {
+        return;
+      }
+      var action = btn.getAttribute('data-mob-action');
+      if (action === 'top') {
+        closeAllOverlays();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
+      setMoreOpen(false);
+      if (action === 'toc') {
+        var nextToc = !document.body.classList.contains('toc-open');
+        closeAllOverlays();
+        if (nextToc) {
+          document.body.classList.add('toc-open');
+          syncOverlayState();
+          var currentLink = document.querySelector('#toc-tree a.current');
+          if (currentLink && currentLink.scrollIntoView) {
+            currentLink.scrollIntoView({ block: 'center' });
+          }
+        }
+      } else if (action === 'outline' && outlineApi) {
+        var nextOutline = !outlineApi.isOpen();
+        closeAllOverlays();
+        if (nextOutline) {
+          outlineApi.setOpen(true);
+        }
+      } else if (action === 'search') {
+        var nextSearch = !document.body.classList.contains('mob-search-open');
+        closeAllOverlays();
+        if (nextSearch) {
+          document.body.classList.add('mob-search-open');
+          syncOverlayState();
+          var sideInput = document.getElementById('side-q');
+          if (sideInput) {
+            sideInput.focus();
+          }
+        }
+      }
+    });
+
+    closeBar.addEventListener('click', closeAllOverlays);
+
+    var sideList = document.getElementById('side-q-list');
+    if (sideList) {
+      sideList.addEventListener('click', function(event) {
+        if (event.target.closest && event.target.closest('a')) {
+          closeAllOverlays();
+        }
+      });
+    }
+
+    var tocTree = document.getElementById('toc-tree');
+    if (tocTree) {
+      tocTree.addEventListener('click', function(event) {
+        if (event.target.closest && event.target.closest('a')) {
+          closeAllOverlays();
+        }
+      });
+    }
+
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        closeAllOverlays();
+      }
+    });
+    window.addEventListener('hashchange', closeAllOverlays);
+  }
+
   document.addEventListener('DOMContentLoaded', function() {
     setupOutlinePanel();
     setupSidebarHeadingSearch();
+    setupMobileNavigation();
     highlightSearchTerms();
     injectHeadingAnchors();
     handleTocDeepLink();

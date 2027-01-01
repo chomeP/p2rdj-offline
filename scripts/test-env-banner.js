@@ -1,13 +1,14 @@
 (function() {
   var STYLE_ID = 'p2rdj-test-env-style';
   var STYLE_TEXT =
+    '.utility-bar{position:relative}' +
     '.utility-bar .util-actions{position:relative}' +
-    '.env-test-badge{position:absolute;right:calc(100% + 8px);top:50%;' +
+    '.env-test-badge{position:absolute;right:calc(2rem + 64px);top:50%;' +
     'transform:translateY(-50%);padding:1px 6px;font-size:.72rem;' +
     'font-weight:700;line-height:1.45;letter-spacing:.04em;color:#fff;' +
     'background:#c45500;border-radius:2px;pointer-events:none;' +
-    'user-select:none;white-space:nowrap}' +
-    '@media(max-width:860px){.env-test-badge{right:auto;left:calc(100% + 8px)}}';
+    'user-select:none;white-space:nowrap;z-index:5}' +
+    '@media(max-width:860px){.env-test-badge{right:50px}}';
 
   function mountTestEnvBadge() {
     if (document.title && document.title.indexOf('[TEST] ') !== 0) {
@@ -19,13 +20,13 @@
       style.textContent = STYLE_TEXT;
       document.head.appendChild(style);
     }
-    var actions = document.querySelector('.utility-bar .util-actions');
-    if (actions && !actions.querySelector('.env-test-badge')) {
+    var header = document.querySelector('.utility-bar');
+    if (header && !header.querySelector('.env-test-badge')) {
       var badge = document.createElement('span');
       badge.className = 'env-test-badge';
       badge.textContent = 'TEST';
       badge.setAttribute('aria-label', 'テスト環境');
-      actions.appendChild(badge);
+      header.appendChild(badge);
     }
   }
 
