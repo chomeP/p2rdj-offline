@@ -670,7 +670,7 @@ a.toc-name.current {
   background: var(--content-bg);
   border: 1px solid var(--line);
   border-radius: 0;
-  padding: 4px 10px 24px 20px;
+  padding: 4px 10px 24px 16px;
 }
 
 .content h1 {
@@ -695,7 +695,7 @@ a.toc-name.current {
   border-radius: 0;
 }
 
-.content h2 a {
+.content h2 a:not(.h-anchor) {
   color: var(--band-fg);
 }
 
@@ -741,27 +741,114 @@ a.toc-name.current {
   padding-left: 4px;
 }
 
-/* Sits in .content left padding (20px desktop; hidden on mobile). */
+/* Sits in .content left padding (16px desktop; hidden on mobile). */
+.content h2[id],
+.content h3[id],
+.content h4[id].entry-h,
+.content h5[id].entry-h {
+  cursor: pointer;
+}
+
 .h-anchor {
   position: absolute;
-  left: -16px;
+  left: -13px;
   top: 50%;
   transform: translateY(-50%);
   display: inline-flex;
   align-items: center;
   color: var(--muted);
-  opacity: .55;
+  opacity: .82;
 }
 
 .h-anchor svg {
-  width: 13px;
-  height: 13px;
+  width: 10px;
+  height: 15px;
   display: block;
 }
 
 .h-anchor:hover,
-.h-anchor:focus-visible {
+.h-anchor:focus-visible,
+.h-anchor.anchor-open {
   opacity: 1;
+  color: var(--title);
+}
+
+.h-anchor.anchor-open {
+  color: var(--band);
+}
+
+.anchor-dialog {
+  position: absolute;
+  z-index: 58;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  background: var(--panel);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .22);
+  font-size: .82rem;
+  line-height: 1.3;
+  max-width: calc(100vw - 16px);
+}
+
+.anchor-dlg-input {
+  width: min(410px, calc(100vw - 150px));
+  min-width: 160px;
+  padding: 3px 6px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: .78rem;
+  line-height: 1.4;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.anchor-dlg-input:focus {
+  outline: none;
+  border-color: var(--band);
+}
+
+.anchor-dlg-copy {
+  flex: none;
+  min-width: 70px;
+  padding: 3px 8px;
+  text-align: center;
+  font-size: .78rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  background: var(--mob-bar-bg);
+  color: var(--mob-bar-fg);
+  border: 1px solid var(--mob-bar-border);
+}
+
+.anchor-dlg-copy:hover,
+.anchor-dlg-copy:focus-visible {
+  background: var(--band);
+  border-color: var(--band);
+  color: var(--band-fg);
+}
+
+.anchor-dlg-copy.copied {
+  background: var(--band);
+  border-color: var(--band);
+  color: var(--band-fg);
+}
+
+.anchor-dlg-close {
+  flex: none;
+  padding: 3px 8px;
+  font-size: .85rem;
+  line-height: 1.3;
+}
+
+.anchor-dlg-close:hover,
+.anchor-dlg-close:focus-visible {
+  background: var(--tab-on-bg);
+  border-color: var(--tab-on-border);
 }
 
 .check-notes h2 {

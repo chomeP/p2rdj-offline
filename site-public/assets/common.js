@@ -19,12 +19,12 @@
   };
 
   var LINK_ANCHOR_SVG =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
-    'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ' +
-    'aria-hidden="true">' +
+    '<svg viewBox="4.5 0.5 15 23" fill="none" stroke="currentColor" ' +
+    'stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" ' +
+    'aria-hidden="true"><g transform="rotate(-24 12 12)">' +
     '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>' +
     '<path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>' +
-    '</svg>';
+    '</g></svg>';
 
   var MOB_ICONS = {
     more:
@@ -518,8 +518,142 @@
     }
   }
 
+  function buildAnchorUrl(id) {
+    return location.href.split('#')[0].split('?')[0] + '#' + id;
+  }
+
+  function fallbackCopyInput(inputEl) {
+    try {
+      inputEl.focus({ preventScroll: true });
+      inputEl.select();
+      inputEl.setSelectionRange(0, inputEl.value.length);
+      return !!document.execCommand('copy');
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function copyAnchorValue(inputEl, onDone) {
+    var text = inputEl.value;
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(function() {
+        onDone(true);
+      }, function() {
+        onDone(fallbackCopyInput(inputEl));
+      });
+      return;
+    }
+    onDone(fallbackCopyInput(inputEl));
+  }
+
   function injectHeadingAnchors() {
     var selector = '.content h2[id],.content h3[id],.content h4[id].entry-h,.content h5[id].entry-h';
+    var dialog = null;
+    var activeAnchor = null;
+    var copyResetTimer = null;
+
+    function closeAnchorDialog(restoreFocus) {
+      if (copyResetTimer) {
+        clearTimeout(copyResetTimer);
+        copyResetTimer = null;
+      }
+      if (dialog && dialog.parentNode) {
+        dialog.parentNode.removeChild(dialog);
+      }
+      dialog = null;
+      var prev = activeAnchor;
+      activeAnchor = null;
+      if (prev) {
+        prev.classList.remove('anchor-open');
+        prev.setAttribute('aria-expanded', 'false');
+        if (restoreFocus && prev.focus) {
+          prev.focus({ preventScroll: true });
+        }
+      }
+    }
+
+    function openAnchorDialog(anchor, heading) {
+      if (activeAnchor === anchor && dialog) {
+        closeAnchorDialog(false);
+        return;
+      }
+      closeAnchorDialog(false);
+
+      var card = document.createElement('div');
+      card.id = 'anchor-dialog';
+      card.className = 'anchor-dialog';
+      card.setAttribute('role', 'dialog');
+      card.setAttribute('aria-label', 'アンカーURL');
+
+      var input = document.createElement('input');
+      input.type = 'text';
+      input.className = 'anchor-dlg-input';
+      input.value = buildAnchorUrl(heading.id);
+      input.setAttribute('aria-label', 'アンカーURL');
+      input.spellcheck = false;
+
+      var copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'anchor-dlg-copy';
+      copyBtn.textContent = 'コピー';
+
+      var closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'anchor-dlg-close';
+      closeBtn.textContent = '×';
+      closeBtn.setAttribute('aria-label', '閉じる');
+
+      card.appendChild(input);
+      card.appendChild(copyBtn);
+      card.appendChild(closeBtn);
+      document.body.appendChild(card);
+
+      var rect = heading.getBoundingClientRect();
+      var dlgW = card.offsetWidth;
+      var dlgH = card.offsetHeight;
+      var margin = 8;
+      var left = rect.left + window.scrollX;
+      var maxLeft = window.scrollX + window.innerWidth - dlgW - margin;
+      if (left > maxLeft) {
+        left = Math.max(window.scrollX + margin, maxLeft);
+      }
+      var top = rect.top >= dlgH + margin + 4
+        ? rect.top + window.scrollY - dlgH - 4
+        : rect.bottom + window.scrollY + 4;
+      card.style.left = Math.round(left) + 'px';
+      card.style.top = Math.round(top) + 'px';
+
+      dialog = card;
+      activeAnchor = anchor;
+      anchor.classList.add('anchor-open');
+      anchor.setAttribute('aria-expanded', 'true');
+
+      input.focus({ preventScroll: true });
+      input.select();
+
+      copyBtn.addEventListener('click', function() {
+        copyAnchorValue(input, function(ok) {
+          if (!ok) {
+            return;
+          }
+          copyBtn.textContent = 'コピー済';
+          copyBtn.classList.add('copied');
+          if (copyResetTimer) {
+            clearTimeout(copyResetTimer);
+          }
+          copyResetTimer = setTimeout(function() {
+            copyBtn.textContent = 'コピー';
+            copyBtn.classList.remove('copied');
+            copyResetTimer = null;
+          }, 1500);
+        });
+      });
+
+      closeBtn.addEventListener('click', function() {
+        closeAnchorDialog(true);
+      });
+    }
+
     document.querySelectorAll(selector).forEach(function(heading) {
       if (heading.querySelector('.h-anchor')) {
         return;
@@ -527,9 +661,72 @@
       var anchor = document.createElement('a');
       anchor.className = 'h-anchor';
       anchor.href = '#' + heading.id;
-      anchor.setAttribute('aria-label', 'この見出しへのリンク');
+      anchor.setAttribute('aria-label', 'アンカーURLを表示');
+      anchor.setAttribute('aria-expanded', 'false');
+      anchor.title = 'アンカーURLを表示';
       anchor.innerHTML = LINK_ANCHOR_SVG;
+      anchor.addEventListener('click', function(event) {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey ||
+            event.shiftKey || event.altKey) {
+          return;
+        }
+        event.preventDefault();
+        event.stopPropagation();
+        openAnchorDialog(anchor, heading);
+      });
       heading.insertBefore(anchor, heading.firstChild);
+    });
+
+    var content = document.querySelector('.content');
+    if (content) {
+      content.addEventListener('click', function(event) {
+        if (event.defaultPrevented || event.button !== 0 ||
+            event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+          return;
+        }
+        var target = event.target;
+        if (!target || !target.closest) {
+          return;
+        }
+        if (target.closest('a, button, input, select, textarea, label, #anchor-dialog')) {
+          return;
+        }
+        var heading = target.closest(selector);
+        if (!heading || !heading.id) {
+          return;
+        }
+        if (window.getSelection && window.getSelection().toString()) {
+          return;
+        }
+        var targetHash = '#' + heading.id;
+        if (location.hash === targetHash) {
+          heading.scrollIntoView({ block: 'start' });
+        } else {
+          location.hash = targetHash;
+        }
+      });
+    }
+
+    document.addEventListener('click', function(event) {
+      if (!dialog) {
+        return;
+      }
+      var target = event.target;
+      if (target && target.closest &&
+          (target.closest('#anchor-dialog') || target.closest('.h-anchor'))) {
+        return;
+      }
+      closeAnchorDialog(false);
+    });
+
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape' && dialog) {
+        closeAnchorDialog(true);
+      }
+    });
+
+    window.addEventListener('hashchange', function() {
+      closeAnchorDialog(false);
     });
   }
 
