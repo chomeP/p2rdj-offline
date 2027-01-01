@@ -202,13 +202,14 @@ button {
   padding: 4px 12px;
 }
 
-/* Utility bar: reserve right padding for the fixed 2rem TOC tab. */
+/* Utility bar: aligns with .content right of the fixed 230px sidebar and leaves 2rem for the TOC tab. */
 .utility-bar {
   display: flex;
   align-items: center;
   gap: 8px 16px;
   flex-wrap: wrap;
-  padding: 6px calc(2rem + 6px) 6px var(--pad);
+  margin-left: 230px;
+  padding: 6px calc(2rem + 6px) 6px 12px;
   border-bottom: 1px solid var(--line);
   font-size: .85rem;
   line-height: 1.5;
@@ -315,61 +316,74 @@ button {
   font-weight: 600;
 }
 
-/* Reserve 2rem right padding for the fixed TOC tab. */
+/* Reserve 230px left for the fixed sidebar and 2rem right for the fixed TOC tab. */
 .layout {
-  display: grid;
-  grid-template-columns: 230px minmax(0, 1fr);
-  gap: 0;
-  padding: 0 2rem 16px 0;
-  align-items: start;
+  display: block;
+  padding: 0 2rem 16px 230px;
 }
 
 .sidebar {
-  position: sticky;
+  position: fixed;
   top: 0;
-  max-height: 100vh;
-  overflow: auto;
-  scrollbar-gutter: stable;
+  left: 0;
+  z-index: 35;
+  width: 230px;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   font-size: .88rem;
   line-height: 1.5;
   background: var(--side-bg);
-  border: 1px solid var(--line);
-  border-right: none;
+  border: 0;
+  border-right: 1px solid var(--line);
   border-radius: 0;
-  padding: 8px 4px 8px 2px;
+  padding: 0;
 }
 
-.sidebar,
+#toc-tree {
+  flex: 1;
+  min-height: 0;
+  overflow-y: scroll;
+  scrollbar-gutter: stable;
+  padding: 4px 4px 12px 2px;
+}
+
+#toc-tree,
 .outline-panel {
   scrollbar-width: thin;
-  scrollbar-color: var(--line) transparent;
+  scrollbar-color: var(--line) color-mix(in srgb, var(--fg) 6%, transparent);
 }
 
-.sidebar::-webkit-scrollbar,
+#toc-tree::-webkit-scrollbar,
 .outline-panel::-webkit-scrollbar {
   width: 10px;
   height: 10px;
 }
 
-.sidebar::-webkit-scrollbar-track,
+#toc-tree::-webkit-scrollbar-track,
 .outline-panel::-webkit-scrollbar-track {
-  background: transparent;
+  background: color-mix(in srgb, var(--fg) 6%, transparent);
 }
 
-.sidebar::-webkit-scrollbar-thumb,
+#toc-tree::-webkit-scrollbar-thumb,
 .outline-panel::-webkit-scrollbar-thumb {
   background: var(--line);
   border-radius: 5px;
 }
 
-.sidebar::-webkit-scrollbar-thumb:hover,
+#toc-tree::-webkit-scrollbar-thumb:hover,
 .outline-panel::-webkit-scrollbar-thumb:hover {
   background: var(--muted);
 }
 
 .side-search {
+  flex: none;
   position: relative;
-  margin-bottom: 8px;
+  z-index: 2;
+  padding: 6px 6px 0;
+  margin-bottom: 5px;
 }
 
 .side-search input[type=search] {
@@ -380,8 +394,8 @@ button {
 
 .side-q-list {
   position: absolute;
-  left: 0;
-  right: 0;
+  left: 6px;
+  right: 6px;
   top: 100%;
   z-index: 30;
   display: none;
@@ -421,9 +435,12 @@ button {
 }
 
 .side-tabs {
+  flex: none;
   display: flex;
   gap: 4px;
-  margin-bottom: 10px;
+  padding: 0 6px 6px;
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--line);
 }
 
 .side-tabs a {
@@ -451,8 +468,7 @@ button {
 }
 
 .sidebar .sidebar-title {
-  font-weight: 700;
-  margin: 0 0 8px;
+  display: none;
 }
 
 .sidebar ul {
@@ -669,6 +685,8 @@ a.toc-name.current {
   min-width: 0;
   background: var(--content-bg);
   border: 1px solid var(--line);
+  border-top: 0;
+  border-left: 0;
   border-radius: 0;
   padding: 4px 10px 24px 16px;
 }
@@ -896,6 +914,17 @@ blockquote {
 .muted {
   color: var(--muted);
   font-size: .9rem;
+}
+
+main>.meta {
+  margin: 8px 0 0;
+}
+
+#wikibody>h2:first-child,
+#wikibody>h3:first-child,
+#wikibody>h4:first-child,
+#wikibody>table:first-child {
+  margin-top: 10px;
 }
 
 details {
@@ -1980,8 +2009,6 @@ html.subj-pending[data-pending-cat="trait"] main::after {
 
 @media(max-width: 860px) {
   .layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
     padding: 0 0 16px;
   }
   .content {
@@ -2010,6 +2037,7 @@ html.subj-pending[data-pending-cat="trait"] main::after {
   }
   .utility-bar {
     position: relative;
+    margin-left: 0;
     flex-wrap: nowrap;
     align-items: center;
     gap: 4px;
@@ -2268,13 +2296,17 @@ html.subj-pending[data-pending-cat="trait"] main::after {
   .sidebar {
     display: none;
     position: static;
+    width: auto;
+    height: auto;
     max-height: none;
+    border-right: 0;
   }
   body.toc-open .sidebar {
     display: block;
     position: fixed;
     inset: 0;
     z-index: 55;
+    width: 100%;
     max-height: none;
     height: 100vh;
     height: 100dvh;
@@ -2283,10 +2315,14 @@ html.subj-pending[data-pending-cat="trait"] main::after {
     overflow-y: auto;
     background: var(--side-bg);
   }
-  body.toc-open .sidebar .sidebar-title,
   body.toc-open .sidebar .side-search,
   body.toc-open .sidebar .side-tabs {
     display: none;
+  }
+  body.toc-open .sidebar #toc-tree {
+    flex: none;
+    overflow-y: visible;
+    padding: 0;
   }
   body.mob-search-open .sidebar {
     display: flex;
@@ -2294,6 +2330,7 @@ html.subj-pending[data-pending-cat="trait"] main::after {
     position: fixed;
     inset: 0;
     z-index: 55;
+    width: 100%;
     max-height: none;
     height: 100vh;
     height: 100dvh;
@@ -2303,7 +2340,6 @@ html.subj-pending[data-pending-cat="trait"] main::after {
     background: var(--bg);
   }
   body.mob-search-open .sidebar .side-tabs,
-  body.mob-search-open .sidebar .sidebar-title,
   body.mob-search-open .sidebar #toc-tree {
     display: none;
   }
@@ -2312,6 +2348,7 @@ html.subj-pending[data-pending-cat="trait"] main::after {
     flex-direction: column;
     flex: 1;
     min-height: 0;
+    padding: 0;
     margin: 0;
   }
   body.mob-search-open .side-q-list {
@@ -2327,7 +2364,7 @@ html.subj-pending[data-pending-cat="trait"] main::after {
     padding-bottom: 6px;
   }
   main>.meta {
-    margin: 4px 0 8px;
+    margin: 4px 0 0;
     font-size: .8rem;
     line-height: 1.45;
   }
