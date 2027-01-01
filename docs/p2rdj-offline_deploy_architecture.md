@@ -40,7 +40,7 @@ flowchart LR
     subgraph CF["Cloudflare Pages（Web配信）<br/>Project: p2rdj-offline / Framework: None"]
         direction TB
         CF_Dev["<b>Preview Build（develop）</b><br/>sh scripts/build-pages.sh<br/>出力: dist/ + _headers + TESTバッジ注入"]
-        CF_Prod["<b>Production Build（production）</b><br/>sh scripts/build-pages.sh<br/>出力: dist/p2rdj/（無改変）"]
+        CF_Prod["<b>Production Build（production）</b><br/>sh scripts/build-pages.sh<br/>出力: dist/（無改変）"]
     end
 
     subgraph GHA["GitHub Actions（配布ZIP公開）<br/>.github/workflows/release.yml"]
@@ -55,7 +55,7 @@ flowchart LR
     subgraph Live["公開先"]
         direction TB
         Live_Test["<b>テスト Web サイト</b><br/>https://p2rdj-test.azlantlab.com/<br/>（noindex / localStorage独立）"]
-        Live_Web["<b>本番 Web サイト</b><br/>https://azlantlab.com/p2rdj/<br/>（ルート / は 404）"]
+        Live_Web["<b>本番 Web サイト</b><br/>https://p2rdj.azlantlab.com/<br/>（旧 /p2rdj/* は 301 自動転送）"]
         Live_Rel["<b>GitHub Releases</b><br/>変更履歴 + 配布 ZIP DL"]
     end
 
@@ -98,12 +98,12 @@ flowchart LR
 | **プロジェクト名** | `p2rdj-offline`（本番・テストを単一プロジェクトの Production / Preview ブランチで分離） |
 | **Framework preset** | `None`（静的 HTML / CSS / JS） |
 | **監視ブランチ** | **Production**: `production` ／ **Preview**: Custom branches で `develop` のみ有効（`master`・作業ブランチは除外） |
-| **Build command** | `sh scripts/build-pages.sh`（`production` は `site-public/` を `dist/p2rdj/` へ無改変コピー、`develop` は `dist/` へコピーし `_headers` と `scripts/test-env-banner.js` を `dist/assets/common.js` 末尾へビルド時注入） |
+| **Build command** | `sh scripts/build-pages.sh`（本番・テストとも `site-public/` を `dist/` へコピー。`production` は無改変、`develop` は `_headers` と `scripts/test-env-banner.js` を `dist/assets/common.js` 末尾へビルド時注入） |
 | **Build output directory** | `dist` |
-| **本番 URL** | `https://azlantlab.com/p2rdj/`（ルート `/` は 404） |
+| **本番 URL** | `https://p2rdj.azlantlab.com/`（サブパスなし / DNS CNAME: `p2rdj-offline.pages.dev` Proxied。旧 URL `https://azlantlab.com/p2rdj/*` は Cloudflare Redirect Rules で 301 恒久転送） |
 | **テスト URL** | `https://p2rdj-test.azlantlab.com/`（サブパスなし / DNS CNAME を `develop.p2rdj-offline.pages.dev` Proxied へ設定 / Preview Access policy は `Bypass: Everyone`） |
 | **検索エンジン除外（テスト）** | `develop` ビルド時のみ `dist/_headers` で `X-Robots-Tag: noindex, nofollow` を付与（本番には付与しない） |
-| **キャッシュ制御** | HTML / JS / CSS とも `Cache-Control: public, max-age=0, must-revalidate` + `ETag`（未変更時は `304 Not Modified`）<br/>※ Cloudflare ダッシュボード側の **Browser Cache TTL** を既定（4 時間）ではなく **Respect Existing Headers**（または `/p2rdj/assets/` 向け Cache Rule で `Respect origin` / `Override origin: 0`）に設定。`_headers` だけではゾーン既定の `14400` 秒に上書きされるため注意 |
+| **キャッシュ制御** | HTML / JS / CSS とも `Cache-Control: public, max-age=0, must-revalidate` + `ETag`（未変更時は `304 Not Modified`）<br/>※ Cloudflare ダッシュボード側の **Browser Cache TTL** を既定（4 時間）ではなく **Respect Existing Headers** に設定。`_headers` だけではゾーン既定の `14400` 秒に上書きされるため注意 |
 | **非公開対象** | `scripts/`、`docs/`、`AGENTS.md`、`CONTRIBUTING.md`、`RELEASE_NOTES.md`、`.github/` 等 |
 
 ### 配布 ZIP / Release 自動公開（GitHub Actions）
@@ -125,7 +125,7 @@ flowchart LR
 | `scripts/build-pages.sh` | Cloudflare Pages の Build command 本体。`$CF_PAGES_BRANCH` で本番／テストを分岐する | リポジトリ管理のみ（本番 Web・配布 ZIP には非公開） |
 | `scripts/test-env-banner.js` | テスト環境専用 UI スクリプト（独立 IIFE）。`develop` ビルド時のみ `dist/assets/common.js` 末尾へ連結される | テスト環境（`dist/assets/common.js`）のみ |
 
-- **`production` ビルド時の動作**: `site-public/` をそのまま `dist/p2rdj/` へコピーするのみ（バイト単位で無改変）。
+- **`production` ビルド時の動作**: `site-public/` をそのまま `dist/` へコピーするのみ（バイト単位で無改変）。
 - **`develop` ビルド時の動作**:
   1. `site-public/` を `dist/` へコピー（サブパスなし配信）。
   2. `dist/_headers` を生成し、`X-Robots-Tag: noindex, nofollow` と `Cache-Control: public, max-age=0, must-revalidate` を全パスへ付与。
@@ -161,7 +161,7 @@ flowchart LR
    - `master` でコミットし、`origin/master` へ Push。
 2. **`production` 反映（Web サイト自動デプロイ）**:
    - `production` へ切り替え、対象コミットを `git merge --ff-only <commit>` で取り込んで `origin/production` へ Push。
-   - Cloudflare Pages が自動検知し、`https://azlantlab.com/p2rdj/` を更新。
+   - Cloudflare Pages が自動検知し、`https://p2rdj.azlantlab.com/` を更新。
 3. **タグ作成・Push（配布 ZIP / Release 自動公開）**:
    - 注釈付きタグ `build-<YYYY.MM.DD.NNN>` を `production` に作成し、`origin` へ Push。
    - GitHub Actions が自動起動し、配布 ZIP の生成・リリースノート抽出・GitHub Releases 公開を実行。

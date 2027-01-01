@@ -153,14 +153,14 @@ try {
 **`origin/production` へ `push` した瞬間に本番自動デプロイが走るため、明示的なリリース指示があるまで `production` への反映・`push` は行わない。**
 
 #### Cloudflare Pages 配信仕様（参考: [`docs/p2rdj-offline_deploy_architecture.md`](./docs/p2rdj-offline_deploy_architecture.md)）
-- **本番公開 URL**: `https://azlantlab.com/p2rdj/`（ルート `/` は配信対象外・404）
+- **本番公開 URL**: `https://p2rdj.azlantlab.com/`（旧 URL `https://azlantlab.com/p2rdj/*` は Cloudflare Redirect Rules で 301 自動転送）
 - **テスト環境 URL**: `https://p2rdj-test.azlantlab.com/`（サブパスなし / `X-Robots-Tag: noindex, nofollow` 付与 / `localStorage` は本番と独立）
 - **プロジェクト名**: `p2rdj-offline`（Cloudflare Pages / Legacy workflow / Framework preset: `None`）
 - **監視ブランチ**:
   - **Production branch**: `production`
   - **Preview deployments**: Custom branches で `develop` のみ有効（`master`・作業ブランチはビルド対象外）
-  - **カスタムドメイン**: `azlantlab.com`（本番）、`p2rdj-test.azlantlab.com`（DNS CNAME を `develop.p2rdj-offline.pages.dev`・Proxied へ設定、Preview Access policy は `Bypass: Everyone`）
-- **Build command**: `sh scripts/build-pages.sh`（`production` は `dist/p2rdj/` のみ出力、`develop` は `dist/` に出力し `_headers` の `noindex` / `Cache-Control` と `scripts/test-env-banner.js` のテスト環境バッジ・`[TEST] ` タイトルを `dist/assets/common.js` 末尾へビルド時注入。`site-public/` や配布 ZIP には含めない）
+  - **カスタムドメイン**: `p2rdj.azlantlab.com`（本番 / CNAME: `p2rdj-offline.pages.dev`）、`p2rdj-test.azlantlab.com`（テスト / CNAME: `develop.p2rdj-offline.pages.dev`・Proxied、Preview Access policy は `Bypass: Everyone`）
+- **Build command**: `sh scripts/build-pages.sh`（本番・テストとも `dist/` 直下へ出力。`production` は `site-public/` を無改変コピー、`develop` は加えて `_headers` の `noindex` / `Cache-Control` と `scripts/test-env-banner.js` のテスト環境バッジ・`[TEST] ` タイトルを `dist/assets/common.js` 末尾へビルド時注入。`site-public/` や配布 ZIP には含めない）
 - **Build output directory**: `dist`（`site-public/` 配下のみを公開。`scripts/`・`docs/`・`AGENTS.md`・`CONTRIBUTING.md` 等は非公開）
 - **補足**: ローカルの `.gitignore` は ZIP 出力先の `dist/` を除外しているが、Cloudflare Pages 側ではビルド時に生成するため干渉しない。
 - **Clean URLs（拡張子 `.html` 省略）への配慮**:

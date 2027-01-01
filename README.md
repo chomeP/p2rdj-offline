@@ -15,7 +15,7 @@ Paizo Inc. および p2rdj 運営の公式製品ではありません。
 
 ## WEB版について
 
-- **公開 URL**: <https://azlantlab.com/p2rdj/>
+- **公開 URL**: <https://p2rdj.azlantlab.com/>
 - オフライン版と同じものですが、WEB版には試験的な機能などが先行して実装されていることがあります。
 - **WEB版管理者**: magelixir（まげ＝えりくさ）（連絡先: `magelixir@gmail.com`）
 

@@ -10,9 +10,9 @@
 | :--- | :--- | :--- | :--- |
 | **`master`** | 開発メイン（Default branch） | **○ 可（ここへ送る）** | すべての変更・PRの受け入れ先です。 |
 | **`develop`** | テスト環境デプロイ専用 | **× 不可** | Cloudflare Pages のプレビュー監視ブランチ（`https://p2rdj-test.azlantlab.com/`）です。管理者のみ操作します。 |
-| **`production`** | 本番公開専用 | **× 不可** | Cloudflare Pages が監視しており、反映されると本番サイト（`https://azlantlab.com/p2rdj/`）が自動更新されます。管理者のみ操作します。 |
+| **`production`** | 本番公開専用 | **× 不可** | Cloudflare Pages が監視しており、反映されると本番サイト（`https://p2rdj.azlantlab.com/`）が自動更新されます。管理者のみ操作します。 |
 
-* **公開対象ディレクトリ：** `site-public/` 配下のファイルのみがビルド時に `/p2rdj/` として配信されます。
+* **公開対象ディレクトリ：** `site-public/` 配下のファイルのみがビルド時に配信されます。
 * **リポジトリ形式：** Git（`SHA-1` 形式）
 
 ## 2. プルリクエスト（PR）の手順
