@@ -352,7 +352,7 @@ button {
   height: 100dvh;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  overflow: visible;
   font-size: .88rem;
   line-height: 1.5;
   background: var(--side-bg);
@@ -365,6 +365,7 @@ button {
 #toc-tree {
   flex: 1;
   min-height: 0;
+  overflow-x: hidden;
   overflow-y: scroll;
   scrollbar-gutter: stable;
   padding: 2px 4px 12px 2px;
@@ -424,17 +425,18 @@ button {
 .side-q-list {
   position: absolute;
   left: 0;
-  right: 0;
   top: 100%;
   z-index: 30;
   display: none;
+  width: max-content;
+  min-width: 100%;
+  max-width: min(560px, calc(100vw - 24px));
   background: var(--bg);
   border: 1px solid var(--line);
   border-left: 0;
-  border-right: 0;
   border-radius: 0;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, .15);
-  max-height: 320px;
+  box-shadow: 4px 8px 22px rgba(0, 0, 0, .2);
+  max-height: calc(100dvh - 48px);
   overflow: auto;
 }
 
@@ -442,14 +444,19 @@ button {
   display: block;
 }
 
-.side-q-list a {
+.sidebar .side-q-list a {
   display: block;
-  padding: 6px 10px;
+  padding: 6px 12px;
   color: var(--fg);
+  border-top: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
 }
 
-.side-q-list a:hover,
-.side-q-list a.sel {
+.sidebar .side-q-list a:first-child {
+  border-top: 0;
+}
+
+.sidebar .side-q-list a:hover,
+.sidebar .side-q-list a.sel {
   background: var(--current);
   text-decoration: none;
 }
@@ -457,12 +464,18 @@ button {
 .side-q-list .q-label {
   font-weight: 700;
   display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .side-q-list .q-path {
   color: var(--muted);
   font-size: .78rem;
   display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .side-tabs {
@@ -2384,15 +2397,25 @@ html.subj-pending[data-pending-cat="trait"] main::after {
   }
   body.mob-search-open .side-search input[type=search] {
     border: 1px solid var(--line);
-    padding: 8px 10px;
+    padding: 13px 14px;
+    font-size: 17px;
+    line-height: 1.4;
+    min-height: 50px;
   }
   body.mob-search-open .side-q-list {
     position: static;
     flex: 1;
+    width: auto;
+    min-width: 0;
+    max-width: none;
     max-height: none;
     margin-top: 8px;
     border: 1px solid var(--line);
     box-shadow: none;
+  }
+  body.mob-search-open .side-q-list .q-label,
+  body.mob-search-open .side-q-list .q-path {
+    white-space: normal;
   }
   .content h1 {
     font-size: 1.38rem;
@@ -2418,8 +2441,8 @@ html.subj-pending[data-pending-cat="trait"] main::after {
     padding-left: 8px;
     padding-right: 8px;
   }
-  .side-q-list a {
-    padding: 10px;
+  .sidebar .side-q-list a {
+    padding: 10px 12px;
   }
   .sidebar li {
     margin: 0;
