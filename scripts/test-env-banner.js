@@ -8,7 +8,8 @@
     'font-weight:700;line-height:1.45;letter-spacing:.04em;color:#fff;' +
     'background:#c45500;border-radius:2px;pointer-events:none;' +
     'user-select:none;white-space:nowrap;z-index:5}' +
-    '@media(max-width:860px){.env-test-badge{right:50px}}';
+    '@media(max-width:860px){.env-test-badge{top:100%;right:8px;transform:none;' +
+    'margin-top:2px;font-size:.62rem;padding:0 5px}}';
 
   function mountTestEnvBadge() {
     if (document.title && document.title.indexOf('[TEST] ') !== 0) {

@@ -30,6 +30,9 @@
     more:
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">' +
       '<line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>',
+    chevron:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<polyline points="6 9 12 15 18 9"/></svg>',
     toc:
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
       '<path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v17H4.5A2.5 2.5 0 0 0 2 22V5.5z"/>' +
@@ -982,6 +985,13 @@
       crumbsEl.appendChild(cloneHome);
     }
 
+    var crumbsToggle = document.createElement('button');
+    crumbsToggle.type = 'button';
+    crumbsToggle.id = 'mob-crumbs-toggle';
+    crumbsToggle.setAttribute('aria-label', 'パンくずを展開');
+    crumbsToggle.setAttribute('aria-expanded', 'false');
+    crumbsToggle.innerHTML = MOB_ICONS.chevron;
+
     var moreBtn = document.createElement('button');
     moreBtn.type = 'button';
     moreBtn.id = 'mob-more-btn';
@@ -991,7 +1001,49 @@
     moreBtn.innerHTML = MOB_ICONS.more;
 
     header.appendChild(crumbsEl);
+    header.appendChild(crumbsToggle);
     header.appendChild(moreBtn);
+
+    function setCrumbsOpen(isOpen) {
+      header.classList.toggle('crumbs-open', isOpen);
+      crumbsToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      crumbsToggle.setAttribute('aria-label', isOpen ? 'パンくずを閉じる' : 'パンくずを展開');
+    }
+
+    function updateCrumbsOverflow() {
+      var wasOpen = header.classList.contains('crumbs-open');
+      if (wasOpen) {
+        header.classList.remove('crumbs-open');
+      }
+      var hasOverflow = crumbsEl.clientWidth > 0
+        && crumbsEl.scrollWidth > crumbsEl.clientWidth + 2;
+      header.classList.toggle('crumbs-overflow', hasOverflow);
+      if (wasOpen && hasOverflow) {
+        header.classList.add('crumbs-open');
+      } else if (!hasOverflow) {
+        setCrumbsOpen(false);
+      }
+    }
+
+    crumbsToggle.addEventListener('click', function() {
+      setCrumbsOpen(!header.classList.contains('crumbs-open'));
+    });
+
+    crumbsEl.addEventListener('click', function(event) {
+      if (event.target.closest && event.target.closest('a')) {
+        return;
+      }
+      if (header.classList.contains('crumbs-overflow')) {
+        setCrumbsOpen(!header.classList.contains('crumbs-open'));
+      }
+    });
+
+    window.addEventListener('resize', updateCrumbsOverflow);
+    if (window.requestAnimationFrame) {
+      window.requestAnimationFrame(updateCrumbsOverflow);
+    } else {
+      updateCrumbsOverflow();
+    }
 
     var backdrop = document.createElement('div');
     backdrop.id = 'mob-more-backdrop';
@@ -1040,8 +1092,19 @@
     closeBar.id = 'mob-close-bar';
     closeBar.textContent = '閉じる';
 
+    var pcScrollTop = document.createElement('button');
+    pcScrollTop.type = 'button';
+    pcScrollTop.id = 'pc-scroll-top';
+    pcScrollTop.setAttribute('aria-label', 'ページ上部へ戻る');
+    pcScrollTop.title = 'ページ上部へ戻る';
+    pcScrollTop.innerHTML = MOB_ICONS.top + '<span>上部</span>';
+    pcScrollTop.addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
     document.body.appendChild(bar);
     document.body.appendChild(closeBar);
+    document.body.appendChild(pcScrollTop);
 
     var tocBtn = bar.querySelector('[data-mob-action="toc"]');
     var outlineBtn = bar.querySelector('[data-mob-action="outline"]');
@@ -1079,6 +1142,7 @@
         outlineApi.setOpen(false);
       }
       setMoreOpen(false);
+      setCrumbsOpen(false);
       syncOverlayState();
     }
 
