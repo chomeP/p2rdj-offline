@@ -28,12 +28,16 @@
   --mob-bar-fg: #f5f7fa;
   --mob-bar-muted: rgba(245, 247, 250, .66);
   --mob-bar-line: rgba(255, 255, 255, .16);
-  --mob-bar-border: #283442;
+  --mob-bar-border: #1a232e;
   --mob-bar-active: #89c4ff;
   --mob-bar-active-bg: rgba(255, 255, 255, .1);
   --toc-chip-on-bg: #647b92;
   --toc-chip-on-border: #566b80;
   --toc-chip-on-fg: #f5f7fa;
+  --aon-ic-light-disp: block;
+  --aon-ic-dark-disp: none;
+  --aon-h2-ic-light-disp: none;
+  --aon-h2-ic-dark-disp: block;
   --radius: 0;
   --radius-lg: 2px;
   --pad: 8px;
@@ -70,12 +74,16 @@
     --mob-bar-fg: #f2f0ea;
     --mob-bar-muted: rgba(242, 240, 234, .64);
     --mob-bar-line: rgba(255, 255, 255, .14);
-    --mob-bar-border: #4a5768;
+    --mob-bar-border: #6e8099;
     --mob-bar-active: #9cc4ee;
     --mob-bar-active-bg: rgba(255, 255, 255, .08);
     --toc-chip-on-bg: #364557;
     --toc-chip-on-border: #4b5e75;
     --toc-chip-on-fg: #d8e2ee;
+    --aon-ic-light-disp: none;
+    --aon-ic-dark-disp: block;
+    --aon-h2-ic-light-disp: none;
+    --aon-h2-ic-dark-disp: block;
   }
 }
 
@@ -110,12 +118,16 @@
   --mob-bar-fg: #f5f7fa;
   --mob-bar-muted: rgba(245, 247, 250, .66);
   --mob-bar-line: rgba(255, 255, 255, .16);
-  --mob-bar-border: #283442;
+  --mob-bar-border: #1a232e;
   --mob-bar-active: #89c4ff;
   --mob-bar-active-bg: rgba(255, 255, 255, .1);
   --toc-chip-on-bg: #647b92;
   --toc-chip-on-border: #566b80;
   --toc-chip-on-fg: #f5f7fa;
+  --aon-ic-light-disp: block;
+  --aon-ic-dark-disp: none;
+  --aon-h2-ic-light-disp: none;
+  --aon-h2-ic-dark-disp: block;
 }
 
 :root[data-theme=dark] {
@@ -148,12 +160,16 @@
   --mob-bar-fg: #f2f0ea;
   --mob-bar-muted: rgba(242, 240, 234, .64);
   --mob-bar-line: rgba(255, 255, 255, .14);
-  --mob-bar-border: #4a5768;
+  --mob-bar-border: #6e8099;
   --mob-bar-active: #9cc4ee;
   --mob-bar-active-bg: rgba(255, 255, 255, .08);
   --toc-chip-on-bg: #364557;
   --toc-chip-on-border: #4b5e75;
   --toc-chip-on-fg: #d8e2ee;
+  --aon-ic-light-disp: none;
+  --aon-ic-dark-disp: block;
+  --aon-h2-ic-light-disp: none;
+  --aon-h2-ic-dark-disp: block;
 }
 
 * {
@@ -266,17 +282,15 @@ button {
   background: var(--mob-bar-bg);
   color: var(--mob-bar-fg);
   border: 1px solid var(--mob-bar-border);
-  border-right: none;
-  border-bottom: none;
   border-radius: 0;
-  box-shadow: -2px -2px 10px rgba(0, 0, 0, .18);
-  opacity: .94;
-  transition: opacity .15s ease, background-color .15s ease, border-color .15s ease, color .15s ease;
+  box-shadow: none;
+  opacity: 1;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
 }
 
 #pc-scroll-top svg {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   stroke-width: 2.8;
   display: block;
 }
@@ -1073,31 +1087,28 @@ a.aon svg {
   width: auto;
 }
 
+a.aon .aon-ic-l {
+  display: var(--aon-ic-light-disp);
+}
+
 a.aon .aon-ic-d {
-  display: none;
+  display: var(--aon-ic-dark-disp);
 }
 
-:root[data-theme=dark] a.aon .aon-ic-l {
-  display: none;
+.content h2 a.aon .aon-ic-l {
+  display: var(--aon-h2-ic-light-disp);
 }
 
-:root[data-theme=dark] a.aon .aon-ic-d {
-  display: block;
+.content h2 a.aon .aon-ic-d {
+  display: var(--aon-h2-ic-dark-disp);
 }
 
-@media (prefers-color-scheme: dark) {
-  a.aon .aon-ic-l {
-    display: none;
-  }
-  a.aon .aon-ic-d {
-    display: block;
-  }
-  :root[data-theme=light] a.aon .aon-ic-l {
-    display: block;
-  }
-  :root[data-theme=light] a.aon .aon-ic-d {
-    display: none;
-  }
+.content .check-notes h2 a.aon .aon-ic-l {
+  display: var(--aon-ic-light-disp);
+}
+
+.content .check-notes h2 a.aon .aon-ic-d {
+  display: var(--aon-ic-dark-disp);
 }
 
 a.aon:hover svg,
@@ -1214,14 +1225,12 @@ a.aon:active svg {
   background: var(--mob-bar-bg);
   color: var(--mob-bar-fg);
   border: 1px solid var(--mob-bar-border);
-  border-top: none;
-  border-right: none;
   border-radius: 0;
-  box-shadow: -2px 2px 10px rgba(0, 0, 0, .18);
-  opacity: .94;
+  box-shadow: none;
+  opacity: 1;
   font-size: .92rem;
   font-weight: 900;
-  transition: opacity .15s ease, background-color .15s ease, border-color .15s ease, color .15s ease;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
 }
 
 #toc-tab:hover,
@@ -1238,9 +1247,9 @@ a.aon:active svg {
   top: 0;
   right: 2rem;
   z-index: 39;
-  width: 35%;
-  min-width: 270px;
-  max-width: calc(92vw - 2rem);
+  width: fit-content;
+  min-width: 220px;
+  max-width: min(440px, calc(92vw - 2rem));
   height: 100vh;
   height: 100dvh;
   background: var(--bg);
