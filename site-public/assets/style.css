@@ -31,6 +31,9 @@
   --mob-bar-border: #283442;
   --mob-bar-active: #89c4ff;
   --mob-bar-active-bg: rgba(255, 255, 255, .1);
+  --toc-chip-on-bg: #647b92;
+  --toc-chip-on-border: #566b80;
+  --toc-chip-on-fg: #f5f7fa;
   --radius: 0;
   --radius-lg: 2px;
   --pad: 8px;
@@ -70,6 +73,9 @@
     --mob-bar-border: #4a5768;
     --mob-bar-active: #9cc4ee;
     --mob-bar-active-bg: rgba(255, 255, 255, .08);
+    --toc-chip-on-bg: #364557;
+    --toc-chip-on-border: #4b5e75;
+    --toc-chip-on-fg: #d8e2ee;
   }
 }
 
@@ -107,6 +113,9 @@
   --mob-bar-border: #283442;
   --mob-bar-active: #89c4ff;
   --mob-bar-active-bg: rgba(255, 255, 255, .1);
+  --toc-chip-on-bg: #647b92;
+  --toc-chip-on-border: #566b80;
+  --toc-chip-on-fg: #f5f7fa;
 }
 
 :root[data-theme=dark] {
@@ -142,6 +151,9 @@
   --mob-bar-border: #4a5768;
   --mob-bar-active: #9cc4ee;
   --mob-bar-active-bg: rgba(255, 255, 255, .08);
+  --toc-chip-on-bg: #364557;
+  --toc-chip-on-border: #4b5e75;
+  --toc-chip-on-fg: #d8e2ee;
 }
 
 * {
@@ -565,8 +577,8 @@ a.toc-name.current {
 .toc-chip {
   position: relative;
   flex: none;
-  width: 28px;
-  height: 22px;
+  width: 29px;
+  height: 23px;
   padding: 0;
   background: var(--panel);
   border: 1px solid var(--line);
@@ -596,9 +608,9 @@ a.toc-name.current {
 }
 
 .toc-chip[aria-expanded="true"] {
-  background: var(--band);
-  border-color: var(--band);
-  color: var(--band-fg);
+  background: var(--toc-chip-on-bg);
+  border-color: var(--toc-chip-on-border);
+  color: var(--toc-chip-on-fg);
 }
 
 .toc-chip[aria-expanded="true"]::before {
@@ -610,7 +622,6 @@ a.toc-name.current {
   background: var(--band);
   border-color: var(--band);
   color: var(--band-fg);
-  filter: brightness(1.1);
 }
 
 .toc-leaf {
@@ -2301,7 +2312,7 @@ html.subj-pending[data-pending-cat="trait"] main::after {
     align-self: stretch;
     width: 48px;
     height: auto;
-    min-height: 46px;
+    min-height: 47px;
     border: 0;
     border-left: 1px solid var(--line);
     background: color-mix(in srgb, var(--fg) 5%, var(--side-bg));
@@ -2330,10 +2341,9 @@ html.subj-pending[data-pending-cat="trait"] main::after {
   .toc-chip[aria-expanded="true"]:hover,
   .toc-chip[aria-expanded="true"]:focus,
   .toc-chip[aria-expanded="true"]:focus-visible {
-    background: var(--band);
-    border-left-color: var(--band);
-    color: var(--band-fg);
-    filter: none;
+    background: var(--toc-chip-on-bg);
+    border-left-color: var(--toc-chip-on-border);
+    color: var(--toc-chip-on-fg);
   }
   .toc-chip[aria-expanded="true"]::before {
     box-shadow: 0 -9px 0 currentColor, 0 9px 0 currentColor;
