@@ -336,6 +336,16 @@ button {
   font-weight: 600;
 }
 
+.crumb-sep {
+  display: inline-block;
+  font-size: 1.45em;
+  font-weight: 600;
+  line-height: 1;
+  vertical-align: .02em;
+  margin: 0 .12em;
+  color: var(--muted);
+}
+
 /* Reserve 230px left for the fixed sidebar and 2rem right for the fixed TOC tab. */
 .layout {
   display: block;
@@ -405,6 +415,8 @@ button {
   z-index: 2;
   padding: 0;
   margin: 0;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
 
@@ -424,7 +436,7 @@ button {
 
 .side-q-list {
   position: absolute;
-  left: 0;
+  left: -1px;
   top: 100%;
   z-index: 30;
   display: none;
@@ -498,10 +510,6 @@ button {
   color: var(--fg);
   font-size: .82rem;
   white-space: nowrap;
-}
-
-.sidebar .side-tabs a:first-child {
-  border-left: 0;
 }
 
 .sidebar .side-tabs a:hover {
@@ -2393,7 +2401,7 @@ html.subj-pending[data-pending-cat="trait"] main::after {
     min-height: 0;
     padding: 0;
     margin: 0;
-    border-bottom: 0;
+    border: 0;
   }
   body.mob-search-open .side-search input[type=search] {
     border: 1px solid var(--line);

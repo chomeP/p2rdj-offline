@@ -1187,6 +1187,33 @@
     }
   }
 
+  function styleBreadcrumbSeparators(root) {
+    if (!root) {
+      return;
+    }
+    var nodes = Array.prototype.slice.call(root.childNodes);
+    nodes.forEach(function(node) {
+      if (node.nodeType !== 3 || node.nodeValue.indexOf('›') === -1) {
+        return;
+      }
+      var parts = node.nodeValue.split('›');
+      var frag = document.createDocumentFragment();
+      parts.forEach(function(part, idx) {
+        if (idx > 0) {
+          var sep = document.createElement('span');
+          sep.className = 'crumb-sep';
+          sep.setAttribute('aria-hidden', 'true');
+          sep.textContent = '›';
+          frag.appendChild(sep);
+        }
+        if (part) {
+          frag.appendChild(document.createTextNode(part));
+        }
+      });
+      root.replaceChild(frag, node);
+    });
+  }
+
   function setupMobileNavigation() {
     var header = document.querySelector('.utility-bar');
     if (!header || !document.body) {
@@ -1203,6 +1230,7 @@
     crumbsEl.className = 'mob-crumbs';
     var srcCrumbs = document.querySelector('.content > .breadcrumbs');
     if (srcCrumbs) {
+      styleBreadcrumbSeparators(srcCrumbs);
       crumbsEl.innerHTML = srcCrumbs.innerHTML;
       var firstLink = crumbsEl.querySelector('a');
       if (firstLink) {
