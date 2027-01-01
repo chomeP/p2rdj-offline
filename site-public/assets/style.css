@@ -254,7 +254,7 @@ button {
   position: fixed;
   right: 0;
   bottom: 0;
-  z-index: 38;
+  z-index: 41;
   width: 2rem;
   padding: 7px 0 6px;
   display: flex;
@@ -670,7 +670,7 @@ a.toc-name.current {
   background: var(--content-bg);
   border: 1px solid var(--line);
   border-radius: 0;
-  padding: 4px 8px 24px 34px;
+  padding: 4px 10px 24px 20px;
 }
 
 .content h1 {
@@ -741,10 +741,10 @@ a.toc-name.current {
   padding-left: 4px;
 }
 
-/* Sits in .content left padding (34px desktop / 28px mobile). */
+/* Sits in .content left padding (20px desktop; hidden on mobile). */
 .h-anchor {
   position: absolute;
-  left: -26px;
+  left: -16px;
   top: 50%;
   transform: translateY(-50%);
   display: inline-flex;
@@ -754,8 +754,8 @@ a.toc-name.current {
 }
 
 .h-anchor svg {
-  width: 15px;
-  height: 15px;
+  width: 13px;
+  height: 13px;
   display: block;
 }
 
@@ -1123,19 +1123,20 @@ a.aon:active svg {
 .outline-panel {
   position: fixed;
   top: 0;
-  right: 0;
+  right: 2rem;
   z-index: 39;
   width: 35%;
   min-width: 270px;
-  max-width: 92vw;
+  max-width: calc(92vw - 2rem);
   height: 100vh;
   height: 100dvh;
   background: var(--bg);
   border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
   box-shadow: -4px 0 16px rgba(0, 0, 0, .12);
-  padding: 16px 44px 24px 20px;
+  padding: 14px 10px 24px 16px;
   overflow: auto;
-  transform: translateX(105%);
+  transform: translateX(calc(100% + 2rem + 16px));
   transition: transform .18s ease;
   font-size: .88rem;
   line-height: 1.55;
@@ -2415,6 +2416,7 @@ html.subj-pending[data-pending-cat="trait"] main::after {
     max-width: none;
     z-index: 55;
     border-left: 0;
+    border-right: 0;
     box-shadow: none;
     padding: 14px 16px calc(72px + env(safe-area-inset-bottom));
   }
