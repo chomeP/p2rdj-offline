@@ -35,8 +35,10 @@
       '<polyline points="6 9 12 15 18 9"/></svg>',
     toc:
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-      '<path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v17H4.5A2.5 2.5 0 0 0 2 22V5.5z"/>' +
-      '<path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v17h7.5a2.5 2.5 0 0 1 2.5 2V5.5z"/></svg>',
+      '<path d="M12 7.2C9.7 3.9 6.0 3.1 2.5 4.9v12.2c3.5-1.6 7.2-.8 9.5 2.0"/>' +
+      '<path d="M12 7.2c2.3-3.3 6.0-4.1 9.5-2.3v12.2c-3.5-1.6-7.2-.8-9.5 2.0"/>' +
+      '<path d="M12 7.2v11.9"/>' +
+      '<path d="M1.8 19.6c3.7-1.1 7.4-.5 10.2 1.6 2.8-2.1 6.5-2.7 10.2-1.6" stroke-width="1.5"/></svg>',
     outline:
       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">' +
       '<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>' +
