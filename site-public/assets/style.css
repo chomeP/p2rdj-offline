@@ -2663,12 +2663,24 @@ a.aon:active svg {
   display: block;
 }
 
+.subj-load-anchor {
+  position: relative;
+  height: 0;
+  overflow: visible;
+  z-index: 20;
+}
+
 .subj-load-bar {
-  margin: 6px 0 8px;
+  position: absolute;
+  top: 6px;
+  left: 0;
+  right: 0;
+  margin: 0;
   padding: 6px 10px;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
 }
 
 .subj-load-bar[hidden] {

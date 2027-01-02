@@ -279,6 +279,8 @@
     var loadNumEl = null;
     var loadFillEl = null;
     if (tableEl && tableEl.parentNode) {
+      var loadAnchorEl = document.createElement('div');
+      loadAnchorEl.className = 'subj-load-anchor';
       loadBarEl = document.createElement('div');
       loadBarEl.className = 'subj-load-bar';
       loadBarEl.setAttribute('role', 'status');
@@ -293,7 +295,8 @@
       loadMsgEl = loadBarEl.querySelector('.subj-load-msg');
       loadNumEl = loadBarEl.querySelector('.subj-load-num');
       loadFillEl = loadBarEl.querySelector('.subj-load-fill');
-      tableEl.parentNode.insertBefore(loadBarEl, tableEl);
+      loadAnchorEl.appendChild(loadBarEl);
+      tableEl.parentNode.insertBefore(loadAnchorEl, tableEl);
     }
     var hasInlineRows = !!(tbody && tbody.rows && tbody.rows.length > 0);
     secCache[secKey] = {
