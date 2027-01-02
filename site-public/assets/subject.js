@@ -3,6 +3,16 @@
   var SEARCH_DEBOUNCE_MS = 150;
   var SUBJECT_DATA_PREFIX = 'assets/subject-data-';
   var AON_LINK_TITLE = 'Archives of Nethys でこのエントリを開く';
+  var SRC_SHORT_LABELS = {
+    'Player Core': 'PC',
+    'Player Core 2': 'PC2',
+    'Howl of the Wild': 'HotW',
+    'Treasure Vault': 'TV',
+    'Battlecry!': 'B!',
+    'Impossible Magic': 'IM',
+    'GM Core': 'GMC',
+    'Monster Core': 'MC'
+  };
   var PRICE_IN_GP = { pp: 10, gp: 1, sp: 0.1, cp: 0.01 };
   var RARITY_LABELS = {
     common: '通常',
@@ -30,6 +40,9 @@
   var tabs = document.querySelectorAll('.subj-tabs button');
   var secs = document.querySelectorAll('.subj-sec');
   var searchInput = document.getElementById('subj-q');
+  if (searchInput) {
+    searchInput.placeholder = 'キーワード検索';
+  }
   var enCheckbox = document.getElementById('subj-en');
   var enPill = document.getElementById('en-pill');
   if (enCheckbox) {
@@ -200,15 +213,15 @@
     activeCat = secOrder[0];
   }
 
-  var featKey = 'all';
+  var featKeys = [];
   var featClass = '';
   var featArch = 'all';
-  var spellKey = 'all';
-  var equipKey = 'all';
-  var equipSub = 'all';
-  var equipKind = 'all';
-  var equipGsub = 'all';
-  var bgKey = 'all';
+  var spellKeys = [];
+  var equipKeys = [];
+  var equipSubs = [];
+  var equipKinds = [];
+  var equipGsubs = [];
+  var bgKeys = [];
   var creatureTypes = [];
   var creatureTraits = [];
   var creatureLvMin = null;
@@ -236,6 +249,269 @@
   var armorCats = [];
   var weaponDmgs = [];
   var sourceFilters = {};
+  var secAvailBooks = {};
+  var allSourceBooks = [];
+  var srcBar = null;
+  var srcChipsWrap = null;
+  var srcAllBtn = null;
+  var srcBookButtons = {};
+  var subBars = {};
+
+  function getSourceList(sec) {
+    var key = sec || activeCat;
+    if (!key) {
+      return [];
+    }
+    if (!sourceFilters[key]) {
+      sourceFilters[key] = [];
+    }
+    return sourceFilters[key];
+  }
+
+  function createFoldBar(titleText, regionLabel, extraClass) {
+    var bar = document.createElement('div');
+    bar.className = 'fold-bar' + (extraClass ? (' ' + extraClass) : '');
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', regionLabel || titleText);
+
+    var foldBtn = document.createElement('button');
+    foldBtn.type = 'button';
+    foldBtn.className = 'fold-btn';
+    foldBtn.innerHTML =
+      '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">' +
+      '<line x1="3.5" y1="8" x2="12.5" y2="8"/>' +
+      '<line class="fold-v" x1="8" y1="3.5" x2="8" y2="12.5"/>' +
+      '</svg>';
+
+    var labelBtn = document.createElement('button');
+    labelBtn.type = 'button';
+    labelBtn.className = 'fold-label';
+    labelBtn.hidden = true;
+    var titleSpan = document.createElement('span');
+    titleSpan.className = 'fold-title';
+    titleSpan.textContent = titleText;
+    var summarySpan = document.createElement('span');
+    summarySpan.className = 'fold-summary';
+    summarySpan.hidden = true;
+    labelBtn.appendChild(titleSpan);
+    labelBtn.appendChild(summarySpan);
+
+    var body = document.createElement('div');
+    body.className = 'fold-body';
+
+    bar.appendChild(foldBtn);
+    bar.appendChild(labelBtn);
+    bar.appendChild(body);
+
+    var folded = false;
+    function setFolded(next) {
+      folded = !!next;
+      bar.classList.toggle('folded', folded);
+      foldBtn.setAttribute('aria-expanded', folded ? 'false' : 'true');
+      var foldTitle = folded ? (titleText + 'を展開') : (titleText + 'を折りたたむ');
+      foldBtn.setAttribute('title', foldTitle);
+      foldBtn.setAttribute('aria-label', foldTitle);
+      labelBtn.hidden = !folded;
+      body.hidden = folded;
+    }
+
+    foldBtn.addEventListener('click', function() {
+      setFolded(!folded);
+    });
+    labelBtn.addEventListener('click', function() {
+      setFolded(false);
+    });
+    setFolded(false);
+
+    return {
+      el: bar,
+      body: body,
+      setFolded: setFolded,
+      isFolded: function() { return folded; },
+      setSummary: function(text) {
+        if (text) {
+          summarySpan.textContent = text;
+          summarySpan.hidden = false;
+        } else {
+          summarySpan.textContent = '';
+          summarySpan.hidden = true;
+        }
+      }
+    };
+  }
+
+  function registerSourceBook(name) {
+    if (!name) {
+      return;
+    }
+    if (allSourceBooks.indexOf(name) < 0) {
+      allSourceBooks.push(name);
+      if (srcChipsWrap && !srcBookButtons[name]) {
+        appendSourceBookButton(name);
+      }
+    }
+  }
+
+  function appendSourceBookButton(name) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'src-chip';
+    btn.dataset.srcVal = name;
+    var fullSpan = document.createElement('span');
+    fullSpan.className = 'src-lbl-full';
+    fullSpan.textContent = name;
+    var shortSpan = document.createElement('span');
+    shortSpan.className = 'src-lbl-short';
+    shortSpan.setAttribute('aria-hidden', 'true');
+    shortSpan.textContent = SRC_SHORT_LABELS[name] || name;
+    btn.appendChild(fullSpan);
+    btn.appendChild(shortSpan);
+    btn.setAttribute('aria-label', name);
+    btn.setAttribute('aria-pressed', 'false');
+    btn.addEventListener('click', function() {
+      if (btn.disabled) {
+        return;
+      }
+      toggleVal(getSourceList(activeCat), name);
+      syncSrcBar(activeCat);
+      apply(activeCat);
+      saveHash();
+    });
+    srcChipsWrap.appendChild(btn);
+    srcBookButtons[name] = btn;
+  }
+
+  function syncSrcBar(sec) {
+    if (!srcBar) {
+      return;
+    }
+    var targetSec = sec || activeCat;
+    var avail = targetSec ? secAvailBooks[targetSec] : null;
+    var selList = targetSec ? getSourceList(targetSec) : [];
+    var hasSel = selList.length > 0;
+    if (srcAllBtn) {
+      srcAllBtn.classList.toggle('on', !hasSel);
+      srcAllBtn.setAttribute('aria-pressed', !hasSel ? 'true' : 'false');
+    }
+    allSourceBooks.forEach(function(name) {
+      var btn = srcBookButtons[name];
+      if (!btn) {
+        return;
+      }
+      var isAvail = !!(avail && avail[name]);
+      var isSel = isAvail && selList.indexOf(name) >= 0;
+      btn.disabled = !isAvail;
+      btn.classList.toggle('src-unavail', !isAvail);
+      btn.classList.toggle('on', isSel);
+      btn.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+      if (!isAvail) {
+        btn.title = !avail
+          ? (name + '（読み込み中）')
+          : (name + '（このカテゴリには収録なし）');
+      } else {
+        btn.removeAttribute('title');
+      }
+    });
+    srcBar.setSummary(
+      hasSel
+        ? (selList.length === 1
+          ? selList[0]
+          : (selList[0] + ' ほか' + (selList.length - 1) + '冊'))
+        : ''
+    );
+  }
+
+  function mountSrcBar(sec) {
+    if (!srcBar) {
+      return;
+    }
+    var info = sec ? secCache[sec] : null;
+    if (!info || !info.el) {
+      return;
+    }
+    syncSrcBar(sec);
+    var h2 = info.el.querySelector(':scope > h2');
+    var helpBody = info.el.querySelector(':scope > .sec-help-body');
+    var anchor = helpBody || h2;
+    if (anchor) {
+      anchor.parentNode.insertBefore(srcBar.el, anchor.nextSibling);
+    } else {
+      info.el.insertBefore(srcBar.el, info.el.firstChild);
+    }
+  }
+
+  (function initGlobalSourceBar() {
+    var tocTree = window.P2RDJ_TOC_TREE;
+    if (tocTree && tocTree.d) {
+      var seq = tocTree.o || tocTree.d.map(function(_, idx) { return ['d', idx]; });
+      seq.forEach(function(entry) {
+        if (entry[0] === 'd' && tocTree.d[entry[1]]) {
+          registerSourceBook(tocTree.d[entry[1]][0]);
+        }
+      });
+    }
+
+    document.querySelectorAll('.combo[data-combo="src"][data-sec]').forEach(function(el) {
+      var sec = el.getAttribute('data-sec');
+      if (!secAvailBooks[sec]) {
+        secAvailBooks[sec] = {};
+      }
+      el.querySelectorAll('input[type=checkbox]').forEach(function(box) {
+        var val = box.value;
+        if (val) {
+          secAvailBooks[sec][val] = true;
+          registerSourceBook(val);
+        }
+      });
+      var line = el.closest ? el.closest('.cfilter-line') : null;
+      if (line) {
+        line.hidden = true;
+        line.classList.add('src-migrated-line');
+      }
+    });
+
+    secs.forEach(function(secEl) {
+      var box = secEl.querySelector('.filters-box');
+      if (!box) {
+        return;
+      }
+      var panel = box.querySelector('.filters-panel');
+      if (!panel) {
+        return;
+      }
+      var remainingLines = Array.prototype.filter.call(
+        panel.querySelectorAll('.cfilter-line'),
+        function(line) { return !line.classList.contains('src-migrated-line'); }
+      );
+      if (remainingLines.length === 0) {
+        box.classList.add('filters-box-empty');
+      }
+    });
+
+    srcBar = createFoldBar('出典ルールブック', '出典ルールブック絞り込み', 'src-bar');
+    srcChipsWrap = document.createElement('div');
+    srcChipsWrap.className = 'src-chips';
+
+    srcAllBtn = document.createElement('button');
+    srcAllBtn.type = 'button';
+    srcAllBtn.className = 'src-chip src-all on';
+    srcAllBtn.textContent = 'すべて';
+    srcAllBtn.setAttribute('aria-pressed', 'true');
+    srcAllBtn.addEventListener('click', function() {
+      var selList = getSourceList(activeCat);
+      if (!selList.length) {
+        return;
+      }
+      selList.length = 0;
+      syncSrcBar(activeCat);
+      apply(activeCat);
+      saveHash();
+    });
+    srcChipsWrap.appendChild(srcAllBtn);
+
+    allSourceBooks.forEach(appendSourceBookButton);
+    srcBar.body.appendChild(srcChipsWrap);
+  })();
 
   function toggleVal(arr, value) {
     var index = arr.indexOf(value);
@@ -244,6 +520,25 @@
     } else {
       arr.push(value);
     }
+  }
+
+  function summarizeLabels(labels, unit) {
+    if (!labels.length) {
+      return '';
+    }
+    if (labels.length === 1) {
+      return labels[0];
+    }
+    return labels[0] + ' ほか' + (labels.length - 1) + (unit || '件');
+  }
+
+  function parseCsvKeys(csv) {
+    if (!csv || csv === 'all') {
+      return [];
+    }
+    return csv.split(',').filter(function(item) {
+      return item && item !== 'all';
+    });
   }
 
   function debounce(fn, ms) {
@@ -294,6 +589,7 @@
       sec.classList.toggle('on', sec.dataset.sec === cat);
     });
     activeCat = cat;
+    mountSrcBar(cat);
     closeMobileFilterSheet();
     updateToolsClearBtn();
     if (!isInitializing && dirtySecs[cat]) {
@@ -396,26 +692,40 @@
   })();
 
   function markFeat() {
+    var activeLabels = [];
     featButtons.forEach(function(button) {
       if (button.classList.contains('feat-cls-migrated')) {
         button.classList.toggle('on', !!featClass && button.dataset.fcls === featClass);
         return;
       }
-      var isOn = !featClass && (button.dataset.ftab || 'all') === featKey;
+      var ftab = button.dataset.ftab || 'all';
+      var isOn = !featClass && (ftab === 'all' ? !featKeys.length : featKeys.indexOf(ftab) >= 0);
       button.classList.toggle('on', !!isOn);
+      button.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+      if (isOn && ftab !== 'all') {
+        activeLabels.push(button.textContent.trim());
+      }
     });
     if (clsBtn) {
       clsBtn.textContent = (featClass ? featClass : 'すべてのクラス') + ' ▾';
+      clsBtn.classList.toggle('on', !!featClass);
     }
     clsOpts.forEach(function(opt) {
       opt.classList.toggle('on', (opt.dataset.clsVal || '') === featClass);
     });
+    if (subBars.feat) {
+      subBars.feat.setSummary(
+        featClass ? ('クラス: ' + featClass) : summarizeLabels(activeLabels, '件')
+      );
+    }
   }
 
-  function setFeat(key, cls) {
-    featKey = key || 'all';
+  function setFeat(keys, cls) {
+    featKeys = Array.isArray(keys)
+      ? keys.filter(function(k) { return k && k !== 'all'; })
+      : parseCsvKeys(keys);
     featClass = cls || '';
-    if (featClass) {
+    if (featClass || featKeys.indexOf('archetype') < 0) {
       featArch = 'all';
     }
     markFeat();
@@ -482,9 +792,28 @@
   featButtons.forEach(function(button) {
     button.addEventListener('click', function() {
       if (button.dataset.fcls) {
-        setFeat('all', button.dataset.fcls);
+        setFeat([], button.dataset.fcls);
       } else {
-        setFeat(button.dataset.ftab || 'all', '');
+        var ftab = button.dataset.ftab || 'all';
+        if (ftab === 'all') {
+          if (!featKeys.length && !featClass) {
+            return;
+          }
+          setFeat([], '');
+        } else {
+          if (featClass) {
+            featClass = '';
+            featKeys = [ftab];
+          } else {
+            toggleVal(featKeys, ftab);
+          }
+          if (featKeys.indexOf('archetype') < 0) {
+            featArch = 'all';
+          }
+          markFeat();
+          markFarch();
+          apply('feat');
+        }
       }
       saveHash();
     });
@@ -518,6 +847,7 @@
     if (archBtn) {
       archBtn.textContent = (featArch === 'all' ? 'すべてのアーキタイプ' : label) +
         (countText ? '（' + countText + '）' : '') + ' ▾';
+      archBtn.classList.toggle('on', featArch !== 'all');
     }
   }
 
@@ -547,7 +877,9 @@
     opt.addEventListener('click', function() {
       featArch = opt.dataset.farch || 'all';
       if (featArch !== 'all') {
-        featKey = 'archetype';
+        if (featKeys.indexOf('archetype') < 0) {
+          featKeys.push('archetype');
+        }
         featClass = '';
       }
       markFeat();
@@ -587,14 +919,32 @@
   var spellButtons = document.querySelectorAll('.spell-tabs button');
 
   function markSpell() {
+    var activeLabels = [];
     spellButtons.forEach(function(button) {
-      button.classList.toggle('on', (button.dataset.stab || 'all') === spellKey);
+      var stab = button.dataset.stab || 'all';
+      var isOn = stab === 'all' ? !spellKeys.length : spellKeys.indexOf(stab) >= 0;
+      button.classList.toggle('on', isOn);
+      button.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+      if (isOn && stab !== 'all') {
+        activeLabels.push(button.textContent.trim());
+      }
     });
+    if (subBars.spell) {
+      subBars.spell.setSummary(summarizeLabels(activeLabels, '件'));
+    }
   }
 
   spellButtons.forEach(function(button) {
     button.addEventListener('click', function() {
-      spellKey = button.dataset.stab || 'all';
+      var stab = button.dataset.stab || 'all';
+      if (stab === 'all') {
+        if (!spellKeys.length) {
+          return;
+        }
+        spellKeys.length = 0;
+      } else {
+        toggleVal(spellKeys, stab);
+      }
       markSpell();
       apply('spell');
       saveHash();
@@ -693,62 +1043,145 @@
     return gsubCountsCache;
   }
 
-  function markKind() {
-    equipKindButtons.forEach(function(button) {
-      button.classList.toggle('on', (button.dataset.ekind || 'all') === equipKind);
+  function isEquipOnlyMagic() {
+    return equipKeys.length === 1 && equipKeys[0] === 'magic';
+  }
+
+  function isEquipOnlyWeaponArmor() {
+    return equipKeys.length > 0 && equipKeys.every(function(k) {
+      return k === 'weapon' || k === 'armor';
     });
-    if (!equipKindRow) {
+  }
+
+  function isEquipOnlyAlchemy() {
+    return equipKeys.length === 1 && equipKeys[0] === 'alchemy';
+  }
+
+  function updateEquipSubSummary() {
+    if (!subBars.equipment) {
       return;
     }
-    var showKind = (equipKey === 'weapon' || equipKey === 'armor');
+    if (!equipKeys.length) {
+      subBars.equipment.setSummary('');
+      return;
+    }
+    var mainLabels = [];
+    equipButtons.forEach(function(btn) {
+      if (btn.dataset.etab && equipKeys.indexOf(btn.dataset.etab) >= 0) {
+        mainLabels.push(btn.textContent.trim());
+      }
+    });
+    var subLabels = [];
+    if (isEquipOnlyMagic() && equipSubs.length) {
+      equipSubButtons.forEach(function(btn) {
+        if (btn.dataset.esub && equipSubs.indexOf(btn.dataset.esub) >= 0) {
+          subLabels.push(btn.textContent.trim());
+        }
+      });
+    } else if (isEquipOnlyWeaponArmor() && equipKinds.length) {
+      equipKindButtons.forEach(function(btn) {
+        if (btn.dataset.ekind && equipKinds.indexOf(btn.dataset.ekind) >= 0) {
+          subLabels.push(btn.textContent.replace(/（[^）]*）\s*$/, '').trim());
+        }
+      });
+    } else if (isEquipOnlyAlchemy() && equipGsubs.length) {
+      equipGsubButtons.forEach(function(btn) {
+        if (btn.dataset.gsub && equipGsubs.indexOf(btn.dataset.gsub) >= 0) {
+          subLabels.push(btn.textContent.replace(/（[^）]*）\s*$/, '').trim());
+        }
+      });
+    }
+    var mainText = summarizeLabels(mainLabels, '件');
+    var subText = summarizeLabels(subLabels, '件');
+    subBars.equipment.setSummary(subText ? (mainText + ' / ' + subText) : mainText);
+  }
+
+  function markKind() {
+    equipKindButtons.forEach(function(button) {
+      var ek = button.dataset.ekind || 'all';
+      var isOn = ek === 'all' ? !equipKinds.length : equipKinds.indexOf(ek) >= 0;
+      button.classList.toggle('on', isOn);
+      button.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+    });
+    if (!equipKindRow) {
+      updateEquipSubSummary();
+      return;
+    }
+    var showKind = isEquipOnlyWeaponArmor();
     equipKindRow.style.display = showKind ? '' : 'none';
     if (!showKind) {
+      updateEquipSubSummary();
       return;
     }
 
-    var counts = getKindCounts()[equipKey] || { all: 0 };
+    var allCounts = getKindCounts();
+    var counts = { all: 0, normal: 0, magic: 0, other: 0 };
+    equipKeys.forEach(function(key) {
+      var bucket = allCounts[key];
+      if (!bucket) {
+        return;
+      }
+      counts.all += bucket.all || 0;
+      counts.normal += bucket.normal || 0;
+      counts.magic += bucket.magic || 0;
+      counts.other += bucket.other || 0;
+    });
     equipKindRow.querySelectorAll('[data-ekind-n]').forEach(function(span) {
       span.textContent = counts[span.dataset.ekindN] || 0;
     });
+    updateEquipSubSummary();
   }
 
   function markGsub() {
     equipGsubButtons.forEach(function(button) {
-      button.classList.toggle('on', (button.dataset.gsub || 'all') === equipGsub);
+      var gs = button.dataset.gsub || 'all';
+      var isOn = gs === 'all' ? !equipGsubs.length : equipGsubs.indexOf(gs) >= 0;
+      button.classList.toggle('on', isOn);
+      button.setAttribute('aria-pressed', isOn ? 'true' : 'false');
     });
     if (!equipGsubRow) {
+      updateEquipSubSummary();
       return;
     }
 
-    var showGsub = equipKey === 'alchemy';
+    var showGsub = isEquipOnlyAlchemy();
     equipGsubRow.style.display = showGsub ? '' : 'none';
     if (!showGsub) {
+      updateEquipSubSummary();
       return;
     }
     var counts = getGsubCounts();
     equipGsubRow.querySelectorAll('[data-gsub-n]').forEach(function(span) {
       span.textContent = counts[span.dataset.gsubN] || 0;
     });
+    updateEquipSubSummary();
   }
 
   function markEquip() {
     var equipSec = document.querySelector('.subj-sec[data-sec="equipment"]');
+    var showMagic = isEquipOnlyMagic();
+    var showKind = isEquipOnlyWeaponArmor();
+    var showAlchemy = isEquipOnlyAlchemy();
     if (equipSec) {
-      equipSec.dataset.etabNow = equipKey;
+      equipSec.dataset.etabNow = showMagic ? 'magic' : (equipKeys.length === 1 ? equipKeys[0] : 'all');
     }
     equipButtons.forEach(function(button) {
-      button.classList.toggle('on', (button.dataset.etab || 'all') === equipKey);
+      var etab = button.dataset.etab || 'all';
+      var isOn = etab === 'all' ? !equipKeys.length : equipKeys.indexOf(etab) >= 0;
+      button.classList.toggle('on', isOn);
+      button.setAttribute('aria-pressed', isOn ? 'true' : 'false');
     });
     equipSubButtons.forEach(function(button) {
-      button.classList.toggle('on', (button.dataset.esub || 'all') === equipSub);
+      var esub = button.dataset.esub || 'all';
+      var isOn = esub === 'all' ? !equipSubs.length : equipSubs.indexOf(esub) >= 0;
+      button.classList.toggle('on', isOn);
+      button.setAttribute('aria-pressed', isOn ? 'true' : 'false');
     });
     if (equipSubRow) {
-      equipSubRow.style.display = equipKey === 'magic' ? '' : 'none';
+      equipSubRow.style.display = showMagic ? '' : 'none';
     }
     if (equipSubSlotEmpty) {
-      var hasSub = equipKey === 'magic' || equipKey === 'weapon' ||
-        equipKey === 'armor' || equipKey === 'alchemy';
-      equipSubSlotEmpty.hidden = hasSub;
+      equipSubSlotEmpty.hidden = showMagic || showKind || showAlchemy;
     }
     markKind();
     markGsub();
@@ -756,7 +1189,18 @@
 
   equipButtons.forEach(function(button) {
     button.addEventListener('click', function() {
-      equipKey = button.dataset.etab || 'all';
+      var etab = button.dataset.etab || 'all';
+      if (etab === 'all') {
+        if (!equipKeys.length && !equipSubs.length && !equipKinds.length && !equipGsubs.length) {
+          return;
+        }
+        equipKeys.length = 0;
+        equipSubs.length = 0;
+        equipKinds.length = 0;
+        equipGsubs.length = 0;
+      } else {
+        toggleVal(equipKeys, etab);
+      }
       markEquip();
       apply('equipment');
       saveHash();
@@ -765,7 +1209,15 @@
 
   equipSubButtons.forEach(function(button) {
     button.addEventListener('click', function() {
-      equipSub = button.dataset.esub || 'all';
+      var esub = button.dataset.esub || 'all';
+      if (esub === 'all') {
+        if (!equipSubs.length) {
+          return;
+        }
+        equipSubs.length = 0;
+      } else {
+        toggleVal(equipSubs, esub);
+      }
       markEquip();
       apply('equipment');
       saveHash();
@@ -774,7 +1226,15 @@
 
   equipKindButtons.forEach(function(button) {
     button.addEventListener('click', function() {
-      equipKind = button.dataset.ekind || 'all';
+      var ek = button.dataset.ekind || 'all';
+      if (ek === 'all') {
+        if (!equipKinds.length) {
+          return;
+        }
+        equipKinds.length = 0;
+      } else {
+        toggleVal(equipKinds, ek);
+      }
       markKind();
       apply('equipment');
       saveHash();
@@ -783,7 +1243,15 @@
 
   equipGsubButtons.forEach(function(button) {
     button.addEventListener('click', function() {
-      equipGsub = button.dataset.gsub || 'all';
+      var gs = button.dataset.gsub || 'all';
+      if (gs === 'all') {
+        if (!equipGsubs.length) {
+          return;
+        }
+        equipGsubs.length = 0;
+      } else {
+        toggleVal(equipGsubs, gs);
+      }
       markGsub();
       apply('equipment');
       saveHash();
@@ -793,14 +1261,59 @@
   var bgButtons = document.querySelectorAll('.bg-tabs button');
 
   function markBg() {
+    var activeLabels = [];
     bgButtons.forEach(function(button) {
-      button.classList.toggle('on', (button.dataset.btab || 'all') === bgKey);
+      var btab = button.dataset.btab || 'all';
+      var isOn = btab === 'all' ? !bgKeys.length : bgKeys.indexOf(btab) >= 0;
+      button.classList.toggle('on', isOn);
+      button.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+      if (isOn && btab !== 'all') {
+        activeLabels.push(button.textContent.trim());
+      }
     });
+    if (subBars.background) {
+      subBars.background.setSummary(summarizeLabels(activeLabels, '件'));
+    }
   }
+
+  (function wrapSubCategoryBars() {
+    var defs = [
+      { sec: 'feat', sel: '.feat-tabs', title: '特技の種別' },
+      { sec: 'spell', sel: '.spell-tabs', title: '呪文の体系・種別' },
+      { sec: 'equipment', sel: '.equip-tabs', extraSel: '.equip-subslot', title: 'アイテム分類' },
+      { sec: 'background', sel: '.bg-tabs', title: '能力値ブースト' }
+    ];
+    defs.forEach(function(def) {
+      var secEl = secCache[def.sec] ? secCache[def.sec].el : null;
+      if (!secEl) {
+        return;
+      }
+      var mainTabs = secEl.querySelector(def.sel);
+      if (!mainTabs) {
+        return;
+      }
+      var extraEl = def.extraSel ? secEl.querySelector(def.extraSel) : null;
+      var bar = createFoldBar(def.title, def.title, 'sub-bar' + (extraEl ? ' sub-bar-stack' : ''));
+      mainTabs.parentNode.insertBefore(bar.el, mainTabs);
+      bar.body.appendChild(mainTabs);
+      if (extraEl) {
+        bar.body.appendChild(extraEl);
+      }
+      subBars[def.sec] = bar;
+    });
+  })();
 
   bgButtons.forEach(function(button) {
     button.addEventListener('click', function() {
-      bgKey = button.dataset.btab || 'all';
+      var btab = button.dataset.btab || 'all';
+      if (btab === 'all') {
+        if (!bgKeys.length) {
+          return;
+        }
+        bgKeys.length = 0;
+      } else {
+        toggleVal(bgKeys, btab);
+      }
       markBg();
       apply('background');
       saveHash();
@@ -931,14 +1444,6 @@
   };
   var comboSync = {};
 
-  document.querySelectorAll('.combo[data-sec]').forEach(function(el) {
-    var sec = el.getAttribute('data-sec');
-    if (!sourceFilters[sec]) {
-      sourceFilters[sec] = [];
-    }
-    comboState['src:' + sec] = sourceFilters[sec];
-  });
-
   function comboBoxLabel(el, value) {
     var boxes = el.querySelectorAll('input[type=checkbox]');
     for (var i = 0; i < boxes.length; i++) {
@@ -950,20 +1455,17 @@
     return value;
   }
 
-  function srcLabel(sec, value) {
-    var el = document.querySelector('.combo[data-sec="' + sec + '"]');
-    return el ? comboBoxLabel(el, value) : value;
-  }
-
   function comboLabelFor(key, value) {
     var el = document.querySelector('.combo[data-combo="' + key + '"]');
     return el ? comboBoxLabel(el, value) : value;
   }
 
   function wireCombo(el) {
-    var sec = el.getAttribute('data-sec');
-    var key = sec ? ('src:' + sec) : el.getAttribute('data-combo');
-    var targetSec = sec || comboSecs[key];
+    if (el.getAttribute('data-combo') === 'src') {
+      return;
+    }
+    var key = el.getAttribute('data-combo');
+    var targetSec = comboSecs[key];
     var arr = comboState[key];
     if (!arr) {
       return;
@@ -1014,6 +1516,7 @@
       boxes.forEach(function(box) {
         box.checked = arr.indexOf(box.value) >= 0;
       });
+      btn.classList.toggle('on', arr.length > 0);
       if (!arr.length) {
         btn.textContent = el.getAttribute('data-empty') || 'すべて';
       } else if (arr.length === 1) {
@@ -1080,6 +1583,12 @@
   }
 
   document.querySelectorAll('.combo').forEach(wireCombo);
+
+  document.querySelectorAll('.subj-sec[data-sec="equipment"] .cfilter-name').forEach(function(el) {
+    if (el.textContent.trim() === '武器ダメージ種別') {
+      el.textContent = 'ダメージ種別';
+    }
+  });
 
   document.addEventListener('click', function(event) {
     document.querySelectorAll('.combo').forEach(function(el) {
@@ -1541,11 +2050,11 @@
     sheetHead.className = 'mob-filter-head';
     var headTitle = document.createElement('span');
     headTitle.className = 'mob-filter-title';
-    headTitle.textContent = secTitle ? ('絞り込み（' + secTitle + '）') : '絞り込み';
+    headTitle.textContent = secTitle ? ('詳細条件（' + secTitle + '）') : '詳細条件';
     var headClose = document.createElement('button');
     headClose.type = 'button';
     headClose.className = 'mob-filter-close';
-    headClose.setAttribute('aria-label', '絞り込みを閉じる');
+    headClose.setAttribute('aria-label', '詳細条件を閉じる');
     headClose.textContent = '×';
     sheetHead.appendChild(headTitle);
     sheetHead.appendChild(headClose);
@@ -1627,8 +2136,8 @@
     info.toggleBtn.classList.toggle('has-active', count > 0);
     info.toggleBtn.classList.toggle('is-open', isOpen);
     info.toggleBtn.innerHTML =
-      '<span class="ft-label">絞り込み</span>' +
-      (count > 0 ? '<span class="ft-badge">' + count + '</span>' : '') +
+      '<span class="ft-label">詳細条件</span>' +
+      '<span class="ft-badge' + (count === 0 ? ' is-zero' : '') + '">' + count + '</span>' +
       '<svg class="ft-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.5 6 8 10.5 12.5 6"/></svg>';
   }
 
@@ -1641,20 +2150,6 @@
     return name + ' ' + (minVal === null ? '' : minVal) + '～' + (maxVal === null ? '' : maxVal);
   }
 
-  function collectSourceActive(sec, push) {
-    if (!sourceFilters[sec] || !sourceFilters[sec].length) {
-      return;
-    }
-    sourceFilters[sec].slice().forEach(function(val) {
-      push('出典: ' + srcLabel(sec, val), function() {
-        toggleVal(sourceFilters[sec], val);
-        if (comboSync['src:' + sec]) {
-          comboSync['src:' + sec]();
-        }
-      });
-    });
-  }
-
   function collectFeatActive(push) {
     if (featClass) {
       push('クラス: ' + featClass, function() {
@@ -1662,7 +2157,7 @@
         markFeat();
       });
     }
-    if (featKey === 'archetype' && !featClass && featArch && featArch !== 'all') {
+    if (featKeys.indexOf('archetype') >= 0 && !featClass && featArch && featArch !== 'all') {
       var archLabel = featArch === '__other' ? 'その他' : featArch;
       push('アーキタイプ: ' + archLabel, function() {
         featArch = 'all';
@@ -1835,7 +2330,6 @@
       list.push({ label: label, clear: clear });
     }
 
-    collectSourceActive(sec, push);
     if (sec === 'feat') {
       collectFeatActive(push);
     } else if (sec === 'spell') {
@@ -2383,14 +2877,23 @@
     }
     var rows = info.tbody.rows;
     var items = new Array(rows.length);
+    var avail = {};
     for (var i = 0; i < rows.length; i++) {
       var tr = rows[i];
       var meta = parseRowMeta(info.key, tr);
       tr._rowMeta = meta;
       items[i] = meta;
+      if (!meta.isGroup && meta.src) {
+        avail[meta.src] = true;
+        registerSourceBook(meta.src);
+      }
     }
     info.items = items;
     info.parsed = true;
+    secAvailBooks[info.key] = avail;
+    if (info.key === activeCat) {
+      syncSrcBar(activeCat);
+    }
   }
 
   function matchesFeat(meta) {
@@ -2401,17 +2904,20 @@
       if (meta.fcls.indexOf(featClass) < 0) {
         return false;
       }
-    } else if (featKey !== 'all') {
-      if (meta.ftabs.indexOf(featKey) < 0) {
-        return false;
-      }
-      if (featKey === 'archetype' && featArch !== 'all') {
-        var archOk = featArch === '__other'
-          ? meta.farchs.length === 0
-          : meta.farchs.indexOf(featArch) >= 0;
-        if (!archOk) {
+    } else if (featKeys.length) {
+      var matchedTab = featKeys.some(function(key) {
+        if (meta.ftabs.indexOf(key) < 0) {
           return false;
         }
+        if (key === 'archetype' && featArch !== 'all') {
+          return featArch === '__other'
+            ? meta.farchs.length === 0
+            : meta.farchs.indexOf(featArch) >= 0;
+        }
+        return true;
+      });
+      if (!matchedTab) {
+        return false;
       }
     }
     if (featLvMin !== null || featLvMax !== null) {
@@ -2432,8 +2938,8 @@
   }
 
   function matchesSpell(meta) {
-    if (meta.hasStabs && spellKey !== 'all') {
-      if (meta.stabs.indexOf(spellKey) < 0) {
+    if (meta.hasStabs && spellKeys.length) {
+      if (!spellKeys.some(function(key) { return meta.stabs.indexOf(key) >= 0; })) {
         return false;
       }
     }
@@ -2465,20 +2971,16 @@
     if (!meta.hasEtabs) {
       return true;
     }
-    if (equipKey === 'magic') {
-      if (meta.etabs !== 'magic' ||
-          (equipSub !== 'all' && meta.esub !== equipSub)) {
-        return false;
-      }
-    } else if (equipKey !== 'all' && meta.etabs !== equipKey) {
+    if (equipKeys.length && equipKeys.indexOf(meta.etabs) < 0) {
       return false;
     }
-    if ((equipKey === 'weapon' || equipKey === 'armor') &&
-        equipKind !== 'all' && meta.ekind !== equipKind) {
+    if (isEquipOnlyMagic() && equipSubs.length && equipSubs.indexOf(meta.esub) < 0) {
       return false;
     }
-    if (equipKey === 'alchemy' &&
-        equipGsub !== 'all' && meta.gsub !== equipGsub) {
+    if (isEquipOnlyWeaponArmor() && equipKinds.length && equipKinds.indexOf(meta.ekind) < 0) {
+      return false;
+    }
+    if (isEquipOnlyAlchemy() && equipGsubs.length && equipGsubs.indexOf(meta.gsub) < 0) {
       return false;
     }
     if (equipLvMin !== null || equipLvMax !== null) {
@@ -2542,7 +3044,9 @@
     if (!meta.hasBabs) {
       return true;
     }
-    return bgKey === 'all' || meta.babs.indexOf(bgKey) >= 0;
+    return !bgKeys.length || bgKeys.some(function(key) {
+      return meta.babs.indexOf(key) >= 0;
+    });
   }
 
   function matchesCreature(meta) {
@@ -2673,24 +3177,27 @@
     if (searchInput && searchInput.value.trim()) {
       return true;
     }
+    if (sec && sourceFilters[sec] && sourceFilters[sec].length) {
+      return true;
+    }
     if (sec === 'feat') {
-      if (featClass || (featKey && featKey !== 'all') ||
-          (featKey === 'archetype' && featArch && featArch !== 'all')) {
+      if (featClass || featKeys.length ||
+          (featKeys.indexOf('archetype') >= 0 && featArch && featArch !== 'all')) {
         return true;
       }
     } else if (sec === 'spell') {
-      if (spellKey && spellKey !== 'all') {
+      if (spellKeys.length) {
         return true;
       }
     } else if (sec === 'equipment') {
-      if ((equipKey && equipKey !== 'all') ||
-          (equipKey === 'magic' && equipSub && equipSub !== 'all') ||
-          ((equipKey === 'weapon' || equipKey === 'armor') && equipKind && equipKind !== 'all') ||
-          (equipKey === 'alchemy' && equipGsub && equipGsub !== 'all')) {
+      if (equipKeys.length ||
+          (isEquipOnlyMagic() && equipSubs.length) ||
+          (isEquipOnlyWeaponArmor() && equipKinds.length) ||
+          (isEquipOnlyAlchemy() && equipGsubs.length)) {
         return true;
       }
     } else if (sec === 'background') {
-      if (bgKey && bgKey !== 'all') {
+      if (bgKeys.length) {
         return true;
       }
     }
@@ -2710,23 +3217,27 @@
     if (searchInput) {
       searchInput.value = '';
     }
+    if (sec && sourceFilters[sec] && sourceFilters[sec].length) {
+      sourceFilters[sec].length = 0;
+      syncSrcBar(sec);
+    }
     if (sec === 'feat') {
-      featKey = 'all';
+      featKeys.length = 0;
       featClass = '';
       featArch = 'all';
       markFeat();
       markFarch();
     } else if (sec === 'spell') {
-      spellKey = 'all';
+      spellKeys.length = 0;
       markSpell();
     } else if (sec === 'equipment') {
-      equipKey = 'all';
-      equipSub = 'all';
-      equipKind = 'all';
-      equipGsub = 'all';
+      equipKeys.length = 0;
+      equipSubs.length = 0;
+      equipKinds.length = 0;
+      equipGsubs.length = 0;
       markEquip();
     } else if (sec === 'background') {
-      bgKey = 'all';
+      bgKeys.length = 0;
       markBg();
     } else if (sec === 'creature') {
       creatureLvNone = false;
@@ -2802,35 +3313,31 @@
     if (sec === 'feat') {
       if (featClass) {
         parts.push('cls=' + encodeURIComponent(featClass));
-      } else if (featKey && featKey !== 'all') {
-        parts.push('feat=' + encodeURIComponent(featKey));
+      } else {
+        pushCsvParam(parts, 'feat', featKeys);
       }
-      if (featKey === 'archetype' && !featClass && featArch && featArch !== 'all') {
+      if (featKeys.indexOf('archetype') >= 0 && !featClass && featArch && featArch !== 'all') {
         parts.push('farch=' + encodeURIComponent(featArch));
       }
       pushRangeParam(parts, 'flvr', featLvMin, featLvMax);
       pushCsvParam(parts, 'ftrait', featTraits);
       pushCsvParam(parts, 'frar', featRarities);
     } else if (sec === 'spell') {
-      if (spellKey && spellKey !== 'all') {
-        parts.push('spell=' + encodeURIComponent(spellKey));
-      }
+      pushCsvParam(parts, 'spell', spellKeys);
       pushCsvParam(parts, 'srank', spellRanks);
       pushCsvParam(parts, 'strait', spellTraits);
       pushCsvParam(parts, 'srar', spellRarities);
       pushCsvParam(parts, 'sdeity', spellDeities);
     } else if (sec === 'equipment') {
-      if (equipKey && equipKey !== 'all') {
-        parts.push('equip=' + encodeURIComponent(equipKey));
+      pushCsvParam(parts, 'equip', equipKeys);
+      if (isEquipOnlyMagic()) {
+        pushCsvParam(parts, 'esub', equipSubs);
       }
-      if (equipKey === 'magic' && equipSub && equipSub !== 'all') {
-        parts.push('esub=' + encodeURIComponent(equipSub));
+      if (isEquipOnlyWeaponArmor()) {
+        pushCsvParam(parts, 'ekind', equipKinds);
       }
-      if ((equipKey === 'weapon' || equipKey === 'armor') && equipKind && equipKind !== 'all') {
-        parts.push('ekind=' + encodeURIComponent(equipKind));
-      }
-      if (equipKey === 'alchemy' && equipGsub && equipGsub !== 'all') {
-        parts.push('gsub=' + encodeURIComponent(equipGsub));
+      if (isEquipOnlyAlchemy()) {
+        pushCsvParam(parts, 'gsub', equipGsubs);
       }
       pushRangeParam(parts, 'elvr', equipLvMin, equipLvMax);
       pushRangeParam(parts, 'epr', equipPriceMin, equipPriceMax, fmtNum);
@@ -2843,9 +3350,7 @@
       pushCsvParam(parts, 'wdmg', weaponDmgs);
       pushCsvParam(parts, 'acat', armorCats);
     } else if (sec === 'background') {
-      if (bgKey && bgKey !== 'all') {
-        parts.push('bg=' + encodeURIComponent(bgKey));
-      }
+      pushCsvParam(parts, 'bg', bgKeys);
     } else if (sec === 'creature') {
       pushCsvParam(parts, 'ctype', creatureTypes);
       pushCsvParam(parts, 'ctrait', creatureTraits);
@@ -2900,35 +3405,35 @@
       searchInput.value = kv.q;
     }
     if (kv.cls) {
-      setFeat('all', kv.cls);
+      setFeat([], kv.cls);
     } else if (kv.feat) {
-      setFeat(kv.feat, '');
+      setFeat(parseCsvKeys(kv.feat), '');
     }
     if (kv.farch) {
       featArch = kv.farch;
       markFarch();
     }
     if (kv.spell) {
-      spellKey = kv.spell;
+      spellKeys = parseCsvKeys(kv.spell);
       markSpell();
     }
     if (kv.equip) {
-      equipKey = kv.equip;
+      equipKeys = parseCsvKeys(kv.equip);
     }
     if (kv.esub) {
-      equipSub = kv.esub;
+      equipSubs = parseCsvKeys(kv.esub);
     }
     if (kv.ekind) {
-      equipKind = kv.ekind;
+      equipKinds = parseCsvKeys(kv.ekind);
     }
-    if (kv.gsub && kv.gsub !== 'plain') {
-      equipGsub = kv.gsub;
+    if (kv.gsub) {
+      equipGsubs = parseCsvKeys(kv.gsub).filter(function(g) { return g !== 'plain'; });
     }
     if (kv.equip || kv.esub || kv.ekind || kv.gsub) {
       markEquip();
     }
     if (kv.bg) {
-      bgKey = kv.bg;
+      bgKeys = parseCsvKeys(kv.bg);
       markBg();
     }
     if (kv.ctype) {
@@ -3028,17 +3533,15 @@
     restoreCsvParam('sdeity', spellDeities, comboSync['sdeity']);
 
     Object.keys(kv).forEach(function(key) {
-      if (key.indexOf('src_') === 0) {
+      if (key.indexOf('src_') === 0 && kv[key]) {
         var sec = key.slice(4);
-        if (!sourceFilters[sec]) {
-          sourceFilters[sec] = [];
-        }
-        setArr(sourceFilters[sec], kv[key]);
-        if (comboSync['src:' + sec]) {
-          comboSync['src:' + sec]();
-        }
+        setArr(getSourceList(sec), kv[key]);
       }
     });
+    if (kv.src && activeCat && !getSourceList(activeCat).length) {
+      setArr(getSourceList(activeCat), kv.src);
+    }
+    syncSrcBar(activeCat);
 
     Object.keys(kv).forEach(function(key) {
       if (key.indexOf('sort_') === 0) {
@@ -3087,15 +3590,15 @@
     if (searchInput) {
       searchInput.value = '';
     }
-    featKey = 'all';
+    featKeys.length = 0;
     featClass = '';
     featArch = 'all';
-    spellKey = 'all';
-    equipKey = 'all';
-    equipSub = 'all';
-    equipKind = 'all';
-    equipGsub = 'all';
-    bgKey = 'all';
+    spellKeys.length = 0;
+    equipKeys.length = 0;
+    equipSubs.length = 0;
+    equipKinds.length = 0;
+    equipGsubs.length = 0;
+    bgKeys.length = 0;
     [creatureTypes, creatureTraits, featTraits, spellRanks,
      spellTraits, equipTraits, featRarities, spellRarities,
      equipRarities, spellDeities, weaponCats, weaponTypes,
@@ -3104,6 +3607,7 @@
     Object.keys(sourceFilters).forEach(function(sec) {
       sourceFilters[sec].length = 0;
     });
+    syncSrcBar(activeCat);
     featLvMin = featLvMax = null;
     equipLvMin = equipLvMax = null;
     equipPriceMin = equipPriceMax = null;
@@ -3156,9 +3660,23 @@
     apply();
   });
 
+  function preloadMissingAvailSecs() {
+    secOrder.forEach(function(sec) {
+      if (secAvailBooks[sec] || !secCache[sec] || secCache[sec].loaded) {
+        return;
+      }
+      ensureSectionLoaded(sec, function() {
+        if (secCache[sec] && secCache[sec].loaded) {
+          ensureSectionParsed(secCache[sec]);
+        }
+      });
+    });
+  }
+
   function finishInitialLoad() {
     document.documentElement.classList.remove('subj-pending');
     delete document.documentElement.dataset.pendingCat;
+    setTimeout(preloadMissingAvailSecs, 120);
   }
 
   window._p2rdjSubjBooted = true;
@@ -3168,6 +3686,7 @@
     markSortHeads(sec);
   });
   restoreHash();
+  mountSrcBar(activeCat);
   isInitializing = false;
   window.addEventListener('pageshow', function(event) {
     if (event.persisted) {
