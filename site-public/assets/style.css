@@ -2080,16 +2080,17 @@ a.aon:active svg {
   gap: 4px 8px;
   align-items: center;
   flex-wrap: wrap;
-  min-height: 28px;
+  min-height: 30px;
 }
 
 .filters-toggle {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  min-height: 30px;
   border-radius: var(--radius);
-  padding: 2px 9px;
-  font-size: .8rem;
+  padding: 3px 11px;
+  font-size: .84rem;
   font-weight: 600;
   line-height: 1.45;
   background: var(--idx-btn-bg);
@@ -2557,6 +2558,12 @@ a.aon:active svg {
   margin-left: auto;
 }
 
+.filters-bar .cols-slot .combo-btn {
+  min-height: 30px;
+  padding: 3px 10px;
+  font-size: .82rem;
+}
+
 .subj-tools {
   display: flex;
   gap: 6px;
@@ -2667,6 +2674,10 @@ html.subj-pending main>p.muted {
 
 html.subj-pending .subj-sec {
   display: none;
+}
+
+html.subj-pending #subj-q::placeholder {
+  color: transparent;
 }
 
 html.subj-pending .subj-tabs button {

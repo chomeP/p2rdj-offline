@@ -186,31 +186,26 @@
     }
   } catch (e) {}
 
-  // Hide default subject-index rows until subject.js restores a hash filter/tab.
+  // Hide static subject-index sections until subject.js enhances controls and loads data.
   (function() {
-    var rawHash = (location.hash || '').replace(/^#/, '');
-    if (!rawHash || rawHash === 'cat=feat') {
-      return;
-    }
     // Match both .html paths (local) and extensionless Clean URLs (Cloudflare Pages).
     var path = location.pathname || '';
     if (path.indexOf('subject-index') < 0 && path.indexOf('spell-list') < 0) {
       return;
     }
-    if (/(?:^|&)(?:cat|cls|feat|farch|spell|equip|esub|ekind|gsub|bg|ctype|ctrait|clvr|clvnone|flvr|ftrait|srank|strait|elvr|epr|frar|srar|erar|etrait|wcat|wgrp|wtype|whands|wdmg|acat|sdeity|src_|sort_|fsort|ssort|esort|csort|q=|en=)/.test(rawHash)) {
-      var catMatch = /(?:^|&)cat=([^&]+)/.exec(rawHash);
-      var pendingCat = path.indexOf('spell-list') >= 0
-        ? 'spell'
-        : (catMatch ? decodeURIComponent(catMatch[1]) : 'feat');
-      document.documentElement.dataset.pendingCat = pendingCat;
-      document.documentElement.classList.add('subj-pending');
-      window.addEventListener('load', function() {
-        if (!window._p2rdjSubjBooted) {
-          document.documentElement.classList.remove('subj-pending');
-          delete document.documentElement.dataset.pendingCat;
-        }
-      });
-    }
+    var rawHash = (location.hash || '').replace(/^#/, '');
+    var catMatch = /(?:^|&)cat=([^&]+)/.exec(rawHash);
+    var pendingCat = path.indexOf('spell-list') >= 0
+      ? 'spell'
+      : (catMatch ? decodeURIComponent(catMatch[1]) : 'feat');
+    document.documentElement.dataset.pendingCat = pendingCat;
+    document.documentElement.classList.add('subj-pending');
+    window.addEventListener('load', function() {
+      if (!window._p2rdjSubjBooted) {
+        document.documentElement.classList.remove('subj-pending');
+        delete document.documentElement.dataset.pendingCat;
+      }
+    });
   })();
 
   function isDarkThemeActive() {
