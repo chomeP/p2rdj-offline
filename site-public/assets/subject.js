@@ -96,7 +96,7 @@
     },
     spell: {
       lead: [
-        '出典ルールブック・体系や種別（複数選択可）と、「詳細条件」（ランク・レアリティ・特性・神格）で絞り込めます。'
+        '出典ルールブック・体系や種別（複数選択可）と、「詳細条件」（ランク範囲〔キャントリップは 0〕・レアリティ・特性・神格）で絞り込めます。'
       ],
       items: [
         ['体系の対応付け', '各呪文の体系表記と書籍の呪文リストページから対応付けています。いずれにも該当しない呪文は「すべて」でのみ表示されます。'],
@@ -317,7 +317,8 @@
   var featLvMin = null;
   var featLvMax = null;
   var featTraits = [];
-  var spellRanks = [];
+  var spellRankMin = null;
+  var spellRankMax = null;
   var spellTraits = [];
   var equipLvMin = null;
   var equipLvMax = null;
@@ -1441,29 +1442,34 @@
     });
   });
 
-  document.querySelectorAll('[data-call]').forEach(function(button) {
-    button.addEventListener('click', function() {
-      creatureTypes = [];
-      creatureTypeButtons.forEach(function(typeBtn) {
-        creatureTypes.push(typeBtn.dataset.ctype);
-      });
-      markCfilters();
-      apply('creature');
-      saveHash();
-    });
+  document.querySelectorAll(
+    '[data-allfor],[data-clearfor],[data-call],[data-cclear],[data-combo-all]'
+  ).forEach(function(button) {
+    button.remove();
   });
 
-  document.querySelectorAll('[data-cclear]').forEach(function(button) {
-    button.addEventListener('click', function() {
-      creatureTypes = [];
-      markCfilters();
-      apply('creature');
-      saveHash();
-    });
-  });
+  (function buildSpellRankRange() {
+    var firstSrvf = document.querySelector('.spell-filters [data-srvf]');
+    var chipsEl = firstSrvf ? firstSrvf.parentNode : null;
+    if (!chipsEl) {
+      return;
+    }
+    var rangeBox = document.createElement('span');
+    rangeBox.className = 'range-box';
+    rangeBox.innerHTML =
+      '<input type="number" id="spell-rk-min" min="0" max="10" inputmode="numeric" aria-label="ランクの下限">' +
+      '～' +
+      '<input type="number" id="spell-rk-max" min="0" max="10" inputmode="numeric" aria-label="ランクの上限">' +
+      '<span class="range-presets">' +
+      '<button type="button" data-spreset="0,0">キャントリップ</button>' +
+      '<button type="button" data-spreset="1,3">低（1–3）</button>' +
+      '<button type="button" data-spreset="4,6">中（4–6）</button>' +
+      '<button type="button" data-spreset="7,10">高（7–10）</button>' +
+      '</span>';
+    chipsEl.parentNode.replaceChild(rangeBox, chipsEl);
+  })();
 
   var chipArrs = {
-    srvf: spellRanks,
     frarf: featRarities,
     srarf: spellRarities,
     erarf: equipRarities,
@@ -1474,7 +1480,6 @@
     wdmgf: weaponDmgs
   };
   var chipSecs = {
-    srvf: 'spell',
     frarf: 'feat',
     srarf: 'spell',
     erarf: 'equipment',
@@ -1506,29 +1511,6 @@
   }
 
   Object.keys(chipArrs).forEach(wireChips);
-
-  document.querySelectorAll('[data-allfor]').forEach(function(button) {
-    button.addEventListener('click', function() {
-      var key = button.dataset.allfor;
-      chipArrs[key].length = 0;
-      document.querySelectorAll('[data-' + key + ']').forEach(function(chip) {
-        chipArrs[key].push(chip.dataset[key]);
-      });
-      chipMarks[key]();
-      apply(chipSecs[key]);
-      saveHash();
-    });
-  });
-
-  document.querySelectorAll('[data-clearfor]').forEach(function(button) {
-    button.addEventListener('click', function() {
-      var key = button.dataset.clearfor;
-      chipArrs[key].length = 0;
-      chipMarks[key]();
-      apply(chipSecs[key]);
-      saveHash();
-    });
-  });
 
   var comboState = {
     ftrait: featTraits,
@@ -1645,18 +1627,6 @@
       });
       panel.hidden = !willOpen;
       btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-    });
-
-    panel.querySelectorAll('[data-combo-all]').forEach(function(allBtn) {
-      allBtn.addEventListener('click', function() {
-        arr.length = 0;
-        boxes.forEach(function(box) {
-          arr.push(box.value);
-        });
-        sync();
-        apply(targetSec);
-        saveHash();
-      });
     });
 
     panel.querySelectorAll('[data-combo-clear]').forEach(function(clearBtn) {
@@ -1978,6 +1948,10 @@
     featLvMin = minVal;
     featLvMax = maxVal;
   });
+  var spellRankRange = wireRange('spell-rk-min', 'spell-rk-max', 'spell', function(minVal, maxVal) {
+    spellRankMin = minVal;
+    spellRankMax = maxVal;
+  });
   var equipRange = wireRange('equip-lv-min', 'equip-lv-max', 'equipment', function(minVal, maxVal) {
     equipLvMin = minVal;
     equipLvMax = maxVal;
@@ -2003,6 +1977,7 @@
   }
 
   wirePresets('fpreset', featRange, 'feat');
+  wirePresets('spreset', spellRankRange, 'spell');
   wirePresets('epreset-lv', equipRange, 'equipment');
   wirePresets('cpreset', creatureRange, 'creature');
 
@@ -2251,7 +2226,7 @@
   }
 
   function rangeLabel(name, minVal, maxVal) {
-    return name + ' ' + (minVal === null ? '' : minVal) + '～' + (maxVal === null ? '' : maxVal);
+    return name + ': ' + (minVal === null ? '' : minVal) + '～' + (maxVal === null ? '' : maxVal);
   }
 
   function collectFeatActive(push) {
@@ -2294,12 +2269,18 @@
   }
 
   function collectSpellActive(push) {
-    spellRanks.forEach(function(val) {
-      push('ランク: ' + chipLabel('srvf', val), function() {
-        toggleVal(spellRanks, val);
-        chipMarks['srvf']();
+    if (spellRankMin !== null || spellRankMax !== null) {
+      var rankLabel = (spellRankMin === 0 && spellRankMax === 0)
+        ? 'ランク: キャントリップ'
+        : rangeLabel('ランク', spellRankMin, spellRankMax);
+      push(rankLabel, function() {
+        spellRankMin = null;
+        spellRankMax = null;
+        if (spellRankRange) {
+          spellRankRange.set(null, null);
+        }
       });
-    });
+    }
     spellRarities.forEach(function(val) {
       push('レアリティ: ' + (RARITY_LABELS[val] || val), function() {
         toggleVal(spellRarities, val);
@@ -2349,7 +2330,7 @@
       });
     }
     if (equipPriceMin !== null || equipPriceMax !== null) {
-      var priceText = '価格 ' +
+      var priceText = '価格: ' +
         (equipPriceMin === null ? '' : fmtNum(equipPriceMin)) + '～' +
         (equipPriceMax === null ? '' : fmtNum(equipPriceMax)) + 'gp';
       push(priceText, clearPrice);
@@ -2419,7 +2400,7 @@
       });
     }
     if (creatureLvNone && (creatureLvMin !== null || creatureLvMax !== null)) {
-      push('不明を含む', function() {
+      push('レベル: 不明を含む', function() {
         creatureLvNone = false;
         if (creatureLvNoneEl) {
           creatureLvNoneEl.checked = false;
@@ -2929,7 +2910,8 @@
       }
       meta.hasSrank = d.srank !== undefined;
       if (meta.hasSrank) {
-        meta.srank = d.srank;
+        var srMatch = d.srank ? d.srank.match(/\d+/) : null;
+        meta.srankNum = srMatch ? parseInt(srMatch[0], 10) : null;
         meta.straits = d.straits ? d.straits.split('｜') : [];
         meta.srar = d.srar;
         meta.sdeities = d.sdeities ? d.sdeities.split('｜') : [];
@@ -3050,8 +3032,10 @@
     if (!meta.hasSrank) {
       return true;
     }
-    if (spellRanks.length && spellRanks.indexOf(meta.srank) < 0) {
-      return false;
+    if (spellRankMin !== null || spellRankMax !== null) {
+      if (!inRange(meta.srankNum, spellRankMin, spellRankMax)) {
+        return false;
+      }
     }
     if (spellTraits.length) {
       var rowSpellTraits = meta.straits;
@@ -3428,7 +3412,7 @@
       pushCsvParam(parts, 'frar', featRarities);
     } else if (sec === 'spell') {
       pushCsvParam(parts, 'spell', spellKeys);
-      pushCsvParam(parts, 'srank', spellRanks);
+      pushRangeParam(parts, 'srkr', spellRankMin, spellRankMax);
       pushCsvParam(parts, 'strait', spellTraits);
       pushCsvParam(parts, 'srar', spellRarities);
       pushCsvParam(parts, 'sdeity', spellDeities);
@@ -3583,7 +3567,27 @@
       }
     }
     restoreCsvParam('ftrait', featTraits, comboSync['ftrait']);
-    restoreCsvParam('srank', spellRanks, chipMarks['srvf']);
+    if (kv.srkr) {
+      var sRange = parseRange(kv.srkr);
+      spellRankMin = sRange[0];
+      spellRankMax = sRange[1];
+      if (spellRankRange) {
+        spellRankRange.set(sRange[0], sRange[1]);
+      }
+    } else if (kv.srank) {
+      // Legacy #srank=c0,s1,... hash compatibility.
+      var legacyNums = kv.srank.split(',').map(function(v) {
+        var m = v.match(/\d+/);
+        return m ? parseInt(m[0], 10) : NaN;
+      }).filter(function(n) { return !isNaN(n); });
+      if (legacyNums.length) {
+        spellRankMin = Math.min.apply(null, legacyNums);
+        spellRankMax = Math.max.apply(null, legacyNums);
+        if (spellRankRange) {
+          spellRankRange.set(spellRankMin, spellRankMax);
+        }
+      }
+    }
     restoreCsvParam('strait', spellTraits, comboSync['strait']);
     if (kv.elvr) {
       var eRange = parseRange(kv.elvr);
@@ -3703,7 +3707,7 @@
     equipKinds.length = 0;
     equipGsubs.length = 0;
     bgKeys.length = 0;
-    [creatureTypes, creatureTraits, featTraits, spellRanks,
+    [creatureTypes, creatureTraits, featTraits,
      spellTraits, equipTraits, featRarities, spellRarities,
      equipRarities, spellDeities, weaponCats, weaponTypes,
      weaponHands, weaponGroups, armorCats, weaponDmgs].forEach(
@@ -3713,6 +3717,7 @@
     });
     syncSrcBar(activeCat);
     featLvMin = featLvMax = null;
+    spellRankMin = spellRankMax = null;
     equipLvMin = equipLvMax = null;
     equipPriceMin = equipPriceMax = null;
     equipPriceUnit = 'gp';
@@ -3720,6 +3725,9 @@
     creatureLvNone = false;
     if (featRange) {
       featRange.set(null, null);
+    }
+    if (spellRankRange) {
+      spellRankRange.set(null, null);
     }
     if (equipRange) {
       equipRange.set(null, null);

@@ -2057,6 +2057,14 @@ a.aon:active svg {
   max-width: 100%;
 }
 
+.cfilter-chips button[data-allfor],
+.cfilter-chips button[data-clearfor],
+.cfilter-chips button[data-call],
+.cfilter-chips button[data-cclear],
+.combo-tools button[data-combo-all] {
+  display: none;
+}
+
 .cfilter-chips button.on {
   background: var(--idx-btn-on-bg);
   border-color: var(--idx-btn-on-border);
@@ -2080,16 +2088,16 @@ a.aon:active svg {
   gap: 4px 8px;
   align-items: center;
   flex-wrap: wrap;
-  min-height: 30px;
+  min-height: 28px;
 }
 
 .filters-toggle {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  min-height: 30px;
+  min-height: 28px;
   border-radius: var(--radius);
-  padding: 3px 11px;
+  padding: 2px 11px;
   font-size: .84rem;
   font-weight: 600;
   line-height: 1.45;
@@ -2559,8 +2567,8 @@ a.aon:active svg {
 }
 
 .filters-bar .cols-slot .combo-btn {
-  min-height: 30px;
-  padding: 3px 10px;
+  min-height: 28px;
+  padding: 2px 10px;
   font-size: .82rem;
 }
 
