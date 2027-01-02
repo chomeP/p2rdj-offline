@@ -26,8 +26,8 @@
   --tab-on-border: #b9c8dc;
   --idx-btn-bg: #fdfcf8;
   --idx-btn-fg: #666055;
-  --idx-btn-hover-bg: #e7eef7;
-  --idx-btn-hover-border: #8faed1;
+  --idx-btn-hover-bg: #fdfcf8;
+  --idx-btn-hover-border: #6c96c6;
   --idx-btn-hover-fg: #1b2838;
   --idx-btn-on-bg: #bdd3ec;
   --idx-btn-on-border: #6c96c6;
@@ -84,8 +84,8 @@
     --tab-on-border: #3a4a63;
     --idx-btn-bg: #171713;
     --idx-btn-fg: #ada698;
-    --idx-btn-hover-bg: #293545;
-    --idx-btn-hover-border: #5f82ab;
+    --idx-btn-hover-bg: #171713;
+    --idx-btn-hover-border: #76a6d8;
     --idx-btn-hover-fg: #f0ece2;
     --idx-btn-on-bg: #365980;
     --idx-btn-on-border: #76a6d8;
@@ -140,8 +140,8 @@
   --tab-on-border: #b9c8dc;
   --idx-btn-bg: #fdfcf8;
   --idx-btn-fg: #666055;
-  --idx-btn-hover-bg: #e7eef7;
-  --idx-btn-hover-border: #8faed1;
+  --idx-btn-hover-bg: #fdfcf8;
+  --idx-btn-hover-border: #6c96c6;
   --idx-btn-hover-fg: #1b2838;
   --idx-btn-on-bg: #bdd3ec;
   --idx-btn-on-border: #6c96c6;
@@ -194,8 +194,8 @@
   --tab-on-border: #3a4a63;
   --idx-btn-bg: #171713;
   --idx-btn-fg: #ada698;
-  --idx-btn-hover-bg: #293545;
-  --idx-btn-hover-border: #5f82ab;
+  --idx-btn-hover-bg: #171713;
+  --idx-btn-hover-border: #76a6d8;
   --idx-btn-hover-fg: #f0ece2;
   --idx-btn-on-bg: #365980;
   --idx-btn-on-border: #76a6d8;
@@ -1584,7 +1584,14 @@ a.aon:active svg {
   cursor: pointer;
 }
 
-.fold-btn:hover,
+@media(hover: hover) and (pointer: fine) {
+  .fold-btn:hover {
+    background: var(--idx-btn-hover-bg);
+    border-color: var(--idx-btn-hover-border);
+    color: var(--idx-btn-hover-fg);
+  }
+}
+
 .fold-btn:focus-visible {
   background: var(--idx-btn-hover-bg);
   border-color: var(--idx-btn-hover-border);
@@ -1698,10 +1705,17 @@ a.aon:active svg {
   padding: 2px 9px;
 }
 
-.src-chip:not(:disabled):not(.on):hover {
-  background: var(--idx-btn-hover-bg);
-  border-color: var(--idx-btn-hover-border);
-  color: var(--idx-btn-hover-fg);
+@media(hover: hover) and (pointer: fine) {
+  .src-chip:not(:disabled):not(.on):hover {
+    background: var(--idx-btn-hover-bg);
+    border-color: var(--idx-btn-hover-border);
+    color: var(--idx-btn-hover-fg);
+  }
+  .src-chip.on:not(:disabled):hover {
+    background: var(--idx-btn-on-hover-bg);
+    border-color: var(--idx-btn-on-border);
+    color: var(--idx-btn-on-fg);
+  }
 }
 
 .src-chip.on {
@@ -1709,12 +1723,6 @@ a.aon:active svg {
   border-color: var(--idx-btn-on-border);
   color: var(--idx-btn-on-fg);
   font-weight: 500;
-}
-
-.src-chip.on:not(:disabled):hover {
-  background: var(--idx-btn-on-hover-bg);
-  border-color: var(--idx-btn-on-border);
-  color: var(--idx-btn-on-fg);
 }
 
 .src-chip:disabled,
@@ -1761,10 +1769,10 @@ a.aon:active svg {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
+  gap: 3px;
   min-width: 0;
   height: 58px;
-  padding: 6px 2px 5px;
+  padding: 5px 2px 6px;
   margin: 0;
   border: 0;
   border-right: 1px solid var(--line);
@@ -1776,19 +1784,29 @@ a.aon:active svg {
   transition: background-color .12s ease, color .12s ease;
 }
 
-.subj-tabs button:not(.on):hover {
-  background: var(--idx-btn-hover-bg);
-  color: var(--idx-btn-hover-fg);
+/* Hide raw un-enhanced text until subject.js injects icons to avoid reload flicker. */
+.subj-tabs:not(.tabs-ready) button,
+.subj-tabs:not(.tabs-ready) button.on {
+  color: transparent;
+  background: var(--idx-btn-bg);
+  box-shadow: none;
+  user-select: none;
+}
+
+@media(hover: hover) and (pointer: fine) {
+  .subj-tabs button:not(.on):hover {
+    background: var(--idx-btn-hover-bg);
+    color: var(--idx-btn-hover-fg);
+  }
+  .subj-tabs button.on:hover {
+    background: var(--idx-btn-on-hover-bg);
+  }
 }
 
 .subj-tabs button.on {
   background: var(--idx-btn-on-bg);
   color: var(--idx-btn-on-fg);
   box-shadow: inset 0 -3px 0 var(--subj-tab-accent);
-}
-
-.subj-tabs button.on:hover {
-  background: var(--idx-btn-on-hover-bg);
 }
 
 .subj-tabs .cat-ic {
@@ -1798,8 +1816,8 @@ a.aon:active svg {
 }
 
 .subj-tabs .cat-ic svg {
-  width: 17px;
-  height: 17px;
+  width: 24px;
+  height: 24px;
   display: block;
 }
 
@@ -1810,13 +1828,6 @@ a.aon:active svg {
   overflow: hidden;
   text-overflow: ellipsis;
   max-width: 100%;
-}
-
-.subj-tabs .cat-cnt {
-  font-size: .64rem;
-  opacity: .75;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
 }
 
 .feat-tabs,
@@ -1860,18 +1871,33 @@ a.aon:active svg {
   border: 1px solid var(--line);
 }
 
-.feat-tabs button:not(:disabled):not(.on):hover,
-.spell-tabs button:not(:disabled):not(.on):hover,
-.equip-tabs button:not(:disabled):not(.on):hover,
-.equip-subtabs button:not(:disabled):not(.on):hover,
-.equip-kindtabs button:not(:disabled):not(.on):hover,
-.equip-gsubtabs button:not(:disabled):not(.on):hover,
-.bg-tabs button:not(:disabled):not(.on):hover,
-.creature-sort button:not(:disabled):not(.on):hover,
-.list-sort button:not(:disabled):not(.on):hover {
-  background: var(--idx-btn-hover-bg);
-  border-color: var(--idx-btn-hover-border);
-  color: var(--idx-btn-hover-fg);
+@media(hover: hover) and (pointer: fine) {
+  .feat-tabs button:not(:disabled):not(.on):hover,
+  .spell-tabs button:not(:disabled):not(.on):hover,
+  .equip-tabs button:not(:disabled):not(.on):hover,
+  .equip-subtabs button:not(:disabled):not(.on):hover,
+  .equip-kindtabs button:not(:disabled):not(.on):hover,
+  .equip-gsubtabs button:not(:disabled):not(.on):hover,
+  .bg-tabs button:not(:disabled):not(.on):hover,
+  .creature-sort button:not(:disabled):not(.on):hover,
+  .list-sort button:not(:disabled):not(.on):hover {
+    background: var(--idx-btn-hover-bg);
+    border-color: var(--idx-btn-hover-border);
+    color: var(--idx-btn-hover-fg);
+  }
+  .feat-tabs button.on:hover,
+  .spell-tabs button.on:hover,
+  .equip-tabs button.on:hover,
+  .equip-subtabs button.on:hover,
+  .equip-kindtabs button.on:hover,
+  .equip-gsubtabs button.on:hover,
+  .bg-tabs button.on:hover,
+  .creature-sort button.on:hover,
+  .list-sort button.on:hover {
+    background: var(--idx-btn-on-hover-bg);
+    border-color: var(--idx-btn-on-border);
+    color: var(--idx-btn-on-fg);
+  }
 }
 
 .feat-tabs button[data-fcls],
@@ -1892,20 +1918,6 @@ a.aon:active svg {
   border-color: var(--idx-btn-on-border);
   color: var(--idx-btn-on-fg);
   font-weight: 500;
-}
-
-.feat-tabs button.on:hover,
-.spell-tabs button.on:hover,
-.equip-tabs button.on:hover,
-.equip-subtabs button.on:hover,
-.equip-kindtabs button.on:hover,
-.equip-gsubtabs button.on:hover,
-.bg-tabs button.on:hover,
-.creature-sort button.on:hover,
-.list-sort button.on:hover {
-  background: var(--idx-btn-on-hover-bg);
-  border-color: var(--idx-btn-on-border);
-  color: var(--idx-btn-on-fg);
 }
 
 .equip-subslot {
@@ -2004,10 +2016,17 @@ a.aon:active svg {
   border: 1px solid var(--line);
 }
 
-.cfilter-chips button:not(:disabled):not(.on):hover {
-  background: var(--idx-btn-hover-bg);
-  border-color: var(--idx-btn-hover-border);
-  color: var(--idx-btn-hover-fg);
+@media(hover: hover) and (pointer: fine) {
+  .cfilter-chips button:not(:disabled):not(.on):hover {
+    background: var(--idx-btn-hover-bg);
+    border-color: var(--idx-btn-hover-border);
+    color: var(--idx-btn-hover-fg);
+  }
+  .cfilter-chips button.on:hover {
+    background: var(--idx-btn-on-hover-bg);
+    border-color: var(--idx-btn-on-border);
+    color: var(--idx-btn-on-fg);
+  }
 }
 
 .trait-filter {
@@ -2021,12 +2040,6 @@ a.aon:active svg {
   border-color: var(--idx-btn-on-border);
   color: var(--idx-btn-on-fg);
   font-weight: 500;
-}
-
-.cfilter-chips button.on:hover {
-  background: var(--idx-btn-on-hover-bg);
-  border-color: var(--idx-btn-on-border);
-  color: var(--idx-btn-on-fg);
 }
 
 .filters-box {
@@ -2062,20 +2075,21 @@ a.aon:active svg {
   border: 1px solid var(--line);
 }
 
-.filters-toggle:hover {
-  background: var(--idx-btn-hover-bg);
-  border-color: var(--idx-btn-hover-border);
-  color: var(--idx-btn-hover-fg);
+@media(hover: hover) and (pointer: fine) {
+  .filters-toggle:not(.has-active):hover {
+    background: var(--idx-btn-hover-bg);
+    border-color: var(--idx-btn-hover-border);
+    color: var(--idx-btn-hover-fg);
+  }
+  .filters-toggle.has-active:hover {
+    background: var(--idx-btn-on-hover-bg);
+  }
 }
 
 .filters-toggle.has-active {
   background: var(--idx-btn-on-bg);
   border-color: var(--idx-btn-on-border);
   color: var(--idx-btn-on-fg);
-}
-
-.filters-toggle.has-active:hover {
-  background: var(--idx-btn-on-hover-bg);
 }
 
 .ft-chev {
@@ -2174,10 +2188,12 @@ a.aon:active svg {
   border: 1px solid var(--line);
 }
 
-.filters-clear:hover {
-  background: var(--idx-btn-hover-bg);
-  border-color: var(--idx-btn-hover-border);
-  color: var(--idx-btn-hover-fg);
+@media(hover: hover) and (pointer: fine) {
+  .filters-clear:hover {
+    background: var(--idx-btn-hover-bg);
+    border-color: var(--idx-btn-hover-border);
+    color: var(--idx-btn-hover-fg);
+  }
 }
 
 .filters-panel {
@@ -2243,10 +2259,12 @@ a.aon:active svg {
   border: 1px solid var(--line);
 }
 
-.range-presets button:hover {
-  background: var(--idx-btn-hover-bg);
-  border-color: var(--idx-btn-hover-border);
-  color: var(--idx-btn-hover-fg);
+@media(hover: hover) and (pointer: fine) {
+  .range-presets button:hover {
+    background: var(--idx-btn-hover-bg);
+    border-color: var(--idx-btn-hover-border);
+    color: var(--idx-btn-hover-fg);
+  }
 }
 
 .range-note {
@@ -2290,10 +2308,17 @@ a.aon:active svg {
   cursor: pointer;
 }
 
-.combo-btn:hover {
-  background: var(--idx-btn-hover-bg);
-  border-color: var(--idx-btn-hover-border);
-  color: var(--idx-btn-hover-fg);
+@media(hover: hover) and (pointer: fine) {
+  .combo-btn:not(.on):hover {
+    background: var(--idx-btn-hover-bg);
+    border-color: var(--idx-btn-hover-border);
+    color: var(--idx-btn-hover-fg);
+  }
+  .filters-panel .combo-btn.on:hover {
+    background: var(--idx-btn-on-hover-bg);
+    border-color: var(--idx-btn-on-border);
+    color: var(--idx-btn-on-fg);
+  }
 }
 
 .filters-panel .combo-btn {
@@ -2307,23 +2332,11 @@ a.aon:active svg {
   border-radius: var(--radius);
 }
 
-.filters-panel .combo-btn:not(.on):hover {
-  background: var(--idx-btn-hover-bg);
-  border-color: var(--idx-btn-hover-border);
-  color: var(--idx-btn-hover-fg);
-}
-
 .filters-panel .combo-btn.on {
   background: var(--idx-btn-on-bg);
   border-color: var(--idx-btn-on-border);
   color: var(--idx-btn-on-fg);
   font-weight: 500;
-}
-
-.filters-panel .combo-btn.on:hover {
-  background: var(--idx-btn-on-hover-bg);
-  border-color: var(--idx-btn-on-border);
-  color: var(--idx-btn-on-fg);
 }
 
 .combo-panel {
@@ -2577,11 +2590,18 @@ a.aon:active svg {
   white-space: nowrap;
 }
 
-.subj-clear:hover:not(:disabled),
+@media(hover: hover) and (pointer: fine) {
+  .subj-clear:hover:not(:disabled) {
+    background: var(--idx-btn-hover-bg);
+    border-color: var(--idx-btn-hover-border);
+    color: var(--idx-btn-hover-fg);
+  }
+}
+
 .subj-clear:focus-visible:not(:disabled) {
-  background: var(--tab-on-bg);
-  border-color: var(--link);
-  color: var(--link);
+  background: var(--idx-btn-hover-bg);
+  border-color: var(--idx-btn-hover-border);
+  color: var(--idx-btn-hover-fg);
 }
 
 .subj-clear:disabled {
@@ -2635,9 +2655,10 @@ html.subj-pending .subj-tabs button {
   white-space: nowrap;
 }
 
-html.subj-pending .subj-tabs button.on {
-  background: var(--panel);
+html.subj-pending .subj-tabs:not(.tabs-ready) button.on {
+  background: var(--idx-btn-bg);
   border-color: var(--line);
+  box-shadow: none;
 }
 
 html.subj-pending main::after {
@@ -3266,19 +3287,16 @@ html.subj-pending[data-pending-cat="trait"] main::after {
     margin: 6px 0;
   }
   .subj-tabs button {
-    padding: 6px 2px 5px;
+    padding: 5px 2px 6px;
     height: 56px;
-    gap: 2px;
+    gap: 3px;
   }
   .subj-tabs .cat-ic svg {
-    width: 18px;
-    height: 18px;
+    width: 24px;
+    height: 24px;
   }
   .subj-tabs .cat-lbl {
-    font-size: .68rem;
-  }
-  .subj-tabs .cat-cnt {
-    font-size: .58rem;
+    font-size: .72rem;
   }
   .subj-tools {
     margin: 6px 0;
