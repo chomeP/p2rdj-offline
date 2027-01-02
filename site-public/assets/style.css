@@ -1520,6 +1520,20 @@ a.aon:active svg {
   margin-bottom: 0;
 }
 
+.sec-help-list {
+  margin: 6px 0 0;
+  padding-left: 1.25em;
+}
+
+.sec-help-list li {
+  margin: 3px 0;
+}
+
+.sec-help-list strong {
+  color: var(--fg);
+  font-weight: 600;
+}
+
 .subj-sec>p.muted {
   display: none;
 }

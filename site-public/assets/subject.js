@@ -83,6 +83,69 @@
     subjTabsEl.classList.add('tabs-ready');
   }
 
+  var SEC_HELP_TEXTS = {
+    feat: {
+      lead: [
+        '出典ルールブック・特技の種別（複数選択可）と、「詳細条件」（クラス・アーキタイプ・レベル範囲・レアリティ・特性）で絞り込めます。'
+      ],
+      items: [
+        ['収録範囲', 'クラス特技は特性にクラス名を持つ特技と各クラスの特技ページから収録しています。アーキタイプ特技の割り当ては各アーキタイプページに基づきます。'],
+        ['表示項目', '前提条件はデータブロックの表記そのまま、利益は本文冒頭の抜粋です。'],
+        ['並び替え', '特技名・原語・レベルで切り替えられます（PC は見出しクリック、スマホは並び替えメニュー）。']
+      ]
+    },
+    spell: {
+      lead: [
+        '出典ルールブック・体系や種別（複数選択可）と、「詳細条件」（ランク・レアリティ・特性・神格）で絞り込めます。'
+      ],
+      items: [
+        ['体系の対応付け', '各呪文の体系表記と書籍の呪文リストページから対応付けています。いずれにも該当しない呪文は「すべて」でのみ表示されます。'],
+        ['表示項目', '概要は本文冒頭の抜粋です。'],
+        ['並び替え', '呪文名・原語・ランクで切り替えられます（PC は見出しクリック、スマホは並び替えメニュー）。']
+      ]
+    },
+    action: {
+      lead: [
+        '技能に属するアクションと基本アクションを、所属技能ごとにまとめています。複数の技能で使うアクションは「一般」に収録しています。',
+        '技能そのものの説明は目次から参照できます。'
+      ]
+    },
+    background: {
+      lead: [
+        '出典ルールブックと能力値ブースト（複数選択可）で絞り込めます。',
+        '能力値ブーストは各来歴の記述から抽出しており、選択した能力値が候補に含まれる来歴を表示します（自由ブースト分は対象外です）。抽出できなかった 2 件は空欄にしています。'
+      ]
+    },
+    equipment: {
+      lead: [
+        '出典ルールブック・アイテム分類／細分類（複数選択可）と、「詳細条件」（レベル・価格〔gp 換算〕・レアリティ・特性・武器／防具の詳細・ダメージ種別）で絞り込めます。並び替えはアイテム名・原語・レベル・価格に対応しています。'
+      ],
+      items: [
+        ['分類と細分類', '各書籍の装備章を主根拠に、特性や使用方法で補完しています。武器・防具は「通常／魔法／その他」に細分類でき、錬金アイテムは爆弾・霊薬・毒・道具などに分けられます。'],
+        ['基礎武器・防具・盾', '各書籍の装備表から基礎武器 102 件・基礎防具／盾 16 件を収録しています（「通常」で一覧表示、主要スペックを名称下に併記）。武器の分類情報は Archives of Nethys のデータで補完しています（2026-12-20 取得）。'],
+        ['冒険用装備', 'Player Core の装備表から 113 件を収録しています（レベル表記なしは 0 レベル、原語名なしは空欄）。'],
+        ['絞り込みの注意点', '価格は市価表記があるもののみ表示されます。特性で絞り込むと特性を持たない装備は対象外になり、防具カテゴリは基礎防具・盾のみ対象です。']
+      ]
+    },
+    condition: {
+      lead: [
+        '状態そのもののエントリ（Player Core 付録の「〜状態」）を収録しています。',
+        '状態に関するルール解説は「見出し検索」や「全文検索」から参照できます。'
+      ]
+    },
+    creature: {
+      lead: [
+        '出典ルールブックと、「詳細条件」（種別・レベル範囲〔不明を含む切替可〕・特性）で絞り込めます。',
+        '並び替えはクリーチャー名・原語・レベルで切り替えられます（PC は見出しクリック、スマホは並び替えメニュー）。'
+      ]
+    },
+    trait: {
+      lead: [
+        '特性そのものの説明エントリを収録しています。キーワード検索と出典ルールブックで絞り込めます。'
+      ]
+    }
+  };
+
   (function setupHelpToggles() {
     var mainEl = document.querySelector('main');
     if (mainEl) {
@@ -92,18 +155,44 @@
       }
     }
     secs.forEach(function(secEl) {
+      var secKey = secEl.dataset.sec || '';
       var h2 = secEl.querySelector(':scope > h2');
       var ps = Array.prototype.slice.call(secEl.querySelectorAll(':scope > p.muted'));
-      if (!h2 || !ps.length) {
+      var spec = SEC_HELP_TEXTS[secKey];
+      if (!h2 || (!ps.length && !spec)) {
         return;
       }
       var helpBody = document.createElement('div');
       helpBody.className = 'sec-help-body';
       helpBody.hidden = true;
       h2.parentNode.insertBefore(helpBody, h2.nextSibling);
-      ps.forEach(function(p) {
-        helpBody.appendChild(p);
-      });
+      if (spec) {
+        ps.forEach(function(p) {
+          p.remove();
+        });
+        (spec.lead || []).forEach(function(text) {
+          var p = document.createElement('p');
+          p.textContent = text;
+          helpBody.appendChild(p);
+        });
+        if (spec.items && spec.items.length) {
+          var ul = document.createElement('ul');
+          ul.className = 'sec-help-list';
+          spec.items.forEach(function(pair) {
+            var li = document.createElement('li');
+            var strong = document.createElement('strong');
+            strong.textContent = pair[0] + '：';
+            li.appendChild(strong);
+            li.appendChild(document.createTextNode(pair[1]));
+            ul.appendChild(li);
+          });
+          helpBody.appendChild(ul);
+        }
+      } else {
+        ps.forEach(function(p) {
+          helpBody.appendChild(p);
+        });
+      }
       var titleSpan = document.createElement('span');
       titleSpan.className = 'sec-h2-title';
       titleSpan.textContent = h2.textContent.trim();
