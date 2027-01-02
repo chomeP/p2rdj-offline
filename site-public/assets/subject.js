@@ -31,7 +31,7 @@
     spell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5L13.5 10.5"/><path d="M10.8 11.2l2 2"/><path d="M16.5 2l1.4 3.8L21.7 7.2l-3.8 1.4-1.4 3.8-1.4-3.8-3.8-1.4 3.8-1.4L16.5 2z" fill="currentColor" stroke="none"/><path d="M7.5 3.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z" fill="currentColor" stroke="none"/><path d="M18.8 13l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z" fill="currentColor" stroke="none"/></svg>',
     action: '<svg viewBox="-70 -70 1164 1164" fill="currentColor"><path fill-rule="evenodd" d="M516 0L1024 509L509 1024L0 518ZM297 387L406 496L297 605L188 496ZM875 501L516 142L392 266L637 512L386 763L499 876Z"/></svg>',
     background: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-10 12 12)"><path d="M5 4.5C5 3.4 6 2.8 7.5 2.8H19v14.8H7.5C6 17.6 5 18.2 5 19.3V4.5z"/><path d="M5 19.3C5 20.4 6 21 7.5 21H19v-3.4"/><path d="M8.5 3.2v14.4"/><path d="M11.2 7.2h5.2M11.2 10.2h4"/><path d="M7.5 19.3h10.5"/></g></svg>',
-    equipment: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 10.6v6.2l6.2 3.6 12.6-3.2v-6.8"/><path d="M2.6 10.6l6.2 2.8 5.1-1.2M16.7 11.5l4.7-1.1"/><path d="M8.8 13.4v7"/><path d="M2.6 10.6c.2-4 2.9-5.2 5-3.8 1 .7 1.2 3.4 1.2 6.6"/><path d="M5.4 6.1l11.4-2.5c2.7 0 4.5 3 4.6 6.8"/><path d="M9.4 5.2c1.8.4 2.6 3.3 2.6 7.4v6.9M15.6 3.9c2 .4 2.9 3.3 2.9 7.2v6.8"/><path d="M13.9 11.1l2.8-.7v3.4l-1.4.8-1.4-.5v-3z"/></svg>',
+    equipment: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 10.6l.9 6.2 5.6 3.4 11.3-3.2 1-6.6"/><path d="M2.6 10.6l6.2 2.8 5.1-1.2M16.7 11.5l4.7-1.1"/><path d="M8.8 13.4l.3 6.8"/><path d="M2.6 10.6c.2-4 2.9-5.2 5-3.8 1 .7 1.2 3.4 1.2 6.6"/><path d="M5.4 6.1l11.4-2.5c2.7 0 4.5 3 4.6 6.8"/><path d="M9.4 5.2c1.8.4 2.6 3.3 2.6 7.4l.1 6.8M15.6 3.9c2 .4 2.9 3.3 2.9 7.2l-.6 6.6"/><path d="M13.9 11.1l2.8-.7v3.4l-1.4.8-1.4-.5v-3z"/></svg>',
     condition: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="18.2 2.5 7 12.2 12.2 13.4 5.8 21.5 17.5 11.4 12.4 10.2 18.2 2.5"/></svg>',
     creature: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.8 8.3C5 6.7 4.5 4.3 5.6 2.6c.9 1.7 2.2 2.7 3.9 3.1"/><path d="M17.2 8.3c1.8-1.6 2.3-4 1.2-5.7-.9 1.7-2.2 2.7-3.9 3.1"/><path d="M6.8 8.3c1.5-.8 3.3-1.2 5.2-1.2s3.7.4 5.2 1.2l1.4 2.5-1.3 3.2c-.7 2.7-2.3 4.8-5.3 5.8-3-1-4.6-3.1-5.3-5.8L5.4 10.8l1.4-2.5z"/><path d="M8.8 11.6l1.9 1M15.2 11.6l-1.9 1"/><path d="M9.3 16.1l1 1.6 1.7-1.3 1.7 1.3 1-1.6"/><path d="M5.6 13.8l-3.3-.6M6.1 15.8l-3.1.9M18.4 13.8l3.3-.6M17.9 15.8l3.1.9"/></svg>',
     trait: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5" fill="currentColor" stroke="none"/></svg>'
@@ -583,6 +583,7 @@
     srcAllBtn.type = 'button';
     srcAllBtn.className = 'src-chip src-all on';
     srcAllBtn.textContent = 'すべて';
+    srcAllBtn.title = 'すべての出典ルールブックを対象にする';
     srcAllBtn.setAttribute('aria-pressed', 'true');
     srcAllBtn.addEventListener('click', function() {
       var selList = getSourceList(activeCat);
@@ -1387,6 +1388,22 @@
         bar.body.appendChild(extraEl);
       }
       subBars[def.sec] = bar;
+    });
+
+    var allTooltips = [
+      ['.feat-tabs button[data-ftab="all"]', 'すべての種別の特技を対象にする'],
+      ['.spell-tabs button[data-stab="all"]', 'すべての体系・種別の呪文を対象にする'],
+      ['.equip-tabs button[data-etab="all"]', 'すべての分類のアイテムを対象にする'],
+      ['.equip-kindtabs button[data-ekind="all"]', '通常・魔法・その他すべてを対象にする'],
+      ['.equip-subtabs button[data-esub="all"]', 'すべての魔法のアイテムを対象にする'],
+      ['.equip-gsubtabs button[data-gsub="all"]', 'すべての錬金アイテムを対象にする'],
+      ['.bg-tabs button[data-btab="all"]', 'すべての能力値ブーストの来歴を対象にする']
+    ];
+    allTooltips.forEach(function(pair) {
+      var btn = document.querySelector(pair[0]);
+      if (btn) {
+        btn.title = pair[1];
+      }
     });
   })();
 

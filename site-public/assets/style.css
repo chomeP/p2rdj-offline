@@ -1575,7 +1575,7 @@ a.aon:active svg {
   padding: 4px 6px;
   margin: 4px 0;
   background: var(--panel);
-  border: 1px solid var(--line);
+  border: 1px solid color-mix(in srgb, var(--line) 45%, transparent);
   border-radius: var(--radius);
 }
 
@@ -1584,11 +1584,11 @@ a.aon:active svg {
 }
 
 .fold-btn {
+  display: none;
   flex: none;
   width: 25px;
   height: 25px;
   padding: 0;
-  display: inline-flex;
   align-items: center;
   justify-content: center;
   background: var(--idx-btn-bg);
@@ -1627,9 +1627,9 @@ a.aon:active svg {
 }
 
 .fold-label {
+  display: none;
   flex: 1;
   min-width: 0;
-  display: flex;
   align-items: center;
   gap: 8px;
   padding: 0 4px;
@@ -1676,18 +1676,26 @@ a.aon:active svg {
   min-width: 0;
 }
 
-.fold-body[hidden] {
-  display: none;
-}
-
 .sub-bar-stack .fold-body {
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
-.sub-bar-stack .fold-body[hidden] {
-  display: none;
+@media(min-width: 861px) {
+  .fold-body[hidden] {
+    display: block;
+  }
+  .sub-bar-stack .fold-body[hidden] {
+    display: flex;
+  }
+}
+
+@media(max-width: 860px) {
+  .fold-body[hidden],
+  .sub-bar-stack .fold-body[hidden] {
+    display: none;
+  }
 }
 
 .src-chips {
@@ -3336,8 +3344,15 @@ html.subj-pending[data-pending-cat="trait"] main::after {
     gap: 6px;
   }
   .fold-btn {
+    display: inline-flex;
     width: 28px;
     height: 28px;
+  }
+  .fold-label {
+    display: flex;
+  }
+  .fold-label[hidden] {
+    display: none;
   }
   .fold-summary {
     display: inline-flex;
@@ -3420,12 +3435,14 @@ html.subj-pending[data-pending-cat="trait"] main::after {
   }
   .filters-toggle {
     order: 1;
-    padding: 6px 11px;
+    padding: 4px 8px;
     min-height: 36px;
-    font-size: .85rem;
+    font-size: .82rem;
   }
   .filters-bar .filters-count {
     order: 2;
+    min-width: 0;
+    font-size: .82rem;
   }
   .filters-bar .cols-slot {
     display: none;
@@ -3438,9 +3455,10 @@ html.subj-pending[data-pending-cat="trait"] main::after {
     margin-left: auto;
   }
   .mob-sort-sel {
+    max-width: 7.6em;
     padding: 4px 6px;
     min-height: 36px;
-    font-size: .84rem;
+    font-size: .82rem;
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--panel);
