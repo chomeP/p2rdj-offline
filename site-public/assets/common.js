@@ -1095,6 +1095,17 @@
       );
     }
 
+    function hasTooltipContent(el) {
+      if (!tooltipData) {
+        return true;
+      }
+      var entry = tooltipData[el.getAttribute('data-tip')];
+      if (entry) {
+        return typeof entry === 'string' ? !!entry : !!(entry.t || entry.e);
+      }
+      return !!(el.classList && el.classList.contains('tchip') && tipDictHit(el));
+    }
+
     if (window.matchMedia && matchMedia('(hover: hover)').matches) {
       document.addEventListener('mouseover', function(event) {
         if (isInteractivePopover() && event.target
@@ -1156,26 +1167,33 @@
       });
       window.addEventListener('hashchange', hideTooltip);
     } else if (window.matchMedia && matchMedia('(hover: none)').matches) {
-      // Touch devices: first tap previews, second tap navigates.
+      // Touch devices: first tap previews; second tap navigates links or closes non-links.
       document.addEventListener('click', function(event) {
-        if (tipLinksActive() && popoverEl && event.target
-            && popoverEl.contains(event.target)) {
+        if (isInteractivePopover() && popoverEl.classList.contains('open')
+            && event.target && popoverEl.contains(event.target)) {
           return;
         }
-        var target = event.target.closest ? event.target.closest('[data-tip]') : null;
-        if (target && target.tagName === 'A' && target !== armedTarget) {
-          event.preventDefault();
-          armedTarget = target;
-          activeTarget = target;
-          ensureTooltipData(target);
-          if (tooltipData) {
-            showTooltip(target);
+        var target = event.target.closest ? event.target.closest('[data-tip],.tchip') : null;
+        if (!target) {
+          hideTooltip();
+          return;
+        }
+        if (target.tagName === 'A') {
+          if (target !== armedTarget && hasTooltipContent(target)) {
+            event.preventDefault();
+            armedTarget = target;
+            activeTarget = target;
+            ensureTooltipData(target);
           }
           return;
         }
-        if (target !== armedTarget) {
+        if (target === activeTarget && popoverEl && popoverEl.classList.contains('open')) {
           hideTooltip();
+          return;
         }
+        armedTarget = null;
+        activeTarget = target;
+        ensureTooltipData(target);
       }, true);
       window.addEventListener('scroll', hideTooltip, { passive: true });
       window.addEventListener('hashchange', hideTooltip);

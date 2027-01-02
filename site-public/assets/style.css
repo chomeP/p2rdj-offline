@@ -1159,6 +1159,14 @@ a.tchip:focus-visible {
   text-underline-offset: 2px;
 }
 
+/* Required on iOS Safari so delegated click listeners fire on non-link spans. */
+@media(hover: none) {
+  [data-tip],
+  .tchip {
+    cursor: pointer;
+  }
+}
+
 a.aon {
   display: inline-block;
   margin-left: .6em;
