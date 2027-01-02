@@ -318,7 +318,7 @@
     var updateTimer = null;
 
     function renderCandidates() {
-      listEl.innerHTML = '';
+      var frag = document.createDocumentFragment();
       candidates.forEach(function(item, index) {
         var link = document.createElement('a');
         link.href = base + item[1];
@@ -330,11 +330,18 @@
         labelEl.textContent = item[0];
         var pathEl = document.createElement('span');
         pathEl.className = 'q-path';
-        pathEl.textContent = item[2].split('/').join(' ▶ ');
+        item[2].split('/').forEach(function(seg, segIdx) {
+          if (segIdx > 0) {
+            pathEl.appendChild(createCrumbSep());
+          }
+          pathEl.appendChild(document.createTextNode(seg));
+        });
         link.appendChild(labelEl);
         link.appendChild(pathEl);
-        listEl.appendChild(link);
+        frag.appendChild(link);
       });
+      listEl.textContent = '';
+      listEl.appendChild(frag);
       listEl.classList.toggle('open', candidates.length > 0);
     }
 
@@ -1175,6 +1182,13 @@
     }
   }
 
+  function createCrumbSep() {
+    var sep = document.createElement('span');
+    sep.className = 'crumb-sep';
+    sep.setAttribute('aria-hidden', 'true');
+    return sep;
+  }
+
   function styleBreadcrumbSeparators(root) {
     if (!root) {
       return;
@@ -1188,11 +1202,7 @@
       var frag = document.createDocumentFragment();
       parts.forEach(function(part, idx) {
         if (idx > 0) {
-          var sep = document.createElement('span');
-          sep.className = 'crumb-sep';
-          sep.setAttribute('aria-hidden', 'true');
-          sep.textContent = '›';
-          frag.appendChild(sep);
+          frag.appendChild(createCrumbSep());
         }
         if (part) {
           frag.appendChild(document.createTextNode(part));

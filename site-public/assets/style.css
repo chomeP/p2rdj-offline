@@ -386,12 +386,14 @@ button {
 
 .crumb-sep {
   display: inline-block;
-  font-size: 1.45em;
-  font-weight: 600;
-  line-height: 1;
-  vertical-align: .02em;
-  margin: 0 .12em;
-  color: var(--muted);
+  width: .58em;
+  height: .58em;
+  margin: 0 .32em;
+  vertical-align: .08em;
+  background-color: var(--muted);
+  opacity: .85;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 1.2L7.2 5L3 8.8' fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M3 1.2L7.2 5L3 8.8' fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
 }
 
 /* Reserve 230px left for the fixed sidebar and 2rem right for the fixed TOC tab. */
