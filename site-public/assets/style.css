@@ -2663,12 +2663,84 @@ a.aon:active svg {
   display: block;
 }
 
-.subj-sec.sec-loading::after {
-  content: "読み込み中…";
-  display: block;
-  padding: 18px 12px;
+.subj-load-bar {
+  margin: 6px 0 8px;
+  padding: 6px 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.subj-load-bar[hidden] {
+  display: none;
+}
+
+.subj-load-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+  font-size: .82rem;
   color: var(--muted);
-  font-size: .92rem;
+}
+
+.subj-load-msg {
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.subj-load-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.subj-load-track {
+  position: relative;
+  height: 5px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--line) 55%, transparent);
+  border-radius: 99px;
+}
+
+.subj-load-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--subj-tab-accent);
+  border-radius: 99px;
+  transition: width .08s linear;
+}
+
+.subj-load-bar.is-indet .subj-load-fill {
+  position: absolute;
+  width: 35%;
+  animation: subj-load-slide 1.1s ease-in-out infinite;
+}
+
+@keyframes subj-load-slide {
+  0% {
+    left: -35%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+body.subj-busy:not(.subj-busy-search-ok) .subj-tools,
+body.subj-busy.subj-busy-search-ok .subj-clear,
+body.subj-busy .subj-sec.on .fold-bar,
+body.subj-busy .subj-sec.on .filters-box,
+body.subj-busy .subj-sec.on .idx-table {
+  pointer-events: none;
+  opacity: .58;
+  user-select: none;
+}
+
+body.subj-busy .subj-sec.on {
+  cursor: progress;
+}
+
+.subj-sec.sec-loading::after {
+  display: none;
 }
 
 .subj-sec.sec-load-err::after {
