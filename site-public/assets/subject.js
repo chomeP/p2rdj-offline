@@ -305,6 +305,7 @@
       tbody: tbody,
       box: box,
       toggleBtn: box ? box.querySelector('.filters-toggle') : null,
+      toggleBadge: null,
       countEl: countEl,
       wrapEl: box ? box.querySelector('.active-filters') : null,
       clearBtn: box ? box.querySelector('.filters-clear') : null,
@@ -532,13 +533,7 @@
         btn.removeAttribute('title');
       }
     });
-    srcBar.setSummary(
-      hasSel
-        ? (selList.length === 1
-          ? selList[0]
-          : (selList[0] + ' ほか' + (selList.length - 1) + '冊'))
-        : ''
-    );
+    srcBar.setSummary(summarizeLabels(selList, '冊'));
   }
 
   function mountSrcBar(sec) {
@@ -1614,10 +1609,19 @@
     wdmgf: 'equipment'
   };
   var chipMarks = {};
+  var chipLabels = {};
 
   function wireChips(attr) {
     var buttons = document.querySelectorAll('[data-' + attr + ']');
     var targetSec = chipSecs[attr];
+    var labelMap = {};
+    buttons.forEach(function(button) {
+      var val = button.dataset[attr];
+      if (val !== undefined) {
+        labelMap[val] = button.textContent.replace(/（[^）]*）\s*$/, '');
+      }
+    });
+    chipLabels[attr] = labelMap;
     var mark = function() {
       buttons.forEach(function(button) {
         button.classList.toggle('on', chipArrs[attr].indexOf(button.dataset[attr]) >= 0);
@@ -2353,29 +2357,62 @@
     }
   });
 
-  function updateFilterToggleLabel(sec) {
+  function updateFilterToggleLabel(sec, activeCount) {
     var info = secCache[sec];
     if (!info || !info.toggleBtn || !info.box) {
       return;
     }
     var panel = info.box.querySelector('.filters-panel');
     var isOpen = !!(panel && !panel.hidden && !isMobileViewport());
-    var count = activeFor(sec).length;
+    var count = typeof activeCount === 'number' ? activeCount : activeFor(sec).length;
+    if (!info.toggleBadge) {
+      info.toggleBtn.innerHTML =
+        '<span class="ft-label">詳細条件</span>' +
+        '<span class="ft-badge is-zero">0</span>' +
+        '<svg class="ft-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.5 6 8 10.5 12.5 6"/></svg>';
+      info.toggleBadge = info.toggleBtn.querySelector('.ft-badge');
+    }
     info.toggleBtn.classList.toggle('has-active', count > 0);
     info.toggleBtn.classList.toggle('is-open', isOpen);
-    info.toggleBtn.innerHTML =
-      '<span class="ft-label">詳細条件</span>' +
-      '<span class="ft-badge' + (count === 0 ? ' is-zero' : '') + '">' + count + '</span>' +
-      '<svg class="ft-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.5 6 8 10.5 12.5 6"/></svg>';
+    if (info.toggleBadge) {
+      info.toggleBadge.textContent = String(count);
+      info.toggleBadge.classList.toggle('is-zero', count === 0);
+    }
   }
 
   function chipLabel(attr, value) {
-    var button = document.querySelector('[data-' + attr + '="' + value + '"]');
-    return button ? button.textContent.replace(/（[^）]*）\s*$/, '') : value;
+    var map = chipLabels[attr];
+    return (map && map[value]) || value;
   }
 
   function rangeLabel(name, minVal, maxVal) {
     return name + ': ' + (minVal === null ? '' : minVal) + '～' + (maxVal === null ? '' : maxVal);
+  }
+
+  function pushChipList(push, arr, prefix, syncFn, labelFn) {
+    arr.forEach(function(val) {
+      var text = labelFn ? labelFn(val) : val;
+      push(prefix + ': ' + text, function() {
+        toggleVal(arr, val);
+        if (syncFn) {
+          syncFn();
+        }
+      });
+    });
+  }
+
+  function pushComboList(push, arr, prefix, comboKey, useLabel) {
+    pushChipList(
+      push,
+      arr,
+      prefix,
+      comboSync[comboKey],
+      useLabel ? function(v) { return comboLabelFor(comboKey, v); } : null
+    );
+  }
+
+  function rarityLabel(val) {
+    return RARITY_LABELS[val] || val;
   }
 
   function collectFeatActive(push) {
@@ -2392,20 +2429,8 @@
         markFarch();
       });
     }
-    featRarities.forEach(function(val) {
-      push('レアリティ: ' + (RARITY_LABELS[val] || val), function() {
-        toggleVal(featRarities, val);
-        chipMarks['frarf']();
-      });
-    });
-    featTraits.forEach(function(val) {
-      push('特性: ' + val, function() {
-        toggleVal(featTraits, val);
-        if (comboSync['ftrait']) {
-          comboSync['ftrait']();
-        }
-      });
-    });
+    pushChipList(push, featRarities, 'レアリティ', chipMarks['frarf'], rarityLabel);
+    pushComboList(push, featTraits, '特性', 'ftrait', false);
     if (featLvMin !== null || featLvMax !== null) {
       push(rangeLabel('レベル', featLvMin, featLvMax), function() {
         featLvMin = null;
@@ -2430,45 +2455,14 @@
         }
       });
     }
-    spellRarities.forEach(function(val) {
-      push('レアリティ: ' + (RARITY_LABELS[val] || val), function() {
-        toggleVal(spellRarities, val);
-        chipMarks['srarf']();
-      });
-    });
-    spellTraits.forEach(function(val) {
-      push('特性: ' + val, function() {
-        toggleVal(spellTraits, val);
-        if (comboSync['strait']) {
-          comboSync['strait']();
-        }
-      });
-    });
-    spellDeities.forEach(function(val) {
-      push('神格: ' + val, function() {
-        toggleVal(spellDeities, val);
-        if (comboSync['sdeity']) {
-          comboSync['sdeity']();
-        }
-      });
-    });
+    pushChipList(push, spellRarities, 'レアリティ', chipMarks['srarf'], rarityLabel);
+    pushComboList(push, spellTraits, '特性', 'strait', false);
+    pushComboList(push, spellDeities, '神格', 'sdeity', false);
   }
 
   function collectEquipmentActive(push) {
-    equipRarities.forEach(function(val) {
-      push('レアリティ: ' + (RARITY_LABELS[val] || val), function() {
-        toggleVal(equipRarities, val);
-        chipMarks['erarf']();
-      });
-    });
-    equipTraits.forEach(function(val) {
-      push('特性: ' + val, function() {
-        toggleVal(equipTraits, val);
-        if (comboSync['etrait']) {
-          comboSync['etrait']();
-        }
-      });
-    });
+    pushChipList(push, equipRarities, 'レアリティ', chipMarks['erarf'], rarityLabel);
+    pushComboList(push, equipTraits, '特性', 'etrait', false);
     if (equipLvMin !== null || equipLvMax !== null) {
       push(rangeLabel('レベル', equipLvMin, equipLvMax), function() {
         equipLvMin = null;
@@ -2484,61 +2478,17 @@
         (equipPriceMax === null ? '' : fmtNum(equipPriceMax)) + 'gp';
       push(priceText, clearPrice);
     }
-    weaponCats.forEach(function(val) {
-      push('武器カテゴリ: ' + chipLabel('wcatf', val), function() {
-        toggleVal(weaponCats, val);
-        chipMarks['wcatf']();
-      });
-    });
-    weaponGroups.forEach(function(val) {
-      push('武器グループ: ' + comboLabelFor('wgrp', val), function() {
-        toggleVal(weaponGroups, val);
-        if (comboSync['wgrp']) {
-          comboSync['wgrp']();
-        }
-      });
-    });
-    weaponTypes.forEach(function(val) {
-      push('種別: ' + chipLabel('wtypef', val), function() {
-        toggleVal(weaponTypes, val);
-        chipMarks['wtypef']();
-      });
-    });
-    weaponHands.forEach(function(val) {
-      push('持ち手: ' + chipLabel('whandsf', val), function() {
-        toggleVal(weaponHands, val);
-        chipMarks['whandsf']();
-      });
-    });
-    armorCats.forEach(function(val) {
-      push('防具カテゴリ: ' + chipLabel('acatf', val), function() {
-        toggleVal(armorCats, val);
-        chipMarks['acatf']();
-      });
-    });
-    weaponDmgs.forEach(function(val) {
-      push('ダメージ: ' + val, function() {
-        toggleVal(weaponDmgs, val);
-        chipMarks['wdmgf']();
-      });
-    });
+    pushChipList(push, weaponCats, '武器カテゴリ', chipMarks['wcatf'], function(v) { return chipLabel('wcatf', v); });
+    pushComboList(push, weaponGroups, '武器グループ', 'wgrp', true);
+    pushChipList(push, weaponTypes, '種別', chipMarks['wtypef'], function(v) { return chipLabel('wtypef', v); });
+    pushChipList(push, weaponHands, '持ち手', chipMarks['whandsf'], function(v) { return chipLabel('whandsf', v); });
+    pushChipList(push, armorCats, '防具カテゴリ', chipMarks['acatf'], function(v) { return chipLabel('acatf', v); });
+    pushChipList(push, weaponDmgs, 'ダメージ', chipMarks['wdmgf'], null);
   }
 
   function collectCreatureActive(push) {
-    creatureTypes.forEach(function(val) {
-      push('種別: ' + val, function() {
-        toggleVal(creatureTypes, val);
-        markCfilters();
-      });
-    });
-    creatureTraits.forEach(function(val) {
-      push('特性: ' + val, function() {
-        toggleVal(creatureTraits, val);
-        if (comboSync['ctrait']) {
-          comboSync['ctrait']();
-        }
-      });
-    });
+    pushChipList(push, creatureTypes, '種別', markCfilters, null);
+    pushComboList(push, creatureTraits, '特性', 'ctrait', false);
     if (creatureLvMin !== null || creatureLvMax !== null) {
       push(rangeLabel('レベル', creatureLvMin, creatureLvMax), function() {
         creatureLvMin = null;
@@ -2589,7 +2539,7 @@
     }
 
     var list = activeFor(sec);
-    updateFilterToggleLabel(sec);
+    updateFilterToggleLabel(sec, list.length);
     if (info.mobApplyBtn) {
       info.mobApplyBtn.textContent = visibleCount + '件を表示';
     }
@@ -2597,7 +2547,7 @@
       info.mobClearBtn.disabled = list.length === 0;
     }
     if (info.wrapEl) {
-      info.wrapEl.innerHTML = '';
+      var chipFrag = document.createDocumentFragment();
       list.forEach(function(item) {
         var chip = document.createElement('button');
         chip.type = 'button';
@@ -2609,8 +2559,10 @@
           apply(sec);
           saveHash();
         });
-        info.wrapEl.appendChild(chip);
+        chipFrag.appendChild(chip);
       });
+      info.wrapEl.textContent = '';
+      info.wrapEl.appendChild(chipFrag);
     }
 
     if (info.clearBtn) {
@@ -2871,6 +2823,7 @@
   };
   var OPEN_ATTR_RE = /\b(class|data-[a-z0-9-]+)="([^"]*)"/g;
   var ENG_CELL_RE = /<td\b[^>]*\bclass="[^"]*\bc-eng\b[^"]*"[^>]*>([\s\S]*?)<\/td>/;
+  var HTML_TAG_RE = /<[^>]+>/g;
 
   function decodeEntities(str) {
     if (!str || str.indexOf('&') < 0) {
@@ -2888,7 +2841,6 @@
   }
 
   function populateSectionMeta(sec, meta, d) {
-    meta.en = d.en === '1';
     meta.src = d.src || '';
     meta.kana = d.kana || '';
 
@@ -2986,7 +2938,7 @@
     if (hasEngSort) {
       var engMatch = ENG_CELL_RE.exec(html);
       if (engMatch) {
-        meta.engkey = decodeEntities(engMatch[1].replace(/<[^>]+>/g, '')).trim().toLowerCase();
+        meta.engkey = decodeEntities(engMatch[1].replace(HTML_TAG_RE, '')).trim().toLowerCase();
       }
     }
     return meta;
@@ -3378,7 +3330,7 @@
       } else if (meta.html) {
         var gt = meta.html.indexOf('>');
         var inner = gt >= 0 ? meta.html.slice(gt + 1) : meta.html;
-        meta.searchText = decodeEntities(inner.replace(/<[^>]+>/g, '')).toLowerCase();
+        meta.searchText = decodeEntities(inner.replace(HTML_TAG_RE, '')).toLowerCase();
       } else {
         meta.searchText = '';
       }

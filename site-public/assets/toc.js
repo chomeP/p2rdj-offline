@@ -199,26 +199,6 @@ window.P2RDJ_TOC_TREE={"d":[["Player Core",{"d":[["種族",{"d":[],"p":[["エル
       }
     );
 
-    host.querySelectorAll('.toc-top').forEach(function(item) {
-      var row = item.querySelector(':scope > .toc-row');
-      if (row && !row.querySelector('.toc-chip')) {
-        var chip = document.createElement('button');
-        chip.type = 'button';
-        chip.className = 'toc-chip';
-        chip.textContent = '…';
-        chip.setAttribute(
-          'aria-expanded',
-          item.classList.contains('toc-open') ? 'true' : 'false'
-        );
-        var nameEl = row.querySelector('.toc-name');
-        chip.setAttribute(
-          'aria-label',
-          (nameEl ? nameEl.textContent : '') + 'の子項目を開閉'
-        );
-        row.appendChild(chip);
-      }
-    });
-
     host.addEventListener('click', function(event) {
       var target = event.target;
       if (target.tagName === 'A') {

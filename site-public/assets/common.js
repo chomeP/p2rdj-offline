@@ -188,18 +188,15 @@
     }
   } catch (e) {}
 
-  // Hide static subject-index sections until subject.js enhances controls and loads data.
   (function() {
     // Match both .html paths (local) and extensionless Clean URLs (Cloudflare Pages).
     var path = location.pathname || '';
-    if (path.indexOf('subject-index') < 0 && path.indexOf('spell-list') < 0) {
+    if (path.indexOf('subject-index') < 0) {
       return;
     }
     var rawHash = (location.hash || '').replace(/^#/, '');
     var catMatch = /(?:^|&)cat=([^&]+)/.exec(rawHash);
-    var pendingCat = path.indexOf('spell-list') >= 0
-      ? 'spell'
-      : (catMatch ? decodeURIComponent(catMatch[1]) : 'feat');
+    var pendingCat = catMatch ? decodeURIComponent(catMatch[1]) : 'feat';
     document.documentElement.dataset.pendingCat = pendingCat;
     document.documentElement.classList.add('subj-pending');
     window.addEventListener('load', function() {
@@ -788,20 +785,6 @@
     }, 0);
   }
 
-  // Redirect static pages' "総目次" and "#toc-" links to the separated toc.html page.
-  function rewriteFullTocLinks() {
-    var base = window.P2RDJ_BASE || '';
-    document.querySelectorAll('.utility-bar nav a').forEach(function(link) {
-      if (link.textContent.trim() === '総目次') {
-        link.setAttribute('href', base + 'toc.html');
-      }
-    });
-    document.querySelectorAll('.breadcrumbs a[href*="index.html#toc-"]').forEach(function(link) {
-      var href = link.getAttribute('href') || '';
-      link.setAttribute('href', href.replace('index.html#toc-', 'toc.html#toc-'));
-    });
-  }
-
   function setupFullTocAccordion() {
     var fullToc = document.querySelector('.full-toc');
     if (!fullToc) {
@@ -945,30 +928,6 @@
       return box;
     }
 
-    function ensureFooterStyle() {
-      if (document.getElementById('tip-idx-style')) {
-        return;
-      }
-      var style = document.createElement('style');
-      style.id = 'tip-idx-style';
-      style.textContent = '#tip-pop.open.tip-interactive{pointer-events:auto}'
-        + '#tip-pop.open.tip-interactive::before{content:"";position:absolute;'
-        + 'left:0;right:0;top:-' + TOOLTIP_GAP + 'px;'
-        + 'height:' + TOOLTIP_GAP + 'px}'
-        + '#tip-pop.open.tip-interactive.tip-above::before{top:auto;'
-        + 'bottom:-' + TOOLTIP_GAP + 'px}'
-        + '#tip-pop .tip-idx{border-top:1px solid var(--line);'
-        + 'margin-top:6px;padding-top:4px;font-size:.76rem;'
-        + 'color:var(--muted)}'
-        + '#tip-pop .tip-idx a{color:var(--muted);text-decoration:none}'
-        + '#tip-pop .tip-idx a:hover,#tip-pop .tip-idx a:focus-visible'
-        + '{color:var(--link);text-decoration:underline}'
-        + '#tip-pop .tip-en a{color:inherit;text-decoration:none}'
-        + '#tip-pop .tip-en a:hover,#tip-pop .tip-en a:focus-visible'
-        + '{color:var(--link);text-decoration:underline}';
-      document.head.appendChild(style);
-    }
-
     function tipDictHit(el) {
       if (!tipLinksActive()) {
         return null;
@@ -1058,9 +1017,6 @@
         popoverEl.appendChild(footer);
       }
       var interactive = !!footer || !!(englishName && aonPath);
-      if (interactive) {
-        ensureFooterStyle();
-      }
       popoverEl.classList.toggle('tip-interactive', interactive);
       popoverEl.style.left = '0px';
       popoverEl.style.top = '0px';
@@ -1374,7 +1330,7 @@
         MOB_ICONS.search + '<span>検索</span></button>' +
       '<a class="mob-bar-btn' + (isPage('search') ? ' on' : '') + '" href="' + base + 'search.html">' +
         MOB_ICONS.fulltext + '<span>全文</span></a>' +
-      '<a class="mob-bar-btn' + ((isPage('subject-index') || isPage('spell-list')) ? ' on' : '') + '" href="' + base + 'subject-index.html">' +
+      '<a class="mob-bar-btn' + (isPage('subject-index') ? ' on' : '') + '" href="' + base + 'subject-index.html">' +
         MOB_ICONS.subject + '<span>索引</span></a>' +
       '<button type="button" class="mob-bar-btn mob-bar-top" data-mob-action="top" aria-label="ページ上部へ戻る">' +
         MOB_ICONS.top + '<span>上部</span></button>';
@@ -1518,7 +1474,6 @@
   }
 
   document.addEventListener('DOMContentLoaded', function() {
-    rewriteFullTocLinks();
     setupOutlinePanel();
     setupSidebarHeadingSearch();
     setupMobileNavigation();

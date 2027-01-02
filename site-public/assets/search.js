@@ -80,8 +80,10 @@
     ? DEFAULT_PAGE_SIZE_NARROW
     : DEFAULT_PAGE_SIZE_WIDE;
   var shownCount = 0;
+  var renderedCount = 0;
   var lastHits = null;
   var currentQuery = null;
+  var highlightPatterns = [];
   var firstSnippetMatcher = null;
   var searchTimer = null;
 
@@ -148,12 +150,7 @@
     return false;
   }
 
-  function highlightAndEscape(text, query) {
-    var patterns = (query.phrases || []).concat(query.terms || [])
-      .filter(Boolean)
-      .sort(function(a, b) {
-        return b.length - a.length;
-      });
+  function highlightAndEscape(text, patterns) {
     if (!patterns.length) {
       return escapeHtml(text);
     }
@@ -221,13 +218,14 @@
     return '<div class="result">'
       + '<a href="' + escapeHtml(link) + '">' + escapeHtml(title) + '</a>'
       + metaHtml
-      + '<div class="snippet">' + highlightAndEscape(snippet, query) + '</div>'
+      + '<div class="snippet">' + highlightAndEscape(snippet, highlightPatterns) + '</div>'
       + '</div>';
   }
 
-  function render() {
+  function render(appendOnly) {
     if (!lastHits) {
       resultsContainer.innerHTML = '';
+      renderedCount = 0;
       return;
     }
 
@@ -237,9 +235,20 @@
       : '';
     countEl.textContent = lastHits.length + ' 件' + suffix;
 
-    resultsContainer.innerHTML = lastHits.slice(0, shownCount).map(function(hit) {
-      return buildResultHtml(hit, currentQuery, firstSnippetMatcher);
-    }).join('');
+    if (appendOnly && renderedCount > 0 && renderedCount <= shownCount) {
+      if (renderedCount < shownCount) {
+        var extraHtml = lastHits.slice(renderedCount, shownCount).map(function(hit) {
+          return buildResultHtml(hit, currentQuery, firstSnippetMatcher);
+        }).join('');
+        resultsContainer.insertAdjacentHTML('beforeend', extraHtml);
+        renderedCount = shownCount;
+      }
+    } else {
+      resultsContainer.innerHTML = lastHits.slice(0, shownCount).map(function(hit) {
+        return buildResultHtml(hit, currentQuery, firstSnippetMatcher);
+      }).join('');
+      renderedCount = shownCount;
+    }
 
     if (moreButton) {
       moreButton.disabled = shownCount >= lastHits.length;
@@ -255,9 +264,10 @@
         !query.terms.length && !query.phrases.length) {
       lastHits = null;
       currentQuery = null;
+      highlightPatterns = [];
       firstSnippetMatcher = null;
       countEl.textContent = '';
-      render();
+      render(false);
       return;
     }
 
@@ -333,9 +343,14 @@
 
     lastHits = hits;
     currentQuery = query;
+    highlightPatterns = (query.phrases || []).concat(query.terms || [])
+      .filter(Boolean)
+      .sort(function(a, b) {
+        return b.length - a.length;
+      });
     firstSnippetMatcher = snippetMatcher;
     shownCount = pageSize;
-    render();
+    render(false);
   }
 
   function ensureIndex(callback) {
@@ -378,21 +393,21 @@
         other.classList.toggle('on', other === button);
       });
       shownCount = pageSize;
-      render();
+      render(false);
     });
   });
 
   if (moreButton) {
     moreButton.addEventListener('click', function() {
       shownCount += pageSize;
-      render();
+      render(true);
     });
   }
 
   if (showAllButton) {
     showAllButton.addEventListener('click', function() {
       shownCount = lastHits ? lastHits.length : 0;
-      render();
+      render(true);
     });
   }
 

@@ -565,12 +565,6 @@ button {
   text-decoration: none;
 }
 
-.sidebar .side-tabs a.tab-help {
-  flex: 0 0 auto;
-  padding-left: 8px;
-  padding-right: 8px;
-}
-
 .sidebar .side-tabs a.on {
   background: #4a4a4a;
   color: #fff;
@@ -1297,11 +1291,60 @@ a.aon:active svg {
   opacity: 1;
 }
 
+#tip-pop.open.tip-interactive {
+  pointer-events: auto;
+}
+
+/* Transparent hover bridge matching TOOLTIP_GAP (5px) in common.js. */
+#tip-pop.open.tip-interactive::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -5px;
+  height: 5px;
+}
+
+#tip-pop.open.tip-interactive.tip-above::before {
+  top: auto;
+  bottom: -5px;
+}
+
 #tip-pop .tip-en {
   display: block;
   font-size: .78rem;
   color: var(--muted);
   margin-bottom: 2px;
+}
+
+#tip-pop .tip-en a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#tip-pop .tip-en a:hover,
+#tip-pop .tip-en a:focus-visible {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+#tip-pop .tip-idx {
+  border-top: 1px solid var(--line);
+  margin-top: 6px;
+  padding-top: 4px;
+  font-size: .76rem;
+  color: var(--muted);
+}
+
+#tip-pop .tip-idx a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+#tip-pop .tip-idx a:hover,
+#tip-pop .tip-idx a:focus-visible {
+  color: var(--link);
+  text-decoration: underline;
 }
 
 .check-notes {
@@ -1585,16 +1628,6 @@ a.aon:active svg {
   font-size: .88rem;
   line-height: 1.6;
   color: var(--muted);
-}
-
-.guide-list {
-  margin: 6px 0 14px;
-  padding-left: 1.35em;
-}
-
-.guide-list li {
-  margin: 5px 0;
-  line-height: 1.65;
 }
 
 .guide-table {
@@ -2056,9 +2089,7 @@ a.aon:active svg {
 .equip-subtabs,
 .equip-kindtabs,
 .equip-gsubtabs,
-.bg-tabs,
-.creature-sort,
-.list-sort {
+.bg-tabs {
   display: flex;
   gap: 4px;
   flex-wrap: wrap;
@@ -2078,9 +2109,7 @@ a.aon:active svg {
 .equip-subtabs button,
 .equip-kindtabs button,
 .equip-gsubtabs button,
-.bg-tabs button,
-.creature-sort button,
-.list-sort button {
+.bg-tabs button {
   border-radius: var(--radius);
   padding: 2px 9px;
   font-size: .8rem;
@@ -2098,9 +2127,7 @@ a.aon:active svg {
   .equip-subtabs button:not(:disabled):not(.on):hover,
   .equip-kindtabs button:not(:disabled):not(.on):hover,
   .equip-gsubtabs button:not(:disabled):not(.on):hover,
-  .bg-tabs button:not(:disabled):not(.on):hover,
-  .creature-sort button:not(:disabled):not(.on):hover,
-  .list-sort button:not(:disabled):not(.on):hover {
+  .bg-tabs button:not(:disabled):not(.on):hover {
     background: var(--idx-btn-hover-bg);
     border-color: var(--idx-btn-hover-border);
     color: var(--idx-btn-hover-fg);
@@ -2111,9 +2138,7 @@ a.aon:active svg {
   .equip-subtabs button.on:hover,
   .equip-kindtabs button.on:hover,
   .equip-gsubtabs button.on:hover,
-  .bg-tabs button.on:hover,
-  .creature-sort button.on:hover,
-  .list-sort button.on:hover {
+  .bg-tabs button.on:hover {
     background: var(--idx-btn-on-hover-bg);
     border-color: var(--idx-btn-on-border);
     color: var(--idx-btn-on-fg);
@@ -2131,9 +2156,7 @@ a.aon:active svg {
 .equip-subtabs button.on,
 .equip-kindtabs button.on,
 .equip-gsubtabs button.on,
-.bg-tabs button.on,
-.creature-sort button.on,
-.list-sort button.on {
+.bg-tabs button.on {
   background: var(--idx-btn-on-bg);
   border-color: var(--idx-btn-on-border);
   color: var(--idx-btn-on-fg);
@@ -2247,12 +2270,6 @@ a.aon:active svg {
     border-color: var(--idx-btn-on-border);
     color: var(--idx-btn-on-fg);
   }
-}
-
-.trait-filter {
-  padding: 5px 8px;
-  font-size: .92rem;
-  max-width: 100%;
 }
 
 .cfilter-chips button[data-allfor],
@@ -2499,19 +2516,6 @@ a.aon:active svg {
 .range-note {
   color: var(--muted);
   font-size: .88rem;
-}
-
-.range-none {
-  font-size: .92rem;
-  display: inline-flex;
-  gap: 5px;
-  align-items: center;
-}
-
-.src-sel {
-  padding: 5px 8px;
-  font-size: .92rem;
-  max-width: 100%;
 }
 
 .combo {
@@ -2787,27 +2791,6 @@ a.aon:active svg {
 
 #en-pill {
   display: none !important;
-}
-
-.pill-check {
-  display: inline-flex;
-  gap: 6px;
-  align-items: center;
-  background: var(--band);
-  color: #fff;
-  border-radius: 0;
-  padding: 4px 14px;
-  font-size: .85rem;
-  cursor: pointer;
-}
-
-.pill-check input {
-  accent-color: #fff;
-}
-
-.pill-check.off {
-  background: var(--panel);
-  color: var(--muted);
 }
 
 .subj-clear {
@@ -3488,16 +3471,8 @@ html.subj-pending[data-pending-cat="trait"] main::after {
   .content h2 {
     font-size: 1.08rem;
   }
-  th,
-  td {
-    padding: 5px 7px;
-  }
   .side-tabs a {
     padding: 10px 2px;
-  }
-  .side-tabs a.tab-help {
-    padding-left: 8px;
-    padding-right: 8px;
   }
   .sidebar .side-q-list a {
     padding: 10px 12px;
@@ -3928,7 +3903,6 @@ html.subj-pending[data-pending-cat="trait"] main::after {
     font-weight: 700;
     font-size: .95rem;
   }
-  .creature-sort button,
   .cfilter-chips button,
   .range-presets button,
   .page-pills button {
@@ -3943,9 +3917,6 @@ html.subj-pending[data-pending-cat="trait"] main::after {
   .combo-btn {
     padding: 8px 12px;
     min-height: 40px;
-  }
-  .pill-check {
-    padding: 10px 16px;
   }
   .index-nav a {
     padding: 6px 2px;
@@ -3999,6 +3970,7 @@ html.subj-pending[data-pending-cat="trait"] main::after {
   }
   th,
   td {
+    padding: 5px 7px;
     overflow-wrap: break-word;
   }
   .tchip {
@@ -4091,10 +4063,6 @@ html.subj-pending[data-pending-cat="trait"] main::after {
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
-  }
-  .idx-table .c-page {
-    margin-left: auto;
-    font-size: .78rem;
   }
   .idx-table .c-src {
     margin-left: auto;
