@@ -1486,6 +1486,131 @@ a.aon:active svg {
   padding: 10px 14px;
 }
 
+.home-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 10px 0 8px;
+  padding: 8px 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: .88rem;
+  color: var(--fg);
+}
+
+.home-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  list-style: none;
+  margin: 8px 0 14px;
+  padding: 0;
+  font-size: .9rem;
+}
+
+.home-box {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  margin: 8px 0 14px;
+  font-size: .92rem;
+}
+
+.home-box ul {
+  margin: 0;
+  padding-left: 1.3em;
+}
+
+.home-box li {
+  margin: 5px 0;
+  line-height: 1.65;
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 8px 0 14px;
+}
+
+.guide-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+}
+
+.guide-card-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 5px;
+}
+
+.guide-ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius);
+  background: var(--band-soft);
+  color: var(--link);
+  flex: none;
+}
+
+.guide-ic svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+.guide-card-title {
+  font-weight: 700;
+  font-size: .96rem;
+}
+
+.guide-card p {
+  margin: 0;
+  font-size: .88rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.guide-list {
+  margin: 6px 0 14px;
+  padding-left: 1.35em;
+}
+
+.guide-list li {
+  margin: 5px 0;
+  line-height: 1.65;
+}
+
+.guide-table {
+  width: 100%;
+  margin: 6px 0 16px;
+  font-size: .9rem;
+}
+
+.guide-table th {
+  background: var(--panel);
+  text-align: left;
+}
+
+@media(max-width: 860px) {
+  .guide-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .home-meta {
+    flex-direction: column;
+    gap: 3px;
+  }
+}
+
 .page-pills {
   display: flex;
   gap: 6px;
@@ -1815,12 +1940,57 @@ a.aon:active svg {
 }
 
 /* Hide raw un-enhanced text until subject.js injects icons to avoid reload flicker. */
-.subj-tabs:not(.tabs-ready) button,
-.subj-tabs:not(.tabs-ready) button.on {
+.subj-tabs:not(#gtabs):not(.tabs-ready) button,
+.subj-tabs:not(#gtabs):not(.tabs-ready) button.on {
   color: transparent;
   background: var(--idx-btn-bg);
   box-shadow: none;
   user-select: none;
+}
+
+#gtabs.subj-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 8px 0;
+  border: 0;
+}
+
+#gtabs.subj-tabs button {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  height: auto;
+  padding: 3px 9px;
+  font-size: .82rem;
+  font-weight: 500;
+  line-height: 1.45;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--idx-btn-bg);
+  color: var(--idx-btn-fg);
+  box-shadow: none;
+}
+
+#gtabs.subj-tabs button.on {
+  background: var(--idx-btn-on-bg);
+  border-color: var(--idx-btn-on-border);
+  color: var(--idx-btn-on-fg);
+  box-shadow: none;
+}
+
+@media(hover: hover) and (pointer: fine) {
+  #gtabs.subj-tabs button:not(.on):hover {
+    background: var(--idx-btn-hover-bg);
+    border-color: var(--idx-btn-hover-border);
+    color: var(--idx-btn-hover-fg);
+  }
+  #gtabs.subj-tabs button.on:hover {
+    background: var(--idx-btn-on-hover-bg);
+    border-color: var(--idx-btn-on-border);
+    color: var(--idx-btn-on-fg);
+  }
 }
 
 @media(hover: hover) and (pointer: fine) {
@@ -2767,7 +2937,7 @@ html.subj-pending main {
   min-height: 100vh;
 }
 
-main:has(>.subj-tabs)>p.muted,
+main:has(>.subj-sec)>p.muted,
 html.subj-pending main>p.muted {
   display: none;
 }
@@ -3421,14 +3591,18 @@ html.subj-pending[data-pending-cat="trait"] main::after {
   body.mob-filter-open {
     overflow: hidden;
   }
-  .subj-tabs {
+  .subj-tabs:not(#gtabs) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     margin: 6px 0;
   }
-  .subj-tabs button {
+  .subj-tabs:not(#gtabs) button {
     padding: 5px 2px 6px;
     height: 56px;
     gap: 3px;
+  }
+  #gtabs.subj-tabs button {
+    padding: 5px 10px;
+    font-size: .82rem;
   }
   .subj-tabs .cat-ic svg {
     width: 24px;

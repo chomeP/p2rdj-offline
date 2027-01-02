@@ -768,6 +768,9 @@
     }
     var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if (!target) {
+      if (!document.querySelector('.full-toc')) {
+        location.replace((window.P2RDJ_BASE || '') + 'toc.html' + location.hash);
+      }
       return;
     }
     // Suppress the full-toc accordion listener during programmatic opens.
@@ -783,6 +786,20 @@
     setTimeout(function() {
       window.__p2rdjTocJump = false;
     }, 0);
+  }
+
+  // Redirect static pages' "総目次" and "#toc-" links to the separated toc.html page.
+  function rewriteFullTocLinks() {
+    var base = window.P2RDJ_BASE || '';
+    document.querySelectorAll('.utility-bar nav a').forEach(function(link) {
+      if (link.textContent.trim() === '総目次') {
+        link.setAttribute('href', base + 'toc.html');
+      }
+    });
+    document.querySelectorAll('.breadcrumbs a[href*="index.html#toc-"]').forEach(function(link) {
+      var href = link.getAttribute('href') || '';
+      link.setAttribute('href', href.replace('index.html#toc-', 'toc.html#toc-'));
+    });
   }
 
   function setupFullTocAccordion() {
@@ -1329,7 +1346,7 @@
       '<div class="mob-menu-group">' +
         '<a href="' + base + 'glossary.html"' + (isPage('glossary') ? ' class="on" aria-current="page"' : '') + '>対訳表</a>' +
         '<a href="' + base + 'splash-index.html"' + (isPage('splash-index') ? ' class="on" aria-current="page"' : '') + '>見出し一覧</a>' +
-        '<a href="' + base + 'index.html"' + (isPage('index') || path === '/' ? ' class="on" aria-current="page"' : '') + '>総目次</a>' +
+        '<a href="' + base + 'toc.html"' + (isPage('toc') ? ' class="on" aria-current="page"' : '') + '>総目次</a>' +
         '<a href="' + base + 'license.html"' + (isPage('license') ? ' class="on" aria-current="page"' : '') + '>出典・ライセンス</a>' +
       '</div>' +
       '<div class="mob-menu-group mob-menu-settings">' +
@@ -1501,12 +1518,14 @@
   }
 
   document.addEventListener('DOMContentLoaded', function() {
+    rewriteFullTocLinks();
     setupOutlinePanel();
     setupSidebarHeadingSearch();
     setupMobileNavigation();
     highlightSearchTerms();
     injectHeadingAnchors();
     handleTocDeepLink();
+    window.addEventListener('hashchange', handleTocDeepLink);
     setupFullTocAccordion();
     setupTooltips();
   });
